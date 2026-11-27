@@ -12,6 +12,7 @@ as committed, so the hashes they quote still match.
 | `decisiones_v4.txt` | Confirmatory test of the hint-coverage rule on the 65 unused cases | v4 |
 | `decisiones_v5.txt` | Retrieval for a cheaper model and the rule for v6 | v5 |
 | `decisiones_v5_1.txt` | Exploratory v5.1: related project code, coverage check and retrieval keyed by the case's CWE | v5.1 |
+| `decisiones_v5_2.txt` | Exploratory v5.2: Claude Sonnet 5.5 and Opus 5.5 as repairers; pilot on the five slowest cases (C0, C0g, C1) and the 95 cases with C0 plus the coverage hint | v5.2 |
 
 | Case list | Cases | Use |
 |---|---|---|
@@ -22,3 +23,4 @@ as committed, so the hashes they quote still match.
 | `confirm65_ids.txt` | 65 | The cases never used before v4: confirmatory test, v5 |
 | `confirm30_ids.txt` | 30 | Alternative confirmation sample, fixed in case of low API credit; not used |
 | `v5_ids.txt` | 95 | Main sample plus confirmation cases, for v5 |
+| `hard5_ids.txt` | 5 | The five cases with the slowest evaluation in v5 and v5.1, for the v5.2 pilot |

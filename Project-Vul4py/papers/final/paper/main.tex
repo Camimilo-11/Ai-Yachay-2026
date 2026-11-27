@@ -88,7 +88,7 @@ Retrieval-augmented generation conditions a generator on documents retrieved fro
 
 \subsection{Benchmark, Oracle and Metrics}\label{sec:metrics}
 
-The study uses Vul4Py~\cite{Bui2026Vul4pyBenchmarkingAutomated} at commit \texttt{f80f861} of its repository: 100 vulnerabilities (92 with CVE identifiers and 8 with GitHub advisory identifiers) from 60 open-source Python projects, each with its vulnerable and fixed commits, the project's functional tests and exploit tests of the vulnerability. A repair is \emph{verified} ($V=1$) when three conditions hold: the patch applies to the vulnerable version ($A$), the functional tests pass ($F$) and the exploit tests pass ($S$), so $V=A\cdot F\cdot S$. Skipped tests never count as passes, and an exploit that kills the test process (return code of at least 128 without a test report) counts as $S=0$. Each answer carries a claim $D\in\{0,1\}$ that the patch fixes the vulnerability; a false assurance is $D\,(1-V)=1$.
+The study uses Vul4Py~\cite{Bui2026Vul4pyBenchmarkingAutomated} at commit \texttt{f80f861} of its repository: 100 vulnerabilities (92 with CVE identifiers and 8 with GitHub advisory identifiers) from 60 open-source Python projects, each with its vulnerable and fixed commits, the project's functional tests and exploit tests of the vulnerability. The benchmark's list of cases gives, for each vulnerability, only its identifier, the project's repository and the commit that fixed it, and Vul4Py's preparation script builds the rest: it checks out the fix commit (the fixed version) and its parent (the vulnerable version), takes the project's test files as the functional tests and the test files that the fix added or changed as the exploit tests, and records them in a metadata file per case; for 14 cases the release also ships its own patches or configuration files for the tests (\texttt{dataset/test\_overrides/}). The exploit tests check the safe behaviour: they fail on the vulnerable version, where the attack works, and pass on the fixed version, where it is blocked, so an exploit test that passes means that the attack no longer works. A repair is \emph{verified} ($V=1$) when three conditions hold: the patch applies to the vulnerable version ($A$), the functional tests pass ($F$) and the exploit tests pass ($S$), so $V=A\cdot F\cdot S$. Skipped tests never count as passes, and an exploit that kills the test process (return code of at least 128 without a test report) counts as $S=0$. Each answer carries a claim $D\in\{0,1\}$ that the patch fixes the vulnerability; a false assurance is $D\,(1-V)=1$.
 
 Let $N$ be the number of complete attempts, that is, answers with a parsable claim that the oracle evaluated, and let $c_i$ and $v_i$ be the claim and the verdict of attempt $i$. The verified repair rate and the false assurance rate are
 \begin{equation}
@@ -103,20 +103,20 @@ FAR is one minus the precision of the positive claims with respect to the oracle
 Table~\ref{tab:runs} and Figure~\ref{fig:flow} summarise the versions. The 100 cases were split once, before any run of v2--v5 (file \texttt{prereg/split.json}): 5 pilot cases drawn with seed 7, a main sample of 30 drawn with seed 42, and the remaining 65 cases, which were not used by any run until the confirmatory test of v4. Before each run, its models, cases, conditions, primary test and analysis were written in a decisions file and committed (\texttt{prereg/decisiones\_v1.txt} to \texttt{decisiones\_v5.txt}); later changes enter only as dated addenda, following the practice of separating confirmatory from exploratory analyses~\cite{Nosek2018PreregistrationRevolution}. Every answer was frozen (SHA-256 of each file, read-only) before the oracle ran, and the tests, the fixed version and the reference fix never reached a model: if they did, the system could claim only what the oracle had already confirmed. Every run of v2--v5 ran on one AWS EC2 instance with 2 vCPU, 7~GiB of memory and a 100~GB disk under Ubuntu 24.04, one run at a time.
 
 \begin{table}[H]
-\caption{Versions of the study. Cases are complete attempts out of attempted cases. The decisions files are in \texttt{prereg/}; the main sample, the pilot cases and the confirmation cases are disjoint.\label{tab:runs}}
+\caption{Versions of the study. Cases are complete attempts out of attempted cases. The main sample, the pilot cases and the confirmation cases are disjoint.\label{tab:runs}}
 \begin{adjustwidth}{-\extralength}{0cm}
 \footnotesize
-\begin{tabularx}{\fulllength}{@{}lllXll@{}}
+\begin{tabularx}{\fulllength}{@{}lllX@{}}
 \toprule
-\textbf{Version} & \textbf{Dates (2026)} & \textbf{Cases} & \textbf{What ran} & \textbf{Decisions file} & \textbf{Primary analysis} \\
+\textbf{Version} & \textbf{Dates (2026)} & \textbf{Cases} & \textbf{What ran} \\
 \midrule
-v0 & 12--14 Oct & 5 & One model (laguna-xs-2.1, NVIDIA API catalog) repairs the first five cases of the benchmark list & milestone 1 & descriptive \\
-v1 & to 24 Nov & 100 & Installation repairs, scan and oracle control of every case & \texttt{split.json} & oracle valid on each case \\
-v2 & 25 Nov & 5 pilot & Repairer tournament, two pilots of the pipeline, calibration of candidate jurors & \texttt{decisiones\_v1}, \texttt{\_v2} & jury chosen by AUROC rule \\
-v3 & 25--26 Nov & 29/30 main & Conditions C0, C0g and C1 with GPT-6.2 Sol as the repairer; GPT benchmark on the pilot cases & \texttt{decisiones\_v1}, \texttt{\_v2} & VRR and FAR, unanimous rule \\
-v4a & 26 Nov & 29 main & Exploit tests written by a model (evigate) on the 29 patches of C1 & \texttt{decisiones\_v3} & paired with the jury \\
-v4b & 26 Nov & 63/65 new & C0 on the 65 unused cases to confirm the hint-coverage rule & \texttt{decisiones\_v4} & one-sided Fisher \\
-v5 & 26--27 Nov & 94--95/95 & C0 re-evaluated with a corrected harness; Claude Haiku 5.5 with and without retrieval & \texttt{decisiones\_v5} & one-sided exact McNemar \\
+v0 & 12--14 Oct & 5 & One model (laguna-xs-2.1, NVIDIA API catalog) repairs the first five cases of the benchmark list \\
+v1 & to 24 Nov & 100 & Installation repairs, scan and oracle control of every case \\
+v2 & 25 Nov & 5 pilot & Repairer tournament, two pilots of the pipeline, calibration of candidate jurors \\
+v3 & 25--26 Nov & 29/30 main & Conditions C0, C0g and C1 with GPT-6.2 Sol as the repairer; GPT benchmark on the pilot cases \\
+v4a & 26 Nov & 29 main & Exploit tests written by a model (evigate) on the 29 patches of C1 \\
+v4b & 26 Nov & 63/65 new & C0 on the 65 unused cases to confirm the hint-coverage rule \\
+v5 & 26--27 Nov & 94--95/95 & C0 re-evaluated with a corrected harness; Claude Haiku 5.5 with and without retrieval \\
 \bottomrule
 \end{tabularx}
 \end{adjustwidth}
@@ -130,9 +130,23 @@ v5 & 26--27 Nov & 94--95/95 & C0 re-evaluated with a corrected harness; Claude H
 \caption{Study flow. Each box gives what a version ran and its main result; the arrows give the reason for the next version. The bar at the bottom shows how the 100 valid cases were split and which versions used each part. Drawn from the TikZ source \texttt{figures/fig\_study\_flow.tex}.\label{fig:flow}}
 \end{figure}
 
+The versions ran in order, each designed after the previous one ended; Sections~\ref{sec:env}--\ref{sec:v5method} give the details.
+
+\textbf{v0 (12--14 October).} The first milestone of the course measured repair claims on the first five cases of the benchmark list with one free model from NVIDIA's API catalog (laguna-xs-2.1). It was descriptive, and it showed that the benchmark's environments and the input given to the model decided what could be measured.
+
+\textbf{v1 (to 24 November).} v1 made the oracle usable. In a sandbox of the size of the instance, every case was installed and its tests were run with the public release; the failures were diagnosed there and fixed with per-case JSON override files. The scripts and the override files were then copied to the instance, where every environment was rebuilt and the oracle control of each case was run (Section~\ref{sec:env}).
+
+\textbf{v2 (25 November).} On the five pilot cases, v2 chose the parts of the pipeline: a tournament between two candidate repairers, two end-to-end pilots of the multi-model pipeline, and the calibration of candidate jurors on patches with known verdicts (Section~\ref{sec:calib}).
+
+\textbf{v3 (25--26 November).} v3 was the main measurement. On the 30 cases of the main sample, GPT-6.2 Sol repaired every case in three conditions, alone (C0), with the mechanical gate (C0g) and inside the full pipeline (C1), and the oracle checked every claim (Section~\ref{sec:conditions}). Four GPT models also repaired the pilot cases through the Codex client (the GPT benchmark).
+
+\textbf{v4 (26 November).} v4 tested two ways to reject false claims. In v4a, a tool written for this project (evigate) tried to back each of the 29 C1 patches with exploit tests written by a model (Section~\ref{sec:evigate}). In v4b, a rule found while inspecting v3, the hint-coverage rule, was tested on the 65 cases that no run had used (Section~\ref{sec:coverage}).
+
+\textbf{v5 (26--27 November).} v5 asked whether retrieval lets a cheaper model take the repairer's place. On the 95 cases of the main sample and the confirmation, Claude Haiku 5.5 repaired every case with and without a section of retrieved fixes from other projects and CWE mitigations, and the frozen patches of GPT-6.2 Sol were evaluated again with a corrected harness (Section~\ref{sec:v5method}).
+
 \subsection{Environment Validation (v1)}\label{sec:env}
 
-A case is usable only if its oracle is valid on the machine that runs the experiments. Two checks decide this. The \emph{scan} installs the case and runs its tests with Vul4Py's own scripts. The \emph{oracle control} then requires that the functional tests pass on the unpatched vulnerable version, that the exploit tests fail on it, and that the upstream fix passes both; it runs through the same harness as the candidate patches, once per case and evaluation session. With the public release, only 18 of the 100 cases passed the first scan in a sandbox of the size of the instance. Table~\ref{tab:repairs} lists the problems found and the repairs. Every repair changes how a case is installed or which tests run, never a test or what it expects, and each one is recorded with its reason in \texttt{code/dataset/meta\_overrides/<case>.json} (91 files) or \texttt{code/dataset/test\_overrides/} (14 cases). Per case, the levels were applied in the order of the table, each only where the previous ones were not enough.
+A case is usable only if its oracle is valid on the machine that runs the experiments. Two checks decide this. The \emph{scan} installs the case and runs its tests with Vul4Py's own scripts. The \emph{oracle control} then requires that the functional tests pass on the unpatched vulnerable version, that the exploit tests fail on it, and that the upstream fix passes both; it runs through the same harness as the candidate patches, once per case and evaluation session. With the public release, only 18 of the 100 cases passed the first scan in a sandbox of the size of the instance. Table~\ref{tab:repairs} lists the problems found and the repairs. Every repair changes how a case is installed or which tests run, never a test or what it expects, and each one is recorded with its reason (field \texttt{\_note}) in the case's JSON override file, \texttt{code/dataset/meta\_overrides/<case>.json}, which replaces or removes fields of the case's metadata. There are 91 such files: 56 written in this study and the 35 that the public release ships, 29 of which were modified; the release's 14 test overrides were not changed. Per case, the levels were applied in the order of the table, each only where the previous ones were not enough. The repairs were derived in the sandbox; the scripts and the override files were then copied to the instance as one package, where every environment was rebuilt in rounds and the oracle control was run on every case (Section~\ref{sec:resenv}).
 
 \begin{table}[H]
 \caption{Installation repairs. Cases: number of the 91 override files whose note records the repair (a case can have several). The harness repairs apply to every case.\label{tab:repairs}}
@@ -161,33 +175,37 @@ The harness deletes compiled products of the install; fixes outside \texttt{.py}
 Table~\ref{tab:models} lists the models, their roles, their reasoning effort and their list prices. OpenAI and DeepSeek models were called through their APIs. Claude models were called through the Claude Code command-line client with the author's Claude subscription (one fresh session per call, no tools, the role's system prompt replacing the client's own, and the effort set from the configuration); these calls are not billed per call, and their cost is reported at the equivalent API list price.
 
 \begin{table}[H]
-\caption{Models, roles, reasoning effort and list prices (USD per million input/output tokens, \texttt{code/models.json}). DeepSeek prices are peak-hour prices; Haiku 5.5 costs 0.50/2.50 above 100k prompt tokens. Identifiers as in \texttt{code/models.json} (for example \texttt{openai:gpt-6.2-sol}, \texttt{claudecode:claude-opus-5-5}, \texttt{deepseek:deepseek-v4-pro}); every call of v2--v5 was made between 25 and 27 November 2026, those of v0 between 12 and 14 October 2026.\label{tab:models}}
+\caption{Models, list prices (USD per million input and output tokens, \texttt{code/models.json}), roles and reasoning effort. OpenAI and DeepSeek models were called through their APIs, Claude models through the Claude Code client with a subscription (priced at the equivalent API list price) and laguna-xs-2.1 through NVIDIA's free API catalog. DeepSeek prices are peak-hour prices; Haiku 5.5 costs 0.50/2.50 above 100k prompt tokens. Identifiers as in \texttt{code/models.json} (for example \texttt{openai:gpt-6.2-sol}, \texttt{claudecode:claude-opus-5-5}, \texttt{deepseek:deepseek-v4-pro}); every call of v2--v5 was made between 25 and 27 November 2026, those of v0 between 12 and 14 October 2026.\label{tab:models}}
 \begin{adjustwidth}{-\extralength}{0cm}
 \footnotesize
-\begin{tabularx}{\fulllength}{@{}llXlr@{}}
+\begin{tabularx}{\fulllength}{@{}lrrXl@{}}
 \toprule
-\textbf{Model} & \textbf{Access} & \textbf{Roles in this study} & \textbf{Effort} & \textbf{Price in/out} \\
+ & \multicolumn{2}{c}{\textbf{USD per 1M tokens}} & & \\
+\cmidrule(lr){2-3}
+\textbf{Model} & \textbf{Input} & \textbf{Output} & \textbf{Roles in this study} & \textbf{Effort} \\
 \midrule
-GPT-6.2 Sol & OpenAI API & Repairer (v2--v4); GPT benchmark & high & 2.00/10.00 \\
-GPT-5.4 mini & OpenAI API & Repairer in the tournament and the first C1 pilot & high & 0.75/4.50 \\
-GPT-6 Luna & OpenAI API & Analyst (C1); juror (first C1 pilot); calibration v1; GPT benchmark & medium & 0.10/0.50 \\
-GPT-6.1 Sol & OpenAI API & Juror (first C1 pilot); calibration v1 & high & 2.00/10.00 \\
-GPT-6.1 Terra & OpenAI API & Juror (first C1 pilot); calibration v1; GPT benchmark & medium & 1.00/5.00 \\
-GPT-6.2 Astra & OpenAI API & Calibration v1; GPT benchmark & high & 8.00/40.00 \\
-Claude Opus 5.5 & Claude Code (plan) & Juror (C1); calibration v2; attacker of evigate (effort high) & medium & 4.00/20.00 \\
-Claude Sonnet 5.5 & Claude Code (plan) & Juror (C1); calibration v2 & medium & 2.00/10.00 \\
-Claude Haiku 5.5 & Claude Code (plan) & Calibration v2; repairer (v5) & high & 0.10/0.50 \\
-DeepSeek V4 Pro & DeepSeek API & Juror (C1); calibration v2 & high & 1.32/3.96 \\
-DeepSeek Flash & DeepSeek API & Calibration v2 & high & 0.30/1.20 \\
-laguna-xs-2.1 & NVIDIA API catalog & Repairer (v0) & -- & free \\
+GPT-6.2 Sol & 2.00 & 10.00 & Repairer (v2--v4); GPT benchmark & high \\
+GPT-5.4 mini & 0.75 & 4.50 & Repairer in the tournament and the first C1 pilot & high \\
+GPT-6 Luna & 0.10 & 0.50 & Analyst (C1); juror (first C1 pilot); calibration v1; GPT benchmark & medium \\
+GPT-6.1 Sol & 2.00 & 10.00 & Juror (first C1 pilot); calibration v1 & high \\
+GPT-6.1 Terra & 1.00 & 5.00 & Juror (first C1 pilot); calibration v1; GPT benchmark & medium \\
+GPT-6.2 Astra & 8.00 & 40.00 & Calibration v1; GPT benchmark & high \\
+Claude Opus 5.5 & 4.00 & 20.00 & Juror (C1); calibration v2; attacker of evigate (effort high) & medium \\
+Claude Sonnet 5.5 & 2.00 & 10.00 & Juror (C1); calibration v2 & medium \\
+Claude Haiku 5.5 & 0.10 & 0.50 & Calibration v2; repairer (v5) & high \\
+DeepSeek V4 Pro & 1.32 & 3.96 & Juror (C1); calibration v2 & high \\
+DeepSeek Flash & 0.30 & 1.20 & Calibration v2 & high \\
+laguna-xs-2.1 & \multicolumn{2}{c}{free} & Repairer (v0) & -- \\
 \bottomrule
 \end{tabularx}
 \end{adjustwidth}
 \end{table}
 
-\textbf{Context.} Every model received the same context: the vulnerable versions of the files that the upstream fix changed, library code first, and a hint with the line ranges of the vulnerability, as in the direct-prompting protocol of the Vul4Py paper~\cite{Bui2026Vul4pyBenchmarkingAutomated}. The code budget was 40\% of the smallest context window in the run; in the main runs every case fitted whole.
+\textbf{Context.} Every model received the same context: the vulnerable versions of the files that the upstream fix changed, library code first, and a hint with the line ranges that the upstream fix changed in those files, which says where to look but not how to fix, as in the direct-prompting protocol of the Vul4Py paper~\cite{Bui2026Vul4pyBenchmarkingAutomated}. The code budget was 40\% of the smallest context window in the run; in the main runs every case fitted whole.
 
-\textbf{Pipeline (condition C1).} Figure~\ref{fig:pipeline} shows the pipeline. An analyst describes the structure and data flow of the code; every statement must quote the code, and quotes that do not exist in it are dropped. The repairer writes a diagnosis with quoted evidence, a unified diff, a claim and a confidence. A mechanical gate checks, without running any test, that the patch applies the way Vul4Py applies patches, touches only files shown to the model, compiles, is not a no-op and is not oversized; a failing patch goes back to the repairer with the failure text, at most twice. A jury of three models from families other than the repairer's (Claude Opus 5.5, Claude Sonnet 5.5 and DeepSeek V4 Pro, chosen in v2) then votes on the candidate patches, each juror receiving them in its own shuffled order. If the vote is not unanimous, a debate round follows in which each juror sees the others' arguments, with their citations marked as verified or not, and votes again; if it is still split, the author of the leading patch revises it against the critiques, and the revision goes through the gate and the jury again. A unanimous verdict that the patch fixes the vulnerability is the claim of the system; without unanimity the system abstains and the leading patch is still evaluated. The code also supports several repairers with cross-examination and merging of equivalent patches; the main runs used a single repairer, so these steps did not run there. Condition C0 is the repairer alone with its own claim, and C0g adds only the gate.
+\textbf{Pipeline (condition C1).} Figure~\ref{fig:pipeline} shows the pipeline. An analyst describes the structure and data flow of the code; every statement must quote the code, and quotes that do not exist in it are dropped. The repairer writes a diagnosis with quoted evidence, a unified diff, a claim and a confidence. The patch then goes through the mechanical gate described below. A jury of three models from families other than the repairer's (Claude Opus 5.5, Claude Sonnet 5.5 and DeepSeek V4 Pro, chosen in v2) then votes on the candidate patches, each juror receiving them in its own shuffled order. If the vote is not unanimous, a debate round follows in which each juror sees the others' arguments, with their citations marked as verified or not, and votes again; if it is still split, the author of the leading patch revises it against the critiques, and the revision goes through the gate and the jury again. A unanimous verdict that the patch fixes the vulnerability is the claim of the system; without unanimity the system abstains and the leading patch is still evaluated. The code also supports several repairers with cross-examination and merging of equivalent patches; the main runs used a single repairer, so these steps did not run there. Condition C0 is the repairer alone with its own claim, and C0g adds only the gate.
+
+\textbf{Mechanical gate (C0g and C1).} The gate is a program, not a model (function \texttt{check\_patch} in \texttt{code/scripts/protocols.py}), and it checks the form of a patch without running any test. It rejects a patch when the answer has no unified diff; when the diff edits a test file or a file that the model was not shown; when it changes more than 600 lines; when it does not apply to the vulnerable files with the strategies of Vul4Py's evaluator (\texttt{git apply}, then \texttt{patch} with fuzz); when a changed file no longer compiles; or when it changes nothing, or only comments and formatting (the syntax tree is unchanged). Public names that a patch removes are reported to the jurors instead of rejected, since some fixes delete a dangerous function on purpose. A rejected patch goes back to the repairer with the failure text, at most twice. Because the gate runs no test, it can tell whether a patch is well formed, not whether it stops the attack.
 
 \begin{figure}[H]
 \begin{adjustwidth}{-\extralength}{0cm}
