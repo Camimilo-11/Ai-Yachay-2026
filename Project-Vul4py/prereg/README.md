@@ -13,6 +13,8 @@ as committed, so the hashes they quote still match.
 | `decisiones_v5.txt` | Retrieval for a cheaper model and the rule for v6 | v5 |
 | `decisiones_v5_1.txt` | Exploratory v5.1: related project code, coverage check and retrieval keyed by the case's CWE | v5.1 |
 | `decisiones_v5_2.txt` | Exploratory v5.2: Claude Sonnet 5.5 and Opus 5.5 as repairers; pilot on the five slowest cases (C0, C0g, C1) and the 95 cases with C0 plus the coverage hint | v5.2 |
+| `decisiones_jev.txt` | Exploratory: JEV (TypeSafe AI), a model that answers with a probability, as a second judge of the frozen patches of v5 and v5.1, measured against the oracle; question, context sent, threshold 0.90 and reading fixed before the first call | post hoc on v5, v5.1 |
+| `decisiones_modo_a.txt` | Exploratory RAG mode A: an analyst (Claude Opus 5.5) reads the v5.1 retrieval and writes one frozen repair brief per case; Sonnet 5.5 and Opus 5.5 repair with it, compared with their own C0 of v5.2; memorization audit fixed before the run | modo A |
 
 | Case list | Cases | Use |
 |---|---|---|

@@ -1,0 +1,79 @@
+# Decisiones del RAG modo A: un analista (Claude Opus 5.5) lee el RAG de v5.1 y escribe una etiqueta de reparación por caso; el reparador recibe la etiqueta. Fijadas ANTES de que un reparador use una etiqueta en la instancia.
+estado=fijado
+objetivo=saber si una etiqueta de reparación concreta, escrita a partir de la recuperación por tipo de debilidad de v5.1, sube las reparaciones verificadas (VRR) y baja las afirmaciones falsas (FAR) frente al mismo reparador sin etiqueta (C0 de v5.2), con el mismo prompt de reparación, la misma pista, el mismo código y el mismo oráculo
+caracter=exploratoria. Los 95 casos ya se usaron en v3-v5.2; la idea sale del análisis de fallos (el fallo más frecuente es el arreglo parcial) y de que el RAG puesto directamente en el prompt del reparador (v5, v5.1) no tuvo efecto. Nada de esto confirma una hipótesis
+por_que_distinto_de_v51=en v5.1 (c0mr51) la sección del RAG llegaba tal cual al reparador (Haiku 5.5). Aquí la lee un analista fuerte, la aterriza a ESTE código (cada rango de la pista, qué debe lograr el arreglo, qué conservar, cómo suelen fallar estos arreglos) y el reparador recibe solo esa etiqueta, no la sección
+
+# Paso 1: la etiqueta (scripts/modo_a_labels.py; textos en scripts/modo_a_prompts.py)
+analista=claudecode:claude-opus-5-5, esfuerzo medium (el de models.json), por el plan de Claude; elegido por el autor
+entrada_del_analista=el mismo código y la misma pista que ve el reparador (mismas funciones de multiagent.py; el script comprueba que la pista sea idéntica a la congelada en v5.1) y la sección del RAG congelada en v5.1 (runs/v51/c0mr51/<caso>/rag_section.md, comprobada contra su sha256): tipo de debilidad del aviso público, mitigaciones de MITRE y arreglos del mismo tipo de debilidad en OTROS proyectos. Los 2 casos sin CWE reciben "sin material de referencia"
+nunca_ve=el fix oficial del caso, sus pruebas, el oráculo ni ningún resultado
+secciones_de_la_etiqueta=debilidad en estos archivos; cada lugar a cambiar (uno por rango de la pista); qué debe lograr un arreglo completo; comportamiento a conservar; formas en que fallan estos arreglos (lista fija en el prompt: arreglar un lugar y dejar otros, validar después de usar, lista negra en vez de lista blanca, normalizar después de validar, cambiar el tipo de excepción, rechazar entradas legítimas, cambiar nombres públicos); evidencia citada. El analista no escribe parche ni diff
+una_etiqueta_por_caso=se genera una vez, se congela (sha256 en labels_manifest.json) y la reciben todos los reparadores del modo A. Las citas de la etiqueta se comprueban contra los archivos con el mismo control del pipeline; las que no existen se marcan
+textos_sha256=se calcula en modo_a_prompts.texts_sha256() y queda en el manifiesto; si cambia un carácter, el driver se niega a usar las etiquetas
+
+# Paso 2: la reparación (scripts/modo_a.py, que importa multiagent.py sin modificarlo)
+que_cambia=solo dos cosas frente a C0: la etapa del analista devuelve la etiqueta congelada (no llama a ningún modelo) y el bloque que la lleva al reparador dice "repair brief". El prompt del reparador, la pista, el código, la revisión por cobertura, el oráculo, los registros y las métricas son los de multiagent.py congelado (md5 86b7c03704917bbd36e90bf599c9b0a2)
+brazos=asonnet (claudecode:claude-sonnet-5-5) y luego aopus (claudecode:claude-opus-5-5), con models_v52.json (esfuerzo high como reparadores, igual que en v5.2), --preset c0 --analyst claudecode:claude-opus-5-5 --coverage-check 1 --session v5, en runs/modoA con el control del oráculo copiado de runs/v5/_baseline
+dos_medidas=como en v5.2: el parche inicial (antes de la pista de cobertura) es el modo A puro y el final es modo A + pista de cobertura; cada uno se compara con su par de v5.2 (inicial con inicial de c0sonnet / c0opus, final con final)
+orden=en la instancia, después de que termine la cadena v5.2 (nunca dos multiagent.py a la vez): run_modo_a.sh espera a que no quede run_v52.sh ni multiagent.py corriendo y arranca solo. Si v5.2 se detuvo por el límite del plan, el modo A también espera
+gpt_sol=opcional: el autor puede pasar a GPT-6.2 Sol (Codex) los prompts del modo A de los 5 casos de desarrollo; se reporta aparte y no entra en la comparación principal
+
+# Memoria del entrenamiento (detectada en la prueba de desarrollo, ANTES de correr)
+hallazgo=en 4 de las 5 etiquetas de desarrollo Opus escribió nombres o mensajes que solo existen en el fix oficial (p. ej. _raise_if_restricted_key en pydash CVE-2023-26145, el mensaje exacto de sigstore CVE-2024-55655, _parse_ranges en starlette CVE-2025-62727), sin haber visto ese fix: casi seguro es memoria de entrenamiento. Sonnet los copió a sus parches
+decision=el autor decidió dejar la etiqueta como está y medirlo, no prohibir nombres
+auditoria=para cada etiqueta y cada parche (modo A y C0 de v5.2): líneas, identificadores (con guion bajo o mayúscula interna, sin nombres de la biblioteca estándar) y cadenas de 15 o más caracteres que agrega el fix oficial y que no existen en la versión vulnerable de los archivos que cambia. Es un indicador automático; los casos marcados se revisan a mano antes de reportarlos
+reporte_de_memoria=VRR y FAR de cada brazo (1) en todos los casos y (2) sin los casos cuya etiqueta nombra código que solo tiene el fix oficial; y cuántos parches de C0 (sin etiqueta) ya usaban esos nombres, para separar lo que agrega la etiqueta de lo que el reparador ya recordaba
+
+# Análisis (una sola vez, cuando terminen asonnet y aopus; nunca métricas parciales)
+por_brazo=casos completos, VRR y FAR con IC de Wilson al 95 %, afirmaciones positivas, rendimiento seguro, para el parche inicial y el final
+comparaciones=pareadas sobre los casos completos en ambos lados, con el IC de Newcombe para datos pareados y McNemar exacto bilateral, como estimaciones: asonnet frente a c0sonnet y aopus frente a c0opus (inicial con inicial, final con final); y frente a GPT-6.2 Sol C0 de v5 como referencia histórica
+regla_de_cobertura=la de la v4 sobre el parche final de cada brazo, igual que en v5.2
+que_es_mejorar=igual que v5.2: más reparaciones verificadas Y un FAR menor que el C0 del mismo modelo en los casos completos en ambos lados; si solo mejora una de las dos, se dice cuál
+script=scripts/confirm_modo_a.py implementará exactamente este plan; se entrega durante la corrida y su md5 se agrega aquí antes de correrlo, sin mirar resultados parciales
+no_se_hace=no se cambian las etiquetas, el analista, los prompts ni los casos después de ver resultados; no se repite una corrida para quedarse con la mejor
+
+# Prueba de desarrollo (no es resultado)
+casos_dev=CVE-2024-4340 (sqlparse), CVE-2023-26145 (pydash), CVE-2024-55655 (sigstore), CVE-2023-32303 (planet), CVE-2025-62727 (starlette)
+resultado_dev=5 etiquetas, 84 citas comprobadas y 0 rechazadas, ninguna con diff; Sonnet recibió la etiqueta y no la sección del RAG, y entregó parche en los 5 (uno pasó por la revisión de cobertura). Generación sin evaluar (en la máquina del asistente no hay entornos de los casos). Esas 5 etiquetas se reusan en la corrida de 95 casos: mismos textos y mismo analista
+
+# Etiquetas congeladas (paso 1 terminado antes de cualquier reparación de la corrida principal)
+etiquetas=95 de 95, manifiesto sha256 8d2ab00da51647d9bfd58324e4277920f71a58795644c569656dc5ab45c9151d (labels_manifest.json); generadas en la máquina del asistente con claude -p (Claude Code 2.1.332) el 2026-11-28 entre 03:50 y 04:20 UTC; 5 son las de desarrollo, reusadas sin cambios
+etiquetas_tokens=2 570 349 de entrada y 697 985 de salida (Opus 5.5, esfuerzo medium)
+etiquetas_citas=1566 citas comprobadas contra los archivos y 2 rechazadas; ninguna etiqueta trae un diff
+etiquetas_memoria=según el indicador automático, 55 de 95 etiquetas nombran algo que solo tiene el fix oficial; 41 con una señal fuerte (una línea de 20 o más caracteres o una cadena que agrega el fix, copiada tal cual) y el resto solo por identificadores, que incluyen falsos positivos (p. ej. atributos de la biblioteca estándar o clases del mismo proyecto fuera de los archivos del fix). De los 12 casos cuyo oráculo pide nombres del fix oficial, 9 tienen la marca. Se revisa a mano antes de reportar
+
+# Modo B (después, solo en los 30 casos de main_ids.txt)
+modo_b=modo A más un ciclo: si el oráculo rechaza el parche, el reparador recibe el mensaje de error de la prueba que falló, hasta 2 correcciones. Es un techo (usa el oráculo) y se reporta aparte; su FAR no se compara con el del modo A. Se fija en una adenda antes de correrlo
+
+# Amenazas que se declaran en el paper
+memorizacion=ver arriba: la etiqueta puede transferir al reparador lo que Opus recuerda del fix oficial; se mide y se reporta con y sin esos casos
+familia=analista y reparadores son de la familia Claude, y el autor usa Claude como asistente para scripts y texto. Ningún modelo decide un resultado: los parches se congelan (SHA-256) y los evalúa el oráculo ejecutable
+oraculo=en 12 de los 95 casos las pruebas de exploit piden nombres que introduce el fix oficial; una etiqueta que recuerda esos nombres los puede pasar. Se reporta qué casos verificados están en ese grupo
+una_corrida=una corrida por brazo; Claude Code no acepta temperature
+
+# Versiones
+multiagent_md5=86b7c03704917bbd36e90bf599c9b0a2 (sin cambios)
+archivos_nuevos=scripts/modo_a_prompts.py, scripts/modo_a_labels.py, scripts/modo_a.py, scripts/run_modo_a.sh; sus sha256 en el SHA256SUMS del paquete
+redactado_utc=2026-11-28T04:21:12Z
+
+# Adenda 1 (2026-11-28, después de la corrida y ANTES de mirar ninguna métrica del modo A)
+que_paso=el plan de Claude llegó a su límite durante la corrida. Claude Code lo informó como "You've hit your 5-hour limit · resets 9:30am (UTC)", texto que la lista de multiagent.py no reconocía como límite; en vez de esperar el reinicio, esas llamadas se congelaron como error de API: 34 de 95 casos en asonnet y 62 de 95 en aopus quedaron incompletos sin que el modelo respondiera
+decision=esos casos se repiten: se apartan (se mueven, sin borrar) a runs/modoA/_api_error_adenda1/ y se vuelve a lanzar cada brazo con la misma orden, con las mismas etiquetas congeladas. No es elegir el mejor intento: en esos casos no hubo respuesta del modelo. Los casos que sí respondieron no se tocan
+cambio_de_codigo=scripts/modo_a.py agrega "hit your", "-hour limit" y "weekly limit" a la lista de textos de límite del plan, para que la corrida espere en lugar de congelar el error. multiagent.py no cambia (md5 86b7c03704917bbd36e90bf599c9b0a2). modo_a.py nuevo sha256 f05e9910270c48ff4855add240154f00d40407cad8bd558bd73b8292dcc5683c
+reporte=el paper dice cuántos casos se repitieron por brazo y por qué
+v52=la cadena v5.2 no tuvo este problema en c0sonnet ni c0opus (respuestas completas), pero se cortó a las 07:00 UTC mientras evaluaba c0opus (81 de 95 evaluados; el sistema mató por memoria una prueba de 7 GB). Los 14 restantes se evalúan con la misma orden de multiagent.py, sin llamar a ningún modelo
+
+# Adenda de análisis (2026-11-29T02:01:40Z, antes de correr el análisis)
+script_analisis=scripts/confirm_v52_modoA.py, md5 5d1cd02fe583eaae8c9d966805eedb3e, sha256 f3dacb2ed635f56c41f4fa3e16d405e7c8316d030879d90c5495340fc6431689; un solo script para la Parte B de v5.2 y el modo A. Se probó solo sobre una copia con veredictos aleatorios; corre una vez sobre los datos reales y se niega a sobrescribir su salida
+datos=runs/v52/results.csv (c0sonnet 94 y c0opus 92 casos completos), runs/modoA/results.csv (asonnet 94 y aopus 94), runs/v5/results.csv (c0 y c0m de referencia), etiquetas congeladas y parches finales
+desviaciones=c0opus se evaluó en dos tandas: la cadena se cortó a las 07:00 UTC del 2026-11-28 porque una prueba de CVE-2025-6176 consumía 7,4 GB y el sistema la mató (sus pruebas funcionales quedan sin veredicto); 14 carpetas congeladas de c0opus se apartaron por error al limpiar evaluaciones interrumpidas y se devolvieron intactas antes de evaluar (ningún parche se volvió a generar: 95 de 95 con su registro congelado original). La etapa C0g del piloto (aghaiku, agsonnet, agopus) no corrió y queda fuera de este análisis
+newcombe=método 10 de Newcombe (1998) para proporciones pareadas, con intervalos de Wilson y phi sin corrección de continuidad
+
+# Adenda modo B (2026-11-29T02:19:59Z, antes de correrlo; el autor eligió Opus y los 30 casos)
+modo_b=techo, reportado aparte: el modo A de Opus (aopus, congelado y evaluado) es la ronda 0 y no se regenera. Si el oráculo lo rechazó, el mismo modelo (claudecode:claude-opus-5-5, esfuerzo high, models_v52.json) recibe su última respuesta y la devolución del oráculo, y escribe un parche nuevo completo; hasta 2 correcciones por caso. Cada parche nuevo se congela (sha256) y se evalúa con el mismo arnés y el mismo control del oráculo (sesión v5)
+devolucion=si el parche no aplicó, solo eso; si fallaron pruebas funcionales o de seguridad, el nombre y el mensaje de error de hasta 3 pruebas de cada tipo (hasta 900 caracteres de la traza cada una). La traza puede citar líneas de las pruebas de exploit, que vienen del fix oficial: por eso el modo B es un techo y no una configuración desplegable. Texto fijo en scripts/modo_b.py, sha256 363a1746d266a6ef8ab44258971a210ff84f2e257b7e193c70c3b3fb72b522a0
+casos=los 30 de main_ids.txt (muestra principal, semilla 42); 29 tienen el intento de aopus completo, el otro queda incompleto
+medidas=VRR de la ronda 0 (= modo A de Opus en esos casos) y VRR final, con Wilson; casos ganados; rondas usadas; afirmaciones y FAR de la última respuesta, reportados como techo y no comparados con el modo A; tokens
+afirmacion=la autoevaluación del modelo en su última respuesta es la afirmación del sistema
+script=scripts/modo_b.py, sha256 e2fedff3ddce6bb67c3d3ab562236b2647bbf6061ad36c27f35a79bf6035c6bd; probado en la máquina del asistente con modelo y oráculo simulados

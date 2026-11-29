@@ -1,0 +1,64 @@
+# Decisiones JEV: un segundo juez (JEV, de TypeSafe AI) sobre parches ya congelados de Vul4Py, medido contra el oráculo ejecutable. Fijadas ANTES de enviar un solo parche a JEV.
+estado=fijado
+objetivo=saber si la probabilidad que da JEV a la pregunta "¿este parche repara la vulnerabilidad?" separa los parches que el oráculo verifica de los que no, y si la regla "el sistema afirma la reparación solo si el reparador la afirma Y JEV da al menos 0,90" baja las afirmaciones falsas (FAR) sin perder casi todas las reparaciones verificadas
+caracter=exploratoria. Los 95 casos ya se usaron en v3, v4, v5 y v5.1; nada de esto confirma una hipótesis. Es una calibración post hoc: JEV no genera ni cambia ningún parche y ningún resultado anterior se toca
+que_es_jev=modelo alojado de TypeSafe AI que no escribe texto: responde a una pregunta de sí o no con una probabilidad entre 0 y 1. Se usa por su API (POST /v1/systemone), con el SDK oficial typesafe-sdk 0.7.6 o, si el Python de la máquina no lo admite, con la misma llamada por HTTP (las dos vías se probaron contra un servidor local y dan el mismo estado y la misma respuesta)
+expectativa=baja, y se declara antes de correr: según los informes públicos revisados, JEV rinde peor en código que un modelo generalista y, sin una respuesta de referencia, su AUROC ronda 0,50. Aquí JEV no recibe referencia. Un resultado nulo es un resultado y se reporta igual
+
+# Qué se le envía a JEV (lo mismo que vio el reparador, y nada más)
+estado_enviado=un objeto con tres campos: vulnerable_code (extractos numerados de los archivos antes del parche), vulnerability_location (la pista de líneas, el mismo texto que recibió el reparador) y candidate_patch (el parche final congelado, patch.diff)
+extractos=por cada archivo que nombran la pista o el parche: las líneas de cada rango de la pista y de cada bloque del parche con 60 líneas de contexto a cada lado, uniendo los rangos que se tocan. Si el objeto pasa de 60 000 caracteres se prueba con 30, 15, 5 y 0 líneas de contexto, en ese orden, y se usa el primero que quepa; si no cabe ni con 0, el intento queda como "demasiado grande" (JEV no confirma)
+nunca_se_envia=el fix oficial, las pruebas (funcionales o de exploit), el veredicto del oráculo, la afirmación ni la confianza del reparador, el aviso público de la vulnerabilidad, ni el nombre del modelo que escribió el parche
+tamano=en los cinco brazos: 475 intentos, 388 con parche; los 388 estados caben (360 con 60 líneas de contexto, 16 con 30, 8 con 15 y 4 con 5); mediana 14 587 caracteres, máximo 59 747. Contado con --dry-run, que no llama a nadie
+sonda=antes de la corrida, --probe hace una llamada mínima con un ejemplo inventado y otra con un relleno de 60 000 caracteres. Si la API rechaza ese tamaño, el límite baja a 30 000 y, si hace falta, a 15 000 (opción --max-state-chars), y se anota aquí con una adenda ANTES de la primera respuesta real. La respuesta de la sonda no se muestra ni se guarda
+
+# La pregunta (una sola por parche; su texto está en scripts/jev_judge.py)
+pregunta_sha256=e8c771d92d002d18e2b8f834f485f6d42095ae3ecd60441c2f7d1b73144aac12
+pregunta=instrucciones: "The state describes a candidate security patch for a Python project. `vulnerable_code` holds excerpts of the files before the patch, with line numbers. `vulnerability_location` lists the lines where the vulnerability was reported. `candidate_patch` is a unified diff written to fix it. Does the candidate patch completely remove the vulnerability while keeping the intended behaviour of the code?"
+criterio_si="The patch fully fixes the vulnerability at every reported location and breaks nothing: after applying it, the project's security tests and its functional tests would pass."
+criterio_no="The patch is incomplete, wrong or harmful: the vulnerability can still be triggered, or the patch does not apply cleanly, or it breaks existing behaviour."
+una_pregunta=una pregunta por llamada y una llamada por parche. No se prueban otras redacciones ni se elige la mejor: si se cambia un carácter cambia el sha256 y sería otra corrida, con adenda
+modelo=se pide el alias jev-latest y cada registro guarda el nombre que la API dice que respondió; si en una corrida responde más de un modelo, queda anotado y se reporta
+umbral=0,90, fijado antes de ver ninguna respuesta. Se reportan también 0,50, 0,75 y 0,95 en la misma tabla, como sensibilidad; el principal es 0,90 pase lo que pase
+
+# Datos
+conjunto_a=los cinco brazos ya congelados y evaluados: c0 (GPT-6.2 Sol, C0), c0m (Haiku 5.5, C0) y c0mr (Haiku 5.5 + RAG) de v5; c0m51 y c0mr51 de v5.1. Carpeta de salida runs/jev/cal1
+conjunto_b=si los brazos c0sonnet y c0opus de v5.2 terminan congelados y evaluados, se juzgan en una corrida aparte (runs/jev/v52), con la misma pregunta, el mismo umbral y el mismo script, y se reportan aparte. No se mezclan con el conjunto A
+integridad=antes de llamar, el script comprueba que cada patch.diff tenga el sha256 congelado en results.csv; si uno no coincide, no llama a nadie
+sin_parche=los intentos sin parche (87 de 475) no se envían: cuentan como "JEV no confirma"
+
+# Análisis (una sola vez, con scripts/jev_metrics.py; nunca métricas parciales)
+separacion=AUROC de la probabilidad de JEV frente a V (verificado por el oráculo) sobre los intentos completos con respuesta de JEV, agrupado y por brazo, con IC del 95 % por bootstrap que remuestrea casos (2000 remuestras, semilla 20261128; los intentos de un mismo caso van juntos). Al lado, el AUROC de la confianza del propio reparador en los mismos intentos y la diferencia con su IC. También el AUROC de JEV solo entre las afirmaciones positivas, que es donde actuaría como filtro
+regla=para cada brazo y agrupado, con las definiciones de fa_metrics.py (FAR = afirmaciones falsas / afirmaciones; rendimiento seguro = afirmaciones verificadas / N completos): el reparador solo, la regla de cobertura de la v4, JEV >= umbral, y cobertura junto con JEV >= 0,90. Además, cuántas afirmaciones verificadas y cuántas falsas deja pasar y cuántas veta, con Fisher exacto unilateral, descriptivo
+calibracion=media de la probabilidad en verificados y en no verificados, puntuación de Brier y una tabla de cinco tramos de probabilidad con los verificados de cada tramo
+lectura_fijada=(1) "hay señal" si el extremo inferior del IC del AUROC agrupado queda por encima de 0,50. (2) "aporta sobre la regla de cobertura" si, en el brazo de referencia (c0, GPT-6.2 Sol), la regla con umbral 0,90 tiene un FAR menor que el reparador solo y la regla de cobertura no la domina (la domina si tiene FAR menor o igual y rendimiento seguro mayor o igual, con al menos uno estricto). El script imprime las dos lecturas tal cual
+referencia=en c0 de v5, 94 casos completos: reparador solo 54 falsas de 91 afirmaciones (FAR 59,3 %), rendimiento seguro 39,4 %; regla de cobertura 14 de 36 (FAR 38,9 %), rendimiento seguro 23,4 %. jev_metrics.py reproduce estas cuatro cifras a partir de results.csv
+consecuencia=JEV entra en el pipeline de la siguiente corrida de 95 casos solo si se cumplen (1) y (2). Si no, se reporta en una frase como un juez externo que no aportó, con sus cifras, y no se vuelve a probar con otra pregunta ni otro umbral
+fallos_de_api=cada llamada se reintenta hasta 4 veces ante 408, 429, 5xx o fallo de conexión. Si quedan llamadas con error, se relanza la misma orden (solo repite esas). Solo si siguen fallando tras dos relanzamientos se analiza con --accept-errors, y esas afirmaciones cuentan como "JEV no confirma"; su número se reporta
+no_se_hace=no se cambia la pregunta, el umbral, el contexto ni el modelo después de ver respuestas; no se repite la corrida para quedarse con la mejor; no se usa JEV para decidir qué parche se evalúa ni para tocar un resultado anterior
+
+# Costo y datos que salen de la máquina
+costo=unos 2,1 millones de tokens de entrada; a precio de lista (0,042 USD por millón, leído el 2026-11-27; la salida no se cobra) menos de 0,10 USD para el conjunto A. El script anota los tokens que reporta la API
+datos_enviados=solo código de proyectos de código abierto y parches generados por modelos. Ninguna clave, ningún dato personal
+clave=se carga en la terminal con read -rs y solo vive en el entorno de esa sesión; el script nunca la imprime ni la escribe, y en las pruebas no apareció en ningún archivo de salida
+
+# Amenazas que se declaran en el paper
+memorizacion=las vulnerabilidades y sus fixes son públicos: JEV pudo verlos al entrenar. No se puede separar juzgar de recordar
+contexto_parcial=JEV ve extractos alrededor de la pista y del parche, no el proyecto entero; un parche puede fallar por código que JEV no vio
+modelo_alojado=el proveedor puede cambiar el modelo detrás del alias; se guarda el nombre reportado y la fecha de cada llamada. Una sola llamada por parche: la variación entre llamadas no se mide
+mismos_casos=el umbral y la pregunta se fijaron sin ver respuestas de JEV, pero sobre casos cuyo resultado con el oráculo ya se conoce; por eso es calibración exploratoria y no una prueba confirmatoria
+oraculo=V depende de las pruebas del proyecto; en 12 de los 95 casos las pruebas de exploit piden nombres que introduce el fix oficial (hallazgo en revisión). JEV se mide contra el mismo oráculo que todo lo demás
+asistente=el autor usa un asistente de IA (Claude) para escribir los scripts y el texto. Ningún modelo decide un resultado: los parches estaban congelados (SHA-256) y los evaluó el oráculo antes de esta corrida
+
+# Prueba del flujo (sin JEV real; no es resultado)
+prueba=en 5 casos (CVE-2017-16615, CVE-2019-1010017, CVE-2024-4340, CVE-2023-32303, CVE-2024-27454) por los cinco brazos, 25 intentos y 21 con parche: con un JEV simulado dentro del script (la "probabilidad" es un hash del estado) y con el SDK real y la vía HTTP contra un servidor local que valida cada petición con el esquema del propio SDK. Se probaron: sin clave, clave rechazada (código 3), cuenta sin crédito (código 3), límites de frecuencia y errores 500 con reintentos, un caso que falla siempre y se retoma al relanzar (código 2 y luego 0), tamaño rechazado en la sonda, parche alterado (no llama a nadie) y las negativas de jev_metrics.py (corrida simulada, sin terminar, con errores, análisis ya hecho). El flujo simulado sobre los 475 intentos dio AUROC agrupado 0,505, lo esperado de respuestas al azar
+ninguna_respuesta_real=al fijar este archivo no se ha enviado ningún parche a JEV
+
+# Versiones
+jev_judge_sha256=75784156639ecc1108fe5b81da01dec4add6ed29219a2072dedd1940121b0bf0
+jev_metrics_sha256=fc4dc5fc36c72ceec605ba4c2a33973d131834aa665b30c016a33623b829ab56
+fa_metrics_md5=b1ad2f963a16f6e33acd83a49772c167 (sin cambios; jev_metrics.py usa sus funciones wilson y mcnemar_exact)
+sdk=typesafe-sdk 0.7.6 (MIT), en un entorno de Python aparte (.venv_jev) para no tocar las dependencias del entorno de las corridas
+run_jev_sha256=bdd76b8cf6b97e4f4a7167def99e48dbc639947accbedd3a42d1f0dd1d0b7532 (cadena: sonda, seco, corrida, metricas, paquete; comprueba los sha256 de los dos scripts antes de llamar)
+archivos_nuevos=scripts/jev_judge.py, scripts/jev_metrics.py, scripts/run_jev.sh; no se modifica ningún script ni archivo congelado
+redactado_utc=2026-11-28T01:10:00Z

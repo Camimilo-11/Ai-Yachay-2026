@@ -62,3 +62,9 @@ eval_harness_sha256=af97432b765da580f3d358b26d1bb28fc6a93ee644391ca83d04313f1a2f
 models_json_md5=ec5758bbe5dc7f5ba53e0b70907a4501 (el del repositorio; el script anota el de la instancia)
 archivos_nuevos=run_v52.sh (cadena), scripts/v52_gate.py (puerta técnica), hard5_ids.txt; sus sha256 están en el SHA256SUMS del paquete v52_instancia.tgz
 redactado_utc=2026-11-27T22:05:00Z
+
+# Adenda de análisis (2026-11-29T02:01:40Z, antes de correr el análisis)
+script_analisis=scripts/confirm_v52_modoA.py, md5 5d1cd02fe583eaae8c9d966805eedb3e, sha256 f3dacb2ed635f56c41f4fa3e16d405e7c8316d030879d90c5495340fc6431689; un solo script para la Parte B de v5.2 y el modo A. Se probó solo sobre una copia con veredictos aleatorios; corre una vez sobre los datos reales y se niega a sobrescribir su salida
+datos=runs/v52/results.csv (c0sonnet 94 y c0opus 92 casos completos), runs/modoA/results.csv (asonnet 94 y aopus 94), runs/v5/results.csv (c0 y c0m de referencia), etiquetas congeladas y parches finales
+desviaciones=c0opus se evaluó en dos tandas: la cadena se cortó a las 07:00 UTC del 2026-11-28 porque una prueba de CVE-2025-6176 consumía 7,4 GB y el sistema la mató (sus pruebas funcionales quedan sin veredicto); 14 carpetas congeladas de c0opus se apartaron por error al limpiar evaluaciones interrumpidas y se devolvieron intactas antes de evaluar (ningún parche se volvió a generar: 95 de 95 con su registro congelado original). La etapa C0g del piloto (aghaiku, agsonnet, agopus) no corrió y queda fuera de este análisis
+newcombe=método 10 de Newcombe (1998) para proporciones pareadas, con intervalos de Wilson y phi sin corrección de continuidad
