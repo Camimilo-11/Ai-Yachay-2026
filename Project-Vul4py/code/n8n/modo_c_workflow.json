@@ -1,0 +1,415 @@
+{
+ "name": "Vul4Py - Mode C (claims backed by tests)",
+ "nodes": [
+  {
+   "parameters": {
+    "pollTimes": {
+     "item": [
+      {
+       "mode": "everyMinute"
+      }
+     ]
+    },
+    "triggerOn": "specificFolder",
+    "folderToWatch": {
+     "__rl": true,
+     "value": "",
+     "mode": "list",
+     "cachedResultName": "Vul4Py/input"
+    },
+    "event": "fileCreated",
+    "options": {}
+   },
+   "id": "f82d47f8-9db9-4a9a-b1bb-7a7fcc39444e",
+   "name": "New file in Drive /input",
+   "type": "n8n-nodes-base.googleDriveTrigger",
+   "typeVersion": 1,
+   "position": [
+    0,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "operation": "download",
+    "fileId": {
+     "__rl": true,
+     "value": "={{ $json.id }}",
+     "mode": "id"
+    },
+    "options": {}
+   },
+   "id": "28c1561f-064f-45c6-a77e-ca1e29f4f853",
+   "name": "Download file",
+   "type": "n8n-nodes-base.googleDrive",
+   "typeVersion": 3,
+   "position": [
+    220,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "jsCode": "const buf = await this.helpers.getBinaryDataBuffer(0, 'data');\nconst text = buf.toString('utf8');\nconst m = text.match(/(CVE-\\d{4}-\\d{4,}|GHSA(-[0-9a-z]{4}){3})/i);\nif (!m) throw new Error('No CVE or GHSA identifier in the file');\nconst id = m[0].toUpperCase().startsWith('CVE-') ? m[0].toUpperCase() : 'GHSA-' + m[0].slice(5).toLowerCase();\nreturn [{ json: { cve: id, file: $('New file in Drive /input').first().json.name } }];"
+   },
+   "id": "de998f7a-6952-44a2-ad8f-154e8b9d0b49",
+   "name": "Read CVE ID",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    440,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "command": "=cd ~/vul4py && .venv/bin/python scripts/modo_c_servicio.py advisory --case {{ $('Read CVE ID').item.json.cve }}"
+   },
+   "id": "43217797-6ca9-491f-b180-26c304565eb5",
+   "name": "Fetch public advisory",
+   "type": "n8n-nodes-base.executeCommand",
+   "typeVersion": 1,
+   "position": [
+    660,
+    300
+   ],
+   "notes": "Step 'advisory' of modo_c_servicio.py; prints one JSON line",
+   "notesInFlow": true
+  },
+  {
+   "parameters": {
+    "command": "=cd ~/vul4py && .venv/bin/python scripts/modo_c_servicio.py rag --case {{ $('Read CVE ID').item.json.cve }}"
+   },
+   "id": "1cf1aa7d-89f6-419b-a5c4-e2b62c914485",
+   "name": "RAG: fixes of other projects + MITRE",
+   "type": "n8n-nodes-base.executeCommand",
+   "typeVersion": 1,
+   "position": [
+    880,
+    300
+   ],
+   "notes": "Step 'rag' of modo_c_servicio.py; prints one JSON line",
+   "notesInFlow": true
+  },
+  {
+   "parameters": {
+    "command": "=cd ~/vul4py && .venv/bin/python scripts/modo_c_servicio.py brief --case {{ $('Read CVE ID').item.json.cve }}"
+   },
+   "id": "13d64866-56f9-4b2c-84ba-8e57aef0c171",
+   "name": "Analyst writes the repair brief",
+   "type": "n8n-nodes-base.executeCommand",
+   "typeVersion": 1,
+   "position": [
+    1100,
+    300
+   ],
+   "notes": "Step 'brief' of modo_c_servicio.py; prints one JSON line",
+   "notesInFlow": true
+  },
+  {
+   "parameters": {
+    "command": "=cd ~/vul4py && .venv/bin/python scripts/modo_c_servicio.py tests --case {{ $('Read CVE ID').item.json.cve }}"
+   },
+   "id": "0314b477-520b-4a89-bec8-3ca9851c7972",
+   "name": "Write exploit tests from the advisory",
+   "type": "n8n-nodes-base.executeCommand",
+   "typeVersion": 1,
+   "position": [
+    1320,
+    300
+   ],
+   "notes": "Step 'tests' of modo_c_servicio.py; prints one JSON line",
+   "notesInFlow": true
+  },
+  {
+   "parameters": {
+    "command": "=cd ~/vul4py && .venv/bin/python scripts/modo_c_servicio.py validate --case {{ $('Read CVE ID').item.json.cve }}"
+   },
+   "id": "9d1af860-d5e1-492e-bb04-96597e94a329",
+   "name": "Keep tests that reproduce the attack",
+   "type": "n8n-nodes-base.executeCommand",
+   "typeVersion": 1,
+   "position": [
+    660,
+    520
+   ],
+   "notes": "Step 'validate' of modo_c_servicio.py; prints one JSON line",
+   "notesInFlow": true
+  },
+  {
+   "parameters": {
+    "command": "=cd ~/vul4py && .venv/bin/python scripts/modo_c_servicio.py repair --case {{ $('Read CVE ID').item.json.cve }}"
+   },
+   "id": "c330d590-7d11-4653-9906-bed54b0283b9",
+   "name": "Repairer: patch with the brief",
+   "type": "n8n-nodes-base.executeCommand",
+   "typeVersion": 1,
+   "position": [
+    880,
+    520
+   ],
+   "notes": "Step 'repair' of modo_c_servicio.py; prints one JSON line",
+   "notesInFlow": true
+  },
+  {
+   "parameters": {
+    "command": "=cd ~/vul4py && .venv/bin/python scripts/modo_c_servicio.py loop --case {{ $('Read CVE ID').item.json.cve }}"
+   },
+   "id": "4b599ffd-29ee-430d-b6ff-43ae558c4523",
+   "name": "Mode C loop (max 2 revisions)",
+   "type": "n8n-nodes-base.executeCommand",
+   "typeVersion": 1,
+   "position": [
+    1100,
+    520
+   ],
+   "notes": "Step 'loop' of modo_c_servicio.py; prints one JSON line",
+   "notesInFlow": true
+  },
+  {
+   "parameters": {
+    "command": "=cd ~/vul4py && .venv/bin/python scripts/modo_c_servicio.py report --case {{ $('Read CVE ID').item.json.cve }}"
+   },
+   "id": "6a6592ae-e816-4d7a-a439-4868e79eb7b0",
+   "name": "Build report",
+   "type": "n8n-nodes-base.executeCommand",
+   "typeVersion": 1,
+   "position": [
+    1320,
+    520
+   ],
+   "notes": "Step 'report' of modo_c_servicio.py; prints one JSON line",
+   "notesInFlow": true
+  },
+  {
+   "parameters": {
+    "command": "=cat ~/vul4py/runs/servicio/{{ $('Read CVE ID').item.json.cve }}/report.md"
+   },
+   "id": "a9d95424-47e0-4fda-9fa9-d7d9991595c0",
+   "name": "Read report",
+   "type": "n8n-nodes-base.executeCommand",
+   "typeVersion": 1,
+   "position": [
+    1540,
+    520
+   ]
+  },
+  {
+   "parameters": {
+    "jsCode": "const cve = $('Read CVE ID').first().json.cve;\nconst md = $input.first().json.stdout;\nconst name = `report_${cve}.md`;\nconst bin = await this.helpers.prepareBinaryData(Buffer.from(md, 'utf8'), name, 'text/markdown');\nreturn [{ json: { name, cve }, binary: { data: bin } }];"
+   },
+   "id": "915bae95-b667-461d-b858-d1f4ddab0a35",
+   "name": "Report as file",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1760,
+    520
+   ]
+  },
+  {
+   "parameters": {
+    "name": "={{ $json.name }}",
+    "driveId": {
+     "__rl": true,
+     "mode": "list",
+     "value": "My Drive"
+    },
+    "folderId": {
+     "__rl": true,
+     "value": "",
+     "mode": "list",
+     "cachedResultName": "Vul4Py/results"
+    },
+    "options": {}
+   },
+   "id": "5214a722-cd18-48e9-919e-0a2c02904cd5",
+   "name": "Upload to Drive /results",
+   "type": "n8n-nodes-base.googleDrive",
+   "typeVersion": 3,
+   "position": [
+    1980,
+    520
+   ]
+  },
+  {
+   "parameters": {
+    "sendTo": "",
+    "subject": "={{ 'Mode C report: ' + $('Read CVE ID').first().json.cve }}",
+    "emailType": "text",
+    "message": "={{ 'The report is in Drive /results: ' + $json.name }}",
+    "options": {}
+   },
+   "id": "01b8c052-c359-4f00-8522-ce966a1b8eb1",
+   "name": "Notify (email)",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2,
+   "position": [
+    2200,
+    520
+   ],
+   "disabled": true
+  }
+ ],
+ "connections": {
+  "New file in Drive /input": {
+   "main": [
+    [
+     {
+      "node": "Download file",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Download file": {
+   "main": [
+    [
+     {
+      "node": "Read CVE ID",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Read CVE ID": {
+   "main": [
+    [
+     {
+      "node": "Fetch public advisory",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Fetch public advisory": {
+   "main": [
+    [
+     {
+      "node": "RAG: fixes of other projects + MITRE",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "RAG: fixes of other projects + MITRE": {
+   "main": [
+    [
+     {
+      "node": "Analyst writes the repair brief",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Analyst writes the repair brief": {
+   "main": [
+    [
+     {
+      "node": "Write exploit tests from the advisory",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Write exploit tests from the advisory": {
+   "main": [
+    [
+     {
+      "node": "Keep tests that reproduce the attack",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Keep tests that reproduce the attack": {
+   "main": [
+    [
+     {
+      "node": "Repairer: patch with the brief",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Repairer: patch with the brief": {
+   "main": [
+    [
+     {
+      "node": "Mode C loop (max 2 revisions)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Mode C loop (max 2 revisions)": {
+   "main": [
+    [
+     {
+      "node": "Build report",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Build report": {
+   "main": [
+    [
+     {
+      "node": "Read report",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Read report": {
+   "main": [
+    [
+     {
+      "node": "Report as file",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Report as file": {
+   "main": [
+    [
+     {
+      "node": "Upload to Drive /results",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Upload to Drive /results": {
+   "main": [
+    [
+     {
+      "node": "Notify (email)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1"
+ },
+ "pinData": {}
+}

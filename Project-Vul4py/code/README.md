@@ -11,6 +11,7 @@ commands are described in [`docs/README_multiagent.md`](docs/README_multiagent.m
 | `tools/calls_table.py` | Builds `results/logs/calls/*.csv` from the frozen run records, with list prices |
 | `docs/` | README of the multi-model pipeline: environment levels, pipeline, configuration, how to run |
 | `models.json` | Models, context sizes, reasoning effort and list prices (USD per million tokens) |
+| `n8n/` | The n8n workflow of Mode C (`modo_c_workflow.json`) and how to install it; each node calls a step of `scripts/modo_c_servicio.py` |
 | `models_local.json` | The local model of the v7 pilot (Ollama) |
 | `scripts/modo_*.py`, `local_ollama.py` | Modes A, B and C, the tester, the call graph and the local-model wrapper (v6-v7) |
 | `requirements.txt` | Python packages of the project's virtual environment |
