@@ -135,6 +135,5 @@ benchmark, and their sha256 is in each record.
 
 Large language models are the object of study: the tokens, time and cost of every call are recorded in
 `results/logs/calls/` and the consoles in `results/logs/console/`; the frozen answers are in the version folders
-named above. The code, analyses and documents of this project were developed with the help of an AI assistant
-(Claude Opus 5.5, Anthropic), and one diagram of the final paper (the n8n workflow) was drawn with ChatGPT (OpenAI); both uses are
-declared in the paper. Every result comes from the runs and files in this repository.
+named above. The code and documents of this project were developed with the help of an AI assistant
+(Claude Opus 5.5, Anthropic) . Every result comes from the runs and files in this repository.
