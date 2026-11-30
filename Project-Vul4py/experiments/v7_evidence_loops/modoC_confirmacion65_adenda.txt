@@ -1,0 +1,12 @@
+
+# Resultado de la confirmación (2026-11-29, leído una sola vez con la lectura fijada)
+validacion_65=190 pruebas generadas; 180 reproducen (fallan en el código vulnerable); 146 discriminan (además pasan con el arreglo de referencia); 53 de 65 casos con al menos una prueba que discrimina
+casos_completos=65 de 65
+vrr=ronda 0 (modo A) 32/65 = 49,2 % (IC 95 % Wilson 37,5–61,1); modo C 37/65 = 56,9 % (44,8–68,2); ganados 7, perdidos 2 (CVE-2024-4340, CVE-2025-57804); McNemar exacto bilateral p = 0,180
+far=ronda 0 33/65 = 50,8 % (38,9–62,5); sistema con evidencia 20/55 = 36,4 % (24,9–49,6); Fisher exacto unilateral p = 0,081; 4 casos sin evidencia (el sistema no afirma)
+rendimiento_seguro=modo C 35/65 = 53,8 %; ronda 0 32/65 = 49,2 %
+veredicto=NO SE CONFIRMA según la lectura fijada: ambos efectos van en la misma dirección que en la muestra principal, pero ninguno alcanza p < 0,05
+muestra_principal_30=19/29 frente a 11/29 (McNemar p = 0,0078); FAR 7/26 = 26,9 % frente a 18/29 = 62,1 % (Fisher p = 0,0091)
+total_94_completos=56/94 = 59,6 % frente a 43/94 = 45,7 % (McNemar p = 0,0023); FAR 27/81 = 33,3 % frente a 51/94 = 54,3 % (Fisher p = 0,0042). Secundario: incluye los 30 casos con los que se diseñó el modo C
+costo_65=32 llamadas, 1 137 069 tokens de entrada y 381 115 de salida, 16,72 USD equivalentes de API (plan de suscripción)
+observacion_exploratoria=no fijada antes: en los 65, 15 de las 20 afirmaciones falsas tenían al menos una prueba que discrimina, así que el problema principal no es solo una prueba débil sino que pruebas desde el aviso no cubren todo lo que mide el oráculo. Las 2 pérdidas vienen de pruebas que reproducen pero también fallan con el arreglo de referencia (no discriminan): el ciclo persiguió esas pruebas y rompió la seguridad que la ronda 0 ya tenía

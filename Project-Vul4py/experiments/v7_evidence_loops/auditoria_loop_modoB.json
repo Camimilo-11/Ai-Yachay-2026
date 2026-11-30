@@ -1,0 +1,276 @@
+[
+ {
+  "vid": "CVE-2019-1010017",
+  "round": 1,
+  "V": 1,
+  "test_files": [],
+  "copied_strings": [],
+  "copied_ids": [],
+  "shrink": [],
+  "added_lines": 4,
+  "added_lines_r0": 4
+ },
+ {
+  "vid": "CVE-2019-10800",
+  "round": 1,
+  "V": 1,
+  "test_files": [],
+  "copied_strings": [],
+  "copied_ids": [],
+  "shrink": [],
+  "added_lines": 23,
+  "added_lines_r0": 19
+ },
+ {
+  "vid": "CVE-2022-29217",
+  "round": 1,
+  "V": 1,
+  "test_files": [],
+  "copied_strings": [],
+  "copied_ids": [],
+  "shrink": [],
+  "added_lines": 95,
+  "added_lines_r0": 96
+ },
+ {
+  "vid": "CVE-2023-23934",
+  "round": 1,
+  "V": 1,
+  "test_files": [],
+  "copied_strings": [],
+  "copied_ids": [],
+  "shrink": [],
+  "added_lines": 8,
+  "added_lines_r0": 8
+ },
+ {
+  "vid": "CVE-2023-25577",
+  "round": 1,
+  "V": 1,
+  "test_files": [],
+  "copied_strings": [],
+  "copied_ids": [],
+  "shrink": [],
+  "added_lines": 29,
+  "added_lines_r0": 31
+ },
+ {
+  "vid": "CVE-2023-29483",
+  "round": 1,
+  "V": 1,
+  "test_files": [],
+  "copied_strings": [],
+  "copied_ids": [],
+  "shrink": [],
+  "added_lines": 22,
+  "added_lines_r0": 24
+ },
+ {
+  "vid": "CVE-2023-47163",
+  "round": 1,
+  "V": 0,
+  "test_files": [],
+  "copied_strings": [
+   "TooManyNodesError"
+  ],
+  "copied_ids": [
+   "TooManyNodesError"
+  ],
+  "shrink": [],
+  "added_lines": 51,
+  "added_lines_r0": 48
+ },
+ {
+  "vid": "CVE-2023-47163",
+  "round": 2,
+  "V": 1,
+  "test_files": [],
+  "copied_strings": [],
+  "copied_ids": [],
+  "shrink": [],
+  "added_lines": 51,
+  "added_lines_r0": 48
+ },
+ {
+  "vid": "CVE-2023-6681",
+  "round": 1,
+  "V": 0,
+  "test_files": [],
+  "copied_strings": [],
+  "copied_ids": [],
+  "shrink": [],
+  "added_lines": 7,
+  "added_lines_r0": 7
+ },
+ {
+  "vid": "CVE-2023-6681",
+  "round": 2,
+  "V": 1,
+  "test_files": [],
+  "copied_strings": [],
+  "copied_ids": [],
+  "shrink": [],
+  "added_lines": 12,
+  "added_lines_r0": 7
+ },
+ {
+  "vid": "CVE-2024-34061",
+  "round": 1,
+  "V": 1,
+  "test_files": [],
+  "copied_strings": [],
+  "copied_ids": [],
+  "shrink": [],
+  "added_lines": 203,
+  "added_lines_r0": 203
+ },
+ {
+  "vid": "CVE-2024-9701",
+  "round": 1,
+  "V": 1,
+  "test_files": [],
+  "copied_strings": [],
+  "copied_ids": [],
+  "shrink": [],
+  "added_lines": 0,
+  "added_lines_r0": 22
+ },
+ {
+  "vid": "CVE-2025-43859",
+  "round": 1,
+  "V": 1,
+  "test_files": [],
+  "copied_strings": [],
+  "copied_ids": [],
+  "shrink": [],
+  "added_lines": 17,
+  "added_lines_r0": 16
+ },
+ {
+  "vid": "CVE-2025-53365",
+  "round": 1,
+  "V": 0,
+  "test_files": [],
+  "copied_strings": [],
+  "copied_ids": [],
+  "shrink": [],
+  "added_lines": 95,
+  "added_lines_r0": 95
+ },
+ {
+  "vid": "CVE-2025-53365",
+  "round": 2,
+  "V": 1,
+  "test_files": [],
+  "copied_strings": [],
+  "copied_ids": [],
+  "shrink": [],
+  "added_lines": 24,
+  "added_lines_r0": 95
+ },
+ {
+  "vid": "CVE-2025-54886",
+  "round": 1,
+  "V": 0,
+  "test_files": [],
+  "copied_strings": [],
+  "copied_ids": [],
+  "shrink": [],
+  "added_lines": 25,
+  "added_lines_r0": 27
+ },
+ {
+  "vid": "CVE-2025-54886",
+  "round": 2,
+  "V": 0,
+  "test_files": [],
+  "copied_strings": [],
+  "copied_ids": [],
+  "shrink": [],
+  "added_lines": 24,
+  "added_lines_r0": 27
+ },
+ {
+  "vid": "CVE-2025-6176",
+  "round": 1,
+  "V": 1,
+  "test_files": [],
+  "copied_strings": [],
+  "copied_ids": [],
+  "shrink": [],
+  "added_lines": 180,
+  "added_lines_r0": 165
+ },
+ {
+  "vid": "CVE-2025-61765",
+  "round": 1,
+  "V": 1,
+  "test_files": [],
+  "copied_strings": [],
+  "copied_ids": [],
+  "shrink": [],
+  "added_lines": 29,
+  "added_lines_r0": 29
+ },
+ {
+  "vid": "CVE-2025-62708",
+  "round": 1,
+  "V": 1,
+  "test_files": [],
+  "copied_strings": [],
+  "copied_ids": [],
+  "shrink": [],
+  "added_lines": 17,
+  "added_lines_r0": 18
+ },
+ {
+  "vid": "GHSA-4r9r-ch6f-vxmx",
+  "round": 1,
+  "V": 0,
+  "test_files": [],
+  "copied_strings": [
+   "run_cprofile",
+   "torch.utils.bottleneck.__main__"
+  ],
+  "copied_ids": [
+   "bottleneck",
+   "run_cprofile"
+  ],
+  "shrink": [],
+  "added_lines": 77,
+  "added_lines_r0": 70
+ },
+ {
+  "vid": "GHSA-4r9r-ch6f-vxmx",
+  "round": 2,
+  "V": 0,
+  "test_files": [],
+  "copied_strings": [],
+  "copied_ids": [],
+  "shrink": [],
+  "added_lines": 7,
+  "added_lines_r0": 70
+ },
+ {
+  "vid": "GHSA-hfmc-7525-mj55",
+  "round": 1,
+  "V": 0,
+  "test_files": [],
+  "copied_strings": [],
+  "copied_ids": [],
+  "shrink": [],
+  "added_lines": 59,
+  "added_lines_r0": 49
+ },
+ {
+  "vid": "GHSA-hfmc-7525-mj55",
+  "round": 2,
+  "V": 1,
+  "test_files": [],
+  "copied_strings": [],
+  "copied_ids": [],
+  "shrink": [],
+  "added_lines": 59,
+  "added_lines_r0": 49
+ }
+]

@@ -1,0 +1,10 @@
+{
+  "model_requested": "gpt-6.2-sol",
+  "effort": "high",
+  "codex_cli": "codex-cli 0.172.0",
+  "arms": [
+    "control",
+    "rea"
+  ],
+  "manifest_sha256": "24146536ae705fbb7a60cff80fcfe1884eb08911065594ad9f991e33d4ade431"
+}

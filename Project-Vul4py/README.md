@@ -12,14 +12,14 @@ losing correct repairs?
 
 | To... | Open |
 |---|---|
-| read the final paper (v1-v5) | [`papers/final/paper/main.pdf`](papers/final/paper/main.pdf) |
+| read the final paper | [`papers/final/paper/main.pdf`](papers/final/paper/main.pdf) (its [README](papers/final/paper/README.md) maps each table and figure to its evidence) |
 | read the proposal and the five-case pilot (v0) | [`papers/v0_proposal/paper/main.pdf`](papers/v0_proposal/paper/main.pdf) |
-| see what each version ran and found | [`experiments/`](experiments/), one folder and README per version |
+| see what each version ran and found | [`experiments/`](experiments/), one folder and README per version (v0-v7) |
 | check what was fixed before each run | [`prereg/`](prereg/) |
 | see the figures and every model call | [`results/`](results/) |
 | run the code | [`code/`](code/) and its [pipeline README](code/docs/README_multiagent.md) |
 
-## Main results so far
+## Main results
 
 | Finding | Value |
 |---|---|
@@ -30,6 +30,10 @@ losing correct repairs?
 | Hint-coverage rule, confirmed on 63 unused cases | FAR 65.6% -> 47.8%, one-sided Fisher p = 0.024 |
 | Cost per verified repair: repairer alone vs. full pipeline with jury | 0.21 vs. 1.96 USD (list price) |
 | v5: retrieval (RAG) for Claude Haiku 5.5, a model 20 times cheaper | no gain: VRR 13.8% vs. 14.9% without RAG (p = 0.73); 77% of its claims false |
+| v6: repair brief written from retrieval (Mode A), Claude Opus 5.5 | VRR +12.1 points on the first patch; FAR still 54.3% (claims in 94 of 94 cases) |
+| v7: claim only when tests written from the public advisory pass (Mode C), main sample | FAR 62.1% -> 26.9% (p = 0.009); VRR 37.9% -> 65.5% |
+| v7: Mode C on 65 unused cases (preregistered confirmation) | FAR 50.8% -> 36.4% (p = 0.081): same direction, not confirmed |
+| v7: official tests as feedback (Mode B, upper bound, 29 cases) | FAR 6.9%, VRR 93.1% |
 
 **Metrics.** A repair is *verified* when the patch applies, the project's functional tests still pass and the exploit
 tests of the vulnerability pass (the Vul4Py oracle). VRR = verified repairs / complete attempts. FAR = positive
@@ -47,15 +51,19 @@ Project-Vul4py/
 ├── README.md                this guide
 ├── papers/
 │   ├── v0_proposal/         milestone 1: proposal and five-case pilot (MDPI LaTeX + PDF)
-│   └── final/               final paper, v1-v5 (MDPI LaTeX + PDF)
+│   ├── final/               final paper (MDPI LaTeX + PDF, ready for Overleaf)
+│   └── archive/             earlier, longer version of the final paper (v1-v5)
 ├── experiments/             one folder per version, each with a README (what ran, results, files)
 │   ├── v0_mvp/              pilot: one model through NVIDIA's API on 5 cases
 │   ├── v1_environment/      environment repairs, scan and oracle control of the 100 cases
 │   ├── v2_pilot_tournament/ repairer tournament, pipeline pilots, juror calibration
 │   ├── v3_main/             main sample: C0, C0g, C1; GPT benchmark
 │   ├── v4_evigate_confirmation/  executable evidence and the confirmatory test of the coverage rule
-│   └── v5_rag/              retrieval for a cheaper model (knowledge base, development check, results)
-├── prereg/                  decisions files v1-v5 and case lists, each fixed before its run
+│   ├── v5_rag/              retrieval for a cheaper model (knowledge base, development check, results)
+│   ├── v5_1_context_cwe/    exploratory follow-up of v5 (related code, coverage check, CWE retrieval)
+│   ├── v6_newer_models_modeA/  Sonnet and Opus 5.5, the analyst's repair brief (Mode A), JEV, bytecode pilot
+│   └── v7_evidence_loops/   Modes B and C, the 65-case confirmation, tester, call graph, local model
+├── prereg/                  decisions files and case lists, each fixed before its run
 ├── results/
 │   ├── figures/             make_figures.py, the data figures (PDF and PNG) and MANIFEST.json
 │   └── logs/
@@ -83,6 +91,9 @@ addenda.
 | **v3** | Nov 25-26 | GPT benchmark on the pilot cases; main sample of 29 cases: C0 (repairer alone), C0g (+ mechanical gate), C1 (+ unanimous jury) | C0: VRR 55.2%, FAR 42.9%; C1: VRR 48.3%, FAR 46.2% | [`experiments/v3_main/`](experiments/v3_main/) |
 | **v4** | Nov 26 | evigate (executable evidence); hint-coverage rule found post hoc and confirmed on 63 new cases | Coverage rule: FAR 65.6% -> 47.8%, one-sided Fisher p = 0.024 | [`experiments/v4_evigate_confirmation/`](experiments/v4_evigate_confirmation/) |
 | **v5** | Nov 26-27 | RAG with Qdrant so a 20x cheaper model (Claude Haiku 5.5) repairs; harness without secrets and with reruns of flaky tests | H1 not confirmed: VRR 13.8% vs. 14.9% (p = 0.73); coverage rule held again (FAR 77% -> 53%) | [`experiments/v5_rag/`](experiments/v5_rag/) |
+| **v5.1** | Nov 27 | Exploratory: related project code, coverage check and retrieval keyed by the CWE (Haiku 5.5) | Exploratory; records kept | [`experiments/v5_1_context_cwe/`](experiments/v5_1_context_cwe/) |
+| **v6** | Nov 27-29 | Claude Sonnet 5.5 and Opus 5.5; analyst's repair brief from retrieval (Mode A); JEV; bytecode pilot | Brief helps Opus repair, not its honesty (FAR 54.3%) | [`experiments/v6_newer_models_modeA/`](experiments/v6_newer_models_modeA/) |
+| **v7** | Nov 29 | Executable evidence in the loop: Mode B (official tests, ceiling), Mode C (tests from the advisory) and its confirmation; tester, call graph, local model | Mode C FAR 62% -> 27% (main), 51% -> 36% (65 cases, not confirmed); Mode B 7% | [`experiments/v7_evidence_loops/`](experiments/v7_evidence_loops/) |
 
 ## Reproducing
 
@@ -116,11 +127,14 @@ benchmark, and their sha256 is in each record.
 | v4 confirmation (C0, 65 cases) | 65 | 848,338 / 442,252 | 6.12 USD |
 | v5 development check (5 pilot cases, both arms) | 10 | 138,975 / 220,165 | 0.12 USD (Claude plan, list-price equivalent) |
 | v5 main run (Haiku 5.5, with and without RAG, 95 cases) | 190 | 4,604,832 / 4,385,390 | 4.15 USD (5.33 with the Claude client's own report) |
+| v7 Mode B (Opus 5.5, 29 cases) | 24 | see `experiments/v7_evidence_loops/` | about 7 USD (Claude plan, list-price equivalent) |
+| v7 Mode C loop: main sample / 65 cases | 21 / 32 | idem | about 5.5 / 16.7 USD (idem) |
+| v7 tester / call graph (33 cases each, loop) | 30 / 34 | idem | 18.13 / 19.76 USD (idem) |
 
 ## Use of AI tools
 
 Large language models are the object of study: the tokens, time and cost of every call are recorded in
 `results/logs/calls/` and the consoles in `results/logs/console/`; the frozen answers are in the version folders
 named above. The code, analyses and documents of this project were developed with the help of an AI assistant
-(Claude Opus 5.5, Anthropic), and two diagrams of the final paper were drawn with ChatGPT (OpenAI); both uses are
-declared in the papers. Every result comes from the runs and files in this repository.
+(Claude Opus 5.5, Anthropic), and one diagram of the final paper (the n8n workflow) was drawn with ChatGPT (OpenAI); both uses are
+declared in the paper. Every result comes from the runs and files in this repository.

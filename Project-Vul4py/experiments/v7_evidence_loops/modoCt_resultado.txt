@@ -1,0 +1,7 @@
+
+# Resultado del tester (2026-11-29, exploratorio, leído una sola vez)
+pruebas=en los 33 casos, el tester escribió 194 pruebas (Opus en el modo C: 97); 166 reproducen (90) y 134 discriminan (68); casos con al menos una prueba que discrimina: 24 (26). En 2 casos (CVE-2025-24359, CVE-2025-54413) el filtro de seguridad de Sonnet bloqueó la respuesta y no hubo pruebas; no se reintentó
+ciclo=verificados al final 6 de 33 (modo C con pruebas de Opus: 7); afirmaciones del sistema 23, falsas 18 (78,3 %; IC 58,1–90,3) frente a 26 y 19 (73,1 %); casos sin evidencia 4 (2). Ganó CVE-2024-28102 y perdió CVE-2021-28363 y CVE-2024-47532 (sus pruebas no reprodujeron el ataque); McNemar exacto p = 1,0
+parches_malos_aceptados_de_entrada=de los 10 que las pruebas de Opus aceptaban en la ronda 0, las del tester siguieron aceptando 8; rechazó 1 (CVE-2022-2888, que tras una corrección volvió a pasar sus pruebas sin pasar el oráculo) y 1 quedó sin pruebas por el filtro
+lectura=un modelo distinto, con pruebas reales de otros proyectos y una prueba por variante del aviso, no cambió el resultado: los parches malos que pasan pruebas escritas desde el aviso no se explican por el modelo que las escribe sino por lo que el aviso deja fuera y el oráculo sí mide
+costo=33 llamadas del tester (plan Claude) y 30 llamadas de Opus en el ciclo, 18,13 USD equivalentes de API

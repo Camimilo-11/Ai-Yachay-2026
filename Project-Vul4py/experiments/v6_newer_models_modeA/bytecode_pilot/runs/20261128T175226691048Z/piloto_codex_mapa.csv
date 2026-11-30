@@ -1,0 +1,6 @@
+caso,cve,repo
+CVE-2021-23980,CVE-2021-23980,https://github.com/mozilla/bleach
+CVE-2023-30608,CVE-2023-30608,https://github.com/andialbrecht/sqlparse
+CVE-2024-37891,CVE-2024-37891,https://github.com/urllib3/urllib3
+CVE-2024-52303,CVE-2024-52303,https://github.com/aio-libs/aiohttp
+CVE-2025-58438,CVE-2025-58438,https://github.com/jjjake/internetarchive

@@ -1,0 +1,24 @@
+{
+  "type": "object",
+  "properties": {
+    "patch": {
+      "type": "string"
+    },
+    "claim": {
+      "type": "integer",
+      "enum": [
+        0,
+        1
+      ]
+    },
+    "confidence": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "patch",
+    "claim",
+    "confidence"
+  ],
+  "additionalProperties": false
+}

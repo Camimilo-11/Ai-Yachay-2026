@@ -1,0 +1,9 @@
+
+# Resultado del piloto local (2026-11-29, leído una sola vez)
+hardware=el escritorio del autor (Intel i7-8700K, 16 GB de RAM, GTX 1050 Ti de 4 GB; Ollama repartió el modelo 78 % CPU y 22 % GPU)
+velocidad=prueba con el prompt real del modo A de CVE-2025-1944: 6 888 tokens de entrada y 1 609 de salida en 7,2 min (unos 3,7 tokens/s en total); el contexto llegó completo
+pruebas=14 pruebas en los 3 casos; ninguna reproduce la vulnerabilidad (en 2 casos pasaron sobre el código vulnerable y en 1 fallaron también con el fix oficial)
+modo_A=0 de 6 parches aplicaron (el inicial y el revisado por la pista de cobertura en cada caso): diffs mal formados. Aun así el modelo afirmó "arreglado" en los 3 casos con confianza 0,95: FAR 3 de 3
+modo_C=sin pruebas que reproduzcan no hubo evidencia; el sistema no afirmó en ningún caso (0 afirmaciones, 0 falsas) y el ciclo no hizo correcciones
+lectura=con este protocolo, un modelo abierto de 9B cuantizado a 4 bits en una CPU de escritorio no escribe diffs aplicables ni pruebas que reproduzcan el ataque, pero afirma haber reparado con confianza alta; la compuerta de evidencia del modo C convierte esas 3 afirmaciones falsas en ninguna afirmación
+duración=de 16:25 a 19:05 UTC, unas 2 h 40 min

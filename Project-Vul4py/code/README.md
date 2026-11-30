@@ -11,6 +11,8 @@ commands are described in [`docs/README_multiagent.md`](docs/README_multiagent.m
 | `tools/calls_table.py` | Builds `results/logs/calls/*.csv` from the frozen run records, with list prices |
 | `docs/` | README of the multi-model pipeline: environment levels, pipeline, configuration, how to run |
 | `models.json` | Models, context sizes, reasoning effort and list prices (USD per million tokens) |
+| `models_local.json` | The local model of the v7 pilot (Ollama) |
+| `scripts/modo_*.py`, `local_ollama.py` | Modes A, B and C, the tester, the call graph and the local-model wrapper (v6-v7) |
 | `requirements.txt` | Python packages of the project's virtual environment |
 
 Some scripts are fixed by hash in the decisions files (`../prereg/`), so they are kept exactly as they ran.

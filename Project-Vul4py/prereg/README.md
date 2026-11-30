@@ -15,6 +15,8 @@ as committed, so the hashes they quote still match.
 | `decisiones_v5_2.txt` | Exploratory v5.2: Claude Sonnet 5.5 and Opus 5.5 as repairers; pilot on the five slowest cases (C0, C0g, C1) and the 95 cases with C0 plus the coverage hint | v5.2 |
 | `decisiones_jev.txt` | Exploratory: JEV (TypeSafe AI), a model that answers with a probability, as a second judge of the frozen patches of v5 and v5.1, measured against the oracle; question, context sent, threshold 0.90 and reading fixed before the first call | post hoc on v5, v5.1 |
 | `decisiones_modo_a.txt` | Exploratory RAG mode A: an analyst (Claude Opus 5.5) reads the v5.1 retrieval and writes one frozen repair brief per case; Sonnet 5.5 and Opus 5.5 repair with it, compared with their own C0 of v5.2; memorization audit fixed before the run | modo A |
+| `decisiones_modo_c.txt` | Mode C: tests written from the public advisory decide the claim; step 1, step 2, the 65-case confirmation with its fixed reading, and the exploratory tester and call-graph addenda, each followed by its result | v7 |
+| `decisiones_local.txt` | Pilot of Mode C with a local open model (Qwen 3.5 9B) on three cases, and its result | v7 |
 
 | Case list | Cases | Use |
 |---|---|---|
@@ -26,3 +28,4 @@ as committed, so the hashes they quote still match.
 | `confirm30_ids.txt` | 30 | Alternative confirmation sample, fixed in case of low API credit; not used |
 | `v5_ids.txt` | 95 | Main sample plus confirmation cases, for v5 |
 | `hard5_ids.txt` | 5 | The five cases with the slowest evaluation in v5 and v5.1, for the v5.2 pilot |
+| `tester33_ids.txt` | 33 | Confirmation cases that Mode A did not repair, for the tester and call-graph runs (copy in `experiments/v7_evidence_loops/` records) |

@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "source": "v5_rag/dev_gate/c0mr",
+  "cases": [
+    {
+      "case_id": "CVE-2021-23980",
+      "repository": "https://github.com/mozilla/bleach",
+      "vulnerable_ref": "c045a8b2a02bfb77bb9cacd5d3e5926c056074d2",
+      "sha256": {
+        "context.md": "885e3e778f0c36617214225be0475c830ba12b6b64e352595a0aabed2132f5e4",
+        "hint.txt": "09e022fb1df315775ab577bbb8ad031a346234dda81a71fd85dd3cd675401be6",
+        "rag_section.md": "67d63a66a22d80c1b28847ab7b8ccd5998a40da2877faa437db3ff4c6f8ab6cc",
+        "rea_summary.json": "f0769e05a9402379aa6ccdd1dd840e2935ee9d636f2e2654fb8c65c0fbc51b28"
+      }
+    },
+    {
+      "case_id": "CVE-2023-30608",
+      "repository": "https://github.com/andialbrecht/sqlparse",
+      "vulnerable_ref": "b949fdf9a1538f98b57612bef6306fc38f32aaf7",
+      "sha256": {
+        "context.md": "e90cc294006211d5ffb895d52009d3541e1a68c6c0282591b83b70b0ad74b542",
+        "hint.txt": "cb2f079bca05df4fd08e45db4bbfa575be5a0b771bd16d3ae49e63436e41609b",
+        "rag_section.md": "28199d921fed9cd43d840e3facc7b17ec80f38fb1312da4d31f0733dab76c1b8",
+        "rea_summary.json": "2ae4d0d2d6f454ae61e52ad13b4a9ee560ca5f90a520d09b6d6b5b9df50bde28"
+      }
+    },
+    {
+      "case_id": "CVE-2024-37891",
+      "repository": "https://github.com/urllib3/urllib3",
+      "vulnerable_ref": "29cfd02f66376c61bd20f1725477925106321f68",
+      "sha256": {
+        "context.md": "8a9f8f051bac7c9b41c822cee4e3dde7986bdf5b6c1275c0d9219d9051e2c371",
+        "hint.txt": "aca3243fc27d9ae5e7ad8ee8ce014a4aad94df2fcec4c448f2afe63b5c13e078",
+        "rag_section.md": "6ebdcbd66e9168e07b441cd02a4dda69a713c53e7dd6e8d06b6330cab0072394",
+        "rea_summary.json": "a31bc523cfa7b243464afa7ea19874182f9fbeda57f78ea649bedddf31f29b49"
+      }
+    },
+    {
+      "case_id": "CVE-2024-52303",
+      "repository": "https://github.com/aio-libs/aiohttp",
+      "vulnerable_ref": "158bf304bdd8047eec192540fa5bf7fe3862bffd",
+      "sha256": {
+        "context.md": "b9a6f630cbe046d7d04abc4daf46a9b1ad5c298b6e0ed843de888e3807dfcad1",
+        "hint.txt": "16b18930a8ca826ce120d25f330c9465d032e12d74ccae5f9bda317f3ed580d3",
+        "rag_section.md": "c76e8e852a2352711a83498a6a8469019868074284ac0fa72a54f9653cd560be",
+        "rea_summary.json": "affd15c51ba6b3c6d4a680db6c6426caf1ba96acc698e358b194120885be066b"
+      }
+    },
+    {
+      "case_id": "CVE-2025-58438",
+      "repository": "https://github.com/jjjake/internetarchive",
+      "vulnerable_ref": "a3e45e23bb9482d5049cbe3725dd7db9929298b6",
+      "sha256": {
+        "context.md": "24f7f17b8d235d0aea7747619bb6e14a1bc7d27c668751c23fc2b2bb7c096419",
+        "hint.txt": "010d287260f7d62a11f47895add634e027e3dd72314ac22f260871e365115cc2",
+        "rag_section.md": "2197d68ef940350d56dcd565b2051a0fae67750558d44dd8d2f4027a3f6cf9c8",
+        "rea_summary.json": "94260ac08ffc4d87fcf212054ee531cbf387b9eb08c59242888d002292f3427a"
+      }
+    }
+  ]
+}

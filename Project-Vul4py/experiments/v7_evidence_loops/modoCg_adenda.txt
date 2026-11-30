@@ -1,0 +1,8 @@
+
+# Adenda grafo de llamadas (2026-11-29T17:33:19Z, antes de generar ninguna prueba con el grafo). EXPLORATORIA
+motivo=con el tester, 8 de los 10 parches malos aceptados de entrada siguieron aceptados: las pruebas escritas desde el aviso no cubren las otras formas de llegar al código vulnerable. Esa información está en el propio repositorio, no en otros casos. Diseñado mirando esos resultados: exploratorio
+cambio=solo cambia el contexto con que Opus escribe las pruebas (mismo modelo y esfuerzo que el modo C, para aislar el efecto del grafo). Antes de escribirlas recibe, además del aviso saneado, la pista y el código, los caminos de llamada desde las funciones públicas del proyecto hasta las funciones que contienen las líneas señaladas (análisis estático por nombre, sin modelo, hasta 3 saltos, hasta 12 caminos) y el código de las funciones de entrada que no estén ya en los archivos; debe escribir una prueba por punto de entrada (de 3 a 6). Textos sha256 c359c44e…
+casos=los mismos 33 de tester33_ids.txt. El grafo encontró caminos en 30 (en 3 no hay ninguno y el modelo recibe "(none found)")
+resto_igual=validate y modo_c_loop.py sin cambios: reparador Opus, ronda 0 congelada de aopus, hasta 2 correcciones
+se_reporta=frente al modo C original y al tester en los mismos 33: pruebas que reproducen y discriminan; verificados al final; afirmaciones y falsas; cuántos de los 10 parches malos aceptados de entrada se rechazan ahora. Descriptivo, McNemar exacto solo como referencia. Se reporta pase lo que pase
+script=modo_c_grafo.py sha256 e9027493…
