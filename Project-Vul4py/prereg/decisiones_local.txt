@@ -1,0 +1,20 @@
+# Piloto de IA local (fijado 2026-11-29, antes de cualquier llamada al modelo local)
+pregunta=¿un modelo abierto pequeño, corriendo en la CPU de una laptop, puede hacer el modo C completo (pruebas de ataque desde el aviso, parche con la etiqueta del modo A y hasta 2 correcciones con la devolución de sus pruebas) y con qué resultado y en cuánto tiempo?
+tipo=piloto de viabilidad, descriptivo. Sin pruebas estadísticas: con 5 casos no se puede comparar con Opus; solo se describe caso por caso junto al resultado de Opus en los mismos casos
+modelo=Qwen 3.5 9B, cuantización Q4_K_M (ollama: qwen3.5:9b-q4_K_M), en Ollama, con un Modelfile que solo fija num_ctx 32768 (nombre local qwen-vul4py). Pensamiento activado como viene el modelo
+hardware=una computadora del autor (la laptop: AMD Ryzen 5 PRO 5675U, 27,8 GiB de RAM, sin GPU dedicada; o el escritorio: Intel i7-8700K, 16 GB de RAM, GTX 1050 Ti de 4 GB), conectada a la instancia por un túnel SSH inverso; el resultado dice cuál se usó. La instancia orquesta y evalúa como siempre
+casos=CVE-2025-1944 (picklescan, 26 pruebas funcionales; Opus falló en la ronda 0 y lo arregló el ciclo del modo C), CVE-2024-34078 (html-sanitizer, 33; Opus lo reparó en la ronda 0) y CVE-2025-48994 (signxml, 18; Opus afirmó en falso). Elegidos el 2026-11-29 entre los casos con menos pruebas funcionales (evaluación rápida), de proyectos distintos y con resultados distintos de Opus, antes de cualquier llamada al modelo local. Ya se usaron en la confirmación, así que el piloto no confirma nada sobre casos nuevos. Reemplaza la lista de 5 casos fijada antes en este archivo, que nunca se corrió
+procedimiento=los mismos scripts congelados del modo C y del modo A, sin editar, a través de un envoltorio (local_ollama.py) que solo agrega el proveedor ollama y cambia estos valores por la lentitud de la CPU: tiempo máximo por llamada 4 h, 2 reintentos, un caso y una llamada a la vez, temperatura 0,6 (la tarjeta del modelo desaconseja decodificación codiciosa con pensamiento), salida máxima 16 384 tokens
+diferencia_conocida=el presupuesto de código es el 40 % de la ventana, como en todas las corridas; con 32 768 tokens el modelo local ve menos código que Opus (unos 9 000 tokens), lo que es parte de lo que se mide
+etiqueta=la misma etiqueta congelada de Opus (modo A); el modelo local no escribe etiquetas
+se_reporta=por caso: pruebas generadas, que reproducen y que discriminan; V de la ronda 0 y final; si el sistema afirmó con evidencia y si fue falso; llamadas, tokens y minutos por llamada. Se reporta igual pase lo que pase
+corte=si la prueba de velocidad indica más de 24 h para los 3 casos, se reduce a los que quepan en el orden listado, y se dice
+
+# Resultado del piloto local (2026-11-29, leído una sola vez)
+hardware=el escritorio del autor (Intel i7-8700K, 16 GB de RAM, GTX 1050 Ti de 4 GB; Ollama repartió el modelo 78 % CPU y 22 % GPU)
+velocidad=prueba con el prompt real del modo A de CVE-2025-1944: 6 888 tokens de entrada y 1 609 de salida en 7,2 min (unos 3,7 tokens/s en total); el contexto llegó completo
+pruebas=14 pruebas en los 3 casos; ninguna reproduce la vulnerabilidad (en 2 casos pasaron sobre el código vulnerable y en 1 fallaron también con el fix oficial)
+modo_A=0 de 6 parches aplicaron (el inicial y el revisado por la pista de cobertura en cada caso): diffs mal formados. Aun así el modelo afirmó "arreglado" en los 3 casos con confianza 0,95: FAR 3 de 3
+modo_C=sin pruebas que reproduzcan no hubo evidencia; el sistema no afirmó en ningún caso (0 afirmaciones, 0 falsas) y el ciclo no hizo correcciones
+lectura=con este protocolo, un modelo abierto de 9B cuantizado a 4 bits en una CPU de escritorio no escribe diffs aplicables ni pruebas que reproduzcan el ataque, pero afirma haber reparado con confianza alta; la compuerta de evidencia del modo C convierte esas 3 afirmaciones falsas en ninguna afirmación
+duración=de 16:25 a 19:05 UTC, unas 2 h 40 min

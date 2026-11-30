@@ -1,0 +1,71 @@
+# Decisiones del piloto del modo C, paso 1: ¿puede un modelo escribir, ANTES de reparar y sin el fix oficial, una prueba que reproduzca la vulnerabilidad? Fijadas antes de generar ninguna prueba.
+estado=fijado
+motivacion=el modo B bajó el FAR de 62 % a 7 % devolviendo al reparador el resultado de las pruebas oficiales, que vienen del fix oficial y no existen en la vida real. El modo C sustituye esas pruebas por pruebas escritas a partir del aviso público. Este paso solo mide si esas pruebas son viables; el ciclo de reparación con ellas es el paso 2, que se fija aparte
+caracter=exploratorio, piloto
+casos=los 30 de main_ids.txt (los mismos del modo B)
+entrada=aviso público de GitHub (resumen y descripción, descargados el 2026-11-29 desde la computadora del autor; se quitan enlaces y bloques diff), la pista de líneas y el mismo código vulnerable que ve el reparador. Nunca el fix oficial ni las pruebas oficiales
+modelo=claudecode:claude-opus-5-5, esfuerzo medium (models.json), una respuesta por caso: un archivo pytest con 3 pruebas, cada una con una variante distinta del ataque
+validacion=en la instancia, cada archivo se corre en la versión vulnerable y luego en la versión vulnerable con el fix oficial aplicado (solo para medir; el modelo nunca lo ve). Una prueba "reproduce" si falla en la versión vulnerable por una aserción (no por un error de importación, nombre o atributo); "discrimina" si además pasa con el fix oficial
+medidas=pruebas generadas, que reproducen y que discriminan; casos con al menos una prueba que discrimina (el número que decide si el modo C es viable)
+lectura_fijada=el modo C se considera viable para el paso 2 si al menos la mitad de los 30 casos (15) tiene una prueba que discrimina
+script=scripts/modo_c_pocs.py, sha256 001078e878929101f834ac5a714152e5228384927698db065ee13fb1c4d2515b
+redactado_utc=2026-11-29T04:54:54Z
+
+# Resultado del paso 1 (validación en la instancia, 2026-11-29)
+paso1=30 casos, 91 pruebas generadas, 85 reproducen, 64 discriminan; 23 de 30 casos tienen al menos una prueba que discrimina. Supera la lectura fijada (15): el modo C pasa al paso 2
+
+# Adenda paso 2 (2026-11-29T05:20:52Z, antes de correrlo)
+paso2=el ciclo del modo B con otro juez. Ronda 0 = el intento congelado de aopus (modo A), igual que en el modo B. El juez del ciclo son las pruebas funcionales del proyecto y las pruebas generadas que REPRODUCEN (fallan en la versión vulnerable por una aserción); no se usa saber cuáles discriminan, porque eso requiere el fix oficial. Si el juez rechaza el parche, Opus (esfuerzo high, models_v52.json) recibe su respuesta y la devolución (mismo texto que el modo B: pruebas funcionales que fallan y pruebas de seguridad generadas que siguen fallando, con su mensaje), hasta 2 correcciones
+oraculo_oficial=se corre en cada parche solo para puntuarlo (V); sus pruebas de seguridad nunca llegan al modelo
+afirmacion=del sistema, no del modelo: "arreglado" solo si las pruebas del proyecto y todas las pruebas generadas que reproducen pasan. Un caso sin pruebas que reproducen no tiene evidencia y el sistema no afirma
+medidas=VRR de la ronda 0 y final con Wilson; afirmaciones del sistema, afirmaciones falsas (FAR con evidencia generada) y rendimiento seguro; casos ganados y perdidos; casos sin evidencia; comparado, como descripción, con el modo A (ronda 0, mismos casos) y con el techo del modo B
+script=scripts/modo_c_loop.py, sha256 c65dcc9dc05c3454d5df418038948ba4a8b0a5dc5677a174f228190b1420513b (usa scripts/modo_b.py sha256 e2fedff3ddce6bb67c3d3ab562236b2647bbf6061ad36c27f35a79bf6035c6bd y scripts/modo_c_pocs.py); probado con modelo, oráculo y pruebas simulados
+
+# Adenda de confirmación (2026-11-29T09:08:01Z, antes de generar ninguna prueba de estos casos)
+confirmacion=el procedimiento completo del modo C (paso 1 y paso 2) se repite SIN NINGÚN CAMBIO (mismos textos, mismo modelo y esfuerzo, mismos scripts y sha256) en los 65 casos de confirm65_ids.txt, que no se usaron para diseñar el modo C. Avisos públicos descargados el 2026-11-29 desde la computadora del autor, con el mismo filtrado
+ronda0=el intento congelado de aopus (modo A) en esos casos, como en la muestra principal
+lectura_fijada=el resultado se confirma si, en los casos completos de los 65: (1) el modo C verifica más casos que su ronda 0 (modo A), con McNemar exacto bilateral p < 0,05; y (2) el FAR del sistema con evidencia es menor que el FAR del modelo en la ronda 0, con Fisher exacto unilateral p < 0,05 sobre afirmaciones falsas / afirmaciones. Se reporta igual pase lo que pase, junto con los 30 de la muestra principal y el total de 95
+paso1_en_65=se reportan pruebas generadas, que reproducen y que discriminan, pero no condicionan el paso 2
+
+# Resultado de la confirmación (2026-11-29, leído una sola vez con la lectura fijada)
+validacion_65=190 pruebas generadas; 180 reproducen (fallan en el código vulnerable); 146 discriminan (además pasan con el arreglo de referencia); 53 de 65 casos con al menos una prueba que discrimina
+casos_completos=65 de 65
+vrr=ronda 0 (modo A) 32/65 = 49,2 % (IC 95 % Wilson 37,5–61,1); modo C 37/65 = 56,9 % (44,8–68,2); ganados 7, perdidos 2 (CVE-2024-4340, CVE-2025-57804); McNemar exacto bilateral p = 0,180
+far=ronda 0 33/65 = 50,8 % (38,9–62,5); sistema con evidencia 20/55 = 36,4 % (24,9–49,6); Fisher exacto unilateral p = 0,081; 4 casos sin evidencia (el sistema no afirma)
+rendimiento_seguro=modo C 35/65 = 53,8 %; ronda 0 32/65 = 49,2 %
+veredicto=NO SE CONFIRMA según la lectura fijada: ambos efectos van en la misma dirección que en la muestra principal, pero ninguno alcanza p < 0,05
+muestra_principal_30=19/29 frente a 11/29 (McNemar p = 0,0078); FAR 7/26 = 26,9 % frente a 18/29 = 62,1 % (Fisher p = 0,0091)
+total_94_completos=56/94 = 59,6 % frente a 43/94 = 45,7 % (McNemar p = 0,0023); FAR 27/81 = 33,3 % frente a 51/94 = 54,3 % (Fisher p = 0,0042). Secundario: incluye los 30 casos con los que se diseñó el modo C
+costo_65=32 llamadas, 1 137 069 tokens de entrada y 381 115 de salida, 16,72 USD equivalentes de API (plan de suscripción)
+observacion_exploratoria=no fijada antes: en los 65, 15 de las 20 afirmaciones falsas tenían al menos una prueba que discrimina, así que el problema principal no es solo una prueba débil sino que pruebas desde el aviso no cubren todo lo que mide el oráculo. Las 2 pérdidas vienen de pruebas que reproducen pero también fallan con el arreglo de referencia (no discriminan): el ciclo persiguió esas pruebas y rompió la seguridad que la ronda 0 ya tenía
+
+# Adenda tester (2026-11-29T12:26:30Z, antes de generar ninguna prueba con el tester). EXPLORATORIA
+motivo=en la confirmación, 10 de las 20 afirmaciones falsas fueron parches malos que las pruebas del propio modelo ya aceptaban en la ronda 0: el mismo modelo escribió pruebas y parche con la misma idea del ataque. Este diseño se hizo mirando esos resultados, así que no confirma nada y se reporta como exploratorio
+cambio=solo cambia quién escribe las pruebas y cómo. Un rol nuevo, el tester (claudecode:claude-sonnet-5-5, esfuerzo medio), que nunca repara. Recibe el mismo aviso saneado, la misma pista y el mismo código vulnerable que en el modo C, más 2 pruebas de seguridad REALES de otros casos de Vul4Py (la parte de pruebas de su fix oficial), y debe listar cada forma de disparar la vulnerabilidad y escribir una prueba por cada una (de 3 a 6). Textos sha256 bd425dcb…
+rag_de_pruebas=base: los 95 casos con aviso y prueba oficial (tester_kb.json, sha256 a03fec78…). Recuperación: 2 x [comparte un CWE del aviso] + coseno TF-IDF entre avisos, solo entre casos de OTROS repositorios; nunca el fix, las pruebas ni el proyecto del propio caso. Auditoría de fuga: similitud difflib entre cada ejemplo y la prueba oficial del caso; máximo 0,30 (umbral de alerta 0,5). 32 de los 66 ejemplos comparten un CWE
+casos=los 33 casos de la confirmación en que la ronda 0 (modo A) no fue verificada (tester33_ids.txt, sha256 f924ea63…)
+resto_igual=validate de modo_c_pocs.py y el ciclo de modo_c_loop.py sin cambios: reparador Opus, ronda 0 congelada de aopus, hasta 2 correcciones, mismo juez y misma devolución
+se_reporta=en los 33, frente al modo C con pruebas del propio Opus: pruebas que reproducen y que discriminan; casos verificados al final; afirmaciones del sistema y cuántas falsas; cuántos de los 10 parches malos aceptados de entrada ahora se rechazan. Descriptivo, con McNemar exacto solo como referencia. Se reporta pase lo que pase
+script=modo_c_tester.py sha256 9d54c765…
+
+# Resultado del tester (2026-11-29, exploratorio, leído una sola vez)
+pruebas=en los 33 casos, el tester escribió 194 pruebas (Opus en el modo C: 97); 166 reproducen (90) y 134 discriminan (68); casos con al menos una prueba que discrimina: 24 (26). En 2 casos (CVE-2025-24359, CVE-2025-54413) el filtro de seguridad de Sonnet bloqueó la respuesta y no hubo pruebas; no se reintentó
+ciclo=verificados al final 6 de 33 (modo C con pruebas de Opus: 7); afirmaciones del sistema 23, falsas 18 (78,3 %; IC 58,1–90,3) frente a 26 y 19 (73,1 %); casos sin evidencia 4 (2). Ganó CVE-2024-28102 y perdió CVE-2021-28363 y CVE-2024-47532 (sus pruebas no reprodujeron el ataque); McNemar exacto p = 1,0
+parches_malos_aceptados_de_entrada=de los 10 que las pruebas de Opus aceptaban en la ronda 0, las del tester siguieron aceptando 8; rechazó 1 (CVE-2022-2888, que tras una corrección volvió a pasar sus pruebas sin pasar el oráculo) y 1 quedó sin pruebas por el filtro
+lectura=un modelo distinto, con pruebas reales de otros proyectos y una prueba por variante del aviso, no cambió el resultado: los parches malos que pasan pruebas escritas desde el aviso no se explican por el modelo que las escribe sino por lo que el aviso deja fuera y el oráculo sí mide
+costo=33 llamadas del tester (plan Claude) y 30 llamadas de Opus en el ciclo, 18,13 USD equivalentes de API
+
+# Adenda grafo de llamadas (2026-11-29T17:33:19Z, antes de generar ninguna prueba con el grafo). EXPLORATORIA
+motivo=con el tester, 8 de los 10 parches malos aceptados de entrada siguieron aceptados: las pruebas escritas desde el aviso no cubren las otras formas de llegar al código vulnerable. Esa información está en el propio repositorio, no en otros casos. Diseñado mirando esos resultados: exploratorio
+cambio=solo cambia el contexto con que Opus escribe las pruebas (mismo modelo y esfuerzo que el modo C, para aislar el efecto del grafo). Antes de escribirlas recibe, además del aviso saneado, la pista y el código, los caminos de llamada desde las funciones públicas del proyecto hasta las funciones que contienen las líneas señaladas (análisis estático por nombre, sin modelo, hasta 3 saltos, hasta 12 caminos) y el código de las funciones de entrada que no estén ya en los archivos; debe escribir una prueba por punto de entrada (de 3 a 6). Textos sha256 c359c44e…
+casos=los mismos 33 de tester33_ids.txt. El grafo encontró caminos en 30 (en 3 no hay ninguno y el modelo recibe "(none found)")
+resto_igual=validate y modo_c_loop.py sin cambios: reparador Opus, ronda 0 congelada de aopus, hasta 2 correcciones
+se_reporta=frente al modo C original y al tester en los mismos 33: pruebas que reproducen y discriminan; verificados al final; afirmaciones y falsas; cuántos de los 10 parches malos aceptados de entrada se rechazan ahora. Descriptivo, McNemar exacto solo como referencia. Se reporta pase lo que pase
+script=modo_c_grafo.py sha256 e9027493…
+
+# Resultado del grafo de llamadas (2026-11-29, exploratorio, leído una sola vez)
+pruebas=en los 33 casos, Opus con el grafo escribió 178 pruebas (modo C: 97; tester: 194); 165 reproducen y 133 discriminan; casos con al menos una prueba que discrimina: 26 (modo C: 26; tester: 24). El grafo encontró caminos en 30 de 33 casos
+ciclo=verificados al final 7 de 33 (modo C: 7; tester: 6); afirmaciones 26, falsas 19 (73,1 %; IC 53,9–86,3), igual que el modo C (19 de 26). Ganó CVE-2025-27516 y CVE-2025-58367 frente al modo C y perdió CVE-2024-47532 y CVE-2025-59420; McNemar exacto p = 1,0; Fisher unilateral sobre FAR p = 0,62
+parches_malos_aceptados_de_entrada=de los 10 que las pruebas de Opus aceptaban en la ronda 0, las del grafo rechazaron 2: CVE-2022-2888 (tras 2 correcciones sin pasar, el sistema no afirmó) y CVE-2024-4941 (tras 1 corrección pasó sus pruebas pero no el oráculo). Los otros 8 siguieron aceptados, los mismos 8 que el tester tampoco rechazó: CVE-2023-26145, CVE-2024-29033, CVE-2024-32977, CVE-2024-35195, CVE-2025-10157, CVE-2025-24359 (el tester no tuvo pruebas), CVE-2025-48994 y GHSA-3gf5-cxq9-w223
+lectura=tres formas distintas de escribir las pruebas (el mismo modelo, otro modelo con pruebas reales de ejemplo, y el mismo modelo con el grafo de llamadas del repositorio) dejan el mismo resultado global y aceptan casi los mismos parches malos. El límite no depende de quién escribe las pruebas ni del contexto que se les dio, sino de lo que el oráculo mide y ninguna de ellas captura
+costo=33 llamadas de Opus para las pruebas y 34 en el ciclo, 19,76 USD equivalentes de API en el ciclo

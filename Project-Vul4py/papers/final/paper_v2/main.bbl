@@ -1,0 +1,146 @@
+\begin{thebibliography}{999}
+
+\bibitem[Pearce et~al.(2022)Pearce, Ahmad, Tan, Dolan-Gavitt, and
+  Karri]{Pearce2022AsleepAtThe}
+Pearce, H.; Ahmad, B.; Tan, B.; Dolan-Gavitt, B.; Karri, R.
+\newblock Asleep at the Keyboard? Assessing the Security of {GitHub}
+  {Copilot}'s Code Contributions.
+\newblock In Proceedings of the Proceedings of the 2022 IEEE Symposium on
+  Security and Privacy (SP),  2022,
+  \href{http://arxiv.org/abs/2108.09293}{{\normalfont [2108.09293]}}.
+\newblock arXiv:2108.09293.
+
+\bibitem[Perry et~al.(2023)Perry, Srivastava, Kumar, and
+  Boneh]{Perry2023DoUsersWrite}
+Perry, N.; Srivastava, M.; Kumar, D.; Boneh, D.
+\newblock Do Users Write More Insecure Code with {AI} Assistants?
+\newblock In Proceedings of the Proceedings of the 2023 ACM SIGSAC Conference
+  on Computer and Communications Security (CCS),  2023.
+\newblock {\url{https://doi.org/10.1145/3576915.3623157}}.
+
+\bibitem[Pearce et~al.(2023)Pearce, Tan, Ahmad, Karri, and
+  Dolan-Gavitt]{Pearce2023ExaminingZeroShot}
+Pearce, H.; Tan, B.; Ahmad, B.; Karri, R.; Dolan-Gavitt, B.
+\newblock Examining Zero-Shot Vulnerability Repair with Large Language Models.
+\newblock In Proceedings of the Proceedings of the 2023 IEEE Symposium on
+  Security and Privacy (SP),  2023.
+\newblock {\url{https://doi.org/10.1109/SP46215.2023.10179420}}.
+
+\bibitem[Bui et~al.(2026)Bui, Zhang, Thung, Xiong, Jiang, Zhou, and
+  Lo]{Bui2026Vul4pyBenchmarkingAutomated}
+Bui, T.; Zhang, T.; Thung, F.; Xiong, Y.; Jiang, P.; Zhou, X.; Lo, D.
+\newblock {Vul4Py}: Benchmarking Automated Vulnerability Repair in {Python}
+  with Paired Exploit and Functional Oracles,  2026,
+  \href{http://arxiv.org/abs/2608.00692}{{\normalfont [2608.00692]}}.
+\newblock arXiv:2608.00692.
+
+\bibitem[Qi et~al.(2015)Qi, Long, Achour, and Rinard]{Qi2015AnalysisOfPatch}
+Qi, Z.; Long, F.; Achour, S.; Rinard, M.
+\newblock An Analysis of Patch Plausibility and Correctness for
+  Generate-and-Validate Patch Generation Systems.
+\newblock In Proceedings of the Proceedings of the 2015 International Symposium
+  on Software Testing and Analysis (ISSTA),  2015.
+\newblock {\url{https://doi.org/10.1145/2771783.2771791}}.
+
+\bibitem[Huang et~al.(2024)Huang, Chen, Mishra, Zheng, Yu, Song, and
+  Zhou]{Huang2024LargeLanguageModels}
+Huang, J.; Chen, X.; Mishra, S.; Zheng, H.S.; Yu, A.W.; Song, X.; Zhou, D.
+\newblock Large Language Models Cannot Self-Correct Reasoning Yet.
+\newblock In Proceedings of the Proceedings of the Twelfth International
+  Conference on Learning Representations (ICLR),  2024,
+  \href{http://arxiv.org/abs/2310.01798}{{\normalfont [2310.01798]}}.
+\newblock arXiv:2310.01798.
+
+\bibitem[Zheng et~al.(2023)Zheng, Chiang, Sheng, Zhuang, Wu, Zhuang, Lin, Li,
+  Li, Xing, Zhang, Gonzalez, and Stoica]{Zheng2023JudgingLlmAs}
+Zheng, L.; Chiang, W.L.; Sheng, Y.; Zhuang, S.; Wu, Z.; Zhuang, Y.; Lin, Z.;
+  Li, Z.; Li, D.; Xing, E.P.;  et~al.
+\newblock Judging {LLM}-as-a-Judge with {MT}-Bench and {Chatbot Arena}.
+\newblock In Proceedings of the Advances in Neural Information Processing
+  Systems 36 (NeurIPS 2023), Datasets and Benchmarks Track,  2023,
+  \href{http://arxiv.org/abs/2306.05685}{{\normalfont [2306.05685]}}.
+\newblock arXiv:2306.05685.
+
+\bibitem[Kim et~al.(2025)Kim, Garg, Peng, and Garg]{Kim2025CorrelatedErrorsIn}
+Kim, E.M.; Garg, A.; Peng, K.; Garg, N.
+\newblock Correlated Errors in Large Language Models.
+\newblock In Proceedings of the Proceedings of the 42nd International
+  Conference on Machine Learning (ICML). PMLR,  2025, Vol. 267, {\em
+  Proceedings of Machine Learning Research}, pp. 30038--30066.
+
+\bibitem[Verga et~al.(2024)Verga, Hofst{\"a}tter, Althammer, Su, Piktus,
+  Arkhangorodsky, Xu, White, and Lewis]{Verga2024ReplacingJudgesWith}
+Verga, P.; Hofst{\"a}tter, S.; Althammer, S.; Su, Y.; Piktus, A.;
+  Arkhangorodsky, A.; Xu, M.; White, N.; Lewis, P.
+\newblock Replacing Judges with Juries: Evaluating {LLM} Generations with a
+  Panel of Diverse Models.
+\newblock {\em arXiv} {\bf 2024}.
+\newblock arXiv:2404.18796, {\url{https://doi.org/10.48550/arXiv.2404.18796}}.
+
+\bibitem[Du et~al.(2024)Du, Li, Torralba, Tenenbaum, and
+  Mordatch]{Du2024ImprovingFactualityAnd}
+Du, Y.; Li, S.; Torralba, A.; Tenenbaum, J.B.; Mordatch, I.
+\newblock Improving Factuality and Reasoning in Language Models through
+  Multiagent Debate.
+\newblock In Proceedings of the Proceedings of the 41st International
+  Conference on Machine Learning (ICML 2024),  2024, Vol. 235, {\em Proceedings
+  of Machine Learning Research}, pp. 11733--11763.
+
+\bibitem[Lewis et~al.(2020)Lewis, Perez, Piktus, Petroni, Karpukhin, Goyal,
+  K{\"u}ttler, Lewis, Yih, Rockt{\"a}schel, Riedel, and
+  Kiela]{Lewis2020RetrievalAugmentedGeneration}
+Lewis, P.; Perez, E.; Piktus, A.; Petroni, F.; Karpukhin, V.; Goyal, N.;
+  K{\"u}ttler, H.; Lewis, M.; Yih, W.t.; Rockt{\"a}schel, T.;  et~al.
+\newblock Retrieval-Augmented Generation for Knowledge-Intensive {NLP} Tasks.
+\newblock In Proceedings of the Advances in Neural Information Processing
+  Systems 33 (NeurIPS 2020),  2020, pp. 9459--9474.
+
+\bibitem[{MITRE}(2026)]{MITRE2026CweList}
+{MITRE}.
+\newblock Common Weakness Enumeration ({CWE}) List, Version 5.0.
+\newblock Available online: \url{https://cwe.mitre.org/data/downloads.html},
+  2026.
+\newblock Accessed on 26 November 2026.
+
+\bibitem[{Anthropic}(2026)]{Anthropic2026Pricing}
+{Anthropic}.
+\newblock Pricing.
+\newblock \url{https://platform.claude.com/docs/en/about-claude/pricing},
+  2026.
+\newblock Accessed on 25 November 2026.
+
+\bibitem[{OpenAI}(2026)]{OpenAI2026Pricing}
+{OpenAI}.
+\newblock API Pricing.
+\newblock \url{https://openai.com/api/pricing},  2026.
+\newblock Accessed on 25 November 2026.
+
+\bibitem[{DeepSeek}(2026)]{DeepSeek2026Pricing}
+{DeepSeek}.
+\newblock Models and Pricing.
+\newblock \url{https://api-docs.deepseek.com/quick_start/pricing},  2026.
+\newblock Accessed on 25 November 2026.
+
+\bibitem[Wilson(1927)]{Wilson1927ProbableInferenceLaw}
+Wilson, E.B.
+\newblock Probable Inference, the Law of Succession, and Statistical Inference.
+\newblock {\em Journal of the American Statistical Association} {\bf 1927},
+  {\em 22},~209--212.
+\newblock {\url{https://doi.org/10.1080/01621459.1927.10502953}}.
+
+\bibitem[McNemar(1947)]{McNemar1947NoteOnThe}
+McNemar, Q.
+\newblock Note on the Sampling Error of the Difference between Correlated
+  Proportions or Percentages.
+\newblock {\em Psychometrika} {\bf 1947}, {\em 12},~153--157.
+\newblock {\url{https://doi.org/10.1007/BF02295996}}.
+
+\bibitem[Fisher(1922)]{Fisher1922InterpretationOfChi}
+Fisher, R.A.
+\newblock On the Interpretation of $\chi^2$ from Contingency Tables, and the
+  Calculation of {P}.
+\newblock {\em Journal of the Royal Statistical Society} {\bf 1922}, {\em
+  85},~87--94.
+\newblock {\url{https://doi.org/10.2307/2340521}}.
+
+\end{thebibliography}
