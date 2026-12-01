@@ -58,3 +58,14 @@ Cada paso también se puede correr a mano:
 
 No corras el flujo mientras otra corrida de evaluación esté activa: los pasos que prueban parches usan un candado y
 esperarán a que la otra termine.
+
+## Una corrida por caso
+
+Cada paso recibe `--run-id {{ $execution.id }}`. El paso `advisory` inicia la corrida: mueve las salidas anteriores
+del caso a `runs/servicio/_previous/` (no borra nada) y escribe `.run.json`; los demás pasos se niegan a trabajar si
+su `--run-id` no coincide. Así dos ejecuciones del flujo nunca mezclan tests, parches ni registros (esto pasó en la
+primera prueba: dos ejecuciones simultáneas generaron dos juegos de tests distintos). Si una corrida murió a medias,
+la siguiente queda bloqueada hasta 6 h; para empezar de nuevo antes:
+`.venv/bin/python scripts/modo_c_servicio.py advisory --case CVE-… --run-id manual --force`.
+
+Para pruebas sin Google Drive: `modo_c_workflow_prueba.json` (arranque manual, CVE fijo en el nodo "Read CVE ID").

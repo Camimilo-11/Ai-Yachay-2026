@@ -19,6 +19,11 @@ runs/servicio/<CASE>/. Steps print one JSON line, so n8n can read the result of 
 Steps that run tests take a lock (runs/servicio/.lock), because evaluations patch the case's checkout in place and
 two of them must never run at once.
 
+One run per case at a time: every step carries --run-id (n8n passes its execution id). The advisory step starts the
+run: it moves any earlier outputs of the case to runs/servicio/_previous/ (nothing is deleted) and writes
+.run.json; every later step refuses to work unless its --run-id matches, so two executions of the workflow can never
+mix their tests, patches or records. A run still marked "running" and younger than 6 hours blocks a new one.
+
 usage (from ~/vul4py, with .venv):  python scripts/modo_c_servicio.py all --case CVE-2025-1944
 """
 from __future__ import annotations
@@ -28,6 +33,8 @@ import fcntl
 import json
 import os
 import re
+import shutil
+import time
 import subprocess
 import sys
 import urllib.request
@@ -81,6 +88,50 @@ def run(cmd: list, log: Path) -> int:
         fh.write(f"\n[{utc()}] $ {' '.join(map(str, cmd))}\n")
         fh.flush()
         return subprocess.run(cmd, cwd=ROOT, env=ENV, stdout=fh, stderr=subprocess.STDOUT).returncode
+
+
+RUN_MAX_AGE_S = 6 * 3600
+
+
+def run_file(case: str) -> Path:
+    return ROOT / "runs" / "servicio" / case / ".run.json"
+
+
+def start_run(case: str, run_id: str, force: bool = False):
+    """Begin a fresh run of the case; returns an error text, or None."""
+    p = ROOT / "runs" / "servicio" / case
+    rf = run_file(case)
+    if rf.exists():
+        r = json.loads(rf.read_text())
+        age = time.time() - rf.stat().st_mtime
+        if not force and r.get("state") == "running" and r.get("run_id") != run_id and age < RUN_MAX_AGE_S:
+            return (f"run {r.get('run_id')} of this case is still in progress (started {r.get('started')}); "
+                    "if it died, start again with --force")
+    if p.exists() and any(p.iterdir()):
+        dest = ROOT / "runs" / "servicio" / "_previous" / f"{case}_{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}"
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.move(str(p), str(dest))
+    p.mkdir(parents=True, exist_ok=True)
+    rf.write_text(json.dumps({"run_id": run_id, "started": utc(), "state": "running"}))
+    return None
+
+
+def check_run(case: str, run_id: str):
+    rf = run_file(case)
+    if not rf.exists():
+        return "no run started for this case: run the advisory step first"
+    r = json.loads(rf.read_text())
+    if r.get("run_id") != run_id:
+        return f"this case belongs to run {r.get('run_id')}, not {run_id}"
+    rf.touch()
+    return None
+
+
+def finish_run(case: str) -> None:
+    rf = run_file(case)
+    r = json.loads(rf.read_text())
+    r.update(state="finished", finished=utc())
+    rf.write_text(json.dumps(r))
 
 
 def step_advisory(case: str) -> int:
@@ -190,6 +241,7 @@ def step_report(case: str) -> int:
     (d(case) / "report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     (d(case) / "report.json").write_text(json.dumps({"case": case, "system_claim": r.get("system_claim"),
                                                      "final_round": fr, "oracle_verified": r.get("final_V")}, indent=2))
+    finish_run(case)
     return out(case, step="report", ok=True, system_claim=r.get("system_claim"), report=str(d(case) / "report.md"))
 
 
@@ -211,6 +263,8 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("step", choices=STEPS + ["all", "status"])
     ap.add_argument("--case", required=True)
+    ap.add_argument("--force", action="store_true", help="advisory/all: start a new run even if one is marked running")
+    ap.add_argument("--run-id", default="manual", help="one id per workflow execution (n8n: its execution id)")
     a = ap.parse_args()
     case = a.case.strip()
     case = case.upper() if case.upper().startswith("CVE-") else "GHSA-" + case[5:].lower()
@@ -218,9 +272,18 @@ def main() -> int:
         return out(case, step=a.step, ok=False, error="not a CVE or GHSA identifier")
     if not (ROOT / "workspaces" / case).exists():
         return out(case, step=a.step, ok=False, error="this case has no prepared environment (Vul4Py cases only)")
+    run_id = str(a.run_id).strip() or "manual"
+    if a.step != "status":
+        err = start_run(case, run_id, a.force) if a.step in ("advisory", "all") else check_run(case, run_id)
+        if err:
+            return out(case, step=a.step, ok=False, run_id=run_id, error=err)
     if a.step != "all":
         return FUN[a.step](case)
     for s in STEPS:
+        if s != "advisory":
+            err = check_run(case, run_id)
+            if err:
+                return out(case, step=s, ok=False, run_id=run_id, error=err)
         rc = FUN[s](case)
         if rc != 0:
             return rc

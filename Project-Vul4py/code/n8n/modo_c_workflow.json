@@ -63,7 +63,7 @@
   },
   {
    "parameters": {
-    "command": "=cd ~/vul4py && .venv/bin/python scripts/modo_c_servicio.py advisory --case {{ $('Read CVE ID').item.json.cve }}"
+    "command": "=cd ~/vul4py && .venv/bin/python scripts/modo_c_servicio.py advisory --case {{ $('Read CVE ID').item.json.cve }} --run-id {{ $execution.id }}"
    },
    "id": "43217797-6ca9-491f-b180-26c304565eb5",
    "name": "Fetch public advisory",
@@ -78,7 +78,7 @@
   },
   {
    "parameters": {
-    "command": "=cd ~/vul4py && .venv/bin/python scripts/modo_c_servicio.py rag --case {{ $('Read CVE ID').item.json.cve }}"
+    "command": "=cd ~/vul4py && .venv/bin/python scripts/modo_c_servicio.py rag --case {{ $('Read CVE ID').item.json.cve }} --run-id {{ $execution.id }}"
    },
    "id": "1cf1aa7d-89f6-419b-a5c4-e2b62c914485",
    "name": "RAG: fixes of other projects + MITRE",
@@ -93,7 +93,7 @@
   },
   {
    "parameters": {
-    "command": "=cd ~/vul4py && .venv/bin/python scripts/modo_c_servicio.py brief --case {{ $('Read CVE ID').item.json.cve }}"
+    "command": "=cd ~/vul4py && .venv/bin/python scripts/modo_c_servicio.py brief --case {{ $('Read CVE ID').item.json.cve }} --run-id {{ $execution.id }}"
    },
    "id": "13d64866-56f9-4b2c-84ba-8e57aef0c171",
    "name": "Analyst writes the repair brief",
@@ -108,7 +108,7 @@
   },
   {
    "parameters": {
-    "command": "=cd ~/vul4py && .venv/bin/python scripts/modo_c_servicio.py tests --case {{ $('Read CVE ID').item.json.cve }}"
+    "command": "=cd ~/vul4py && .venv/bin/python scripts/modo_c_servicio.py tests --case {{ $('Read CVE ID').item.json.cve }} --run-id {{ $execution.id }}"
    },
    "id": "0314b477-520b-4a89-bec8-3ca9851c7972",
    "name": "Write exploit tests from the advisory",
@@ -123,7 +123,7 @@
   },
   {
    "parameters": {
-    "command": "=cd ~/vul4py && .venv/bin/python scripts/modo_c_servicio.py validate --case {{ $('Read CVE ID').item.json.cve }}"
+    "command": "=cd ~/vul4py && .venv/bin/python scripts/modo_c_servicio.py validate --case {{ $('Read CVE ID').item.json.cve }} --run-id {{ $execution.id }}"
    },
    "id": "9d1af860-d5e1-492e-bb04-96597e94a329",
    "name": "Keep tests that reproduce the attack",
@@ -138,7 +138,7 @@
   },
   {
    "parameters": {
-    "command": "=cd ~/vul4py && .venv/bin/python scripts/modo_c_servicio.py repair --case {{ $('Read CVE ID').item.json.cve }}"
+    "command": "=cd ~/vul4py && .venv/bin/python scripts/modo_c_servicio.py repair --case {{ $('Read CVE ID').item.json.cve }} --run-id {{ $execution.id }}"
    },
    "id": "c330d590-7d11-4653-9906-bed54b0283b9",
    "name": "Repairer: patch with the brief",
@@ -153,7 +153,7 @@
   },
   {
    "parameters": {
-    "command": "=cd ~/vul4py && .venv/bin/python scripts/modo_c_servicio.py loop --case {{ $('Read CVE ID').item.json.cve }}"
+    "command": "=cd ~/vul4py && .venv/bin/python scripts/modo_c_servicio.py loop --case {{ $('Read CVE ID').item.json.cve }} --run-id {{ $execution.id }}"
    },
    "id": "4b599ffd-29ee-430d-b6ff-43ae558c4523",
    "name": "Mode C loop (max 2 revisions)",
@@ -168,7 +168,7 @@
   },
   {
    "parameters": {
-    "command": "=cd ~/vul4py && .venv/bin/python scripts/modo_c_servicio.py report --case {{ $('Read CVE ID').item.json.cve }}"
+    "command": "=cd ~/vul4py && .venv/bin/python scripts/modo_c_servicio.py report --case {{ $('Read CVE ID').item.json.cve }} --run-id {{ $execution.id }}"
    },
    "id": "6a6592ae-e816-4d7a-a439-4868e79eb7b0",
    "name": "Build report",

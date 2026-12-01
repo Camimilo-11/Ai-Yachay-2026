@@ -138,3 +138,18 @@ Large language models are the object of study: the tokens, time and cost of ever
 named above. The code, analyses and documents of this project were developed with the help of an AI assistant
 (Claude Opus 5.5, Anthropic), and one diagram of the final paper (the n8n workflow) was drawn with ChatGPT (OpenAI); both uses are
 declared in the paper. Every result comes from the runs and files in this repository.
+
+## Networks course: where each requirement is
+
+| Requirement | Where it is |
+|---|---|
+| The program calls the model APIs over HTTPS from AWS EC2 | `code/scripts/multiagent.py` (OpenAI and DeepSeek through their HTTPS APIs; Claude through the Claude Code CLI, which also calls Anthropic's API over HTTPS) |
+| API keys are never in the repository | Keys are read from environment variables (`OPENAI_API_KEY`, `DEEPSEEK_API_KEY`), typed with `read -rs` on the instance; `.gitignore` excludes `.env` |
+| `claimed_success`, `confidence` and the patch are recorded | `results.csv` of every experiment: `C_gen` = claimed success, `P_gen` = confidence; the patch is saved as `patch.diff` in the run records (`experiments/*/registros_*.tgz`) |
+| The model never receives the verification results | Stage 1 (`c0`) sends one request and freezes the answer before Vul4Py runs. The official exploit tests are never shown in any mode. The only declared exception is Mode B, a feedback ceiling that is not deployable |
+| The patch is evaluated with Vul4Py | `code/scripts/eval_harness.py`: A (patch applies), F (functional tests), S (exploit tests) |
+| `verified_repair` and `false_assurance` | `results.csv`: `V` = A·F·S and `FA_gen` = C·(1−V) |
+| VRR and FAR | `code/scripts/fa_metrics.py` and `code/scripts/stats.py` (Wilson intervals, McNemar, Fisher) |
+| API latency | Per call: `latency_s` in `results/logs/calls/*.csv`; per attempt: `L_api_total_ms` in `results.csv`; summary per model: `results/network/api_latency_summary.csv` |
+| Network path timing (DNS, TCP, TLS, first byte) | `code/scripts/net_timing.sh`, run on the instance, writes `results/network/net_timing.csv` |
+| Commit history | One commit per pre-registered decision and per experiment version |
