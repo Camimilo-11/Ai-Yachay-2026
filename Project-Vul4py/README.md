@@ -1,9 +1,5 @@
 # Measuring False Assurance in LLM-Based Automated Vulnerability Repair
 
-Research project for the Artificial Intelligence course (Yachay Tech University, 2026), by Camilo Vasquez (Computer
-Science, School of Mathematical and Computational Sciences). It is combined, with permission, with the Networks course
-(Redes), where the Vul4Py lab was assigned.
-
 When a large language model repairs a real Python vulnerability and claims that the repair works, how often is the
 claim false when executable tests check the patch, and which verification steps lower that false assurance without
 losing correct repairs?
