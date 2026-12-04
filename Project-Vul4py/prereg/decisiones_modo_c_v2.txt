@@ -1,0 +1,15 @@
+# Modo C v2 en los 65 casos de confirmación. EXPLORATORIO
+# Escrito el 2026-12-04T12:51:48Z, antes de generar ninguna prueba. El autor hace commit y push de este archivo antes de lanzar la corrida.
+
+motivo=el diagnóstico con el Modo B (experiments/v8_modo_b65_diagnostico) clasificó las 20 afirmaciones falsas del Modo C en los 65 casos: 10 por la forma del fix oficial, 5 no decidibles, 3 por pruebas generadas débiles o erróneas, 2 por variantes que el advisory no describe y 0 regresiones. El v2 solo ataca las categorías 3 y 1; la 2 es un límite del oráculo y no se intenta arreglar
+uso_del_diagnostico=el diseño usa solo los conteos y descripciones generales de las categorías; ningún nombre de prueba, mensaje ni dato de un caso concreto
+validez=los 65 casos ya se usaron (confirmación del Modo C y diagnóstico del Modo B) y el v2 se diseñó mirando resultados en ellos: todo es exploratorio, no hay prueba confirmatoria y se reporta así
+
+cambio=solo cambian los dos textos que recibe el escritor de pruebas (scripts/modo_c_pocs_v2.py, que importa modo_c_pocs.py sin modificarlo): (a) si el advisory da ejemplos concretos, al menos una prueba los usa tal cual y nunca los evita; (b) si el advisory lista varios elementos afectados, las pruebas los cubren todos; (c) 2 pruebas de variantes genéricas de la misma debilidad; (d) nunca afirmar un mensaje de error exacto. El archivo pasa de 3 a exactamente 5 pruebas
+resto_igual=mismo modelo (claudecode:claude-opus-5-5, models_v52.json), mismos avisos saneados, misma pista y mismo código; validate de modo_c_pocs.py sin cambios (el fix oficial solo mide las pruebas); ciclo de scripts/modo_c_loop.py sin cambios (sha256 c65dcc9dc05c3454d5df418038948ba4a8b0a5dc5677a174f228190b1420513b): ronda 0 congelada de aopus, hasta 2 correcciones, mismo juez y misma devolución
+scripts=modo_c_pocs_v2.py sha256 d8022c612651dba0d991d7d35048fe4747a5f6bc03a9910c8609740e056f4cc7; modo_c_pocs.py sha256 001078e878929101f834ac5a714152e5228384927698db065ee13fb1c4d2515b; corrida con scripts/run_modo_c2.sh
+salidas=runs/modoC2_pocs65 (pruebas) y runs/modoC2 con el agente copus2 (ciclo)
+
+se_reporta=frente al Modo C v1 en los mismos 65: pruebas generadas, que reproducen y que discriminan; casos verificados; afirmaciones, falsas y FAR; rendimiento seguro; cuántas de las 20 afirmaciones falsas del v1 desaparecen y cuántas nuevas aparecen, por categoría del diagnóstico; casos ganados y perdidos. Descriptivo; McNemar exacto y Fisher solo como referencia. Se reporta pase lo que pase
+expectativa_escrita_antes=como mucho 5 de las 20 afirmaciones falsas están en las categorías que el v2 ataca, así que una mejora grande no es esperable; más pruebas también pueden rechazar parches correctos
+costo_estimado=65 llamadas de Opus para las pruebas y unas 30 a 40 en el ciclo; del orden de 30 USD a precio de lista, por la suscripción

@@ -19,6 +19,7 @@ not prove that each decision preceded its run. The hashes quoted inside the file
 | `decisiones_modo_c.txt` | Mode C: tests written from the public advisory decide the claim; step 1, step 2, the 65-case confirmation with its fixed reading, and the exploratory tester and call-graph addenda, each followed by its result | v7 |
 | `decisiones_local.txt` | Pilot of Mode C with a local open model (Qwen 3.5 9B) on three cases, and its result | v7 |
 | `decisiones_modo_b65_diagnostico.txt` | Exploratory: Mode B on the 65 confirmation cases, used only as a diagnosis (categories of what Mode C's tests missed) for a Mode C v2 | v8 |
+| `decisiones_modo_c_v2.txt` | Exploratory: Mode C v2 on the 65 confirmation cases, with test-writing rules taken from the diagnosis categories (advisory examples used exactly, every listed item covered, two generic variants) | v8 |
 
 | Case list | Cases | Use |
 |---|---|---|

@@ -1,0 +1,21 @@
+vuln_id,categoria,motivo
+CVE-2018-7753,2,las pruebas oficiales exigen un resultado exacto para URIs sin esquema (diseño del fix oficial); probable, revisar
+CVE-2022-24439,2,las pruebas oficiales usan los parámetros nuevos del fix oficial (allow_unsafe_options/allow_unsafe_protocols)
+CVE-2022-2888,2,la prueba oficial exige que set_cookie se llame con value= como argumento con nombre
+CVE-2023-26145,1,el oráculo exige bloquear también el acceso directo a atributos como __init__ (y con un mensaje exacto); el advisory solo describe __globals__
+CVE-2023-46446,5,el primer parche no aplicó y no hay mensaje del oráculo para el parche final del Modo C
+CVE-2024-22195,5,el primer parche no aplicó y no hay mensaje del oráculo para el parche final del Modo C
+CVE-2024-28102,2,el parche limita la descompresión pero el error queda en el registro en vez de propagarse como espera la prueba oficial
+CVE-2024-29033,2,el parche rechaza un usuario que el fix oficial acepta (decisión de diseño más restrictiva)
+CVE-2024-32977,2,la prueba oficial llama a una función nueva del fix oficial (get_http_client_ip)
+CVE-2024-35195,5,la prueba oficial falla por conexión reiniciada; no se puede saber si es el parche o el entorno
+CVE-2024-4340,3,las pruebas generadas fallaban también con el fix oficial y el bucle rompió un parche que ya era correcto
+CVE-2024-4941,2,la prueba oficial espera un objeto con model_dump y el parche devuelve un dict
+CVE-2024-53848,5,el primer parche no aplicó y no hay mensaje del oráculo para el parche final del Modo C
+CVE-2024-53865,3,el parche siguió registrando secretos en 17 pruebas oficiales; las pruebas generadas cubrían pocas de las propiedades; probable, revisar
+CVE-2025-10157,3,las pruebas generadas evitaron a propósito el caso que usa el oráculo y el parche hace fallar el escaneo en ese caso
+CVE-2025-24359,2,el ataque se bloquea pero la prueba oficial exige el mensaje exacto 'no safe attribute'
+CVE-2025-48994,2,el ataque se rechaza pero la prueba oficial exige otro mensaje de error exacto
+CVE-2025-54413,2,el ataque se rechaza pero la prueba oficial exige el mensaje exacto 'Expected object of type'
+GHSA-3gf5-cxq9-w223,1,la prueba oficial comprueba otro global peligroso (asyncio.unix_events) que este advisory no menciona
+GHSA-vhmj-5q9r-mm9g,5,el primer parche rompió pruebas funcionales y no hay mensaje del oráculo para el parche final del Modo C
