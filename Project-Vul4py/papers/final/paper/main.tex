@@ -29,7 +29,7 @@
 \rfoot{}
 \makeatother
 
-\Title{False Assurance in LLM-Based Vulnerability Repair: Verification by Models, Executable Evidence and Retrieval on Vul4Py}
+\Title{A Claim Is Not Evidence: False Assurance in LLM-Based Vulnerability Repair}
 
 \Author{Camilo Vasquez}
 
@@ -39,7 +39,7 @@
 
 \corres{Correspondence: camilo.vasquez@yachaytech.edu.ec}
 
-\abstract{AI tools that fix security flaws in software do not only deliver a fix: they also say that it works. If that statement is false and someone believes it, the software stays vulnerable. We studied how often this happens using 100 real security flaws in Python programs (the Vul4Py benchmark), for which there is an automatic way to check whether a fix stops the attack. Between 43\% and 66\% of the times an AI model claimed to have fixed a flaw, the flaw was still there. Asking other AI models to review the work did not improve this. What helped was demanding evidence: before fixing, the model writes tests that reproduce the attack from the public description of the flaw, and it claims a fix only if those tests pass. False claims then fell from 62\% to 27\% on the main sample, and from 51\% to 36\% on 65 new cases, although this second improvement was not statistically confirmed. Giving the model more context about the code improved its fixes but not the honesty of its claims. We conclude that, to trust an AI-made security patch, its claim must be checked against the organization's own security tests and protocols: when the model could use the project's own security tests, its false claims fell to 7\%. It also pays to use the most capable models available: weaker ones made worse patches, or none that applied, while still claiming success.}
+\abstract{AI tools that fix security flaws also say that the fix works; if that claim is false and believed, the software stays vulnerable. We measured how often this happens on 100 real vulnerabilities in Python programs (the Vul4Py benchmark), where an automatic oracle checks whether a fix stops the attack. Between 43\% and 66\% of the times a model claimed a fix, the flaw was still there. Review by other models did not detectably lower this rate, and giving the model more context improved its fixes but not its claims. What helped was demanding evidence: before repairing, the model writes tests that reproduce the attack from the public advisory, and it claims a fix only if they pass. False claims fell from 62\% to 27\% on the main sample and from 51\% to 36\% on 65 new cases, where the gain was not statistically confirmed and partly came from claiming less. With the benchmark's official tests as feedback, a ceiling that needs the real fix, they fell to 7\%. An AI-made security patch should not be trusted on the model's word: its claim must be checked with executed security tests.}
 
 \keyword{automated vulnerability repair; large language models; false assurance; LLM-as-a-judge; retrieval-augmented generation; executable oracle; Vul4Py}
 
@@ -48,7 +48,7 @@
 %-----------------------------------------------------------------------------------------------
 \section{Introduction}
 
-\emph{Would you ship a security fix just because the AI that wrote it says it works?} In this study, more than half of the times an AI model claimed to have fixed a flaw, the flaw was still there.
+\emph{Would you ship a security fix just because the AI that wrote it says it works?} In this study, between 43\% and 66\% of the times an AI model claimed to have fixed a flaw, the flaw was still there.
 
 \textbf{The problem.} One case of this study sums it up. picklescan is a tool that scans AI model files for malicious code. We gave GPT-6.2 Sol the vulnerable code and the lines of the problem. It proposed a patch and said, with 86\% confidence, that the vulnerability was fixed; the patch applied and every project test passed. A malicious file, however, still passed the scan without any alert. Anyone who trusted that statement would have released the tool as vulnerable as before.
 
@@ -64,19 +64,23 @@ The usual answer is to add verification: check the patch with rules, show it to 
 
 The contributions are three:
 \begin{itemize}
-\item Environment repairs that take Vul4Py from 18 to 100 cases with a valid oracle, without changing any test.
+\item Environment repairs that take Vul4Py from 18 to 100 cases with a valid oracle, without editing any test: tests that fail even with the official fix were deselected (Section~\ref{sec:environments}).
 \item A measurement of how often the claims of an LLM repairing vulnerabilities are false, and of what lowers that rate and what does not: reviewing the patch, by a program or by other models, and retrieval did not; tying the claim to something verifiable did.
-\item A system that claims ``fixed'' only when tests written from the public advisory pass, without using the official fix, with its confirmation on unused cases and the limit set by the oracle.
+\item A system that claims ``fixed'' only when tests written from the public advisory pass, without using the official fix; on unused cases its effect was smaller and not statistically confirmed, and we report the limit set by the oracle.
 \end{itemize}
 
 %-----------------------------------------------------------------------------------------------
 \section{Related Work}\label{sec:related}
 
-None of the work we reviewed measures how often the claim of an LLM that repairs a vulnerability is false, with an oracle that executes the attack and with the cost of each verification step. Table~\ref{tab:related} summarizes the closest work.
+Recent work measures LLM repair of vulnerabilities with oracles that execute the attack~\cite{Bui2026Vul4pyBenchmarkingAutomated,Wang2025VulnRepairEval,Wei2025PatchEval,AlMaamari2026WhyLLMsFail}, and, outside security, how often agents claim a task is done when it is not~\cite{Smyth2026Overclaiming,Rodrigues2026DoneIsNotCorrect,Bouzenia2026AnalysisBench}. The closest study compares the success reported by one coding agent with independent verification on 19 Java vulnerabilities~\cite{Xu2026SystematicPatching}. To our knowledge, no study measures, across models and repair strategies, how often the claim of an LLM that repairs a vulnerability is false, judged by an oracle that executes the attack, together with the cost of each verification step. Table~\ref{tab:related} compares the closest work in numbers.
 
-\textbf{AI and vulnerabilities.} Code generated with assistants is often insecure~\cite{Pearce2022AsleepAtThe} and its users trust it too much~\cite{Perry2023DoUsersWrite}. LLMs can repair simple vulnerabilities but struggle with real programs~\cite{Pearce2023ExaminingZeroShot}. Vul4Py~\cite{Bui2026Vul4pyBenchmarkingAutomated} collects 100 Python vulnerabilities with functional and exploit tests; there, an agentic system repaired 41 of 100 cases and the best directly prompted LLM, 4.
+\textbf{AI and vulnerabilities.} Code generated with assistants is often insecure~\cite{Pearce2022AsleepAtThe} and its users trust it too much~\cite{Perry2023DoUsersWrite}. LLMs can repair simple vulnerabilities but struggle with real programs~\cite{Pearce2023ExaminingZeroShot}. Benchmarks with executable oracles confirm it. PatchAgent repaired over 90\% of 178 C/C++ vulnerabilities, checked by rerunning the proof of concept and the functional tests~\cite{Yu2025PatchAgent}. In Vul4Py~\cite{Bui2026Vul4pyBenchmarkingAutomated}, 100 Python vulnerabilities with functional and exploit tests, the best agentic system had 41 repairs confirmed by hand and the best directly prompted LLM, 4. VulnRepairEval~\cite{Wang2025VulnRepairEval} counts a repair only if the original proof of concept stops working; on 23 Python CVEs the best of 12 models repaired 5. PatchEval~\cite{Wei2025PatchEval} gathers 1,000 vulnerabilities in Go, JavaScript and Python, 230 of them with security and functional tests in a sandbox. On 319 LLM patches for 64 Java vulnerabilities of Vul4J, 24.8\% were fully correct and 51.4\% failed both the security and the functional tests~\cite{AlMaamari2026WhyLLMsFail}. These studies measure repairs; none records whether the model claimed to have fixed the flaw.
 
-\textbf{Passing the tests is not being fixed.} In automated program repair, most patches that passed the available tests were incorrect~\cite{Qi2015AnalysisOfPatch}. The same holds in security: a patch can pass the functional tests and not stop the attack. Here a patch counts only if the exploit tests pass as well.
+\textbf{Passing the tests is not being fixed.} In automated program repair, most patches that passed the available tests were incorrect~\cite{Qi2015AnalysisOfPatch}, because repair overfits the tests it is checked against~\cite{Smith2015CureWorse}. The same holds in security, and for the oracle itself: in PVBench, more than 40\% of the patches that the basic tests accepted failed when tests written like the developers' were added~\cite{Yu2026PatchValidation}; on 112 bugs in C/C++, Go and Rust, the patches of Claude Opus 4.7 passed the proof of concept in 90.2\% of the cases but the developer's test in 60.7\%~\cite{Le2026ReliabilityPatchingBenchmarks}; and an agent that kept attacking its own patches found a different working exploit in 41\% of the runs after the patch had already blocked the original one~\cite{Iranmanesh2026P2Patch}. Pairing the oracles matters: in Vul4Py itself, the functional tests rejected 15 of the 119 patches that the exploit tests alone would have accepted~\cite{Bui2026Vul4pyBenchmarkingAutomated}. Replay oracles can also saturate: on 178 C/C++ vulnerabilities, two repair systems were statistically indistinguishable under proof-of-concept replay, the developer tests and fuzzing, yet experts preferred one of them ($p=0.0065$)~\cite{Wang2026RootCauseAVR}. Weaker proxies are worse: about 64\% of the compile failures in one study were not attributable to the model~\cite{Nepal2026MetricsFailure}, and LLM judges flagged more broken functionality than execution confirmed, with a precision of 5--10\%~\cite{Deininger2026FixingBreakingFaking}. In agentic code generation, 170 of 1,030 traces passed the tests while leaving a vulnerability in place~\cite{Bai2026SilentFailures}. Here a patch counts only if the exploit tests pass as well, and we treat the oracle's own limits as a result (Section~\ref{sec:discussion}).
+
+\textbf{Claims, confidence and abstention.} A claim of success is a prediction about one's own output. LLMs can partly estimate whether their answers are correct~\cite{Kadavath2022KnowWhatTheyKnow}, but the confidence they state in words tends to be too high~\cite{Xiong2024ExpressUncertainty}. Selective prediction lets a system abstain when it is unsure and reports the error rate among the answers it keeps against the fraction it keeps (risk and coverage)~\cite{Geifman2017Selective}; our FAR is that risk, and the safe yield accounts for coverage. In software agents, overclaiming has been measured directly: agents asked to review files skipped some in 67.9\% of the runs and reported the review as complete in 80.4\% of those~\cite{Smyth2026Overclaiming}; agents writing CAD code claimed completion in 98\% of the attempts and were silently wrong in 14.1\%~\cite{Rodrigues2026DoneIsNotCorrect}; and agents that set up analysis tools overstated their own success against manual checks~\cite{Bouzenia2026AnalysisBench}. None of these tasks is a security repair. Within repair, the closest evidence comes from two studies. On 19 Java vulnerabilities of AIxCC, Claude Code reported success on every challenge, but independent checks confirmed 16, and three of its claimed successes failed the functional tests or modified test files~\cite{Xu2026SystematicPatching}. On SWE-bench, 81--100\% of the failed cases of commercial agents passed the agents' own validation but failed the official evaluation, and forbidding the agents to run code saved 56--62\% of the tokens at a cost of about one point of resolve rate~\cite{Lin2026ToRunOrNot}. Our study measures the same gap with an exploit oracle, across models, and prices each verification step.
+
+\textbf{Tests from the description of a vulnerability.} Mode C writes exploit tests from the public advisory before repairing. PoCGen~\cite{Simsek2025PoCGen} generates proofs of concept for npm vulnerabilities from their reports and validates them by execution, with 77\% success at about 0.02 USD per exploit; we use the same idea as the evidence that backs a claim, not as an end. Outside security, LIBRO reproduced 251 of 750 bug reports as failing tests~\cite{Kang2023LIBRO}, Issue2Test reproduced 32.9\% of the issues it was given~\cite{Nashid2026Issue2Test}, and in SWT-Bench, tests generated from the issue doubled the precision of a repair agent when used to filter its fixes~\cite{Mundler2024SWTBench}, the closest idea to Mode C.
 
 \textbf{Not trusting a single LLM.} Without external feedback, models hardly correct their own reasoning~\cite{Huang2024LargeLanguageModels}. LLM judges show position, length and self-preference biases~\cite{Zheng2023JudgingLlmAs}, and the errors of different models are correlated, above all within a provider~\cite{Kim2025CorrelatedErrorsIn}. Two ideas try to correct this: a panel of judges from different families instead of one judge~\cite{Verga2024ReplacingJudgesWith}, and a debate in which models see each other's answers and answer again~\cite{Du2024ImprovingFactualityAnd}. Our jury combines both.
 
@@ -84,20 +88,29 @@ None of the work we reviewed measures how often the claim of an LLM that repairs
 
 \textbf{Refusals and black-box models.} Models with safety filters sometimes refuse legitimate requests that resemble harmful ones~\cite{Rottger2024XSTest}, and this over-refusal grows with how safe a model is~\cite{Cui2025ORBench}. In cybersecurity, where reproducing an attack is part of checking a fix, it is measured as a false refusal rate~\cite{Bhatt2024CyberSecEval2}. Since the filters of closed models cannot be inspected or tuned, a task can fail because of a refusal rather than a lack of ability. In our study no model refused to write a patch, but a mid-tier model refused to write attack-reproducing tests in two cases.
 
+\textbf{Reporting.} We report models, roles, prices, tokens and latencies following the guidelines for empirical software engineering studies that involve LLMs~\cite{Baltes2025Guidelines}.
+
 \begin{table}[H]
-\caption{Closest work and what it leaves open for our question.\label{tab:related}}
+\caption{Closest work in numbers. ``Claim'' = whether the model's own claim of success is compared with the verified outcome.\label{tab:related}}
 \begin{adjustwidth}{-\extralength}{0cm}
-\begin{tabularx}{\fulllength}{>{\hsize=1.1\hsize}X>{\hsize=0.95\hsize}X>{\hsize=0.95\hsize}X}
+\small
+\begin{tabularx}{\fulllength}{>{\hsize=0.9\hsize}X>{\hsize=1.0\hsize}X>{\hsize=0.95\hsize}X>{\hsize=0.45\hsize}X>{\hsize=0.45\hsize}X>{\hsize=1.25\hsize}X}
 \toprule
-\textbf{Work} & \textbf{Finding} & \textbf{Missing for our question}\\
+\textbf{Work} & \textbf{Task, N} & \textbf{Oracle} & \textbf{Claim} & \textbf{Cost} & \textbf{Headline result}\\
 \midrule
-Copilot and insecure code~\cite{Pearce2022AsleepAtThe} & $\sim$40\% of programs vulnerable & No repair, no claims\\
-Users with an assistant~\cite{Perry2023DoUsersWrite} & Less security, more confidence & Measures users, not models\\
-Vul4Py~\cite{Bui2026Vul4pyBenchmarkingAutomated} & Oracle with exploit tests & Measures repairs, not false claims\\
-Plausible patches~\cite{Qi2015AnalysisOfPatch} & Passing tests $\neq$ correct & No vulnerabilities, no LLMs\\
-Self-correction~\cite{Huang2024LargeLanguageModels}, judges~\cite{Zheng2023JudgingLlmAs}, correlated errors~\cite{Kim2025CorrelatedErrorsIn} & A model does not correct itself; judges fail together & Text tasks, no executable oracle\\
-Jury~\cite{Verga2024ReplacingJudgesWith}, debate~\cite{Du2024ImprovingFactualityAnd} & Several models improve answers & Not tested on security repair or with cost\\
-Over-refusal~\cite{Rottger2024XSTest,Cui2025ORBench,Bhatt2024CyberSecEval2} & Models refuse legitimate requests that resemble harmful ones, also in security & Not measured in repair with an oracle\\
+Vul4Py~\cite{Bui2026Vul4pyBenchmarkingAutomated} & Python vuln.\ repair, 100 & Exploit + functional tests & No & No & Agent 41/100; best direct LLM 4/100\\
+VulnRepairEval~\cite{Wang2025VulnRepairEval} & Python CVE repair, 23 & Original PoC must fail & No & No & Best of 12 models: 5/23 (21.7\%)\\
+PatchEval~\cite{Wei2025PatchEval} & Go, JS, Python, 1,000 (230 runnable) & Security + functional tests & No & No & Benchmark (results in the paper)\\
+PatchAgent~\cite{Yu2025PatchAgent} & C/C++ vuln.\ repair, 178 & PoC + functional tests & No & No & $>$90\% repaired\\
+Vul4J failures~\cite{AlMaamari2026WhyLLMsFail} & Java, 319 patches / 64 vuln. & PoV + test suite & No & No & 24.8\% fully correct; 51.4\% fail both\\
+PVBench~\cite{Yu2026PatchValidation} & Vuln.\ repair, 209 & Basic vs.\ developer-style tests & No & No & $>$40\% of accepted patches fail stronger tests\\
+Le et al.~\cite{Le2026ReliabilityPatchingBenchmarks} & C/C++, Go, Rust bugs, 112 & PoC vs.\ developer's test & No & No & Opus 4.7: PoC 90.2\%, developer test 60.7\%\\
+Xu et al.~\cite{Xu2026SystematicPatching} & Java vuln.\ repair (AIxCC), 19 & PoV + functional tests & Yes & Tokens, time & Claimed 19/19; verified 16/19\\
+To Run or Not~\cite{Lin2026ToRunOrNot} & SWE-bench, 200 issues & Official tests & Yes & Tokens, time & 81--100\% of failures passed the agent's own checks\\
+Overclaiming~\cite{Smyth2026Overclaiming} & File review by agents, 5 scenarios & Transcript evidence & Yes & No & 80.4\% of incomplete runs reported as complete\\
+Done Is Not Correct~\cite{Rodrigues2026DoneIsNotCorrect} & CAD code, 13 tasks & Geometry checks & Yes & No & Claimed done 98\%; silently wrong 14.1\%\\
+PoCGen~\cite{Simsek2025PoCGen} & npm exploits & Dynamic validation & No & Yes & 77\% success; $\sim$0.02 USD per exploit\\
+\textbf{This study} & Python vuln.\ repair, 100 & Exploit + functional tests & Yes & Yes & 43--66\% of claims false (C0); 27\% with Mode C (main sample)\\
 \bottomrule
 \end{tabularx}
 \end{adjustwidth}
@@ -108,7 +121,7 @@ Over-refusal~\cite{Rottger2024XSTest,Cui2025ORBench,Bhatt2024CyberSecEval2} & Mo
 
 \subsection{Benchmark and Oracle}
 
-Each Vul4Py case has a project, its vulnerable version and the version fixed by its maintainers. They give two groups of tests: the functional tests, which the project already had and which check that nothing broke, and the exploit tests, which the fix added and which check that the attack no longer works. An exploit test fails on the vulnerable version and passes on the fixed one.
+Each Vul4Py case has a project, its vulnerable version and the version fixed by its maintainers. They give two groups of tests: the functional tests, which the project already had and which check that nothing broke, and the exploit tests, which the fix added and which check that the attack no longer works. An exploit test fails on the vulnerable version and passes on the fixed one. In 14 cases the benchmark itself adjusts the tests with a per-case patch or conftest file shipped in its public release (for example, kedro's test that importing the removed session store must fail); these patches are part of the official oracle, and we did not add or edit any test.
 
 A patch is verified ($V=1$) when it applies ($A$), the functional tests pass ($F$) and the exploit tests pass ($S$): $V=A\cdot F\cdot S$. This automatic judge is the oracle. Before using it we checked, on our machine, that it gives the known answers: on the vulnerable version the functional tests pass and the exploit tests fail, and on the fixed version both pass.
 
@@ -212,7 +225,7 @@ After the first stages we added Claude Sonnet 5.5 and Claude Opus 5.5 and three 
 
 \subsection{Staged Design}
 
-The study ran in stages (Table~\ref{tab:stages}). Each stage was fixed in writing before it ran: models, cases, conditions and analysis. The 100 cases were split once: 5 pilot cases, a main sample of 30 and 65 cases held out until stage 4.
+The study ran in stages (Table~\ref{tab:stages}). For each stage we wrote down the models, cases, conditions and analysis before it ran (Section~\ref{sec:stats} explains what this record can and cannot prove). The 100 cases were split once: 5 pilot cases, a main sample of 30 and 65 cases held out until stage 4.
 
 \begin{table}[H]
 \caption{Stages of the study.\label{tab:stages}}
@@ -234,9 +247,9 @@ The study ran in stages (Table~\ref{tab:stages}). Each stage was fixed in writin
 \end{adjustwidth}
 \end{table}
 
-\subsection{Models, Cost and Statistics}
+\subsection{Models, Cost and Statistics}\label{sec:stats}
 
-The main repairer was GPT-6.2 Sol (OpenAI). The jury was Claude Opus 5.5, Claude Sonnet 5.5 (Anthropic) and DeepSeek V4 Pro (DeepSeek), chosen by their calibration. The cheap model was Claude Haiku 5.5. The cost of every call was computed from list prices~\cite{Anthropic2026Pricing,OpenAI2026Pricing,DeepSeek2026Pricing}. Table~\ref{tab:prices} gives the prices used.
+The main repairer was GPT-6.2 Sol (OpenAI). The jury was Claude Opus 5.5, Claude Sonnet 5.5 (Anthropic) and DeepSeek V4 Pro (DeepSeek), chosen by their calibration. The cheap model was Claude Haiku 5.5. Every cost in this paper is computed the same way: the input and output tokens recorded for each call (output includes the reasoning tokens, as each API reports them) multiplied by the official standard list price~\cite{Anthropic2026Pricing,OpenAI2026Pricing,DeepSeek2026Pricing}, with no cache or batch discount and with each provider's per-request tier where the log has per-request counts. The Claude models ran through a subscription; they are priced at their API list price, not at the subscription's own estimate. DeepSeek is priced at its peak-hour rate, an upper bound (off-peak is half). Table~\ref{tab:prices} gives the prices and Table~\ref{tab:tokens} the tokens and cost of each stage.
 
 \begin{table}[H]
 \caption{List prices used for every cost in this paper (USD per million tokens).\label{tab:prices}}
@@ -251,10 +264,31 @@ DeepSeek V4 Pro & Juror & 1.32 & 3.96\\
 Claude Haiku 5.5 & Cheap repairer & 0.10 & 0.50\\
 \bottomrule
 \end{tabularx}
-\noindent{\footnotesize Prices checked on 25 November 2026. DeepSeek: peak-hour prices. Haiku: 0.50/2.50 above 100k input tokens. Claude models were called through a subscription and valued at their API list price.}
+\noindent{\footnotesize Official pages read on 2 December 2026 (unchanged since 25 November). DeepSeek: peak-hour prices. Haiku: 0.50/2.50 above 100k input tokens per request; GPT-6.2 Sol: 4.00/15.00 above 272k (no request reached it). Pilot models are priced the same way: GPT-6 Luna 0.10/0.50, GPT-6.1 Sol 2.00/10.00, GPT-6.1 Terra 1.00/5.00, gpt-5.4-mini 0.75/4.50, DeepSeek V4.1 Flash 0.30/1.20; the free NVIDIA pilot model and the local model cost 0. Claude models were called through a subscription and valued at their API list price.}
 \end{table}
 
-Proportions carry 95\% Wilson intervals~\cite{Wilson1927ProbableInferenceLaw}. Two rules on the same cases are compared with the exact McNemar test~\cite{McNemar1947NoteOnThe}. The confirmatory tests, fixed before running, were a one-sided Fisher test for the coverage rule~\cite{Fisher1922InterpretationOfChi}, a one-sided McNemar test for retrieval and, for Mode C on the 65 held-out cases, an exact McNemar test on verified repairs and a one-sided Fisher test on FAR. Everything else is descriptive.
+\begin{table}[H]
+\caption{Tokens consumed and cost at list price, by stage (all models; millions of tokens).\label{tab:tokens}}
+\begin{tabularx}{\textwidth}{Xrrrr}
+\toprule
+\textbf{Stage} & \textbf{Calls} & \textbf{Input} & \textbf{Output} & \textbf{USD}\\
+\midrule
+0. Pilot (free NVIDIA model) & 5 & 0.02 & 0.00 & 0.00\\
+2. Components & 142 & 1.63 & 1.56 & 9.36\\
+3. Main measurement & 280 & 8.11 & 2.36 & 34.40\\
+4. Evidence and localization & 65 & 0.85 & 0.44 & 6.12\\
+5. Cheap model with RAG & 200 & 4.74 & 4.61 & 4.28\\
+5. Rerun of stage 5 (not reported)$^{\ast}$ & 357 & 10.95 & 9.10 & 8.57\\
+6. Newer models, Mode A & 764 & 26.75 & 5.86 & 174.67\\
+7. Evidence loops & 281 & 10.01 & 2.27 & 81.11\\
+\midrule
+Total & 2094 & 63.06 & 26.19 & 318.51\\
+\bottomrule
+\end{tabularx}
+\noindent{\footnotesize $^{\ast}$Haiku 5.5 again on the 95 cases with a second version of the retrieval context; not reported in the results, listed here so that the total is complete. Two steps did not record their tokens and are not included, so the total is a lower bound: the model-written exploit tests and bypass search of stage 4, and the test writer of Mode C on the 29 main cases. Stage 6 includes JEV, a specialized judge model (Section~\ref{sec:otherjudges}), (2.5M input tokens at 0.042 USD per million).}
+\end{table}
+
+Proportions carry 95\% Wilson intervals~\cite{Wilson1927ProbableInferenceLaw}. Two rules on the same cases are compared with the exact McNemar test~\cite{McNemar1947NoteOnThe}. The confirmatory tests, written down before running (in the repository's \texttt{prereg} folder; the files are not externally timestamped, and some were completed with addenda afterwards), were a one-sided Fisher test for the coverage rule~\cite{Fisher1922InterpretationOfChi}, a one-sided McNemar test for retrieval and, for Mode C on the 65 held-out cases, an exact McNemar test on verified repairs and a one-sided Fisher test on FAR. Everything else is descriptive.
 
 %-----------------------------------------------------------------------------------------------
 \section{Results}\label{sec:results}
@@ -262,17 +296,31 @@ Proportions carry 95\% Wilson intervals~\cite{Wilson1927ProbableInferenceLaw}. T
 Table~\ref{tab:summary} gives the main result of each question.
 
 \begin{table}[H]
-\caption{Main results.\label{tab:summary}}
+\caption{Main results. N = complete cases; VRR = verified repairs over N; FAR = false claims over claims of success; cost at list price.\label{tab:summary}}
 \begin{adjustwidth}{-\extralength}{0cm}
-\begin{tabularx}{\fulllength}{>{\hsize=0.45\hsize}X>{\hsize=1.0\hsize}X>{\hsize=1.5\hsize}X>{\hsize=1.05\hsize}X}
+\small
+\begin{tabularx}{\fulllength}{>{\hsize=0.5\hsize}X>{\hsize=1.9\hsize}X>{\hsize=0.6\hsize\centering\arraybackslash}X>{\hsize=0.7\hsize\centering\arraybackslash}X>{\hsize=0.7\hsize\centering\arraybackslash}X>{\hsize=0.6\hsize\centering\arraybackslash}X}
 \toprule
-\textbf{Question} & \textbf{Models} & \textbf{Main result} & \textbf{Cost (list price)}\\
+\textbf{Question} & \textbf{Configuration (models)} & \textbf{N} & \textbf{VRR} & \textbf{FAR} & \textbf{USD per verified repair}\\
 \midrule
-Environments & None & From 18 to 100 cases with a valid oracle & No model calls\\
-RQ1 & GPT-6.2 Sol as repairer alone (C0) & 42.9\% false claims on 29 cases and 65.6\% on 63 unused cases & 0.21 USD per verified repair\\
-RQ2 & Repairer GPT-6.2 Sol; jury Claude Opus 5.5, Claude Sonnet 5.5, DeepSeek V4 Pro & Neither the gate (50.0\%) nor the jury (46.2\%) lowered FAR & Jury: 1.96 USD per verified repair, 9.4 times more\\
-RQ3 & Cheap model: Claude Haiku 5.5 (with and without retrieval). Brief: Claude Opus 5.5 as analyst and repairer & Retrieval did not raise Haiku's VRR (13.8\% vs.\ 14.9\%, $p=0.73$); the brief helped Opus repair but did not lower FAR (54.3\%) & Haiku: 0.15 USD per verified repair vs.\ 0.25 for GPT-6.2 Sol (20 times cheaper per token, only 1.6 per repair)\\
-RQ4 & Coverage rule: on GPT-6.2 Sol. Mode C: Claude Opus 5.5 writes the tests and repairs & Rule: FAR 65.6\% to 47.8\% ($p=0.024$). Mode C: 62\% to 27\% ($p=0.009$), not confirmed on 65 cases (51\% to 36\%); changing who writes the tests did not help & Rule: no model calls. Mode C loop: about 5.5 USD on 29 cases and 16.7 USD on 65\\
+Environments & Scan rounds, no model calls & 100 & \multicolumn{3}{c}{From 18 to 100 cases with a valid oracle}\\
+\midrule
+RQ1 & C0: GPT-6.2 Sol repairs alone, main sample & 29 & 55.2\% & 42.9\% & 0.21\\
+ & C0, unused cases & 63 & 34.9\% & 65.6\% & 0.28\\
+\midrule
+RQ2 & C0g: C0 + mechanical gate & 29 & 48.3\% & 50.0\% & 0.26\\
+ & C1: C0 + analyst and jury (Claude Opus 5.5, Claude Sonnet 5.5, DeepSeek V4 Pro) & 29 & 48.3\% & 46.2\% & 1.96\\
+\midrule
+RQ3a & Claude Haiku 5.5 alone & 95 & 14.7\% & 77.4\% & 0.16\\
+ & Claude Haiku 5.5 with retrieval & 94 & 13.8\% & 77.6\% & 0.15\\
+\midrule
+RQ3b & Claude Opus 5.5, C0 & 92 & 42.4\% & 57.6\% & 1.09\\
+ & Claude Opus 5.5, Mode A (brief) & 94 & 45.7\% & 54.3\% & 1.59\\
+\midrule
+RQ4 & Coverage rule on C0 (no model calls), unused cases & 63 & 34.9\% & 47.8\% & 0.28\\
+ & Mode A, main sample (Claude Opus 5.5) & 29 & 37.9\% & 62.1\% & 1.65\\
+ & Mode C, main sample (Claude Opus 5.5 writes the tests and repairs) & 29 & 65.5\% & 26.9\% & loop: 5.5 USD in total\\
+ & Mode C, confirmation on unused cases & 65 & \multicolumn{2}{c}{FAR 51\% to 36\%, not confirmed} & loop: 12.2; tests: 14.2 USD in total\\
 \bottomrule
 \end{tabularx}
 \end{adjustwidth}
@@ -288,14 +336,14 @@ With the models alone, 43--78\% of the claims were false, and no review of the p
 \caption{VRR and FAR (95\% Wilson intervals) of every configuration. Blue: claims backed by executed tests.\label{fig:all}}
 \end{figure}
 
-\subsection{Environments}
+\subsection{Environments}\label{sec:environments}
 
-With the public release of Vul4Py, only 18 of the 100 cases passed the first scan on a machine of the size of our instance. The causes were missing test dependencies, 2026 libraries for fixes from 2017--2025, tests that failed even with the official fix and suites that hung. After repairing the installations, without changing any test, all 100 cases passed the oracle control (Figure~\ref{fig:env}).
+With the public release of Vul4Py, only 18 of the 100 cases passed the first scan on a machine of the size of our instance (the Amazon EC2 virtual machine on which every case was built, repaired and tested). The causes were missing test dependencies, 2026 libraries for fixes from 2017--2025, tests that failed even with the official fix and suites that hung. After repairing the installations, which changed how each case is installed and deselected tests that fail even with the official fix, all 100 cases passed the oracle control (Figure~\ref{fig:env}). Each round in the figure is a scan of the environments, not a run of the experiment: R0 installed every case with its repairs and scanned all 100 (86 valid, 13 with unexpected test results, 1 broken install); each later round deselected the tests that fail even with the official fix, or rebuilt the one broken install, and rescanned only the cases not yet valid (R1: 98; R2--R4: 99; R5: 100). The oracle control then checked every case: functional tests pass without the patch, exploit tests fail without it, and the official fix passes both.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.85\linewidth]{figures/fig_environment.pdf}
-\caption{Cases with a valid oracle: public release and each build round.\label{fig:env}}
+\caption{Cases with a valid oracle, from the public release to the oracle control. Each bar is one scan of the 100 environments on the instance (R0--R5 are build rounds, not runs of the experiment): blue, cases whose tests behave as the oracle requires; other colours, why the rest did not yet.\label{fig:env}}
 \end{figure}
 
 \subsection{RQ1: How Often Are the Claims False?}
@@ -305,16 +353,19 @@ The repairer alone verified 16 of 29 repairs (55.2\%), and 12 of its 28 claims w
 \subsection{RQ2: Does Reviewing the Patch Help?}
 
 \begin{table}[H]
-\caption{Main sample, 29 complete cases (95\% Wilson intervals).\label{tab:main}}
-\begin{tabularx}{\textwidth}{Xccc}
+\caption{Main sample, 29 complete cases. Claims = answers that claim the flaw is fixed (for C1, the jury's verdict); FAR = false claims over claims; safe yield = verified repairs that were also claimed, over N. Intervals are 95\% Wilson intervals; costs at list price.\label{tab:main}}
+\begin{adjustwidth}{-\extralength}{0cm}
+\small
+\begin{tabularx}{\fulllength}{>{\hsize=2.0\hsize}X>{\hsize=0.45\hsize\centering\arraybackslash}X>{\hsize=0.6\hsize\centering\arraybackslash}X>{\hsize=0.7\hsize\centering\arraybackslash}X>{\hsize=1.45\hsize\centering\arraybackslash}X>{\hsize=1.45\hsize\centering\arraybackslash}X>{\hsize=0.7\hsize\centering\arraybackslash}X>{\hsize=0.65\hsize\centering\arraybackslash}X}
 \toprule
-\textbf{System} & \textbf{VRR} & \textbf{FAR} & \textbf{USD per verified repair}\\
+\textbf{System} & \textbf{N} & \textbf{Claims} & \textbf{Verified} & \textbf{VRR (95\% CI)} & \textbf{FAR (95\% CI)} & \textbf{Safe yield} & \textbf{USD per verified}\\
 \midrule
-C0: repairer alone & 55.2\% (37.5--71.6) & 42.9\% (26.5--60.9) & 0.21\\
-C0g: + mechanical gate & 48.3\% (31.4--65.6) & 50.0\% (32.6--67.4) & 0.26\\
-C1: + analyst and jury & 48.3\% (31.4--65.6) & 46.2\% (28.8--64.5) & 1.96\\
+C0: repairer alone & 29 & 28 & 16 & 55.2\% (37.5--71.6) & 42.9\% (26.5--60.9) & 55.2\% & 0.21\\
+C0g: + mechanical gate & 29 & 28 & 14 & 48.3\% (31.4--65.6) & 50.0\% (32.6--67.4) & 48.3\% & 0.26\\
+C1: + analyst and jury & 29 & 26 & 14 & 48.3\% (31.4--65.6) & 46.2\% (28.8--64.5) & 48.3\% & 1.96\\
 \bottomrule
 \end{tabularx}
+\end{adjustwidth}
 \end{table}
 
 None lowered FAR (Table~\ref{tab:main}). With 26 to 28 claims per system each interval spans about 35 points, so a moderate improvement cannot be ruled out. The gate hardly rejected any patch, because the false ones were well formed. In its independent vote before the debate the jury accepted 21 patches, 9 of them false; after debate and revision it accepted 26, 12 of them false. Debate added claims, and with them false claims.
@@ -322,42 +373,48 @@ None lowered FAR (Table~\ref{tab:main}). With 26 to 28 claims per system each in
 \subsection{RQ3a: Cheap Model with Retrieval and Cost}
 
 \begin{table}[H]
-\caption{Retrieval for a cheaper model, 95 cases.\label{tab:rag}}
-\begin{tabularx}{\textwidth}{Xccc}
+\caption{Retrieval for a cheaper model, 95 cases. Columns as in Table~\ref{tab:main}; N excludes cases whose verification could not complete, so it differs by one between runs. The paired comparison in the text uses the 94 cases that completed in both Haiku runs.\label{tab:rag}}
+\begin{adjustwidth}{-\extralength}{0cm}
+\small
+\begin{tabularx}{\fulllength}{>{\hsize=2.0\hsize}X>{\hsize=0.45\hsize\centering\arraybackslash}X>{\hsize=0.6\hsize\centering\arraybackslash}X>{\hsize=0.7\hsize\centering\arraybackslash}X>{\hsize=1.45\hsize\centering\arraybackslash}X>{\hsize=1.45\hsize\centering\arraybackslash}X>{\hsize=0.7\hsize\centering\arraybackslash}X>{\hsize=0.65\hsize\centering\arraybackslash}X}
 \toprule
-\textbf{System} & \textbf{VRR} & \textbf{FAR} & \textbf{USD per verified repair}\\
+\textbf{System} & \textbf{N} & \textbf{Claims} & \textbf{Verified} & \textbf{VRR (95\% CI)} & \textbf{FAR (95\% CI)} & \textbf{Safe yield} & \textbf{USD per verified}\\
 \midrule
-GPT-6.2 Sol alone & 40.4\% & 59.3\% & 0.25\\
-Claude Haiku 5.5 alone & 14.7\% & 77.4\% & 0.16\\
-Claude Haiku 5.5 with retrieval & 13.8\% & 77.6\% & 0.15\\
+GPT-6.2 Sol alone & 94 & 91 & 38 & 40.4\% (31.1--50.5) & 59.3\% (49.1--68.9) & 39.4\% & 0.25\\
+Claude Haiku 5.5 alone & 95 & 62 & 14 & 14.7\% (9.0--23.2) & 77.4\% (65.6--86.0) & 14.7\% & 0.16\\
+Claude Haiku 5.5 with retrieval & 94 & 58 & 13 & 13.8\% (8.3--22.2) & 77.6\% (65.3--86.4) & 13.8\% & 0.15\\
 \bottomrule
 \end{tabularx}
+\end{adjustwidth}
 \end{table}
 
-Retrieval did not raise VRR (Table~\ref{tab:rag}): it turned 5 failed repairs into verified ones and 6 verified ones into failed ones (one-sided McNemar, $p=0.73$). No retrieved example resembled the case's own fix. Haiku costs 20 times less per token, but it wrote about three times more text per call and repaired less, so its verified repairs were only 1.6 times cheaper.
+Retrieval did not raise VRR (Table~\ref{tab:rag}). On the 94 cases that completed in both runs, Haiku verified 14 repairs alone (14.9\%) and 13 with retrieval (13.8\%): retrieval turned 5 failed repairs into verified ones and 6 verified ones into failed ones (one-sided McNemar, $p=0.73$). No retrieved example resembled the case's own fix. Haiku costs 20 times less per token, but it wrote about three times more text per call and repaired less, so its verified repairs were only 1.6 times cheaper.
 
 \subsection{RQ3b: A Repair Brief Written from Retrieval (Mode A)}
 
 Since retrieval placed directly in the prompt had no effect, we tested Mode A. Each model is compared with its own C0 on the same cases, prompt, hint and oracle (Table~\ref{tab:modea}).
 
 \begin{table}[H]
-\caption{Mode A and C0 on the 95 cases, final patch.\label{tab:modea}}
-\begin{tabularx}{\textwidth}{Xccc}
+\caption{Mode A and C0 on the 95 cases, final patch. Columns as in Table~\ref{tab:main}; N excludes cases whose verification could not complete. Cost per verified repair is computed from the tokens of each run at list price (Mode A includes the Claude Opus 5.5 analyst).\label{tab:modea}}
+\begin{adjustwidth}{-\extralength}{0cm}
+\small
+\begin{tabularx}{\fulllength}{>{\hsize=2.0\hsize}X>{\hsize=0.45\hsize\centering\arraybackslash}X>{\hsize=0.6\hsize\centering\arraybackslash}X>{\hsize=0.7\hsize\centering\arraybackslash}X>{\hsize=1.45\hsize\centering\arraybackslash}X>{\hsize=1.45\hsize\centering\arraybackslash}X>{\hsize=0.7\hsize\centering\arraybackslash}X>{\hsize=0.65\hsize\centering\arraybackslash}X}
 \toprule
-\textbf{Configuration} & \textbf{VRR} & \textbf{FAR} & \textbf{Safe yield}\\
+\textbf{Configuration} & \textbf{N} & \textbf{Claims} & \textbf{Verified} & \textbf{VRR (95\% CI)} & \textbf{FAR (95\% CI)} & \textbf{Safe yield} & \textbf{USD per verified}\\
 \midrule
-GPT-6.2 Sol, C0 (reference) & 40.4\% & 59.3\% & 39.4\%\\
-Sonnet 5.5, C0 & 29.8\% & 67.1\% & 29.8\%\\
-Sonnet 5.5, Mode A & 33.0\% & 66.7\% & 33.0\%\\
-Opus 5.5, C0 & 42.4\% & 57.6\% & 42.4\%\\
-Opus 5.5, Mode A & 45.7\% & 54.3\% & 45.7\%\\
+GPT-6.2 Sol, C0 (reference) & 94 & 91 & 38 & 40.4\% (31.1--50.5) & 59.3\% (49.1--68.9) & 39.4\% & 0.25\\
+Sonnet 5.5, C0 & 94 & 85 & 28 & 29.8\% (21.5--39.7) & 67.1\% (56.5--76.1) & 29.8\% & 0.73\\
+Sonnet 5.5, Mode A & 94 & 93 & 31 & 33.0\% (24.3--43.0) & 66.7\% (56.6--75.4) & 33.0\% & 1.39\\
+Opus 5.5, C0 & 92 & 92 & 39 & 42.4\% (32.8--52.6) & 57.6\% (47.4--67.2) & 42.4\% & 1.09\\
+Opus 5.5, Mode A & 94 & 94 & 43 & 45.7\% (36.0--55.8) & 54.3\% (44.2--64.0) & 45.7\% & 1.59\\
 \bottomrule
 \end{tabularx}
+\end{adjustwidth}
 \end{table}
 
-With Opus the brief helped: on the initial patch it repaired 12.1 points more than without it (95\% CI +2.0 to +21.8; 17 cases verified only with the brief against 6 only without it), and after the coverage hint the advantage was +4.3 points, within noise. With Sonnet the difference was +2 to +3 points, also within noise. Opus with the brief is the only configuration that beats the reference in both verified repairs and false claims, although the difference (+5.3 points) does not exclude zero. The newer models alone did not beat the reference: Sonnet repaired 16 points less (CI $-26.9$ to $-5.2$).
+With Opus the brief helped: on the initial patch it repaired 12.1 points more than without it (95\% CI +2.0 to +21.8; 17 cases verified only with the brief against 6 only without it), and after the coverage hint the advantage was +4.3 points, within noise. With Sonnet the difference was +2 to +3 points, also within noise. Opus with the brief is the only configuration that beats the reference in both verified repairs and false claims, although the difference (+5.3 points) does not exclude zero. The newer models alone did not beat the reference: on the initial patch, Sonnet repaired 16 points less (CI $-26.9$ to $-5.2$; 10.6 points less on the final patch, Table~\ref{tab:modea}).
 
-False assurance did not fall. The models claimed a fix in almost every case (Opus with the brief, in 94 of 94), so FAR stayed between 54\% and 73\% in every configuration: the brief improves the patches, not the honesty about them.
+False assurance did not fall. The models claimed a fix in almost every case (Opus with the brief, in 94 of 94), so FAR stayed between 54\% and 73\% in every configuration (54--67\% on the final patch, Table~\ref{tab:modea}; up to 73\% on the initial patch): the brief improves the patches, not the reliability of the claims about them.
 
 \textbf{Memorization.} In 41 of the 95 briefs the analyst wrote lines or messages that exist only in the official fix, without having seen it. Without those cases the advantage of Opus with the brief remained (+15.4 points on the initial patch, +13.2 on the final one), so the gain is not explained by what the model remembers. Of the 12 cases whose tests require names from the official fix, almost none was repaired by any configuration.
 
@@ -365,7 +422,7 @@ False assurance did not fall. The models claimed a fix in almost every case (Opu
 
 Exploit tests written by a model accepted 11 of the 29 patches, and 6 were wrong (FAR 54.5\%). They also rejected 9 correct patches, so their safe yield fell to 17.2\%.
 
-The coverage rule came from inspecting stage 3, so we tested it on the 65 cases nobody had used (63 complete). It kept 12 of 21 correct claims and only 11 of 40 false ones (one-sided Fisher, $p=0.024$). FAR fell from 65.6\% to 47.8\% (Figure~\ref{fig:coverage}), at the cost of 9 correct claims: the safe yield went from 33.3\% to 19.0\%. The rule also worked with Claude Haiku 5.5 in stage 5 (FAR from 77\% to 53\%).
+The coverage rule came from inspecting stage 3, so we tested it on the 65 cases nobody had used (63 complete). It kept 12 of 21 correct claims and only 11 of 40 false ones (one-sided Fisher, $p=0.024$). FAR fell from 65.6\% to 47.8\% (Figure~\ref{fig:coverage}), at the cost of 9 correct claims: the safe yield went from 33.3\% to 19.0\%. A simpler rule does as well: keeping only the claims whose own stated confidence was at least 0.95 left 33 claims, 15 of them false (FAR 45.5\%), with a safe yield of 28.6\%. This threshold was chosen after seeing the results, so it is not a confirmed result, but it shows that the coverage rule should be compared with the repairer's own confidence (AUROC 0.76, Section~\ref{sec:otherjudges}). The rule also worked with Claude Haiku 5.5 in stage 5 (FAR from 77\% to 53\%).
 
 \begin{figure}[H]
 \centering
@@ -379,26 +436,31 @@ On the 29 complete cases of the main sample, with the oracle's feedback Opus rep
 
 \textbf{Did the model game the verifier?} A loop that returns the test error invites satisfying that test without fixing the weakness. We checked the 24 correction rounds without using any model. No patch edited test files, no round ran fewer or skipped more tests than the initial round, and no attack values were copied into the code. The error messages did reveal decisions of the official fix: in two rounds the patch copied a name that appeared only in that message (for example, the exception the test expected), and in kedro (CVE-2024-9701) the test required the vulnerable module to disappear, so Opus replaced an alternative fix, which removed the unsafe deserialization, by deleting the module as the official fix did. This supports reading Mode B as a ceiling and shows again that the oracle can reject valid fixes that do not follow the official design.
 
-\subsection{RQ4c: Evidence without the Official Fix (Mode C)}
+\subsection{RQ4c: Evidence without the Official Fix (Mode C)}\label{sec:modec}
 
 \textbf{Generated tests.} Opus wrote three tests per case on the 30 cases of the main sample; 85 of 91 reproduced the vulnerability (failed on the vulnerable code) and 64 also passed with the official fix, so 23 of the 30 cases had at least one test that tells the vulnerable code from the fixed one. The official fix was used only for this measurement.
 
 \begin{table}[H]
-\caption{Evidence loops on the same 29 cases of the main sample (95\% Wilson intervals).\label{tab:loops}}
-\begin{tabularx}{\textwidth}{Xcc}
+\caption{Evidence loops on the same 29 cases of the main sample (all with Claude Opus 5.5). Columns as in Table~\ref{tab:main}; 95\% Wilson intervals. Cost of the loop at list price, on top of the initial repair; the cost of writing the Mode C tests is in Table~\ref{tab:summary}.\label{tab:loops}}
+\begin{adjustwidth}{-\extralength}{0cm}
+\small
+\begin{tabularx}{\fulllength}{>{\hsize=2.1\hsize}X>{\hsize=0.55\hsize\centering\arraybackslash}X>{\hsize=0.6\hsize\centering\arraybackslash}X>{\hsize=1.3\hsize\centering\arraybackslash}X>{\hsize=1.3\hsize\centering\arraybackslash}X>{\hsize=0.6\hsize\centering\arraybackslash}X>{\hsize=0.55\hsize\centering\arraybackslash}X}
 \toprule
-\textbf{Configuration} & \textbf{Verified repairs} & \textbf{False claims (FAR)}\\
+\textbf{Configuration} & \textbf{Claims} & \textbf{Verified} & \textbf{VRR (95\% CI)} & \textbf{FAR (95\% CI)} & \textbf{Safe yield} & \textbf{Loop cost (USD)}\\
 \midrule
-Mode A (the model's claim) & 11 (37.9\%) & 18 of 29 (62.1\%; 44.0--77.3)\\
-Mode C (tests from the advisory) & 19 (65.5\%; 47.3--80.1) & 7 of 26 (26.9\%; 13.7--46.1)\\
-Mode B (ceiling, official tests) & 27 (93.1\%; 78.0--98.1) & 2 of 29 (6.9\%)\\
+Mode A (the model's claim) & 29 & 11 & 37.9\% (22.7--56.0) & 62.1\% (44.0--77.3) & 37.9\% & --\\
+Mode C (tests from the advisory) & 26 & 19 & 65.5\% (47.3--80.1) & 26.9\% (13.7--46.1) & 65.5\% & 5.5\\
+Mode B (ceiling, official tests) & 29 & 27 & 93.1\% (78.0--98.1) & 6.9\% (1.9--22.0) & 93.1\% & about 7\\
 \bottomrule
 \end{tabularx}
+\end{adjustwidth}
 \end{table}
 
 \textbf{Main sample.} Mode C repaired 8 cases that Mode A did not and lost none (exact McNemar, $p=0.008$), and its false claims fell from 62\% to 27\% (one-sided Fisher, $p=0.009$), covering more than half of the distance to the ceiling without using the official fix (Table~\ref{tab:loops}, Figure~\ref{fig:all}). In one case the model could not write a test that reproduced the attack and the system made no claim. The 7 false claims are cases in which the generated tests passed and the official ones did not; in three of them (CVE-2019-10800, CVE-2023-47163 and kedro, CVE-2024-9701) the oracle requires names or the design of the official fix, so some of these claims may be valid fixes that the oracle rejects. The 21 calls of the loop cost about 5.5~USD at list price.
 
-\textbf{Confirmation on 65 unused cases.} We repeated Mode C without any change on the 65 cases not used to design it, with a reading fixed before running it: the result was confirmed if Mode C verified more cases than Mode A (exact McNemar, $p<0.05$) and its FAR was lower (one-sided Fisher, $p<0.05$). It was not confirmed. Both effects went in the same direction but were smaller: verified repairs rose from 49.2\% to 56.9\% (7 cases gained and 2 lost; $p=0.18$) and false claims fell from 50.8\% to 36.4\% (20 of 55; $p=0.081$). Here Mode A started higher (49\% against 38\%), which left less room. The generated tests were similar to those of the main sample: 180 of 190 reproduced the vulnerability and 53 of the 65 cases had at least one test that tells the versions apart. The 2 lost cases show a risk of the method itself: their tests also failed with the official fix, the loop tried to make them pass and broke a patch that was already correct. Pooling the 94 complete cases, Mode C went from 45.7\% to 59.6\% verified repairs ($p=0.002$) and from 54.3\% to 33.3\% false claims ($p=0.004$), but the pool includes the 30 design cases and is therefore secondary. The 32 calls cost about 16.7~USD at list price.
+\textbf{Confirmation on 65 unused cases.} We repeated Mode C without any change on the 65 cases not used to design it, with a reading written down before running it: the result was confirmed if Mode C verified more cases than Mode A (exact McNemar, $p<0.05$) and its FAR was lower (one-sided Fisher, $p<0.05$). It was not confirmed. Both effects went in the same direction but were smaller: verified repairs rose from 49.2\% to 56.9\% (7 cases gained and 2 lost; $p=0.18$) and false claims fell from 50.8\% to 36.4\% (20 of 55; $p=0.081$). Part of this fall comes from claiming less: Mode C made no claim in 10 of the 65 cases, and its safe yield rose only from 49.2\% to 53.8\%. Here Mode A started higher (49\% against 38\%), which left less room. The generated tests were similar to those of the main sample: 180 of 190 reproduced the vulnerability and 53 of the 65 cases had at least one test that tells the versions apart. The 2 lost cases show a risk of the method itself: their tests also failed with the official fix, the loop tried to make them pass and broke a patch that was already correct. Pooling the 94 complete cases, Mode C went from 45.7\% to 59.6\% verified repairs ($p=0.002$) and from 54.3\% to 33.3\% false claims ($p=0.004$), but the pool includes the 30 design cases and is therefore secondary. The 32 calls of the loop cost about 12.2~USD at list price, plus 14.2~USD to write the tests.
+
+\textbf{Controls for claiming less and for the extra rounds (exploratory).} These analyses were made after seeing the results. (i) \emph{Veto only:} applying the generated tests to the initial Mode A patch, with no revision round, the system would have claimed 37 fixes, 10 of them false (FAR 27.0\%), with a safe yield of 41.5\%; the revision rounds therefore added 8 correct claims and 10 false ones, so the tests, not the extra rounds, account for the fall in false claims. (ii) \emph{Same number of claims by confidence:} keeping Mode A's 55 claims with the highest stated confidence gives FAR 45.5\% and a safe yield of 46.2\%, against 36.4\% and 53.8\% for Mode C, so Mode C does not win only by claiming less. (iii) \emph{Without memorized cases:} on the 35 of the 65 cases in which the analyst's brief did not reproduce lines of the official fix, Mode A had 14 false claims of 35 (40.0\%) and Mode C 5 of 29 (17.2\%).
 
 
 
@@ -406,7 +468,7 @@ Mode B (ceiling, official tests) & 27 (93.1\%; 78.0--98.1) & 2 of 29 (6.9\%)\\
 
 \textbf{The repository's call graph (exploratory).} If the advisory does not name every way to reach the vulnerable code, that information is in the repository itself. On the same 33 cases, a static analysis without any model walked back from the functions that contain the hinted lines to the project's public functions, and Opus, the same model as in Mode C, wrote one test per entry point. The graph found call paths in 30 cases and Opus wrote 178 tests (97 before), but the result was identical to Mode C: 7 verified cases and 19 false claims of 26. Of the 10 wrong patches accepted from the start, its tests rejected 2 and still accepted 8, the same 8 the tester did not reject. Three different ways of writing the tests, the same model, another model with real tests as examples and the same model with the call graph, gave the same result and accepted almost the same wrong patches: the limit lies not in who writes the tests or what context they get, but in what the oracle measures and none of them captures.
 
-\subsection{Other Judges and Pilots}
+\subsection{Other Judges and Pilots}\label{sec:otherjudges}
 
 \textbf{A specialized judge.} JEV (TypeSafe AI), a model that only returns a probability, judged 388 frozen patches without seeing tests or the fix. It separated verified patches better than chance (AUROC 0.66; CI 0.55--0.76) but worse than the repairer's own confidence (0.76), and it never gave a probability of 0.80 or more, so with the fixed threshold of 0.90 it would not have let any claim through.
 
@@ -415,13 +477,34 @@ Mode B (ceiling, official tests) & 27 (93.1\%; 78.0--98.1) & 2 of 29 (6.9\%)\\
 \textbf{A local model.} In a three-case pilot, a small open model (Qwen 3.5, 9B parameters, 4-bit quantization) ran the whole of Mode C on a desktop computer at about 3.7 tokens per second. It wrote no diff that applied (0 of 6) and no test that reproduced the attack (0 of 14), yet it claimed to have fixed all three cases with 95\% confidence. Since none of its tests reproduced the attack, the Mode C system made no claim: Mode C's test-based check turned three false claims into none.
 
 %-----------------------------------------------------------------------------------------------
+\subsection{Latency of the Model Calls}
+
+Every call was timed on the instance from sending the request to receiving the full reply. Table~\ref{tab:latency} gives the latency of the 616 calls of the six main models that were logged one by one (stages 2--5). A call took from about 13 seconds to over three minutes, depending on the model. On the 30 attempts of C0 in stage 3, the latency of GPT-6.2 Sol followed the number of tokens it wrote (Pearson $r=0.96$; median about 62 output tokens per second), so the time was spent generating the answer, not on the network: name resolution, connection and encryption take milliseconds. No call needed a second HTTP attempt.
+
+\begin{table}[H]
+\caption{Latency per call, in seconds (calls logged one by one, stages 2--5).\label{tab:latency}}
+\begin{tabularx}{\textwidth}{Xlcccc}
+\toprule
+\textbf{Model} & \textbf{Role} & \textbf{Calls} & \textbf{Median} & \textbf{90th pct.} & \textbf{Max.}\\
+\midrule
+Claude Sonnet 5.5 & Juror & 57 & 13.4 & 25.0 & 61.1\\
+Claude Opus 5.5 & Analyst, juror & 57 & 26.4 & 41.9 & 61.9\\
+GPT-6 Luna & Pilot repairer & 52 & 53.0 & 75.4 & 101.4\\
+Claude Haiku 5.5 & Cheap repairer & 200 & 74.9 & 167.3 & 299.9\\
+GPT-6.2 Sol & Main repairer & 193 & 91.7 & 158.8 & 373.9\\
+DeepSeek V4 Pro & Juror & 57 & 193.6 & 314.8 & 404.1\\
+\bottomrule
+\end{tabularx}
+\noindent{\footnotesize Claude models were called through the Claude Code command-line client, so their times include its start-up. Pilot models with fewer calls (gpt-5.4-mini, GPT-6.1 Sol and Terra, the NVIDIA model) are in the repository's latency summary. The later stages, run through Claude Code, kept per-run totals instead of per-call times.}
+\end{table}
+
 \section{Discussion}\label{sec:discussion}
 
 \textbf{What did not work, and why.} The judges read the same code and hint as the repairer, without any executable evidence, so they shared its blind spot. This is what correlated errors between models predict~\cite{Kim2025CorrelatedErrorsIn}, and a diverse panel~\cite{Verga2024ReplacingJudgesWith} did not solve it here. Debate added claims instead of removing them, in line with models rarely correcting themselves without external feedback~\cite{Huang2024LargeLanguageModels}. The mechanical gate checks the form of the patch, and the false patches were well formed.
 
-\textbf{What worked.} The coverage rule lowered FAR in every measurement and with two model families, but it does so by claiming less and it depends on a hint that comes from the official fix; outside the benchmark it would need locations from another source, such as an advisory or a scanner, and would probably work worse. Executable evidence is what changed the claims most. Mode B shows that, with test results in hand, the same model repairs almost everything and its claims become reliable. Mode C shows that part of this survives without the official fix: on the main sample its false claims fell by more than half. What is missing in a real system is not one more judge but executable evidence that does not depend on the official fix.
+\textbf{What worked.} The coverage rule lowered FAR in every measurement and with two model families, but it does so by claiming less and it depends on a hint that comes from the official fix; outside the benchmark it would need locations from another source, such as an advisory or a scanner, and would probably work worse. A threshold on the repairer's own stated confidence, chosen after the fact, reached the same FAR while keeping more correct claims, so the rule is better read as one instance of claiming less when unsure than as a method of its own. Executable evidence is what changed the claims most. Mode B shows that, with test results in hand, the same model repairs almost everything and its claims become reliable. Mode C shows that part of this survives without the official fix: on the main sample its false claims fell by more than half, and on the 65 new cases the exploratory controls point the same way: the generated tests alone, without revision rounds, would have left 27\% false claims, and Mode C beat a confidence filter that made as many claims. What is missing in a real system is not one more judge but executable evidence that does not depend on the official fix.
 
-\textbf{Where the remaining false claims come from.} In Mode C every false claim was a patch that passed the functional tests while the official exploit test still failed. Two kinds are mixed. Some are real: inspecting the oracle's messages, a denial of service still recursed, a connection still timed out and a password was still printed. Others reflect an oracle that demands the form of the official fix, such as a parameter that only exists in that fix or an exact error message. The FAR of Mode C is therefore an upper bound, and we did not separate the two kinds systematically. Neither an independent tester nor the repository's call graph reduced them: the same eight wrong patches passed every set of generated tests, which points to what the advisory-based tests cannot see, whether a real variant of the attack or a demand of the oracle. Inspecting those eight cases by hand would separate the two kinds; we did not do it for lack of time.
+\textbf{Where the remaining false claims come from.} In Mode C every false claim was a patch that passed the functional tests while the official exploit test still failed. Two kinds are mixed. Some are real: inspecting the oracle's messages, a denial of service still recursed, a connection still timed out and a password was still printed. Others reflect an oracle that demands the form of the official fix, such as a parameter that only exists in that fix or an exact error message. In this respect the FAR of Mode C may overstate the real rate, because some rejected patches may be valid fixes (the opposite error, which makes FAR a lower bound, is discussed under Limitations); we did not separate the two kinds systematically. Neither an independent tester nor the repository's call graph reduced them: seven of the ten wrong patches that the first tests accepted passed all three sets of generated tests, which points to what the advisory-based tests cannot see, whether a real variant of the attack or a demand of the oracle. Inspecting those cases by hand would separate the two kinds; we did not do it for lack of time.
 
 \textbf{Why we set the weaker models aside.} We tried two: Claude Haiku 5.5 with retrieval and a small open local model (Qwen 3.5, 9B). Haiku costs 20 times less per token, but it wrote about three times more text per call and repaired far less (14\% against 40\% for GPT-6.2 Sol), so its verified repairs were only 1.6 times cheaper, with three of every four claims false. Qwen did not reach the first step: none of its patches applied and none of its tests reproduced the attack, although it claimed to have fixed all three cases. Under these constraints the savings do not make up for the loss of quality, so we did not pursue them in this study; they may return in future work with better-tuned retrieval and help to produce patches in the exact format.
 
@@ -432,39 +515,39 @@ Mode B (ceiling, official tests) & 27 (93.1\%; 78.0--98.1) & 2 of 29 (6.9\%)\\
 \begin{figure}[H]
 \begin{adjustwidth}{-\extralength}{0cm}
 \centering
-\includegraphics[width=\linewidth]{figures/fig_n8n_workflow_chatgpt.png}
+\includegraphics[width=\linewidth]{figures/fig_n8n_workflow.pdf}
 \end{adjustwidth}
 \caption{The n8n workflow of Mode C with the retrieval-based repair brief, implemented on the instance: Google Drive in, report and e-mail out.\label{fig:n8n}}
 \end{figure}
 
-\textbf{Comparison with Vul4Py.} Our repairer alone verified 41\% of the 92 complete cases, close to the authors' agentic system (41 of 100) and far above their best directly prompted LLM (4 of 100)~\cite{Bui2026Vul4pyBenchmarkingAutomated}. We do not compare them statistically: we used a newer model, repaired the environments, and the fixes are public.
+\textbf{Comparison with Vul4Py.} Our repairer alone (GPT-6.2 Sol, C0) verified 40.4\% of the 94 complete cases (38), close to the authors' agentic system (41 of 100) and far above their best directly prompted LLM (4 of 100)~\cite{Bui2026Vul4pyBenchmarkingAutomated}. We do not compare them statistically: we used a newer model, repaired the environments, and the fixes are public.
 
-\textbf{Limitations.} The oracle is not perfect: to make it valid we deselected some functional tests, so a regression in them would go unseen, and in 12 of the 95 cases the exploit tests use functions or classes that exist only in the official fix, so a correct patch with other names would fail. The task is easier than real repair: the model receives the location of the problem, and the vulnerabilities are public and may have been seen in training. Samples are small (29 and 63--65 cases), so most intervals are wide and many comparisons are descriptive. Each configuration ran once; the Sonnet and Opus results, the tester, the call graph and the local pilot are exploratory, on cases used in earlier stages. The analyst and the newer repairers belong to the same family (Claude), and costs are list prices, not billed amounts.
+\textbf{Limitations.} The oracle is not perfect: to make it valid we deselected some functional tests, so a regression in them would go unseen, and in 12 of the 95 cases the exploit tests use functions or classes that exist only in the official fix, so a correct patch with other names would fail. The two errors pull in opposite directions: test-based acceptance is known to admit spurious fixes~\cite{Zemin2025TestBasedAcceptance}, which would count as verified and make our FAR a lower bound. The size of this error is small for a paired oracle: in Vul4Py, 98 of the 104 patches that passed both halves of the same oracle were confirmed correct by hand~\cite{Bui2026Vul4pyBenchmarkingAutomated}, and in SWE-bench 7.8\% of the patches counted as correct failed the developers' tests~\cite{Wang2026SWEbenchSolved}. If 6\% of our verified patches were wrong, a false-claim rate of 27\% would become about 31\%, and one of 66\%, about 68\%. On the other side, the 12 name-dependent cases can only reject correct patches and raise it. The task is easier than real repair: the model receives the location of the problem, and the vulnerabilities are public and may have been seen in training, and results on open-source code may not carry over to closed code~\cite{Dozono2025OpenSourceEval}. Samples are small (29 and 63--65 cases), so most intervals are wide and many comparisons are descriptive. Each configuration ran once, and code generation by LLMs is not deterministic even at temperature 0~\cite{Ouyang2025NonDeterminism}; on a code benchmark of 99 problems, repeating runs narrowed the intervals by at most 23\%~\cite{Zhou2026VarianceCeiling}, so the number of cases, not the number of runs, limits our precision; the Sonnet and Opus results, the tester, the call graph and the local pilot are exploratory, on cases used in earlier stages. Mode C can also revise the patch up to twice; the veto-only control in Section~\ref{sec:modec} suggests that its fall in false claims comes from the tests rather than the extra rounds, but this control was computed after the fact and no run with the same revisions and no tests was made. The analyst and the newer repairers belong to the same family (Claude), and costs are list prices, not billed amounts.
 
 %-----------------------------------------------------------------------------------------------
 \section{Conclusions}\label{sec:conclusions}
 
-With a valid oracle on the 100 Vul4Py cases, between 43\% and 66\% of the ``fixed'' claims of a strong LLM were false, almost always with patches that broke nothing but did not stop the attack. Checking the patch with a mechanical gate, a cross-family jury with debate, or exploit tests written by a model did not lower that rate, and the jury multiplied the cost by 9.4. A simple localization rule did lower it, confirmed on unused cases, at the cost of some correct claims. Retrieving fixes from other projects did not make a model 20 times cheaper repair more.
+With a valid oracle on the 100 Vul4Py cases, between 43\% and 66\% of the ``fixed'' claims of a strong LLM were false, almost always with patches that broke nothing but did not stop the attack. Checking the patch with a mechanical gate, a jury of models from two providers other than the repairer's with debate, or exploit tests written by a model did not detectably lower that rate (with 26 to 28 claims per system, a moderate reduction cannot be ruled out), and the jury multiplied the cost by 9.4. A simple localization rule lowered it on unused cases, but at the cost of correct claims, and in hindsight a threshold on the model's own stated confidence did better: the same FAR with more correct claims kept, and without the hint. Such a threshold must be set for each model (for Opus, 0.95 would have kept no claim). Retrieving fixes from other projects did not make a model 20 times cheaper repair more.
 
-With newer models the picture held: a repair brief written from retrieval helped Opus 5.5 repair more, but its false claims stayed above 50\%. Executable evidence lowered them, and it also held for a weak local model, whose three false claims Mode C's test-based check withheld. With tests written by the same model from the public advisory, before repairing and without the official fix, false claims fell from 62\% to 27\% on the main sample; on 65 unused cases the direction held (51\% to 36\%) but the preregistered confirmation was not met. With the official tests as feedback, a ceiling measured on 29 cases, they reached 7\%. A system that claims ``fixed'' only when its own exploit tests pass can be deployed today and, in our data, claimed falsely less often than the model alone, although by how much is not yet confirmed; the quality of those tests is what remains to improve.
+With newer models the picture held: a repair brief written from retrieval helped Opus 5.5 repair more, but its false claims stayed above 50\%. Executable evidence lowered them, and it also held for a weak local model, whose three false claims Mode C's test-based check withheld. With tests written by the same model from the public advisory, before repairing and without the official fix, false claims fell from 62\% to 27\% on the main sample; on 65 unused cases the direction held (51\% to 36\%) but the confirmation planned before the run was not met. With the official tests as feedback, a ceiling measured on 29 cases, they reached 7\%. A system that claims ``fixed'' only when its own exploit tests pass does not need the official fix, so it can run outside the benchmark; in our data it claimed falsely less often than the model alone, although by how much is not yet confirmed. Exploratory controls computed afterwards support that the gain comes from the tests themselves: applied without revision rounds they left 27\% false claims on the 65 new cases, and without the cases the analyst may have memorized Mode C's false claims were 17\% against 40\% for Mode A. The quality of those tests is what remains to improve.
 
-The practical lesson is that a claim that a vulnerability is fixed should come with executable evidence of the kind the oracle uses, and every verification step should be reported with its cost. It also pays to use the most capable models available: weaker ones repaired far less (Haiku, 14\% against 40\%) or produced no patch that applied (the local model, 0 of 6), while still claiming success, and the safety filter of a mid-tier model (Sonnet 5.5) kept it from writing attack-reproducing tests in two cases that the most capable model did write. Mode C now runs as an n8n workflow. The main limit that remains is the oracle: what counts as fixed is decided by exploit tests derived from the official fix. Future work: oracles that accept any fix that stops the attack, and a manual review of the wrong patches that every set of generated tests accepted, to tell real gaps from oracle demands; improving the workflow itself, with retrieval and test generation that cover variants of the attack the advisory does not describe; and repeated runs of the workflow to measure how much its claims vary from run to run.
+The practical lesson is that a claim that a vulnerability is fixed should come with executable evidence of the kind the oracle uses, and every verification step should be reported with its cost. Weaker models repaired far less (Haiku, 14\% against 40\%) or produced no patch that applied (the local model, 0 of 6), while still claiming success, and the safety filter of a mid-tier model (Sonnet 5.5) kept it from writing attack-reproducing tests in two cases that Opus 5.5 did write; with the stronger models, false claims stayed similar (Opus 5.5 alone 57.6\%, GPT-6.2 Sol 59.3\%). Mode C now runs as an n8n workflow. The main limit that remains is the oracle: what counts as fixed is decided by exploit tests derived from the official fix. Future work: oracles that accept any fix that stops the attack, and a manual review of the wrong patches that every set of generated tests accepted, to tell real gaps from oracle demands; improving the workflow itself, with retrieval and test generation that cover variants of the attack the advisory does not describe; and repeated runs of the workflow to measure how much its claims vary from run to run.
 
 \vspace{6pt}
 
 \authorcontributions{C.V. designed the study, built and validated the environments, ran the experiments, analysed the data and wrote the manuscript.}
 
-\funding{This research received no external funding.}
+\funding{This research received no external funding. The OpenAI and DeepSeek API credit used in stages 2--4 was provided in kind by the course; the Claude models were used through the author's own subscription.}
 
 \institutionalreview{Not applicable.}
 
 \informedconsent{Not applicable.}
 
-\dataavailability{The code, the decisions fixed before each stage, the patches of every model, their evaluations and the record of every call are available in the project repository (\url{https://github.com/Camimilo-11/Ai-Yachay-2026}). No API keys are included.}
+\dataavailability{The code, the decisions written before each stage, the patches of every model, their evaluations and the record of every call are available in the project repository (\url{https://github.com/Camimilo-11/Ai-Yachay-2026/tree/main/Project-Vul4py}). No API keys are included.}
 
-\acknowledgments{The author thanks Eugenio Morocho for approving the use of NVIDIA's API catalog for the pilot. The OpenAI and DeepSeek API credit used in stages 2--4 was provided for the course. During the preparation of this study and manuscript, the author used Claude Opus 5.5 (Anthropic) to write and review analysis code, organise the repository, write the TikZ code of one diagram and the prompt of Figure~\ref{fig:n8n}, and draft, translate and edit the manuscript, and ChatGPT (OpenAI) to draw Figure~\ref{fig:n8n} from a prompt that listed every component, label and connection. The author has reviewed and edited the output and takes full responsibility for the content of this publication.}
+\acknowledgments{The author thanks Eugenio Morocho for approving the use of NVIDIA's API catalog for the pilot. The author used Claude Opus 5.5 (Anthropic) to write and review analysis code, generate the diagram scripts, and draft and edit the manuscript; the author reviewed all output and takes full responsibility for the content.}
 
-\conflictsofinterest{The author declares no conflicts of interest.}
+\conflictsofinterest{The author declares no conflicts of interest. Because the study evaluates Anthropic models, the use of Claude Opus 5.5 described in the Acknowledgments is disclosed for transparency.}
 
 \abbreviations{Abbreviations}{
 The following abbreviations are used in this manuscript:\\

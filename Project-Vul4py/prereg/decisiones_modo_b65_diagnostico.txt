@@ -1,0 +1,22 @@
+# Modo B en los 65 casos de confirmación, como diagnóstico para un Modo C v2
+# Escrito el 2026-12-04T03:58Z, antes de correrlo. Para que la fecha sea verificable, el autor hace commit y push
+# de este archivo ANTES de lanzar la corrida.
+
+proposito=diagnóstico, no confirmación. Saber qué ven las pruebas oficiales que las pruebas del Modo C no vieron, para diseñar un Modo C v2. El Modo B sigue siendo un techo y no se compara con el Modo A ni con el Modo C como sistema desplegable
+
+casos=los 65 de confirm65_ids.txt. Todos ya se usaron (confirmación del Modo C), así que no queda ningún caso sin usar; todo lo que salga de aquí es exploratorio y se reporta así
+
+modo_b=idéntico a la adenda modo B de decisiones_modo_a.txt: ronda 0 = intento congelado de aopus (no se regenera); si el oráculo lo rechazó, el mismo modelo (claudecode:claude-opus-5-5, models_v52.json) recibe su última respuesta y la devolución del oráculo (hasta 3 pruebas de cada tipo, hasta 900 caracteres de traza) y escribe un parche nuevo completo; hasta 2 correcciones; cada parche se congela y se evalúa con el mismo arnés (sesión v5, VUL4PY_CLEAN_ENV=1, VUL4PY_FLAKE_RERUN=2)
+agente=bopus65 (carpeta runs/modoB/bopus65), para no mezclarlo con bopus de los 29 casos
+script=scripts/modo_b.py sin cambios, sha256 e2fedff3ddce6bb67c3d3ab562236b2647bbf6061ad36c27f35a79bf6035c6bd
+concurrencia=nada más corre en la instancia mientras tanto (ni n8n ni otra evaluación); la corrida toma el candado runs/servicio/.lock
+
+analisis=un script sin modelos cruza, caso por caso, (a) las pruebas oficiales que fallaron en la ronda 0 y sus mensajes, (b) si el Modo B lo arregló y en qué ronda, (c) qué afirmó el Modo C y si sus pruebas aceptaron un parche que el oráculo rechazó. Cada falsa afirmación del Modo C se clasifica en una de estas categorías:
+  1. variante: el oráculo prueba una vía o entrada del ataque que el advisory no describe
+  2. forma: el oráculo exige un nombre, mensaje o diseño del fix oficial
+  3. prueba débil: el advisory sí describe lo que falló, pero las pruebas generadas no lo cubrían
+  4. regresión: el parche rompió pruebas funcionales
+  5. no se puede decidir
+uso=para diseñar el Modo C v2 solo se usan los conteos por categoría y descripciones generales de cada tipo, nunca nombres de pruebas, mensajes ni datos de un caso concreto
+lectura=no hay prueba de hipótesis; se reporta el VRR final del Modo B en los 65 casos (techo) y la tabla de categorías
+costo_estimado=unas 50 llamadas de Opus (los ~33 casos que el Modo A no reparó, hasta 2 rondas), del orden de 15 USD a precio de lista, a través de la suscripción

@@ -1,8 +1,9 @@
-# Preregistration: decisions fixed before each run
+# Decisions written before each run
 
-Each decisions file (in Spanish) was written and committed before the run it governs: models, cases, conditions,
-primary test and analysis. Later changes enter only as dated addenda inside the same file. The files are kept exactly
-as committed, so the hashes they quote still match.
+Each decisions file (in Spanish) was written before the run it governs: models, cases, conditions, primary test and
+analysis. Later changes enter only as dated addenda inside the same file. The files were committed to this repository
+later, often together with their results, and they carry no external timestamp, so the repository history alone does
+not prove that each decision preceded its run. The hashes quoted inside the files still match the files as committed.
 
 | File | Governs | Version |
 |---|---|---|
@@ -17,6 +18,7 @@ as committed, so the hashes they quote still match.
 | `decisiones_modo_a.txt` | Exploratory RAG mode A: an analyst (Claude Opus 5.5) reads the v5.1 retrieval and writes one frozen repair brief per case; Sonnet 5.5 and Opus 5.5 repair with it, compared with their own C0 of v5.2; memorization audit fixed before the run | modo A |
 | `decisiones_modo_c.txt` | Mode C: tests written from the public advisory decide the claim; step 1, step 2, the 65-case confirmation with its fixed reading, and the exploratory tester and call-graph addenda, each followed by its result | v7 |
 | `decisiones_local.txt` | Pilot of Mode C with a local open model (Qwen 3.5 9B) on three cases, and its result | v7 |
+| `decisiones_modo_b65_diagnostico.txt` | Exploratory: Mode B on the 65 confirmation cases, used only as a diagnosis (categories of what Mode C's tests missed) for a Mode C v2 | v8 |
 
 | Case list | Cases | Use |
 |---|---|---|

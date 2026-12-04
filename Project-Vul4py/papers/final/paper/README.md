@@ -17,8 +17,10 @@ The paper itself names no files or scripts; this README maps every table and fig
 | Call graph (exploratory) | `experiments/v7_evidence_loops/modoCg_resultado.txt`, `modoCg_copus_summary.json`, `registros_modoCg_local.tgz` |
 | Local model pilot | `experiments/v7_evidence_loops/local_resultado.txt`, `prereg/decisiones_local.txt` |
 | JEV judge and bytecode pilot | `experiments/v6_newer_models_modeA/jev/`, `experiments/v6_newer_models_modeA/bytecode_pilot/`, `prereg/decisiones_jev.txt` |
-| Prices (Table 4) | `code/models.json` |
+| Prices (Table 4) | official pages read on 2 December 2026; the same prices are in `results/costs/token_ledger.py` |
+| Tokens and cost by stage (Table 5) | `results/costs/token_ledger.csv`, built by `python3 results/costs/token_ledger.py` from the call logs and run records |
 | Scripts | `code/scripts/` (`multiagent.py`, `modo_a.py`, `modo_b.py`, `modo_c_pocs.py`, `modo_c_loop.py`, `modo_c_tester.py`, `modo_c_grafo.py`, `local_ollama.py`) |
-| Figure 4 (n8n workflow) | drawn with ChatGPT from a prompt listing every component; disclosed in the paper's acknowledgments |
+| Figure 2 (environments) | `figures/source/make_fig_environment.py` (data: `experiments/v1_environment/scan_report_round*.tsv`) |
+| Figure 4 (n8n workflow) | editable draw.io diagram `figures/source/fig_n8n_workflow.drawio` (also `.drawio.svg`, which draw.io re-opens as editable); `make_n8n_drawio.py` generates it and `render_drawio.js` exports the vector PDF. Edit it at app.diagrams.net, or import the SVG into Figma |
 
 Build: upload this folder to Overleaf (pdfLaTeX + BibTeX), main file `main.tex`.
