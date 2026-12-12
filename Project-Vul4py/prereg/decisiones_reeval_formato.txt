@@ -1,0 +1,9 @@
+# Reevaluación, solo de formato, de los parches congelados que no aplicaron
+# Escrito el 2026-12-12T21:46:58Z, antes de correrla. El autor hace commit y push antes de lanzarla.
+
+motivo=en la revisión de 10 casos (experiments/v9_casos_modo_c y v10_modo_c_v2_v3) los parches que "no aplicaban" eran correctos en contenido y fallaban por saltos de línea CRLF, números de línea o conteos de bloque mal escritos. En los datos existentes no aplicaron 22 de 94 parches de Opus y 38 de 94 de Sonnet en el Modo A
+pregunta=cuántas de las reparaciones contadas como fallidas en el estudio eran en realidad correcciones que el oráculo acepta una vez reparado solo el formato
+metodo=para cada parche congelado con apply_ok = false, scripts/patch_fix.py (sha256 607e9f64ba8afab2502c0795e6357bc5b442c02823e94e2fe13b8f64c8c805ac) reubica cada bloque en el archivo real sin usar conteos ni números de línea y sin inventar código; si se puede ubicar, el parche normalizado se evalúa con el mismo arnés y el mismo oráculo (sesión v5). Ningún modelo se llama. Los eval.json originales no se tocan; los resultados van a runs/reeval
+script=scripts/reeval_normalizado.py sha256 e9282ef397aa96191e934abf3a891867f62bcf620361a1f4e332a74e1e663219; corrida con scripts/run_reeval.sh; probado con oráculo simulado
+alcance=todas las configuraciones cuyas carpetas existan en la instancia: Modo A (aopus, asonnet y sus parches iniciales), C0 de Opus y Sonnet (v52), C0 y Haiku de v5, la muestra principal (c0, c0g, c1), la confirmación (c0) y v5.1
+se_reporta=por configuración: parches que no aplicaron, cuántos se pudieron ubicar, cuántos aplican ahora y cuántos verifica el oráculo; el VRR original y el VRR con formato reparado. Descriptivo; no cambia los resultados reportados en el paper, que se mantienen como medidos, salvo que el autor decida añadir esto como análisis de sensibilidad

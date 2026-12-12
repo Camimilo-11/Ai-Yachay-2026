@@ -21,6 +21,7 @@ not prove that each decision preceded its run. The hashes quoted inside the file
 | `decisiones_modo_b65_diagnostico.txt` | Exploratory: Mode B on the 65 confirmation cases, used only as a diagnosis (categories of what Mode C's tests missed) for a Mode C v2 | v8 |
 | `decisiones_modo_c_v2.txt` | Exploratory: Mode C v2 on the 65 confirmation cases, with test-writing rules taken from the diagnosis categories (advisory examples used exactly, every listed item covered, two generic variants) | v8 |
 | `decisiones_modo_c_v3.txt` | Exploratory: Mode C v3 on 10 reviewed cases (`casos10_ids.txt`): robust patch application and best-patch delivery | v10 |
+| `decisiones_reeval_formato.txt` | Exploratory: re-evaluation, with only the patch format repaired, of every frozen patch that did not apply (no model calls) | v11 |
 
 | Case list | Cases | Use |
 |---|---|---|
