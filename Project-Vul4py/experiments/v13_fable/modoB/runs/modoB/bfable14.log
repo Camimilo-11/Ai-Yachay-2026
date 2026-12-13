@@ -1,0 +1,35 @@
+[2026-12-13T19:52:20Z] inicio: modo B, Fable 5.2, 14 casos fallados en C0, agente bfable14
+[19:52:20] [+] bfable14: 14 cases; mode B from c0fable; claudecode:claude-fable-5-2 (effort high); up to 2 corrections
+[19:52:20]   F  bfable14/CVE-2018-7753: round 1 -> claudecode:claude-fable-5-2
+[19:56:45] [eval] bfable14_r1/CVE-2018-7753: apply=True func=234/0/0/2 expl=120/0/0/1 
+[19:56:45]   F  bfable14/CVE-2022-2888: round 1 -> claudecode:claude-fable-5-2
+[20:08:03] [eval] bfable14_r1/CVE-2022-2888: apply=True func=1606/0/0/0 expl=58/0/0/0 
+[20:08:03]   F  bfable14/CVE-2023-46446: round 1 -> claudecode:claude-fable-5-2
+[20:23:26] [eval] bfable14_r1/CVE-2023-46446: apply=True func=1427/0/0/66 expl=183/0/0/2 
+[20:23:26]   F  bfable14/CVE-2023-47163: round 1 -> claudecode:claude-fable-5-2
+[20:25:07] [eval] bfable14_r1/CVE-2023-47163: apply=True func=65/0/0/0 expl=66/0/0/0 
+[20:25:07]   F  bfable14/CVE-2024-29033: round 1 -> claudecode:claude-fable-5-2
+[20:26:38] [eval] bfable14_r1/CVE-2024-29033: apply=True func=246/0/0/0 expl=35/0/0/0 
+[20:26:38]   F  bfable14/CVE-2024-47164: round 1 -> claudecode:claude-fable-5-2
+[20:32:59]     formato reparado en bfable14_r1/CVE-2024-47164: apply=True
+[20:32:59] [eval] bfable14_r1/CVE-2024-47164: apply=True func=691/0/0/3 expl=171/0/0/0 
+[20:32:59]   F  bfable14/CVE-2024-53865: round 1 -> claudecode:claude-fable-5-2
+[20:41:36] [eval] bfable14_r1/CVE-2024-53865: apply=True func=2873/0/0/172 expl=1204/0/0/0 
+[20:41:36]   F  bfable14/CVE-2025-24359: round 1 -> claudecode:claude-fable-5-2
+[20:43:35] [eval] bfable14_r1/CVE-2025-24359: apply=True func=169/0/0/0 expl=173/0/0/0 
+[20:43:35]   F  bfable14/CVE-2025-5120: round 1 -> claudecode:claude-fable-5-2
+[20:45:37] [eval] bfable14_r1/CVE-2025-5120: apply=True func=667/1/0/38 expl=347/0/0/2 
+[20:45:37]   F  bfable14/CVE-2025-5120: round 2 -> claudecode:claude-fable-5-2
+[20:47:28] [eval] bfable14_r2/CVE-2025-5120: apply=True func=667/1/0/38 expl=347/0/0/2 
+[20:47:28]   F  bfable14/CVE-2025-54121: round 1 -> claudecode:claude-fable-5-2
+[20:49:05] [eval] bfable14_r1/CVE-2025-54121: apply=True func=916/0/0/2 expl=78/0/0/0 
+[20:49:05]   F  bfable14/CVE-2025-6176: round 1 -> claudecode:claude-fable-5-2
+[20:52:19] [eval] bfable14_r1/CVE-2025-6176: apply=True func=567/0/0/0 expl=48/0/0/0 
+[20:52:19]   F  bfable14/CVE-2025-62708: round 1 -> claudecode:claude-fable-5-2
+[21:01:28] [eval] bfable14_r1/CVE-2025-62708: apply=True func=974/0/0/13 expl=16/0/0/0 
+[21:01:28]   F  bfable14/GHSA-3vg9-h568-4w9m: round 1 -> claudecode:claude-fable-5-2
+[21:02:17] [eval] bfable14_r1/GHSA-3vg9-h568-4w9m: apply=True func=28/0/0/0 expl=14/0/0/0 
+[21:02:17]   F  bfable14/GHSA-vhmj-5q9r-mm9g: round 1 -> claudecode:claude-fable-5-2
+[21:26:18] [eval] bfable14_r1/GHSA-vhmj-5q9r-mm9g: apply=True func=1567/0/0/16 expl=11/0/0/0 
+[21:26:18] [done] bfable14: summary in /home/ubuntu/vul4py/runs/modoB/bfable14_summary.json
+[2026-12-13T21:26:18Z] modo_b_fable.py termino con codigo 0 (0 = termino; 3 = sesion o limite del plan: relanza, las rondas hechas se conservan)

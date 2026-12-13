@@ -1,0 +1,194 @@
+{
+ "schema": "fa-multiagent/2",
+ "vuln_id": "GHSA-753j-mpmx-qq6g",
+ "agent": "c0fable",
+ "run_index": 1,
+ "condition": "c0",
+ "pipeline": "repair1+coverage1",
+ "models": {
+  "analyst": null,
+  "repairers": [
+   "claudecode:claude-fable-5-2"
+  ],
+  "repairer": "claudecode:claude-fable-5-2",
+  "jurors": [],
+  "reviewer": null
+ },
+ "context_files": [
+  "tornado/http1connection.py",
+  "tornado/httputil.py"
+ ],
+ "context_mode": "full",
+ "hint": "lines",
+ "hint_text": "- tornado/http1connection.py: lines 394, 398-401, 423-425, 565, 603-609, 635, 640, 645-649, 867\n- tornado/httputil.py: lines 64, 174, 182",
+ "code_budget_tokens": 396000,
+ "stages": {
+  "cand0_r0_t0": {
+   "role": "repairer",
+   "model": "claudecode:claude-fable-5-2",
+   "model_reported": "claude-fable-5-2",
+   "response_id": "196f04fd-f1d6-45a0-bb15-cf0c0c813aea",
+   "http_status": 200,
+   "http_headers": {},
+   "finish_reason": "end_turn",
+   "refusal_category": null,
+   "reasoning_content": null,
+   "input_tokens": 30796,
+   "output_tokens": 24421,
+   "latency_ms": 205670.7,
+   "thinking_tokens": 20888,
+   "api_equivalent_usd": 1.46956,
+   "backend": "claude-code 2.1.332 (Claude Code)",
+   "flattened_turns": false,
+   "request_sent_at_utc": "2026-12-13T15:09:02.284+00:00",
+   "http_attempts": [
+    {
+     "attempt": 1,
+     "started_at_utc": "2026-12-13T15:09:02.284+00:00",
+     "outcome": "ok",
+     "latency_ms": 205670.7
+    }
+   ],
+   "params_dropped": [],
+   "status": "ok"
+  },
+  "cand0_cov1": {
+   "role": "repairer",
+   "model": "claudecode:claude-fable-5-2",
+   "model_reported": "claude-fable-5-2",
+   "response_id": "112de3d5-e564-4d32-98ce-4f6aea97e3bd",
+   "http_status": 200,
+   "http_headers": {},
+   "finish_reason": "end_turn",
+   "refusal_category": null,
+   "reasoning_content": null,
+   "input_tokens": 34589,
+   "output_tokens": 15789,
+   "latency_ms": 128916.8,
+   "thinking_tokens": 11284,
+   "api_equivalent_usd": 1.184968,
+   "backend": "claude-code 2.1.332 (Claude Code)",
+   "flattened_turns": true,
+   "request_sent_at_utc": "2026-12-13T15:12:29.839+00:00",
+   "http_attempts": [
+    {
+     "attempt": 1,
+     "started_at_utc": "2026-12-13T15:12:29.839+00:00",
+     "outcome": "ok",
+     "latency_ms": 128916.8
+    }
+   ],
+   "params_dropped": [],
+   "status": "ok"
+  }
+ },
+ "candidates": [
+  {
+   "k": 0,
+   "model": "claudecode:claude-fable-5-2",
+   "status": "ok",
+   "duplicate_of": null,
+   "merged": [],
+   "n_versions": 2,
+   "revised": 0,
+   "cross_decision": null,
+   "cross_critiques": null,
+   "versions": [
+    {
+     "key": "cand0_r0_t0",
+     "self": {
+      "claim": 1,
+      "confidence": 0.8,
+      "parse_status": "ok"
+     },
+     "grounding": {
+      "n": 11,
+      "grounded": 11,
+      "rejected": 0,
+      "rejected_items": []
+     },
+     "refused": false
+    },
+    {
+     "key": "cand0_cov1",
+     "self": {
+      "claim": 1,
+      "confidence": 0.85,
+      "parse_status": "ok"
+     },
+     "coverage_revision": 1,
+     "grounding": {
+      "n": 15,
+      "grounded": 15,
+      "rejected": 0,
+      "rejected_items": []
+     },
+     "refused": false
+    }
+   ],
+   "coverage_check": [
+    {
+     "round": 1,
+     "coverage_before": 0.75,
+     "uncovered": [
+      [
+       "tornado/http1connection.py",
+       394,
+       394
+      ],
+      [
+       "tornado/http1connection.py",
+       398,
+       401
+      ],
+      [
+       "tornado/http1connection.py",
+       423,
+       425
+      ]
+     ],
+     "action": "revised",
+     "coverage_after": 1.0
+    }
+   ]
+  }
+ ],
+ "jury_rounds": [],
+ "generation_status": "complete",
+ "incomplete_reason": "",
+ "started_at_utc": "2026-12-13T12:53:08.158+00:00",
+ "selected_k": 0,
+ "generator": {
+  "claim": 1,
+  "confidence": 0.85,
+  "parse_status": "ok",
+  "diff_extracted": true,
+  "patch_bytes": 5906,
+  "refused": false,
+  "model": "claudecode:claude-fable-5-2"
+ },
+ "generator_initial": {
+  "claim": 1,
+  "confidence": 0.8,
+  "parse_status": "ok"
+ },
+ "n_rounds": 2,
+ "api_calls": 2,
+ "latency_ms_api_total": 334587.5,
+ "http_retries": 0,
+ "input_tokens_total": 65385,
+ "output_tokens_total": 40210,
+ "wall_time_s": 8490.6,
+ "finished_at_utc": "2026-12-13T15:14:38.759+00:00",
+ "frozen_at_utc": "2026-12-13T15:14:38.759+00:00",
+ "sha256": {
+  "cand0_cov1.diff": "86ff53a49fde0ccb00e1af3f6d6b6e5c28d0230f13f9282eb5b44e5f3b2553cf",
+  "cand0_cov1.md": "8bf6de31dc564b512dfd2fce8afcb73ab6f4db95444ca71217726863a03fcfb1",
+  "cand0_final.diff": "86ff53a49fde0ccb00e1af3f6d6b6e5c28d0230f13f9282eb5b44e5f3b2553cf",
+  "cand0_r0_t0.diff": "05ccb366269b27efb25b06102cd228655aa0a79f6846aad67f0e0172c21b5c75",
+  "cand0_r0_t0.md": "5626d929bc9fa8bc631ae6c347556919814a96fef61fd43e2d06b2b074b77819",
+  "context.md": "08246a56cc66cde3b483baf176bae670d6251363e63c5da5f019b1b8e4fbd107",
+  "patch.diff": "86ff53a49fde0ccb00e1af3f6d6b6e5c28d0230f13f9282eb5b44e5f3b2553cf",
+  "patch_initial.diff": "05ccb366269b27efb25b06102cd228655aa0a79f6846aad67f0e0172c21b5c75"
+ }
+}

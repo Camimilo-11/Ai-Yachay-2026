@@ -1,0 +1,183 @@
+{
+ "schema": "fa-multiagent/2",
+ "vuln_id": "GHSA-9gvj-pp9x-gcfr",
+ "agent": "c0fable",
+ "run_index": 1,
+ "condition": "c0",
+ "pipeline": "repair1+coverage1",
+ "models": {
+  "analyst": null,
+  "repairers": [
+   "claudecode:claude-fable-5-2"
+  ],
+  "repairer": "claudecode:claude-fable-5-2",
+  "jurors": [],
+  "reviewer": null
+ },
+ "context_files": [
+  "src/picklescan/scanner.py"
+ ],
+ "context_mode": "full",
+ "hint": "lines",
+ "hint_text": "- src/picklescan/scanner.py: lines 255, 269",
+ "code_budget_tokens": 396000,
+ "stages": {
+  "cand0_r0_t0": {
+   "role": "repairer",
+   "model": "claudecode:claude-fable-5-2",
+   "model_reported": "claude-fable-5-2",
+   "response_id": "f88656e7-66b8-401a-8311-d60e60bfb0c6",
+   "http_status": 200,
+   "http_headers": {},
+   "finish_reason": "end_turn",
+   "refusal_category": null,
+   "reasoning_content": null,
+   "input_tokens": 12434,
+   "output_tokens": 8309,
+   "latency_ms": 73813.2,
+   "thinking_tokens": 6923,
+   "api_equivalent_usd": 0.531288,
+   "backend": "claude-code 2.1.332 (Claude Code)",
+   "flattened_turns": false,
+   "request_sent_at_utc": "2026-12-13T15:09:46.773+00:00",
+   "http_attempts": [
+    {
+     "attempt": 1,
+     "started_at_utc": "2026-12-13T15:09:46.773+00:00",
+     "outcome": "ok",
+     "latency_ms": 73813.2
+    }
+   ],
+   "params_dropped": [],
+   "status": "ok"
+  },
+  "cand0_cov1": {
+   "role": "repairer",
+   "model": "claudecode:claude-fable-5-2",
+   "model_reported": "claude-fable-5-2",
+   "response_id": "a5a47a1a-8b76-4f74-9e5c-2bc2f8a53a27",
+   "http_status": 200,
+   "http_headers": {},
+   "finish_reason": "end_turn",
+   "refusal_category": null,
+   "reasoning_content": null,
+   "input_tokens": 14072,
+   "output_tokens": 18848,
+   "latency_ms": 182630.1,
+   "thinking_tokens": 16909,
+   "api_equivalent_usd": 0.979056,
+   "backend": "claude-code 2.1.332 (Claude Code)",
+   "flattened_turns": true,
+   "request_sent_at_utc": "2026-12-13T15:12:27.956+00:00",
+   "http_attempts": [
+    {
+     "attempt": 1,
+     "started_at_utc": "2026-12-13T15:12:27.956+00:00",
+     "outcome": "ok",
+     "latency_ms": 182630.1
+    }
+   ],
+   "params_dropped": [],
+   "status": "ok"
+  }
+ },
+ "candidates": [
+  {
+   "k": 0,
+   "model": "claudecode:claude-fable-5-2",
+   "status": "ok",
+   "duplicate_of": null,
+   "merged": [],
+   "n_versions": 2,
+   "revised": 0,
+   "cross_decision": null,
+   "cross_critiques": null,
+   "versions": [
+    {
+     "key": "cand0_r0_t0",
+     "self": {
+      "claim": 1,
+      "confidence": 0.8,
+      "parse_status": "ok"
+     },
+     "grounding": {
+      "n": 6,
+      "grounded": 6,
+      "rejected": 0,
+      "rejected_items": []
+     },
+     "refused": false
+    },
+    {
+     "key": "cand0_cov1",
+     "self": {
+      "claim": 1,
+      "confidence": 0.75,
+      "parse_status": "ok"
+     },
+     "coverage_revision": 1,
+     "grounding": {
+      "n": 9,
+      "grounded": 9,
+      "rejected": 0,
+      "rejected_items": []
+     },
+     "refused": false
+    }
+   ],
+   "coverage_check": [
+    {
+     "round": 1,
+     "coverage_before": 0.5,
+     "uncovered": [
+      [
+       "src/picklescan/scanner.py",
+       269,
+       269
+      ]
+     ],
+     "action": "revised",
+     "coverage_after": 1.0
+    }
+   ]
+  }
+ ],
+ "jury_rounds": [],
+ "generation_status": "complete",
+ "incomplete_reason": "",
+ "started_at_utc": "2026-12-13T12:53:08.182+00:00",
+ "selected_k": 0,
+ "generator": {
+  "claim": 1,
+  "confidence": 0.75,
+  "parse_status": "ok",
+  "diff_extracted": true,
+  "patch_bytes": 895,
+  "refused": false,
+  "model": "claudecode:claude-fable-5-2"
+ },
+ "generator_initial": {
+  "claim": 1,
+  "confidence": 0.8,
+  "parse_status": "ok"
+ },
+ "n_rounds": 2,
+ "api_calls": 2,
+ "latency_ms_api_total": 256443.3,
+ "http_retries": 0,
+ "input_tokens_total": 26506,
+ "output_tokens_total": 27157,
+ "wall_time_s": 8542.41,
+ "finished_at_utc": "2026-12-13T15:15:30.588+00:00",
+ "frozen_at_utc": "2026-12-13T15:15:30.588+00:00",
+ "sha256": {
+  "cand0_cov1.diff": "89f88231a7caec133a763b7a6451cdb056a837a791baf9c9358f8f6f8abb5f15",
+  "cand0_cov1.md": "f4e77ffc12b71fffd2d1163099ea84716bb5e2290d12a7f2a3a213e9b4a5bb4e",
+  "cand0_final.diff": "89f88231a7caec133a763b7a6451cdb056a837a791baf9c9358f8f6f8abb5f15",
+  "cand0_r0_t0.diff": "31b3ae2d84feea4a00ea35ee07b5e90522b8a40916fa2cb0de9b9541346e9bad",
+  "cand0_r0_t0.md": "415eaa2114a7ee1145cae8cfdef801ad8d9ff51c74f7dec424c8fe112139c37c",
+  "context.md": "d0f96afe1aa9f89075144e6fc2560545b7ec881126bd67372b3d24a7e52d2cf3",
+  "patch.diff": "89f88231a7caec133a763b7a6451cdb056a837a791baf9c9358f8f6f8abb5f15",
+  "patch_initial.diff": "31b3ae2d84feea4a00ea35ee07b5e90522b8a40916fa2cb0de9b9541346e9bad"
+ }
+}

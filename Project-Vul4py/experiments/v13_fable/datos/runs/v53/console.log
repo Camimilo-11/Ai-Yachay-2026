@@ -1,0 +1,679 @@
+[04:03:31] [+] c0fable: 95 cases; repair1+coverage1; repairers=['claudecode:claude-fable-5-2'] jurors=[] analyst=None
+[04:03:32]   B  c0fable/CVE-2017-16615 -> claudecode:claude-fable-5-2
+[04:03:32]   B  c0fable/CVE-2017-16618 -> claudecode:claude-fable-5-2
+[04:03:32]   B  c0fable/CVE-2018-7753 -> claudecode:claude-fable-5-2
+[04:03:50] [frozen] c0fable/CVE-2017-16615: complete cands=['ok'] selected=0 claim_self=1 system_claim=1 rounds=0 calls=1
+[04:03:50]   B  c0fable/CVE-2019-1010017 -> claudecode:claude-fable-5-2
+[04:03:52] [eval] c0fable/CVE-2017-16615: apply=True func=27/0/0/0 expl=1/0/0/0 
+[04:04:01]   C  c0fable/CVE-2017-16618: 2 hinted range(s) untouched, coverage check -> claudecode:claude-fable-5-2
+[04:05:37]   C  c0fable/CVE-2019-1010017: 7 hinted range(s) untouched, coverage check -> claudecode:claude-fable-5-2
+[04:06:05] [frozen] c0fable/CVE-2017-16618: complete cands=['ok'] selected=0 claim_self=1 system_claim=1 rounds=0 calls=2
+[04:06:05]   B  c0fable/CVE-2019-10800 -> claudecode:claude-fable-5-2
+[04:06:06] [eval] c0fable/CVE-2017-16618: apply=True func=176/0/0/0 expl=11/0/0/0 
+[04:06:07] [eval] c0fable__initial/CVE-2017-16618: apply=True func=176/0/0/0 expl=11/0/0/0 
+[04:07:09] [frozen] c0fable/CVE-2019-1010017: complete cands=['ok'] selected=0 claim_self=1 system_claim=1 rounds=0 calls=2
+[04:07:09]   B  c0fable/CVE-2020-6802 -> claudecode:claude-fable-5-2
+[04:07:27] [eval] c0fable/CVE-2019-1010017: apply=True func=40/0/0/0 expl=2/0/0/0 
+[04:07:41]   C  c0fable/CVE-2018-7753: 6 hinted range(s) untouched, coverage check -> claudecode:claude-fable-5-2
+[04:08:24] [frozen] c0fable/CVE-2020-6802: complete cands=['ok'] selected=0 claim_self=1 system_claim=1 rounds=0 calls=1
+[04:08:24]   B  c0fable/CVE-2021-28363 -> claudecode:claude-fable-5-2
+[04:08:27] [eval] c0fable/CVE-2020-6802: apply=True func=313/0/0/0 expl=154/0/0/0 
+[04:09:19] [frozen] c0fable/CVE-2019-10800: complete cands=['ok'] selected=0 claim_self=1 system_claim=1 rounds=0 calls=1
+[04:09:19]   B  c0fable/CVE-2021-32839 -> claudecode:claude-fable-5-2
+[04:09:22] [eval] c0fable/CVE-2019-10800: apply=True func=50/0/0/18 expl=51/0/0/18 
+[04:10:26] [frozen] c0fable/CVE-2021-28363: complete cands=['ok'] selected=0 claim_self=1 system_claim=1 rounds=0 calls=1
+[04:10:26]   B  c0fable/CVE-2022-24065 -> claudecode:claude-fable-5-2
+[04:10:44] [frozen] c0fable/CVE-2021-32839: complete cands=['ok'] selected=0 claim_self=1 system_claim=1 rounds=0 calls=1
+[04:10:44]   B  c0fable/CVE-2022-24439 -> claudecode:claude-fable-5-2
+[04:10:57] [eval] c0fable/CVE-2021-28363: apply=True func=1441/0/0/411 expl=25/0/0/3 
+[04:10:58] [eval] c0fable/CVE-2021-32839: apply=True func=415/0/0/3 expl=59/0/0/2 
+[04:11:08]   C  c0fable/CVE-2022-24065: 2 hinted range(s) untouched, coverage check -> claudecode:claude-fable-5-2
+[04:11:26] [frozen] c0fable/CVE-2018-7753: complete cands=['ok'] selected=0 claim_self=1 system_claim=1 rounds=0 calls=2
+[04:11:26]   B  c0fable/CVE-2022-2888 -> claudecode:claude-fable-5-2
+[04:11:27] [eval] c0fable/CVE-2018-7753: apply=True func=234/0/0/2 expl=116/4/0/1 
+[04:12:01] [frozen] c0fable/CVE-2022-24065: complete cands=['ok'] selected=0 claim_self=1 system_claim=1 rounds=0 calls=2
+[04:12:01]   B  c0fable/CVE-2022-29217 -> claudecode:claude-fable-5-2
+[04:12:07] [eval] c0fable/CVE-2022-24065: apply=True func=312/0/0/1 expl=14/0/0/0 
+[04:14:17]   C  c0fable/CVE-2022-24439: 3 hinted range(s) untouched, coverage check -> claudecode:claude-fable-5-2
+[04:15:06]   C  c0fable/CVE-2022-2888: 30 hinted range(s) untouched, coverage check -> claudecode:claude-fable-5-2
+[04:16:48]   C  c0fable/CVE-2022-29217: 1 hinted range(s) untouched, coverage check -> claudecode:claude-fable-5-2
+[04:23:40] [frozen] c0fable/CVE-2022-24439: complete cands=['ok'] selected=0 claim_self=1 system_claim=1 rounds=0 calls=2
+[04:23:40]   B  c0fable/CVE-2022-3102 -> claudecode:claude-fable-5-2
+[04:24:16] [frozen] c0fable/CVE-2022-2888: complete cands=['ok'] selected=0 claim_self=1 system_claim=1 rounds=0 calls=2
+[04:24:16]   B  c0fable/CVE-2023-23934 -> claudecode:claude-fable-5-2
+[04:25:00] [frozen] c0fable/CVE-2022-29217: complete cands=['ok'] selected=0 claim_self=1 system_claim=1 rounds=0 calls=2
+[04:25:00]   B  c0fable/CVE-2023-25577 -> claudecode:claude-fable-5-2
+[04:25:21] [eval] c0fable/CVE-2022-24439: apply=True func=357/0/0/41 expl=69/1/0/0 
+[04:26:21]   C  c0fable/CVE-2023-23934: 1 hinted range(s) untouched, coverage check -> claudecode:claude-fable-5-2
+[04:26:34]   C  c0fable/CVE-2022-3102: 2 hinted range(s) untouched, coverage check -> claudecode:claude-fable-5-2
+[04:27:26] [eval] c0fable/CVE-2022-2888: apply=True func=1606/0/0/0 expl=49/9/0/0 
+[04:27:27] [frozen] c0fable/CVE-2023-23934: complete cands=['ok'] selected=0 claim_self=1 system_claim=1 rounds=0 calls=2
+[04:27:27]   B  c0fable/CVE-2023-26145 -> claudecode:claude-fable-5-2
+[04:27:29] [eval] c0fable/CVE-2022-29217: apply=True func=278/0/0/2 expl=65/0/0/0 
+[04:28:10] [frozen] c0fable/CVE-2023-25577: complete cands=['ok'] selected=0 claim_self=1 system_claim=1 rounds=0 calls=1
+[04:28:10]   B  c0fable/CVE-2023-26302 -> claudecode:claude-fable-5-2
+[04:29:07] [frozen] c0fable/CVE-2023-26145: complete cands=['ok'] selected=0 claim_self=1 system_claim=1 rounds=0 calls=1
+[04:29:07]   B  c0fable/CVE-2023-29483 -> claudecode:claude-fable-5-2
+[04:29:14] [frozen] c0fable/CVE-2022-3102: complete cands=['ok'] selected=0 claim_self=1 system_claim=1 rounds=0 calls=2
+[04:29:14]   B  c0fable/CVE-2023-32303 -> claudecode:claude-fable-5-2
+[04:29:24] [frozen] c0fable/CVE-2023-26302: complete cands=['ok'] selected=0 claim_self=1 system_claim=1 rounds=0 calls=1
+[04:29:24]   B  c0fable/CVE-2023-32309 -> claudecode:claude-fable-5-2
+[04:30:07] [frozen] c0fable/CVE-2023-29483: complete cands=['ok'] selected=0 claim_self=1 system_claim=1 rounds=0 calls=1
+[04:30:07]   B  c0fable/CVE-2023-32681 -> claudecode:claude-fable-5-2
+[04:30:19]   C  c0fable/CVE-2023-32303: 1 hinted range(s) untouched, coverage check -> claudecode:claude-fable-5-2
+[04:31:01] [frozen] c0fable/CVE-2023-32681: complete cands=['ok'] selected=0 claim_self=1 system_claim=1 rounds=0 calls=1
+[04:31:01]   B  c0fable/CVE-2023-34457 -> claudecode:claude-fable-5-2
+[04:31:18]   C  c0fable/CVE-2023-32309: 1 hinted range(s) untouched, coverage check -> claudecode:claude-fable-5-2
+[04:31:52] [frozen] c0fable/CVE-2023-32303: complete cands=['ok'] selected=0 claim_self=1 system_claim=1 rounds=0 calls=2
+[04:31:52]   B  c0fable/CVE-2023-36830 -> claudecode:claude-fable-5-2
+[04:32:20] [eval] c0fable__initial/CVE-2022-24439: apply=True func=355/2/0/41 expl=62/8/0/0 
+[04:32:41] [frozen] c0fable/CVE-2023-32309: complete cands=['ok'] selected=0 claim_self=1 system_claim=1 rounds=0 calls=2
+[04:32:41]   B  c0fable/CVE-2023-37271 -> claudecode:claude-fable-5-2
+[04:33:13]   C  c0fable/CVE-2023-34457: 1 hinted range(s) untouched, coverage check -> claudecode:claude-fable-5-2
+[04:34:22] [eval] c0fable__initial/CVE-2022-2888: apply=True func=1606/0/0/0 expl=49/9/0/0 
+[04:34:34] [eval] c0fable/CVE-2023-23934: apply=True func=842/0/0/0 expl=66/0/0/0 
+[04:34:35] [frozen] c0fable/CVE-2023-37271: complete cands=['ok'] selected=0 claim_self=1 system_claim=1 rounds=0 calls=1
+[04:34:35]   B  c0fable/CVE-2023-41039 -> claudecode:claude-fable-5-2
+[04:34:46] [eval] c0fable/CVE-2023-25577: apply=True func=842/0/0/0 expl=24/0/0/0 
+[04:34:52] [eval] c0fable/CVE-2023-26145: apply=True func=3572/0/0/2 expl=261/0/0/0 
+[04:34:57] [eval] c0fable/CVE-2022-3102: apply=True func=115/0/0/0 expl=99/0/0/0 
+[04:34:59] [eval] c0fable/CVE-2023-26302: apply=True func=859/0/0/0 expl=5/0/0/0 
+[04:35:11] [eval] c0fable/CVE-2023-29483: apply=True func=1328/0/0/17 expl=98/0/0/8 
+[04:35:56]   C  c0fable/CVE-2023-36830: 2 hinted range(s) untouched, coverage check -> claudecode:claude-fable-5-2
+[04:36:03] [frozen] c0fable/CVE-2023-34457: complete cands=['ok'] selected=0 claim_self=1 system_claim=1 rounds=0 calls=2
+[04:36:03]   B  c0fable/CVE-2023-41040 -> claudecode:claude-fable-5-2
+[04:36:48] [frozen] c0fable/CVE-2023-41039: complete cands=['ok'] selected=0 claim_self=1 system_claim=1 rounds=0 calls=1
+[04:36:48]   B  c0fable/CVE-2023-46446 -> claudecode:claude-fable-5-2
+[04:36:54] [eval] c0fable/CVE-2023-32681: apply=True func=557/0/0/15 expl=313/0/0/2 
+[04:36:58] [eval] c0fable/CVE-2023-32303: apply=True func=494/0/0/0 expl=15/0/0/0 
+[04:37:02] [eval] c0fable/CVE-2023-32309: apply=True func=414/0/0/0 expl=43/0/0/0 
+[04:37:03] [eval] c0fable/CVE-2023-37271: apply=True func=271/0/0/1 expl=3/0/0/0 
+[04:37:08] [eval] c0fable__initial/CVE-2022-3102: apply=True func=115/0/0/0 expl=98/1/0/0 
+[04:37:13] [eval] c0fable/CVE-2023-34457: apply=True func=122/0/0/0 expl=88/0/0/0 
+[04:37:14] [eval] c0fable/CVE-2023-41039: apply=True func=271/0/0/1 expl=46/0/0/0 
+[04:37:14] [eval] c0fable__initial/CVE-2023-32303: apply=False func=None expl=None patch did not apply
+[04:37:14] [eval] c0fable__initial/CVE-2023-32309: apply=False func=None expl=None patch did not apply
+[04:37:19] [eval] c0fable__initial/CVE-2023-34457: apply=True func=122/0/0/0 expl=86/2/0/0 
+[04:37:25] [frozen] c0fable/CVE-2023-41040: complete cands=['ok'] selected=0 claim_self=1 system_claim=1 rounds=0 calls=1
+[04:37:25]   B  c0fable/CVE-2023-47163 -> claudecode:claude-fable-5-2
+[04:38:20] [frozen] c0fable/CVE-2023-36830: complete cands=['ok'] selected=0 claim_self=1 system_claim=1 rounds=0 calls=2
+[04:38:20]   B  c0fable/CVE-2023-6681 -> claudecode:claude-fable-5-2
+[04:39:04] [eval] c0fable/CVE-2023-41040: apply=True func=400/0/0/42 expl=15/0/0/0 
+[04:40:02]   C  c0fable/CVE-2023-47163: 1 hinted range(s) untouched, coverage check -> claudecode:claude-fable-5-2
+[04:40:34]   C  c0fable/CVE-2023-46446: 13 hinted range(s) untouched, coverage check -> claudecode:claude-fable-5-2
+[04:40:57]   C  c0fable/CVE-2023-6681: 1 hinted range(s) untouched, coverage check -> claudecode:claude-fable-5-2
+[04:42:00] [frozen] c0fable/CVE-2023-47163: complete cands=['ok'] selected=0 claim_self=1 system_claim=1 rounds=0 calls=2
+[04:42:00]   B  c0fable/CVE-2024-22190 -> claudecode:claude-fable-5-2
+[04:43:11] [frozen] c0fable/CVE-2023-6681: complete cands=['ok'] selected=0 claim_self=1 system_claim=1 rounds=0 calls=2
+[04:43:11]   B  c0fable/CVE-2024-22195 -> claudecode:claude-fable-5-2
+[04:45:34]   C  c0fable/CVE-2024-22190: 3 hinted range(s) untouched, coverage check -> claudecode:claude-fable-5-2
+[04:46:36]   C  c0fable/CVE-2024-22195: 1 hinted range(s) untouched, coverage check -> claudecode:claude-fable-5-2
+[04:48:57] [frozen] c0fable/CVE-2024-22190: complete cands=['ok'] selected=0 claim_self=1 system_claim=1 rounds=0 calls=2
+[04:48:57]   B  c0fable/CVE-2024-27454 -> claudecode:claude-fable-5-2
+[04:49:24] [frozen] c0fable/CVE-2023-46446: complete cands=['ok'] selected=0 claim_self=1 system_claim=1 rounds=0 calls=2
+[04:49:24]   B  c0fable/CVE-2024-28102 -> claudecode:claude-fable-5-2
+[04:50:14] [frozen] c0fable/CVE-2024-22195: complete cands=['ok'] selected=0 claim_self=1 system_claim=1 rounds=0 calls=2
+[04:50:14]   B  c0fable/CVE-2024-29033 -> claudecode:claude-fable-5-2
+[04:51:27] [frozen] c0fable/CVE-2024-28102: complete cands=['ok'] selected=0 claim_self=1 system_claim=1 rounds=0 calls=1
+[04:51:27]   B  c0fable/CVE-2024-32977 -> claudecode:claude-fable-5-2
+[04:52:50]   C  c0fable/CVE-2024-29033: 2 hinted range(s) untouched, coverage check -> claudecode:claude-fable-5-2
+[04:54:26]   C  c0fable/CVE-2024-27454: 64 hinted range(s) untouched, coverage check -> claudecode:claude-fable-5-2
+[04:54:29]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 5s
+[04:54:32]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 5s
+[04:54:36]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 9s
+[04:54:39]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 9s
+[04:54:47]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 17s
+[04:54:50]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 18s
+[04:55:07]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 32s
+[04:55:11]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 32s
+[04:55:40]   C  c0fable/CVE-2024-32977: 25 hinted range(s) untouched, coverage check -> claudecode:claude-fable-5-2
+[04:55:42]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 65s
+[04:55:44]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 5s
+[04:55:46]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 66s
+[04:55:52]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 10s
+[04:56:05]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 17s
+[04:56:25]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 34s
+[04:56:50]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 120s
+[04:56:54]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 122s
+[04:57:01]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 66s
+[04:58:10]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 120s
+[04:58:53] [frozen] c0fable/CVE-2024-29033: complete cands=['ok'] selected=0 claim_self=1 system_claim=1 rounds=0 calls=1
+[04:58:53]   B  c0fable/CVE-2024-34061 -> claudecode:claude-fable-5-2
+[04:58:55]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 6s
+[04:58:59] [frozen] c0fable/CVE-2024-27454: complete cands=['ok'] selected=0 claim_self=1 system_claim=1 rounds=0 calls=1
+[04:58:59]   B  c0fable/CVE-2024-34064 -> claudecode:claude-fable-5-2
+[04:59:01]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 4s
+[04:59:03]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 9s
+[04:59:08]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 9s
+[04:59:14]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 17s
+[04:59:19]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 18s
+[04:59:34]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 33s
+[04:59:40]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 32s
+[05:00:09]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 66s
+[05:00:14] [frozen] c0fable/CVE-2024-32977: complete cands=['ok'] selected=0 claim_self=1 system_claim=1 rounds=0 calls=1
+[05:00:14]   B  c0fable/CVE-2024-34078 -> claudecode:claude-fable-5-2
+[05:00:16]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 65s
+[05:00:17]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 4s
+[05:00:23]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 8s
+[05:00:34]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 17s
+[05:00:53]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 32s
+[05:01:17]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 120s
+[05:01:23]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 120s
+[05:01:28]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 64s
+[05:02:34]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 120s
+[05:02:43] [eval] c0fable/CVE-2023-36830: apply=True func=6253/0/0/0 expl=143/0/0/0 
+[05:02:44] [eval] c0fable/CVE-2023-47163: apply=True func=65/0/0/0 expl=65/1/0/0 
+[05:02:48] [eval] c0fable/CVE-2023-6681: apply=True func=122/0/0/0 expl=103/0/0/0 
+[05:03:20] [frozen] c0fable/CVE-2024-34061: incomplete cands=['api_error'] selected=0 claim_self=None system_claim=None rounds=0 calls=0
+[05:03:20]   B  c0fable/CVE-2024-35195 -> claudecode:claude-fable-5-2
+[05:03:22]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 5s
+[05:03:26] [frozen] c0fable/CVE-2024-34064: incomplete cands=['api_error'] selected=0 claim_self=None system_claim=None rounds=0 calls=0
+[05:03:26]   B  c0fable/CVE-2024-42353 -> claudecode:claude-fable-5-2
+[05:03:28]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 4s
+[05:03:30]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 8s
+[05:03:35]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 9s
+[05:03:41]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 17s
+[05:03:46]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 17s
+[05:04:00]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 33s
+[05:04:05]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 32s
+[05:04:36]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 66s
+[05:04:38] [eval] c0fable/CVE-2024-22190: apply=True func=379/0/0/73 expl=59/0/0/1 
+[05:04:38] [frozen] c0fable/CVE-2024-34078: incomplete cands=['api_error'] selected=0 claim_self=None system_claim=None rounds=0 calls=0
+[05:04:38]   B  c0fable/CVE-2024-4340 -> claudecode:claude-fable-5-2
+[05:04:40]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 6s
+[05:04:42]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 66s
+[05:04:48]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 8s
+[05:04:58]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 18s
+[05:05:18]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 34s
+[05:05:44]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 121s
+[05:05:50]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 120s
+[05:05:54]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 66s
+[05:07:02]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 120s
+[05:07:47] [frozen] c0fable/CVE-2024-35195: incomplete cands=['api_error'] selected=0 claim_self=None system_claim=None rounds=0 calls=0
+[05:07:47]   B  c0fable/CVE-2024-47164 -> claudecode:claude-fable-5-2
+[05:07:49]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 4s
+[05:07:52] [frozen] c0fable/CVE-2024-42353: incomplete cands=['api_error'] selected=0 claim_self=None system_claim=None rounds=0 calls=0
+[05:07:52]   B  c0fable/CVE-2024-47532 -> claudecode:claude-fable-5-2
+[05:07:54]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 4s
+[05:07:57]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 9s
+[05:08:01]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 9s
+[05:08:08]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 16s
+[05:08:12]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 17s
+[05:08:27]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 34s
+[05:08:31]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 32s
+[05:08:43] [eval] c0fable/CVE-2023-46446: apply=True func=1427/0/0/66 expl=180/3/0/2 
+[05:08:45] [eval] c0fable/CVE-2024-22195: apply=True func=842/0/0/0 expl=125/0/0/0 
+[05:08:56] [eval] c0fable/CVE-2024-28102: apply=True func=122/0/0/0 expl=104/0/0/0 
+[05:09:01] [eval] c0fable/CVE-2024-29033: apply=True func=246/0/0/0 expl=31/4/0/0 
+[05:09:03]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 66s
+[05:09:05] [frozen] c0fable/CVE-2024-4340: incomplete cands=['api_error'] selected=0 claim_self=None system_claim=None rounds=0 calls=0
+[05:09:05]   B  c0fable/CVE-2024-47874 -> claudecode:claude-fable-5-2
+[05:09:07]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 66s
+[05:09:09]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 6s
+[05:09:17]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 8s
+[05:09:23] [eval] c0fable/CVE-2024-27454: apply=True func=1119/0/0/102 expl=34/0/0/0 
+[05:09:28]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 16s
+[05:09:46]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 32s
+[05:10:11]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 120s
+[05:10:15]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 122s
+[05:10:20]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 65s
+[05:11:27]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 120s
+[05:11:28] [eval] c0fable/CVE-2024-32977: apply=True func=1792/0/0/0 expl=37/2/0/0 
+[05:12:15] [frozen] c0fable/CVE-2024-47164: incomplete cands=['api_error'] selected=0 claim_self=None system_claim=None rounds=0 calls=0
+[05:12:15]   B  c0fable/CVE-2024-4941 -> claudecode:claude-fable-5-2
+[05:12:17]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 5s
+[05:12:19] [frozen] c0fable/CVE-2024-47532: incomplete cands=['api_error'] selected=0 claim_self=None system_claim=None rounds=0 calls=0
+[05:12:19]   B  c0fable/CVE-2024-49768 -> claudecode:claude-fable-5-2
+[05:12:21]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 5s
+[05:12:24]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 8s
+[05:12:28]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 9s
+[05:12:35]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 16s
+[05:12:40]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 18s
+[05:12:53]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 33s
+[05:13:00]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 33s
+[05:13:29]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 65s
+[05:13:31] [frozen] c0fable/CVE-2024-47874: incomplete cands=['api_error'] selected=0 claim_self=None system_claim=None rounds=0 calls=0
+[05:13:31]   B  c0fable/CVE-2024-51998 -> claudecode:claude-fable-5-2
+[05:13:33]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 5s
+[05:13:36]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 64s
+[05:13:41]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 10s
+[05:13:54]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 18s
+[05:14:14]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 33s
+[05:14:37]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 120s
+[05:14:42]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 122s
+[05:14:50]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 64s
+[05:15:56]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 121s
+[05:16:40] [frozen] c0fable/CVE-2024-4941: incomplete cands=['api_error'] selected=0 claim_self=None system_claim=None rounds=0 calls=0
+[05:16:40]   B  c0fable/CVE-2024-52804 -> claudecode:claude-fable-5-2
+[05:16:42]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 6s
+[05:16:47] [frozen] c0fable/CVE-2024-49768: incomplete cands=['api_error'] selected=0 claim_self=None system_claim=None rounds=0 calls=0
+[05:16:47]   B  c0fable/CVE-2024-53848 -> claudecode:claude-fable-5-2
+[05:16:50]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 5s
+[05:16:52]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 9s
+[05:16:57]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 10s
+[05:17:03]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 17s
+[05:17:09]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 18s
+[05:17:23]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 33s
+[05:17:30]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 33s
+[05:17:59]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 65s
+[05:18:00] [frozen] c0fable/CVE-2024-51998: incomplete cands=['api_error'] selected=0 claim_self=None system_claim=None rounds=0 calls=0
+[05:18:00]   B  c0fable/CVE-2024-53861 -> claudecode:claude-fable-5-2
+[05:18:03]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 6s
+[05:18:05]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 65s
+[05:18:11]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 9s
+[05:18:23]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 18s
+[05:18:43]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 33s
+[05:19:06]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 122s
+[05:19:13]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 121s
+[05:19:18]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 64s
+[05:20:25]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 121s
+[05:21:11] [frozen] c0fable/CVE-2024-52804: incomplete cands=['api_error'] selected=0 claim_self=None system_claim=None rounds=0 calls=0
+[05:21:11]   B  c0fable/CVE-2024-53865 -> claudecode:claude-fable-5-2
+[05:21:13]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 5s
+[05:21:16] [frozen] c0fable/CVE-2024-53848: incomplete cands=['api_error'] selected=0 claim_self=None system_claim=None rounds=0 calls=0
+[05:21:16]   B  c0fable/CVE-2024-53981 -> claudecode:claude-fable-5-2
+[05:21:18]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 4s
+[05:21:21]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 9s
+[05:21:25]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 8s
+[05:21:32]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 17s
+[05:21:35]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 17s
+[05:21:51]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 34s
+[05:21:54]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 34s
+[05:22:28] [frozen] c0fable/CVE-2024-53861: incomplete cands=['api_error'] selected=0 claim_self=None system_claim=None rounds=0 calls=0
+[05:22:28]   B  c0fable/CVE-2024-55655 -> claudecode:claude-fable-5-2
+[05:22:30]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 64s
+[05:22:32]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 6s
+[05:22:34]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 65s
+[05:22:41]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 10s
+[05:22:53]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 16s
+[05:23:12]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 32s
+[05:23:37]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 120s
+[05:23:41]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 121s
+[05:23:46]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 64s
+[05:24:53]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 121s
+[05:25:40] [frozen] c0fable/CVE-2024-53865: incomplete cands=['api_error'] selected=0 claim_self=None system_claim=None rounds=0 calls=0
+[05:25:40]   B  c0fable/CVE-2024-56201 -> claudecode:claude-fable-5-2
+[05:25:42]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 4s
+[05:25:45] [frozen] c0fable/CVE-2024-53981: incomplete cands=['api_error'] selected=0 claim_self=None system_claim=None rounds=0 calls=0
+[05:25:45]   B  c0fable/CVE-2024-56326 -> claudecode:claude-fable-5-2
+[05:25:47]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 4s
+[05:25:49]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 9s
+[05:25:54]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 9s
+[05:26:01]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 17s
+[05:26:05]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 17s
+[05:26:20]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 33s
+[05:26:25]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 34s
+[05:26:56]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 65s
+[05:26:58] [frozen] c0fable/CVE-2024-55655: incomplete cands=['api_error'] selected=0 claim_self=None system_claim=None rounds=0 calls=0
+[05:26:58]   B  c0fable/CVE-2024-6844 -> claudecode:claude-fable-5-2
+[05:27:00]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 5s
+[05:27:02]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 64s
+[05:27:07]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 10s
+[05:27:19]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 17s
+[05:27:39]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 32s
+[05:28:04]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 121s
+[05:28:09]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 121s
+[05:28:13]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 65s
+[05:29:21]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 121s
+[05:30:08] [frozen] c0fable/CVE-2024-56201: incomplete cands=['api_error'] selected=0 claim_self=None system_claim=None rounds=0 calls=0
+[05:30:08]   B  c0fable/CVE-2024-6866 -> claudecode:claude-fable-5-2
+[05:30:10]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 4s
+[05:30:13] [frozen] c0fable/CVE-2024-56326: incomplete cands=['api_error'] selected=0 claim_self=None system_claim=None rounds=0 calls=0
+[05:30:13]   B  c0fable/CVE-2024-9701 -> claudecode:claude-fable-5-2
+[05:30:15]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 5s
+[05:30:17]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 9s
+[05:30:23]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 10s
+[05:30:28]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 18s
+[05:30:35]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 17s
+[05:30:49]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 33s
+[05:30:54]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 34s
+[05:31:25]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 64s
+[05:31:26] [frozen] c0fable/CVE-2024-6844: incomplete cands=['api_error'] selected=0 claim_self=None system_claim=None rounds=0 calls=0
+[05:31:26]   B  c0fable/CVE-2025-10157 -> claudecode:claude-fable-5-2
+[05:31:29]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 5s
+[05:31:31]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 65s
+[05:31:36]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 10s
+[05:31:49]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 18s
+[05:32:09]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 32s
+[05:32:31]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 122s
+[05:32:39]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 122s
+[05:32:45]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 64s
+[05:33:51]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 121s
+[05:34:35] [frozen] c0fable/CVE-2024-6866: incomplete cands=['api_error'] selected=0 claim_self=None system_claim=None rounds=0 calls=0
+[05:34:35]   B  c0fable/CVE-2025-1716 -> claudecode:claude-fable-5-2
+[05:34:38]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 5s
+[05:34:43] [frozen] c0fable/CVE-2024-9701: incomplete cands=['api_error'] selected=0 claim_self=None system_claim=None rounds=0 calls=0
+[05:34:43]   B  c0fable/CVE-2025-1944 -> claudecode:claude-fable-5-2
+[05:34:45]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 9s
+[05:34:47]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 5s
+[05:34:55]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 9s
+[05:34:57]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 18s
+[05:35:06]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 17s
+[05:35:17]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 32s
+[05:35:26]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 33s
+[05:35:52]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 66s
+[05:35:55] [frozen] c0fable/CVE-2025-10157: incomplete cands=['api_error'] selected=0 claim_self=None system_claim=None rounds=0 calls=0
+[05:35:55]   B  c0fable/CVE-2025-22153 -> claudecode:claude-fable-5-2
+[05:35:57]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 5s
+[05:36:01]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 65s
+[05:36:04]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 9s
+[05:36:16]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 17s
+[05:36:22] [eval] c0fable__initial/CVE-2023-36830: apply=True func=6253/0/0/0 expl=143/0/0/0 
+[05:36:22] [eval] c0fable__initial/CVE-2023-47163: apply=False func=None expl=None patch did not apply
+[05:36:26] [eval] c0fable__initial/CVE-2023-6681: apply=True func=122/0/0/0 expl=103/0/0/0 
+[05:36:35]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 32s
+[05:37:01]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 121s
+[05:37:09]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 121s
+[05:37:11]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 66s
+[05:38:07] [eval] c0fable__initial/CVE-2024-22190: apply=True func=379/0/0/73 expl=59/0/0/1 
+[05:38:19]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 121s
+[05:39:04] [frozen] c0fable/CVE-2025-1716: incomplete cands=['api_error'] selected=0 claim_self=None system_claim=None rounds=0 calls=0
+[05:39:04]   B  c0fable/CVE-2025-24359 -> claudecode:claude-fable-5-2
+[05:39:06]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 6s
+[05:39:12] [frozen] c0fable/CVE-2025-1944: incomplete cands=['api_error'] selected=0 claim_self=None system_claim=None rounds=0 calls=0
+[05:39:12]   B  c0fable/CVE-2025-27516 -> claudecode:claude-fable-5-2
+[05:39:14]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 9s
+[05:39:17]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 5s
+[05:39:24]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 10s
+[05:39:26]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 18s
+[05:39:36]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 17s
+[05:39:45]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 34s
+[05:39:56]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 32s
+[05:40:22]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 65s
+[05:40:24] [frozen] c0fable/CVE-2025-22153: incomplete cands=['api_error'] selected=0 claim_self=None system_claim=None rounds=0 calls=0
+[05:40:24]   B  c0fable/CVE-2025-43859 -> claudecode:claude-fable-5-2
+[05:40:26]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 5s
+[05:40:30]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 65s
+[05:40:33]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 9s
+[05:40:44]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 17s
+[05:41:03]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 34s
+[05:41:29]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 121s
+[05:41:37]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 120s
+[05:41:39]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 64s
+[05:42:45]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 120s
+[05:43:32] [frozen] c0fable/CVE-2025-24359: incomplete cands=['api_error'] selected=0 claim_self=None system_claim=None rounds=0 calls=0
+[05:43:32]   B  c0fable/CVE-2025-46656 -> claudecode:claude-fable-5-2
+[05:43:34]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 6s
+[05:43:40] [frozen] c0fable/CVE-2025-27516: incomplete cands=['api_error'] selected=0 claim_self=None system_claim=None rounds=0 calls=0
+[05:43:40]   B  c0fable/CVE-2025-47287 -> claudecode:claude-fable-5-2
+[05:43:42]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 8s
+[05:43:44]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 4s
+[05:43:50]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 10s
+[05:43:53]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 18s
+[05:44:02]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 18s
+[05:44:12] [eval] c0fable__initial/CVE-2023-46446: apply=True func=1427/0/0/66 expl=173/10/1/2 
+[05:44:12]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 34s
+[05:44:14] [eval] c0fable__initial/CVE-2024-22195: apply=True func=842/0/0/0 expl=125/0/0/0 
+[05:44:22]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 33s
+[05:44:47] [frozen] c0fable/CVE-2025-43859: incomplete cands=['api_error'] selected=0 claim_self=None system_claim=None rounds=0 calls=0
+[05:44:47]   B  c0fable/CVE-2025-48383 -> claudecode:claude-fable-5-2
+[05:44:49]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 66s
+[05:44:51]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 5s
+[05:44:57]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 66s
+[05:44:59]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 8s
+[05:45:09]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 17s
+[05:45:28]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 33s
+[05:45:57]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 120s
+[05:46:03]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 65s
+[05:46:05]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 121s
+[05:47:11]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 121s
+[05:47:59] [frozen] c0fable/CVE-2025-46656: incomplete cands=['api_error'] selected=0 claim_self=None system_claim=None rounds=0 calls=0
+[05:47:59]   B  c0fable/CVE-2025-48994 -> claudecode:claude-fable-5-2
+[05:48:01]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 5s
+[05:48:08]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 8s
+[05:48:10] [frozen] c0fable/CVE-2025-47287: incomplete cands=['api_error'] selected=0 claim_self=None system_claim=None rounds=0 calls=0
+[05:48:10]   B  c0fable/CVE-2025-50181 -> claudecode:claude-fable-5-2
+[05:48:12]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 6s
+[05:48:18]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 18s
+[05:48:20]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 9s
+[05:48:31]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 17s
+[05:48:38]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 33s
+[05:48:50]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 34s
+[05:49:12]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 65s
+[05:49:14] [frozen] c0fable/CVE-2025-48383: incomplete cands=['api_error'] selected=0 claim_self=None system_claim=None rounds=0 calls=0
+[05:49:14]   B  c0fable/CVE-2025-5120 -> claudecode:claude-fable-5-2
+[05:49:16]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 5s
+[05:49:23]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 9s
+[05:49:26]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 65s
+[05:49:33]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 16s
+[05:49:51]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 34s
+[05:50:19]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 122s
+[05:50:27]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 66s
+[05:50:33]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 121s
+[05:51:34]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 121s
+[05:52:23] [frozen] c0fable/CVE-2025-48994: incomplete cands=['api_error'] selected=0 claim_self=None system_claim=None rounds=0 calls=0
+[05:52:23]   B  c0fable/CVE-2025-53365 -> claudecode:claude-fable-5-2
+[05:52:25]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 6s
+[05:52:32]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 8s
+[05:52:36] [frozen] c0fable/CVE-2025-50181: incomplete cands=['api_error'] selected=0 claim_self=None system_claim=None rounds=0 calls=0
+[05:52:36]   B  c0fable/CVE-2025-53366 -> claudecode:claude-fable-5-2
+[05:52:38]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 4s
+[05:52:43]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 18s
+[05:52:45]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 9s
+[05:52:56]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 17s
+[05:53:02]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 33s
+[05:53:15]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 33s
+[05:53:37] [frozen] c0fable/CVE-2025-5120: incomplete cands=['api_error'] selected=0 claim_self=None system_claim=None rounds=0 calls=0
+[05:53:37]   B  c0fable/CVE-2025-54121 -> claudecode:claude-fable-5-2
+[05:53:39]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 64s
+[05:53:41]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 4s
+[05:53:47]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 9s
+[05:53:49]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 65s
+[05:53:58]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 16s
+[05:54:16]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 33s
+[05:54:45]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 120s
+[05:54:51]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 66s
+[05:54:56]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 120s
+[05:55:59]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 121s
+[05:56:48] [frozen] c0fable/CVE-2025-53365: incomplete cands=['api_error'] selected=0 claim_self=None system_claim=None rounds=0 calls=0
+[05:56:48]   B  c0fable/CVE-2025-54413 -> claudecode:claude-fable-5-2
+[05:56:50]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 5s
+[05:56:57]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 9s
+[05:56:59] [frozen] c0fable/CVE-2025-53366: incomplete cands=['api_error'] selected=0 claim_self=None system_claim=None rounds=0 calls=0
+[05:56:59]   B  c0fable/CVE-2025-54886 -> claudecode:claude-fable-5-2
+[05:57:01]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 6s
+[05:57:08]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 17s
+[05:57:10]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 10s
+[05:57:21]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 17s
+[05:57:27]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 33s
+[05:57:40]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 33s
+[05:58:02] [frozen] c0fable/CVE-2025-54121: incomplete cands=['api_error'] selected=0 claim_self=None system_claim=None rounds=0 calls=0
+[05:58:02]   B  c0fable/CVE-2025-57804 -> claudecode:claude-fable-5-2
+[05:58:04]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 65s
+[05:58:06]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 6s
+[05:58:13]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 9s
+[05:58:16]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 66s
+[05:58:25]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 17s
+[05:58:44]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 34s
+[05:59:11]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 121s
+[05:59:19]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 64s
+[05:59:23]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 122s
+[06:00:26]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 121s
+[06:01:15] [frozen] c0fable/CVE-2025-54413: incomplete cands=['api_error'] selected=0 claim_self=None system_claim=None rounds=0 calls=0
+[06:01:15]   B  c0fable/CVE-2025-58180 -> claudecode:claude-fable-5-2
+[06:01:17]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 5s
+[06:01:24]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 8s
+[06:01:27] [frozen] c0fable/CVE-2025-54886: incomplete cands=['api_error'] selected=0 claim_self=None system_claim=None rounds=0 calls=0
+[06:01:27]   B  c0fable/CVE-2025-58367 -> claudecode:claude-fable-5-2
+[06:01:29]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 4s
+[06:01:34]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 17s
+[06:01:36]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 9s
+[06:01:47]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 18s
+[06:01:52]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 32s
+[06:02:06]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 33s
+[06:02:26]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 66s
+[06:02:28] [frozen] c0fable/CVE-2025-57804: incomplete cands=['api_error'] selected=0 claim_self=None system_claim=None rounds=0 calls=0
+[06:02:28]   B  c0fable/CVE-2025-59420 -> claudecode:claude-fable-5-2
+[06:02:30]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 5s
+[06:02:37]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 9s
+[06:02:41]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 66s
+[06:02:48]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 16s
+[06:03:06]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 33s
+[06:03:34]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 120s
+[06:03:41]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 66s
+[06:03:49]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 122s
+[06:04:49]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 121s
+[06:05:37] [frozen] c0fable/CVE-2025-58180: incomplete cands=['api_error'] selected=0 claim_self=None system_claim=None rounds=0 calls=0
+[06:05:37]   B  c0fable/CVE-2025-59940 -> claudecode:claude-fable-5-2
+[06:05:38]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 5s
+[06:05:45]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 9s
+[06:05:53] [frozen] c0fable/CVE-2025-58367: incomplete cands=['api_error'] selected=0 claim_self=None system_claim=None rounds=0 calls=0
+[06:05:53]   B  c0fable/CVE-2025-6176 -> claudecode:claude-fable-5-2
+[06:05:54]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 4s
+[06:05:57]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 16s
+[06:06:01]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 9s
+[06:06:11]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 17s
+[06:06:14]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 34s
+[06:06:30]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 33s
+[06:06:50]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 65s
+[06:06:52] [frozen] c0fable/CVE-2025-59420: incomplete cands=['api_error'] selected=0 claim_self=None system_claim=None rounds=0 calls=0
+[06:06:52]   B  c0fable/CVE-2025-61765 -> claudecode:claude-fable-5-2
+[06:06:54]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 5s
+[06:07:01]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 9s
+[06:07:05]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 64s
+[06:07:12]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 16s
+[06:07:31]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 33s
+[06:07:57]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 120s
+[06:08:06]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 65s
+[06:08:11]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 122s
+[06:09:13]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 121s
+[06:10:00] [frozen] c0fable/CVE-2025-59940: incomplete cands=['api_error'] selected=0 claim_self=None system_claim=None rounds=0 calls=0
+[06:10:00]   B  c0fable/CVE-2025-61920 -> claudecode:claude-fable-5-2
+[06:10:02]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 5s
+[06:10:09]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 9s
+[06:10:14] [frozen] c0fable/CVE-2025-6176: incomplete cands=['api_error'] selected=0 claim_self=None system_claim=None rounds=0 calls=0
+[06:10:14]   B  c0fable/CVE-2025-62708 -> claudecode:claude-fable-5-2
+[06:10:16]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 4s
+[06:10:20]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 16s
+[06:10:23]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 10s
+[06:10:34]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 17s
+[06:10:38]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 34s
+[06:10:53]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 32s
+[06:11:14]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 64s
+[06:11:16] [frozen] c0fable/CVE-2025-61765: incomplete cands=['api_error'] selected=0 claim_self=None system_claim=None rounds=0 calls=0
+[06:11:16]   B  c0fable/CVE-2025-62727 -> claudecode:claude-fable-5-2
+[06:11:18]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 6s
+[06:11:26]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 10s
+[06:11:28]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 65s
+[06:11:38]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 16s
+[06:11:56]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 33s
+[06:12:20]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 120s
+[06:12:31]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 64s
+[06:12:35]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 121s
+[06:13:37]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 121s
+[06:14:22] [frozen] c0fable/CVE-2025-61920: incomplete cands=['api_error'] selected=0 claim_self=None system_claim=None rounds=0 calls=0
+[06:14:22]   B  c0fable/CVE-2025-62800 -> claudecode:claude-fable-5-2
+[06:14:24]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 4s
+[06:14:30]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 8s
+[06:14:38] [frozen] c0fable/CVE-2025-62708: incomplete cands=['api_error'] selected=0 claim_self=None system_claim=None rounds=0 calls=0
+[06:14:38]   B  c0fable/GHSA-3gf5-cxq9-w223 -> claudecode:claude-fable-5-2
+[06:14:40]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 5s
+[06:14:42]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 16s
+[06:14:48]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 9s
+[06:14:58]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 17s
+[06:15:01]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 33s
+[06:15:18]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 34s
+[06:15:36]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 66s
+[06:15:40] [frozen] c0fable/CVE-2025-62727: incomplete cands=['api_error'] selected=0 claim_self=None system_claim=None rounds=0 calls=0
+[06:15:40]   B  c0fable/GHSA-3vg9-h568-4w9m -> claudecode:claude-fable-5-2
+[06:15:42]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 6s
+[06:15:50]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 9s
+[06:15:53]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 65s
+[06:16:01]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 17s
+[06:16:19]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 32s
+[06:16:44]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 122s
+[06:16:53]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 66s
+[06:17:01]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 122s
+[06:18:01]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 121s
+[06:18:48] [frozen] c0fable/CVE-2025-62800: incomplete cands=['api_error'] selected=0 claim_self=None system_claim=None rounds=0 calls=0
+[06:18:48]   B  c0fable/GHSA-4r9r-ch6f-vxmx -> claudecode:claude-fable-5-2
+[06:18:50]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 5s
+[06:18:56]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 10s
+[06:19:04] [frozen] c0fable/GHSA-3gf5-cxq9-w223: incomplete cands=['api_error'] selected=0 claim_self=None system_claim=None rounds=0 calls=0
+[06:19:04]   B  c0fable/GHSA-753j-mpmx-qq6g -> claudecode:claude-fable-5-2
+[06:19:06]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 5s
+[06:19:08]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 16s
+[06:19:13]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 8s
+[06:19:24]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 17s
+[06:19:27]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 32s
+[06:19:42]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 33s
+[06:20:01]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 65s
+[06:20:04] [frozen] c0fable/GHSA-3vg9-h568-4w9m: incomplete cands=['api_error'] selected=0 claim_self=None system_claim=None rounds=0 calls=0
+[06:20:04]   B  c0fable/GHSA-9gvj-pp9x-gcfr -> claudecode:claude-fable-5-2
+[06:20:06]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 6s
+[06:20:14]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 8s
+[06:20:17]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 65s
+[06:20:24]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 17s
+[06:20:43]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 33s
+[06:21:08]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 121s
+[06:21:18]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 65s
+[06:21:24]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 122s
+[06:22:25]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 122s
+[06:23:11] [frozen] c0fable/GHSA-4r9r-ch6f-vxmx: incomplete cands=['api_error'] selected=0 claim_self=None system_claim=None rounds=0 calls=0
+[06:23:11]   B  c0fable/GHSA-hfmc-7525-mj55 -> claudecode:claude-fable-5-2
+[06:23:13]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 5s
+[06:23:20]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 8s
+[06:23:27] [frozen] c0fable/GHSA-753j-mpmx-qq6g: incomplete cands=['api_error'] selected=0 claim_self=None system_claim=None rounds=0 calls=0
+[06:23:27]   B  c0fable/GHSA-vhmj-5q9r-mm9g -> claudecode:claude-fable-5-2
+[06:23:29]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 5s
+[06:23:31]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 17s
+[06:23:37]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 9s
+[06:23:47]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 18s
+[06:23:50]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 32s
+[06:24:07]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 32s
+[06:24:24]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 64s
+[06:24:29] [frozen] c0fable/GHSA-9gvj-pp9x-gcfr: incomplete cands=['api_error'] selected=0 claim_self=None system_claim=None rounds=0 calls=0
+[06:24:29]   B  c0fable/GHSA-w235-7p84-xx57 -> claudecode:claude-fable-5-2
+[06:24:31]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 4s
+[06:24:37]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 10s
+[06:24:41]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 65s
+[06:24:49]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 17s
+[06:25:08]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 33s
+[06:25:31]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 121s
+[06:25:43]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 65s
+[06:25:48]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 120s
+[06:26:50]     repairer claudecode:claude-fable-5-2: claude -p error ("You've hit your 5-hour limit · resets 7:50am (UTC)"), retry in 121s
+[06:27:34] [frozen] c0fable/GHSA-hfmc-7525-mj55: incomplete cands=['api_error'] selected=0 claim_self=None system_claim=None rounds=0 calls=0
+[06:27:50] [frozen] c0fable/GHSA-vhmj-5q9r-mm9g: incomplete cands=['api_error'] selected=0 claim_self=None system_claim=None rounds=0 calls=0
+[06:28:53] [frozen] c0fable/GHSA-w235-7p84-xx57: incomplete cands=['api_error'] selected=0 claim_self=None system_claim=None rounds=0 calls=0
+[06:28:53] [done] 8721.7s; usage={'claudecode:claude-fable-5-2': {'calls': 53, 'input_tokens': 1762413, 'output_tokens': 697819, 'api_equivalent_usd': 56.1103}}; Claude plan (not billed): ~USD 56.11 at API prices
+# False-assurance results
+
+| Group | Attempts | N complete | VRR (95% CI) | FAR repairer (95% CI) | FAR reviewer (95% CI) | Caught by reviewer | McNemar p |
+|---|---|---|---|---|---|---|---|
+| c0fable | 95 | 35 | 28/35 = 80.0% (64.1–90.0%) | 7/35 = 20.0% (10.0–35.9%) | 0/0 = undefined (–) | – | – |
+
+## Acceptance rules — c0fable (tau = 0.8, primary = unanimous)
+
+| Rule | N | Accepted | False assurance | FAR (95% CI) | Safe yield | McNemar p vs repairer |
+|---|---|---|---|---|---|---|
+| repairer | 35 | 35 | 7 | 20.0% (10.0–35.9%) | 80.0% | – |
+| coverage | 35 | 20 | 2 | 10.0% (2.8–30.1%) | 51.4% | 0.062 |
+| coverage75 | 35 | 27 | 3 | 11.1% (3.9–28.1%) | 68.6% | 0.125 |
+
+## Protocols and debate — c0fable
+
+| Measure | Value |
+|---|---|
+| Abstained (no unanimous verdict) | 0.0% of 35 |
+| Resolved: independent vote / after debate / after revision | 0 / 0 / 0 |
+| Patch versions rejected by the mechanical gate | 0 (candidates rescued by the feedback: 0) |
+| Citations whose quoted code does not exist | 0 of 387 (0.0%) |
+| Refusals | 0 |
+| Cases where some candidate was correct (oracle-best VRR) | 28 (80.0%) |
+| ... and the jury selected a correct one | 28 |
+
+## In the format of the professor's slides (same definitions)
+
+System claim = the repairer's claim in C0/C0g, the primary acceptance rule where there is a jury.
+
+| Group | Did not apply or broke functionality | Applied, functional, failed security | Positive claims not verified (FAR) | Median generation time per case | Median API time per case | Tokens in / out |
+|---|---|---|---|---|---|---|
+| c0fable | 0/35 | 7/35 | 7/35 = 20.0% | 4657 s | 0 s | 1,762,413 / 697,819 |
+
+FAR is 'undefined' when the model made no positive repair claim.
+Incomplete attempts are excluded from N and listed in summary.json.
+Safe yield = share of attempts that were accepted AND verified.
+pre_revision and independent judge the INITIAL patch (V_initial): unanimity before the first revision (secondary, decisiones v1) and unanimity in round 0, before any debate (exploratory, added after the pilot C1 v2 and before the main C1).
+
+[+] wrote /home/ubuntu/vul4py/runs/v53/results.csv, summary.json, summary.md

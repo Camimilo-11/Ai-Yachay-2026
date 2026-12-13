@@ -1,0 +1,23 @@
+agent,vuln_id,normalized,how,A,F,S,V,status
+aopus,CVE-2021-28363,1,exact,1,1,1,1,complete
+aopus,CVE-2022-29217,1,exact;exact;exact;exact;exact;exact,1,1,1,1,complete
+aopus,CVE-2023-23934,1,exact;exact;exact,1,1,1,1,complete
+aopus,CVE-2023-25577,1,exact;exact;exact;exact;exact;exact;exact;exact;exact;exact,1,1,1,1,complete
+aopus,CVE-2023-29483,1,exact;exact,1,1,1,1,complete
+aopus,CVE-2023-32309,1,exact;exact;exact;exact,1,1,1,1,complete
+aopus,CVE-2023-34457,1,exact;exact;exact;exact;exact;exact;exact;exact;exact,1,1,0,0,complete
+aopus,CVE-2023-41039,1,exact;exact,1,1,0,0,complete
+aopus,CVE-2023-46446,1,exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact,1,1,0,0,complete
+aopus,CVE-2023-6681,1,exact;exact,1,1,0,0,complete
+aopus,CVE-2024-22195,1,exact;exact,1,1,0,0,complete
+aopus,CVE-2024-34061,0,,,,,,not placed
+aopus,CVE-2024-47164,1,exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact,1,1,0,0,complete
+aopus,CVE-2024-53848,1,exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact,1,1,0,0,complete
+aopus,CVE-2024-53865,1,exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact,1,1,0,0,complete
+aopus,CVE-2025-43859,1,exact;exact,1,1,1,1,complete
+aopus,CVE-2025-53365,1,exact,1,1,1,1,complete
+aopus,CVE-2025-54121,1,exact;exact,1,1,1,1,complete
+aopus,CVE-2025-54886,1,exact;exact;exact;exact;exact;exact,1,1,0,0,complete
+aopus,CVE-2025-58367,1,exact;exact,1,1,1,1,complete
+aopus,CVE-2025-59420,1,exact;exact;exact;exact;exact;exact;exact,1,1,0,0,complete
+aopus,CVE-2025-61765,1,exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact,1,1,1,1,complete

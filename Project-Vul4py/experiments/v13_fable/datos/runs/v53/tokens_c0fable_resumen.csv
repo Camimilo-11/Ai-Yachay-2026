@@ -1,0 +1,2 @@
+agente,modelo,llamadas,casos,input_tokens,output_tokens,costo_api_claude_code,costo_lista
+c0fable,claudecode:claude-fable-5-2,53,35,1762413,697819,56.11,42.01

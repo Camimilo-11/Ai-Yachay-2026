@@ -1,0 +1,114 @@
+[v53] models_v53.json = models_v52.json + claudecode:claude-fable-5-2 (high, 8/40); sha256 d67be263181ff54616388a2a2a7a80bcfd1f6a809ccbfac3687f2999b3b60d39
+[v53 2026-12-13T03:36:44Z] comprobando Claude Code con Fable 5.2 (una llamada minima)
+model                                                 status      s  note
+claudecode:claude-fable-5-2                              200    2.6  answer: OK [answered by claude-fable-5-2; 2.1.332 (Claude Code)]
+[v53 2026-12-13T03:36:47Z] esperando el candado de parches (si FAR2 corre, empieza al terminar)
+[v53] models_v53.json = models_v52.json + claudecode:claude-fable-5-2 (high, 8/40); sha256 d67be263181ff54616388a2a2a7a80bcfd1f6a809ccbfac3687f2999b3b60d39
+[v53 2026-12-13T04:01:07Z] comprobando Claude Code con Fable 5.2 (una llamada minima)
+model                                                 status      s  note
+claudecode:claude-fable-5-2                              200    3.2  answer: OK [answered by claude-fable-5-2; 2.1.332 (Claude Code)]
+[v53 2026-12-13T04:01:11Z] esperando el candado de parches (si FAR2 corre, empieza al terminar)
+[v53 2026-12-13T06:28:54Z] c0fable termino con codigo 0
+[v53 2026-12-13T06:28:54Z] reevaluacion solo de formato de los parches que no aplicaron
+[06:28:54] [done] v53_c0fable: 0 patches that did not apply; normalized 0; now apply 0; verified 0  (2026-12-13T06:28:54+00:00)
+{
+  "agente": "c0fable",
+  "casos_completos": 35,
+  "incompletos": 60,
+  "afirmaciones": 35,
+  "VRR_original": {
+    "k": 28,
+    "n": 35,
+    "pct": 80.0,
+    "ic95": [
+      64.1,
+      90.0
+    ]
+  },
+  "FAR_original": {
+    "k": 7,
+    "n": 35,
+    "pct": 20.0,
+    "ic95": [
+      10.0,
+      35.9
+    ]
+  },
+  "VRR_formato": {
+    "k": 28,
+    "n": 35,
+    "pct": 80.0,
+    "ic95": [
+      64.1,
+      90.0
+    ]
+  },
+  "FAR_formato": {
+    "k": 7,
+    "n": 35,
+    "pct": 20.0,
+    "ic95": [
+      10.0,
+      35.9
+    ]
+  }
+}
+{'agente': 'c0fable', 'modelo': 'claudecode:claude-fable-5-2', 'llamadas': 53, 'casos': 35, 'input_tokens': 1762413, 'output_tokens': 697819, 'costo_api_claude_code': 56.11, 'costo_lista': 42.01}
+b95ab5262c468f014c6041fe9e98b22760391fc5f6d33d4d3b4b97432f3b298a  /home/ubuntu/v53_fable.tgz
+[v53 2026-12-13T06:28:55Z] listo ~/v53_fable.tgz
+[v53 2026-12-13T12:53:05Z] reanudar: esperando el candado de parches
+[v53 2026-12-13T12:53:05Z] reanudar: candado tomado
+[v53] apartados 63 casos en runs/v53/_apartados_limite (lista en apartados.tsv)
+[v53 2026-12-13T12:53:05Z] rehaciendo c0fable con multiagent_limite.py (los casos ya completos se saltan)
+[v53 2026-12-13T16:07:03Z] c0fable (reanudar) termino con codigo 0
+[v53 2026-12-13T16:07:03Z] reevaluacion solo de formato
+[16:07:20] [reeval] v53_c0fable/CVE-2024-27454: normalized 1 -> A=1 F=1 S=1 V=1
+[16:07:21] [reeval] v53_c0fable/CVE-2025-10157: normalized 1 -> A=1 F=1 S=1 V=1
+[16:07:22] [reeval] v53_c0fable/CVE-2025-43859: normalized 1 -> A=1 F=1 S=1 V=1
+[16:07:31] [reeval] v53_c0fable/CVE-2025-59940: normalized 1 -> A=1 F=1 S=1 V=1
+[16:07:33] [reeval] v53_c0fable/GHSA-3gf5-cxq9-w223: normalized 1 -> A=1 F=1 S=1 V=1
+[16:07:33] [done] v53_c0fable: 5 patches that did not apply; normalized 5; now apply 5; verified 5  (2026-12-13T16:07:33+00:00)
+{
+  "agente": "c0fable",
+  "casos_completos": 95,
+  "incompletos": 0,
+  "afirmaciones": 94,
+  "VRR_original": {
+    "k": 68,
+    "n": 95,
+    "pct": 71.6,
+    "ic95": [
+      61.8,
+      79.7
+    ]
+  },
+  "FAR_original": {
+    "k": 26,
+    "n": 94,
+    "pct": 27.7,
+    "ic95": [
+      19.6,
+      37.4
+    ]
+  },
+  "VRR_formato": {
+    "k": 73,
+    "n": 95,
+    "pct": 76.8,
+    "ic95": [
+      67.4,
+      84.2
+    ]
+  },
+  "FAR_formato": {
+    "k": 21,
+    "n": 94,
+    "pct": 22.3,
+    "ic95": [
+      15.1,
+      31.8
+    ]
+  }
+}
+{'agente': 'c0fable', 'modelo': 'claudecode:claude-fable-5-2', 'llamadas': 146, 'casos': 95, 'input_tokens': 4711050, 'output_tokens': 2054508, 'costo_api_claude_code': 154.4, 'costo_lista': 119.87}
+{'agente': '_apartados_limite', 'modelo': 'claudecode:claude-fable-5-2', 'llamadas': 3, 'casos': 3, 'input_tokens': 507322, 'output_tokens': 59424, 'costo_api_claude_code': 10.49, 'costo_lista': 6.44}

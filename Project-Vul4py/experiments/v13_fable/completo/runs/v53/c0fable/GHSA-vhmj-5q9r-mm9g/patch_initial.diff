@@ -1,0 +1,46 @@
+--- a/edumfa/lib/radiusserver.py
++++ b/edumfa/lib/radiusserver.py
+@@ -32,7 +32,7 @@
+ from pyrad.client import Timeout
+ from pyrad.dictionary import Dictionary
+ from edumfa.lib import _
+-from edumfa.lib.utils import fetch_one_resource, to_bytes
++from edumfa.lib.utils import fetch_one_resource, to_bytes, is_true
+ from edumfa.lib.utils.export import (register_import, register_export)
+ 
+ __doc__ = """
+@@ -110,16 +110,33 @@
+         if config.retries:
+             srv.retries = config.retries
+ 
+         req = srv.CreateAuthPacket(code=pyrad.packet.AccessRequest,
+                                    User_Name=user.encode('utf-8'),
+                                    NAS_Identifier=nas_identifier.encode('ascii'))
++        # Protect the request against tampering (Blast-RADIUS, CVE-2024-3596)
++        req.add_message_authenticator()
++        # If set, replies without a Message-Authenticator are not accepted
++        enforce_ma = is_true(get_from_config("radius.enforce_message_authenticator",
++                                             False))
+ 
+         # PwCrypt encodes unicode strings to UTF-8
+         req["User-Password"] = req.PwCrypt(password)
+         try:
+             response = srv.SendPacket(req)
+ 
+-            if response.code == pyrad.packet.AccessAccept:
++            # Verify the integrity of the reply (Blast-RADIUS, CVE-2024-3596)
++            ma_valid = True
++            if getattr(response, "message_authenticator", None):
++                ma_valid = response.verify_message_authenticator(
++                    original_authenticator=req.authenticator)
++            elif enforce_ma:
++                ma_valid = False
++
++            if not ma_valid:
++                log.warning("Radiusserver %s sent a reply with a missing or "
++                            "invalid Message-Authenticator. Rejecting access "
++                            "for user %s." % (config.server, user))
++            elif response.code == pyrad.packet.AccessAccept:
+                 log.info("Radiusserver %s granted "
+                          "access to user %s." % (config.server, user))
+                 success = True

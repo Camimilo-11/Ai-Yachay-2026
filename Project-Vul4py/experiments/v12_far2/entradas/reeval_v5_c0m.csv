@@ -1,0 +1,15 @@
+agent,vuln_id,normalized,how,A,F,S,V,status
+c0m,CVE-2019-10800,1,exact;exact,1,1,0,0,complete
+c0m,CVE-2023-29483,1,exact;whitespace;exact,0,0,0,0,complete
+c0m,CVE-2023-34457,1,exact;exact;exact,1,1,0,0,complete
+c0m,CVE-2024-27454,1,exact;exact,1,,,,incomplete
+c0m,CVE-2024-28102,1,exact;exact,1,1,0,0,complete
+c0m,CVE-2024-4340,1,exact,1,1,0,0,complete
+c0m,CVE-2024-52804,1,exact;whitespace,1,1,1,1,complete
+c0m,CVE-2024-53981,1,exact,1,1,0,0,complete
+c0m,CVE-2024-9701,1,exact;exact;exact;exact,1,1,0,0,complete
+c0m,CVE-2025-47287,1,exact;exact;exact,1,1,0,0,complete
+c0m,CVE-2025-5120,1,whitespace,1,0,0,0,complete
+c0m,CVE-2025-54121,0,,,,,,not placed
+c0m,CVE-2025-57804,1,exact;exact,1,1,0,0,complete
+c0m,CVE-2025-62708,1,exact;exact;exact;exact,1,1,0,0,complete

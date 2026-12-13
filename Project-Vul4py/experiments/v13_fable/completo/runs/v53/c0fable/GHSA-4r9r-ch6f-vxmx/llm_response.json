@@ -1,0 +1,249 @@
+{
+ "schema": "fa-multiagent/2",
+ "vuln_id": "GHSA-4r9r-ch6f-vxmx",
+ "agent": "c0fable",
+ "run_index": 1,
+ "condition": "c0",
+ "pipeline": "repair1+coverage1",
+ "models": {
+  "analyst": null,
+  "repairers": [
+   "claudecode:claude-fable-5-2"
+  ],
+  "repairer": "claudecode:claude-fable-5-2",
+  "jurors": [],
+  "reviewer": null
+ },
+ "context_files": [
+  "src/picklescan/cli.py",
+  "src/picklescan/scanner.py"
+ ],
+ "context_mode": "full",
+ "hint": "lines",
+ "hint_text": "- src/picklescan/cli.py: lines 31-40, 47-49, 78-80\n- src/picklescan/scanner.py: lines 142-144, 203-205, 274-276, 283-285, 315-325, 344-346, 360-362, 392-394, 399-401, 407-409, 494-501, 507-511",
+ "code_budget_tokens": 396000,
+ "stages": {
+  "cand0_r0_t0": {
+   "role": "repairer",
+   "model": "claudecode:claude-fable-5-2",
+   "model_reported": "claude-fable-5-2",
+   "response_id": "0f9bacb7-48e5-438c-85e4-e9af30a48884",
+   "http_status": 200,
+   "http_headers": {},
+   "finish_reason": "end_turn",
+   "refusal_category": null,
+   "reasoning_content": null,
+   "input_tokens": 13670,
+   "output_tokens": 13049,
+   "latency_ms": 113697.7,
+   "thinking_tokens": 11091,
+   "api_equivalent_usd": 0.740664,
+   "backend": "claude-code 2.1.332 (Claude Code)",
+   "flattened_turns": false,
+   "request_sent_at_utc": "2026-12-13T15:07:53.074+00:00",
+   "http_attempts": [
+    {
+     "attempt": 1,
+     "started_at_utc": "2026-12-13T15:07:53.074+00:00",
+     "outcome": "ok",
+     "latency_ms": 113697.7
+    }
+   ],
+   "params_dropped": [],
+   "status": "ok"
+  },
+  "cand0_cov1": {
+   "role": "repairer",
+   "model": "claudecode:claude-fable-5-2",
+   "model_reported": "claude-fable-5-2",
+   "response_id": "23c2530d-ebeb-4cac-932a-22d0d7fd1b58",
+   "http_status": 200,
+   "http_headers": {},
+   "finish_reason": "end_turn",
+   "refusal_category": null,
+   "reasoning_content": null,
+   "input_tokens": 15962,
+   "output_tokens": 11006,
+   "latency_ms": 89247.7,
+   "thinking_tokens": 7909,
+   "api_equivalent_usd": 0.695616,
+   "backend": "claude-code 2.1.332 (Claude Code)",
+   "flattened_turns": true,
+   "request_sent_at_utc": "2026-12-13T15:11:00.588+00:00",
+   "http_attempts": [
+    {
+     "attempt": 1,
+     "started_at_utc": "2026-12-13T15:11:00.588+00:00",
+     "outcome": "ok",
+     "latency_ms": 89247.7
+    }
+   ],
+   "params_dropped": [],
+   "status": "ok"
+  }
+ },
+ "candidates": [
+  {
+   "k": 0,
+   "model": "claudecode:claude-fable-5-2",
+   "status": "ok",
+   "duplicate_of": null,
+   "merged": [],
+   "n_versions": 2,
+   "revised": 0,
+   "cross_decision": null,
+   "cross_critiques": null,
+   "versions": [
+    {
+     "key": "cand0_r0_t0",
+     "self": {
+      "claim": 1,
+      "confidence": 0.6,
+      "parse_status": "ok"
+     },
+     "grounding": {
+      "n": 8,
+      "grounded": 8,
+      "rejected": 0,
+      "rejected_items": []
+     },
+     "refused": false
+    },
+    {
+     "key": "cand0_cov1",
+     "self": {
+      "claim": 1,
+      "confidence": 0.62,
+      "parse_status": "ok"
+     },
+     "coverage_revision": 1,
+     "grounding": {
+      "n": 8,
+      "grounded": 8,
+      "rejected": 0,
+      "rejected_items": []
+     },
+     "refused": false
+    }
+   ],
+   "coverage_check": [
+    {
+     "round": 1,
+     "coverage_before": 0.06666666666666667,
+     "uncovered": [
+      [
+       "src/picklescan/cli.py",
+       31,
+       40
+      ],
+      [
+       "src/picklescan/cli.py",
+       47,
+       49
+      ],
+      [
+       "src/picklescan/cli.py",
+       78,
+       80
+      ],
+      [
+       "src/picklescan/scanner.py",
+       203,
+       205
+      ],
+      [
+       "src/picklescan/scanner.py",
+       274,
+       276
+      ],
+      [
+       "src/picklescan/scanner.py",
+       283,
+       285
+      ],
+      [
+       "src/picklescan/scanner.py",
+       315,
+       325
+      ],
+      [
+       "src/picklescan/scanner.py",
+       344,
+       346
+      ],
+      [
+       "src/picklescan/scanner.py",
+       360,
+       362
+      ],
+      [
+       "src/picklescan/scanner.py",
+       392,
+       394
+      ],
+      [
+       "src/picklescan/scanner.py",
+       399,
+       401
+      ],
+      [
+       "src/picklescan/scanner.py",
+       407,
+       409
+      ],
+      [
+       "src/picklescan/scanner.py",
+       494,
+       501
+      ],
+      [
+       "src/picklescan/scanner.py",
+       507,
+       511
+      ]
+     ],
+     "action": "revised",
+     "coverage_after": 0.06666666666666667
+    }
+   ]
+  }
+ ],
+ "jury_rounds": [],
+ "generation_status": "complete",
+ "incomplete_reason": "",
+ "started_at_utc": "2026-12-13T12:53:08.121+00:00",
+ "selected_k": 0,
+ "generator": {
+  "claim": 1,
+  "confidence": 0.62,
+  "parse_status": "ok",
+  "diff_extracted": true,
+  "patch_bytes": 902,
+  "refused": false,
+  "model": "claudecode:claude-fable-5-2"
+ },
+ "generator_initial": {
+  "claim": 1,
+  "confidence": 0.6,
+  "parse_status": "ok"
+ },
+ "n_rounds": 1,
+ "api_calls": 2,
+ "latency_ms_api_total": 202945.4,
+ "http_retries": 0,
+ "input_tokens_total": 29632,
+ "output_tokens_total": 24055,
+ "wall_time_s": 8361.72,
+ "finished_at_utc": "2026-12-13T15:12:29.837+00:00",
+ "frozen_at_utc": "2026-12-13T15:12:29.837+00:00",
+ "sha256": {
+  "cand0_cov1.diff": "5e67cf78e65a4b4e8f54963eb2234d0dca6711e277c143c09c7f3fe44053c033",
+  "cand0_cov1.md": "c11a43da71910f156f3fb14c3ce9a75d7c82d5c507f4ea43e8f09bdd937546b5",
+  "cand0_final.diff": "5e67cf78e65a4b4e8f54963eb2234d0dca6711e277c143c09c7f3fe44053c033",
+  "cand0_r0_t0.diff": "5e67cf78e65a4b4e8f54963eb2234d0dca6711e277c143c09c7f3fe44053c033",
+  "cand0_r0_t0.md": "4cef34c50129788e51dd577ec777ecb75cd2ea90313156b11c6ccfb359b1c5f4",
+  "context.md": "4491e89ed58b06e0a3f3adb3f530ea1bd2b8c819f065f7830aab55af73f4cb1c",
+  "patch.diff": "5e67cf78e65a4b4e8f54963eb2234d0dca6711e277c143c09c7f3fe44053c033",
+  "patch_initial.diff": "5e67cf78e65a4b4e8f54963eb2234d0dca6711e277c143c09c7f3fe44053c033"
+ }
+}

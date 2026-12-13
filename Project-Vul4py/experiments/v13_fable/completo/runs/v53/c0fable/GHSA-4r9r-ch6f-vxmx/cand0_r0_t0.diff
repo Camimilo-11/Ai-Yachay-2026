@@ -1,0 +1,18 @@
+--- a/src/picklescan/scanner.py
++++ b/src/picklescan/scanner.py
+@@ -140,8 +140,15 @@
+     "pip": "*",
+     "pydoc": "pipepager",  # pydoc.pipepager('help','echo pwned')
+     "timeit": "*",
++    "torch._dynamo.guards": {"GuardBuilder.get"},
+     "torch._inductor.codecache": "compile_file",  # compile_file('', '', ['sh', '-c','$(echo pwned)'])
++    "torch.fx.experimental.symbolic_shapes": {"ShapeEnv.evaluate_guards_expression"},
++    "torch.jit.unsupported_tensor_ops": {"execWrapper"},
+     "torch.serialization": "load",  # pickle could be used to load a different file
++    "torch.utils._config_module": {"ConfigModule.load_config"},
++    "torch.utils.bottleneck.__main__": {"run_cprofile", "run_autograd_prof"},
++    "torch.utils.collect_env": {"run"},
++    "torch.utils.data.datapipes.utils.decoder": {"basichandlers"},
+     "venv": "*",
+     "webbrowser": "*",  # Includes webbrowser.open()
+ }

@@ -1,0 +1,11 @@
+# Modo B con Claude Fable 5.2 en los casos que fallo en C0: cuanto repara con retroalimentacion del oraculo
+# Escrito el 2026-12-13T19:49:17Z, despues de ver los resultados de c0fable (v5.3) y antes de cualquier llamada de esta corrida. EXPLORATORIA
+
+pregunta=si Fable 5.2, con la retroalimentacion del oraculo (los tests que fallaron), repara los casos reparables que no reparo en C0. Mide un techo de capacidad, no un sistema desplegable: en la practica nadie tiene los tests oficiales
+universo=los 95 casos de v5. Se excluyen 8 fijados aqui (fable_excluidos8.tsv): 7 cuyos tests oficiales exigen el diseno del fix (API o parametros nuevos, eliminar un modulo, un mensaje exacto; revisados en v12_far2/no_relajados.md sin ver los parches) y 1 error de datos (CVE-2025-58367). Quedan 87 casos reparables
+casos=los 14 de fable_fallos14_ids.txt: los 87 reparables menos los 73 que c0fable ya verifica con el formato reparado. Los 5 que solo fallaban por formato no se rehacen. Correr solo estos 14 equivale a correr el Modo B en los 87, porque el Modo B no toca un caso ya verificado
+seleccion=no aleatoria y a proposito: son exactamente los fallos de C0, para ver cuantos se recuperan. Solo puede mejorar la VRR; no estima la FAR ni compara con una muestra aleatoria
+metodo=scripts/modo_b.py sin cambios (sha256 e2fedff3..., el mismo del Modo B de Opus en 29 y 65 casos): ronda 0 = parche congelado de c0fable, hasta 2 correcciones, el mismo texto de retroalimentacion (FEEDBACK_SHA256 del script). Unico cambio: scripts/modo_b_fable.py (sha256 ec5b2ac1d8ee189275d54888379830d010c03afdaa3fd4f19be254b0bf553308) repara el formato del parche de cada ronda con patch_fix.py antes de evaluarlo, como en el Modo C v3
+modelo=claudecode:claude-fable-5-2, esfuerzo high, models_v53.json; plan de Claude con el 39 % del limite semanal de Fable disponible; se esperan entre 14 y 28 llamadas
+se_reporta=por caso: ronda en que se verifica o que sigue fallando y por que; en total: verificados de los 14, y VRR sobre los 87 reparables y sobre los 95 (con los 8 excluidos contados como no reparados), con Wilson 95 %; llamadas, tokens y costo. Los casos que sigan fallando se reportan como fallos: no se excluye ningun caso despues de ver esta corrida
+corrida=scripts/run_modo_b_fable.sh sha256 e1dff6d1508ae6a10580a416644d29cf905b618a0039308dfa01946d6189a39c

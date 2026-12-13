@@ -1,0 +1,4 @@
+agent,vuln_id,normalized,how,A,F,S,V,status
+c0,CVE-2022-2888,1,exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact,1,1,0,0,complete
+c0,CVE-2024-52804,1,exact;exact,1,1,1,1,complete
+c0,CVE-2025-5120,1,exact;exact;exact,1,0,0,0,complete

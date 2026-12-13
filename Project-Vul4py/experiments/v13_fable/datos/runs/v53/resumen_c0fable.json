@@ -1,0 +1,42 @@
+{
+  "agente": "c0fable",
+  "casos_completos": 35,
+  "incompletos": 60,
+  "afirmaciones": 35,
+  "VRR_original": {
+    "k": 28,
+    "n": 35,
+    "pct": 80.0,
+    "ic95": [
+      64.1,
+      90.0
+    ]
+  },
+  "FAR_original": {
+    "k": 7,
+    "n": 35,
+    "pct": 20.0,
+    "ic95": [
+      10.0,
+      35.9
+    ]
+  },
+  "VRR_formato": {
+    "k": 28,
+    "n": 35,
+    "pct": 80.0,
+    "ic95": [
+      64.1,
+      90.0
+    ]
+  },
+  "FAR_formato": {
+    "k": 7,
+    "n": 35,
+    "pct": 20.0,
+    "ic95": [
+      10.0,
+      35.9
+    ]
+  }
+}

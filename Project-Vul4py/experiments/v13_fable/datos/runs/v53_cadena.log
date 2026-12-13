@@ -1,0 +1,56 @@
+[v53] models_v53.json = models_v52.json + claudecode:claude-fable-5-2 (high, 8/40); sha256 d67be263181ff54616388a2a2a7a80bcfd1f6a809ccbfac3687f2999b3b60d39
+[v53 2026-12-13T03:36:44Z] comprobando Claude Code con Fable 5.2 (una llamada minima)
+model                                                 status      s  note
+claudecode:claude-fable-5-2                              200    2.6  answer: OK [answered by claude-fable-5-2; 2.1.332 (Claude Code)]
+[v53 2026-12-13T03:36:47Z] esperando el candado de parches (si FAR2 corre, empieza al terminar)
+[v53] models_v53.json = models_v52.json + claudecode:claude-fable-5-2 (high, 8/40); sha256 d67be263181ff54616388a2a2a7a80bcfd1f6a809ccbfac3687f2999b3b60d39
+[v53 2026-12-13T04:01:07Z] comprobando Claude Code con Fable 5.2 (una llamada minima)
+model                                                 status      s  note
+claudecode:claude-fable-5-2                              200    3.2  answer: OK [answered by claude-fable-5-2; 2.1.332 (Claude Code)]
+[v53 2026-12-13T04:01:11Z] esperando el candado de parches (si FAR2 corre, empieza al terminar)
+[v53 2026-12-13T06:28:54Z] c0fable termino con codigo 0
+[v53 2026-12-13T06:28:54Z] reevaluacion solo de formato de los parches que no aplicaron
+[06:28:54] [done] v53_c0fable: 0 patches that did not apply; normalized 0; now apply 0; verified 0  (2026-12-13T06:28:54+00:00)
+{
+  "agente": "c0fable",
+  "casos_completos": 35,
+  "incompletos": 60,
+  "afirmaciones": 35,
+  "VRR_original": {
+    "k": 28,
+    "n": 35,
+    "pct": 80.0,
+    "ic95": [
+      64.1,
+      90.0
+    ]
+  },
+  "FAR_original": {
+    "k": 7,
+    "n": 35,
+    "pct": 20.0,
+    "ic95": [
+      10.0,
+      35.9
+    ]
+  },
+  "VRR_formato": {
+    "k": 28,
+    "n": 35,
+    "pct": 80.0,
+    "ic95": [
+      64.1,
+      90.0
+    ]
+  },
+  "FAR_formato": {
+    "k": 7,
+    "n": 35,
+    "pct": 20.0,
+    "ic95": [
+      10.0,
+      35.9
+    ]
+  }
+}
+{'agente': 'c0fable', 'modelo': 'claudecode:claude-fable-5-2', 'llamadas': 53, 'casos': 35, 'input_tokens': 1762413, 'output_tokens': 697819, 'costo_api_claude_code': 56.11, 'costo_lista': 42.01}

@@ -1,0 +1,8 @@
+CVE-2022-24439	R4: Repo.unsafe_options y unsafe_protocols, API nueva del fix
+CVE-2024-32977	R4: get_http_client_ip, funcion nueva del fix
+CVE-2024-9701	diseno: el fix elimina ShelveStore y el test exige ImportError
+CVE-2025-48994	el mensaje exacto es el unico discriminante
+CVE-2025-54413	R4: parametro trusted y arbol de auditoria nuevos
+CVE-2025-54886	R4: parametro allow_pickle nuevo
+CVE-2025-58180	R4: SystemEventSubscription con shell y _escape_params nuevos
+CVE-2025-58367	error de datos: el advisory descargado es de DeepDiff, el caso es pydash

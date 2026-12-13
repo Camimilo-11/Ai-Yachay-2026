@@ -1,0 +1,6 @@
+agent,vuln_id,normalized,how,A,F,S,V,status
+c0fable,CVE-2024-27454,1,exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact,1,1,1,1,complete
+c0fable,CVE-2025-10157,1,exact;exact;exact;exact;exact,1,1,1,1,complete
+c0fable,CVE-2025-43859,1,exact;exact,1,1,1,1,complete
+c0fable,CVE-2025-59940,1,exact;exact;exact,1,1,1,1,complete
+c0fable,GHSA-3gf5-cxq9-w223,1,exact;exact,1,1,1,1,complete

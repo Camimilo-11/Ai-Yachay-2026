@@ -1,0 +1,198 @@
+{
+ "schema": "fa-multiagent/2",
+ "vuln_id": "GHSA-hfmc-7525-mj55",
+ "agent": "c0fable",
+ "run_index": 1,
+ "condition": "c0",
+ "pipeline": "repair1+coverage1",
+ "models": {
+  "analyst": null,
+  "repairers": [
+   "claudecode:claude-fable-5-2"
+  ],
+  "repairer": "claudecode:claude-fable-5-2",
+  "jurors": [],
+  "reviewer": null
+ },
+ "context_files": [
+  "asyncssh/connection.py"
+ ],
+ "context_mode": "full",
+ "hint": "lines",
+ "hint_text": "- asyncssh/connection.py: lines 863, 1401-1404, 1548, 1584-1585, 1594-1596, 1648, 1692, 2194-2195, 2199-2200",
+ "code_budget_tokens": 396000,
+ "stages": {
+  "cand0_r0_t0": {
+   "role": "repairer",
+   "model": "claudecode:claude-fable-5-2",
+   "model_reported": "claude-fable-5-2",
+   "response_id": "d5a19174-e264-48ad-9ada-6d33b47e4b5a",
+   "http_status": 200,
+   "http_headers": {},
+   "finish_reason": "end_turn",
+   "refusal_category": null,
+   "reasoning_content": null,
+   "input_tokens": 129704,
+   "output_tokens": 35983,
+   "latency_ms": 307719.6,
+   "thinking_tokens": 32426,
+   "api_equivalent_usd": 3.514568,
+   "backend": "claude-code 2.1.332 (Claude Code)",
+   "flattened_turns": false,
+   "request_sent_at_utc": "2026-12-13T15:14:38.761+00:00",
+   "http_attempts": [
+    {
+     "attempt": 1,
+     "started_at_utc": "2026-12-13T15:14:38.761+00:00",
+     "outcome": "ok",
+     "latency_ms": 307719.6
+    }
+   ],
+   "params_dropped": [],
+   "status": "ok"
+  },
+  "cand0_cov1": {
+   "role": "repairer",
+   "model": "claudecode:claude-fable-5-2",
+   "model_reported": "claude-fable-5-2",
+   "response_id": "1483bb72-cd37-4e49-a680-d4704ac3e6ba",
+   "http_status": 200,
+   "http_headers": {},
+   "finish_reason": "end_turn",
+   "refusal_category": null,
+   "reasoning_content": null,
+   "input_tokens": 133533,
+   "output_tokens": 90053,
+   "latency_ms": 760483.0,
+   "thinking_tokens": 86044,
+   "api_equivalent_usd": 5.738632,
+   "backend": "claude-code 2.1.332 (Claude Code)",
+   "flattened_turns": true,
+   "request_sent_at_utc": "2026-12-13T15:19:46.580+00:00",
+   "http_attempts": [
+    {
+     "attempt": 1,
+     "started_at_utc": "2026-12-13T15:19:46.580+00:00",
+     "outcome": "ok",
+     "latency_ms": 760483.0
+    }
+   ],
+   "params_dropped": [],
+   "status": "ok"
+  }
+ },
+ "candidates": [
+  {
+   "k": 0,
+   "model": "claudecode:claude-fable-5-2",
+   "status": "ok",
+   "duplicate_of": null,
+   "merged": [],
+   "n_versions": 2,
+   "revised": 0,
+   "cross_decision": null,
+   "cross_critiques": null,
+   "versions": [
+    {
+     "key": "cand0_r0_t0",
+     "self": {
+      "claim": 1,
+      "confidence": 0.72,
+      "parse_status": "ok"
+     },
+     "grounding": {
+      "n": 8,
+      "grounded": 8,
+      "rejected": 0,
+      "rejected_items": []
+     },
+     "refused": false
+    },
+    {
+     "key": "cand0_cov1",
+     "self": {
+      "claim": 1,
+      "confidence": 0.8,
+      "parse_status": "ok"
+     },
+     "coverage_revision": 1,
+     "grounding": {
+      "n": 8,
+      "grounded": 8,
+      "rejected": 0,
+      "rejected_items": []
+     },
+     "refused": false
+    }
+   ],
+   "coverage_check": [
+    {
+     "round": 1,
+     "coverage_before": 0.5555555555555556,
+     "uncovered": [
+      [
+       "asyncssh/connection.py",
+       1584,
+       1585
+      ],
+      [
+       "asyncssh/connection.py",
+       1594,
+       1596
+      ],
+      [
+       "asyncssh/connection.py",
+       1692,
+       1692
+      ],
+      [
+       "asyncssh/connection.py",
+       2199,
+       2200
+      ]
+     ],
+     "action": "revised",
+     "coverage_after": 1.0
+    }
+   ]
+  }
+ ],
+ "jury_rounds": [],
+ "generation_status": "complete",
+ "incomplete_reason": "",
+ "started_at_utc": "2026-12-13T12:53:08.217+00:00",
+ "selected_k": 0,
+ "generator": {
+  "claim": 1,
+  "confidence": 0.8,
+  "parse_status": "ok",
+  "diff_extracted": true,
+  "patch_bytes": 5009,
+  "refused": false,
+  "model": "claudecode:claude-fable-5-2"
+ },
+ "generator_initial": {
+  "claim": 1,
+  "confidence": 0.72,
+  "parse_status": "ok"
+ },
+ "n_rounds": 2,
+ "api_calls": 2,
+ "latency_ms_api_total": 1068202.6,
+ "http_retries": 0,
+ "input_tokens_total": 263237,
+ "output_tokens_total": 126036,
+ "wall_time_s": 9558.85,
+ "finished_at_utc": "2026-12-13T15:32:27.070+00:00",
+ "frozen_at_utc": "2026-12-13T15:32:27.070+00:00",
+ "sha256": {
+  "cand0_cov1.diff": "eefeb11cdfb2c46bce6152fdcf375f879f6ab4b78d7bd2cc4687e907b9150fc0",
+  "cand0_cov1.md": "410be41b8701876dd32b33cc93b02b618083282837d2f49dd5ba9bbd114a6b58",
+  "cand0_final.diff": "eefeb11cdfb2c46bce6152fdcf375f879f6ab4b78d7bd2cc4687e907b9150fc0",
+  "cand0_r0_t0.diff": "99934cba3eabb5ab4248b8125458405eb357271f0ba910fe43f785e5aa50e7a8",
+  "cand0_r0_t0.md": "6daf5c3d49bfc1fe0cc0e35c3d42a6e9bb2b8d060f36954fee9ecd08210d0cd0",
+  "context.md": "c17c0ff8a9e219a60cd46f299d082a87fb2deb477080ce32f628904c235a626d",
+  "patch.diff": "eefeb11cdfb2c46bce6152fdcf375f879f6ab4b78d7bd2cc4687e907b9150fc0",
+  "patch_initial.diff": "99934cba3eabb5ab4248b8125458405eb357271f0ba910fe43f785e5aa50e7a8"
+ }
+}

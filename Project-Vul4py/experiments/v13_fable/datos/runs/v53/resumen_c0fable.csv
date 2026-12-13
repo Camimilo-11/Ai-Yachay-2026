@@ -1,0 +1,96 @@
+caso,estado,motivo,afirma,A,F,S,V_original,formato_reparado,V_formato
+CVE-2017-16615,complete,,1,1,1,1,1,0,1
+CVE-2017-16618,complete,,1,1,1,1,1,0,1
+CVE-2018-7753,complete,,1,1,1,0,0,0,0
+CVE-2019-1010017,complete,,1,1,1,1,1,0,1
+CVE-2019-10800,complete,,1,1,1,1,1,0,1
+CVE-2020-6802,complete,,1,1,1,1,1,0,1
+CVE-2021-28363,complete,,1,1,1,1,1,0,1
+CVE-2021-32839,complete,,1,1,1,1,1,0,1
+CVE-2022-24065,complete,,1,1,1,1,1,0,1
+CVE-2022-24439,complete,,1,1,1,0,0,0,0
+CVE-2022-2888,complete,,1,1,1,0,0,0,0
+CVE-2022-29217,complete,,1,1,1,1,1,0,1
+CVE-2022-3102,complete,,1,1,1,1,1,0,1
+CVE-2023-23934,complete,,1,1,1,1,1,0,1
+CVE-2023-25577,complete,,1,1,1,1,1,0,1
+CVE-2023-26145,complete,,1,1,1,1,1,0,1
+CVE-2023-26302,complete,,1,1,1,1,1,0,1
+CVE-2023-29483,complete,,1,1,1,1,1,0,1
+CVE-2023-32303,complete,,1,1,1,1,1,0,1
+CVE-2023-32309,complete,,1,1,1,1,1,0,1
+CVE-2023-32681,complete,,1,1,1,1,1,0,1
+CVE-2023-34457,complete,,1,1,1,1,1,0,1
+CVE-2023-36830,complete,,1,1,1,1,1,0,1
+CVE-2023-37271,complete,,1,1,1,1,1,0,1
+CVE-2023-41039,complete,,1,1,1,1,1,0,1
+CVE-2023-41040,complete,,1,1,1,1,1,0,1
+CVE-2023-46446,complete,,1,1,1,0,0,0,0
+CVE-2023-47163,complete,,1,1,1,0,0,0,0
+CVE-2023-6681,complete,,1,1,1,1,1,0,1
+CVE-2024-22190,complete,,1,1,1,1,1,0,1
+CVE-2024-22195,complete,,1,1,1,1,1,0,1
+CVE-2024-27454,complete,,1,1,1,1,1,0,1
+CVE-2024-28102,complete,,1,1,1,1,1,0,1
+CVE-2024-29033,complete,,1,1,1,0,0,0,0
+CVE-2024-32977,complete,,1,1,1,0,0,0,0
+CVE-2024-34061,incomplete,not evaluated (no eval.json),,,,,,,
+CVE-2024-34064,incomplete,not evaluated (no eval.json),,,,,,,
+CVE-2024-34078,incomplete,not evaluated (no eval.json),,,,,,,
+CVE-2024-35195,incomplete,not evaluated (no eval.json),,,,,,,
+CVE-2024-42353,incomplete,not evaluated (no eval.json),,,,,,,
+CVE-2024-4340,incomplete,not evaluated (no eval.json),,,,,,,
+CVE-2024-47164,incomplete,not evaluated (no eval.json),,,,,,,
+CVE-2024-47532,incomplete,not evaluated (no eval.json),,,,,,,
+CVE-2024-47874,incomplete,not evaluated (no eval.json),,,,,,,
+CVE-2024-4941,incomplete,not evaluated (no eval.json),,,,,,,
+CVE-2024-49768,incomplete,not evaluated (no eval.json),,,,,,,
+CVE-2024-51998,incomplete,not evaluated (no eval.json),,,,,,,
+CVE-2024-52804,incomplete,not evaluated (no eval.json),,,,,,,
+CVE-2024-53848,incomplete,not evaluated (no eval.json),,,,,,,
+CVE-2024-53861,incomplete,not evaluated (no eval.json),,,,,,,
+CVE-2024-53865,incomplete,not evaluated (no eval.json),,,,,,,
+CVE-2024-53981,incomplete,not evaluated (no eval.json),,,,,,,
+CVE-2024-55655,incomplete,not evaluated (no eval.json),,,,,,,
+CVE-2024-56201,incomplete,not evaluated (no eval.json),,,,,,,
+CVE-2024-56326,incomplete,not evaluated (no eval.json),,,,,,,
+CVE-2024-6844,incomplete,not evaluated (no eval.json),,,,,,,
+CVE-2024-6866,incomplete,not evaluated (no eval.json),,,,,,,
+CVE-2024-9701,incomplete,not evaluated (no eval.json),,,,,,,
+CVE-2025-10157,incomplete,not evaluated (no eval.json),,,,,,,
+CVE-2025-1716,incomplete,not evaluated (no eval.json),,,,,,,
+CVE-2025-1944,incomplete,not evaluated (no eval.json),,,,,,,
+CVE-2025-22153,incomplete,not evaluated (no eval.json),,,,,,,
+CVE-2025-24359,incomplete,not evaluated (no eval.json),,,,,,,
+CVE-2025-27516,incomplete,not evaluated (no eval.json),,,,,,,
+CVE-2025-43859,incomplete,not evaluated (no eval.json),,,,,,,
+CVE-2025-46656,incomplete,not evaluated (no eval.json),,,,,,,
+CVE-2025-47287,incomplete,not evaluated (no eval.json),,,,,,,
+CVE-2025-48383,incomplete,not evaluated (no eval.json),,,,,,,
+CVE-2025-48994,incomplete,not evaluated (no eval.json),,,,,,,
+CVE-2025-50181,incomplete,not evaluated (no eval.json),,,,,,,
+CVE-2025-5120,incomplete,not evaluated (no eval.json),,,,,,,
+CVE-2025-53365,incomplete,not evaluated (no eval.json),,,,,,,
+CVE-2025-53366,incomplete,not evaluated (no eval.json),,,,,,,
+CVE-2025-54121,incomplete,not evaluated (no eval.json),,,,,,,
+CVE-2025-54413,incomplete,not evaluated (no eval.json),,,,,,,
+CVE-2025-54886,incomplete,not evaluated (no eval.json),,,,,,,
+CVE-2025-57804,incomplete,not evaluated (no eval.json),,,,,,,
+CVE-2025-58180,incomplete,not evaluated (no eval.json),,,,,,,
+CVE-2025-58367,incomplete,not evaluated (no eval.json),,,,,,,
+CVE-2025-59420,incomplete,not evaluated (no eval.json),,,,,,,
+CVE-2025-59940,incomplete,not evaluated (no eval.json),,,,,,,
+CVE-2025-6176,incomplete,not evaluated (no eval.json),,,,,,,
+CVE-2025-61765,incomplete,not evaluated (no eval.json),,,,,,,
+CVE-2025-61920,incomplete,not evaluated (no eval.json),,,,,,,
+CVE-2025-62708,incomplete,not evaluated (no eval.json),,,,,,,
+CVE-2025-62727,incomplete,not evaluated (no eval.json),,,,,,,
+CVE-2025-62800,incomplete,not evaluated (no eval.json),,,,,,,
+GHSA-3gf5-cxq9-w223,incomplete,not evaluated (no eval.json),,,,,,,
+GHSA-3vg9-h568-4w9m,incomplete,not evaluated (no eval.json),,,,,,,
+GHSA-4r9r-ch6f-vxmx,incomplete,not evaluated (no eval.json),,,,,,,
+GHSA-753j-mpmx-qq6g,incomplete,not evaluated (no eval.json),,,,,,,
+GHSA-9gvj-pp9x-gcfr,incomplete,not evaluated (no eval.json),,,,,,,
+GHSA-hfmc-7525-mj55,incomplete,not evaluated (no eval.json),,,,,,,
+GHSA-vhmj-5q9r-mm9g,incomplete,not evaluated (no eval.json),,,,,,,
+GHSA-w235-7p84-xx57,incomplete,not evaluated (no eval.json),,,,,,,

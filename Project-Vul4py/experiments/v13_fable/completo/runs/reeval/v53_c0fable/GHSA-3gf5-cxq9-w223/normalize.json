@@ -1,0 +1,12 @@
+{
+  "files": [
+    {
+      "file": "src/picklescan/scanner.py",
+      "hunks": [
+        "exact",
+        "exact"
+      ]
+    }
+  ],
+  "ok": true
+}

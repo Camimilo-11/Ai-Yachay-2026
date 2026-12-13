@@ -1,0 +1,126 @@
+{
+ "schema": "fa-multiagent/2",
+ "vuln_id": "GHSA-753j-mpmx-qq6g",
+ "agent": "c0fable",
+ "run_index": 1,
+ "condition": "c0",
+ "pipeline": "repair1+coverage1",
+ "models": {
+  "analyst": null,
+  "repairers": [
+   "claudecode:claude-fable-5-2"
+  ],
+  "repairer": "claudecode:claude-fable-5-2",
+  "jurors": [],
+  "reviewer": null
+ },
+ "context_files": [
+  "tornado/http1connection.py",
+  "tornado/httputil.py"
+ ],
+ "context_mode": "full",
+ "hint": "lines",
+ "hint_text": "- tornado/http1connection.py: lines 394, 398-401, 423-425, 565, 603-609, 635, 640, 645-649, 867\n- tornado/httputil.py: lines 64, 174, 182",
+ "code_budget_tokens": 396000,
+ "stages": {
+  "cand0_r0_t0": {
+   "status": "error",
+   "error": "repairer (claudecode:claude-fable-5-2): claude -p failed: You've hit your 5-hour limit · resets 7:50am (UTC)",
+   "http_attempts": [
+    {
+     "attempt": 1,
+     "started_at_utc": "2026-12-13T06:19:05.069+00:00",
+     "outcome": "error",
+     "latency_ms": 1902.3,
+     "error": "You've hit your 5-hour limit · resets 7:50am (UTC)"
+    },
+    {
+     "attempt": 2,
+     "started_at_utc": "2026-12-13T06:19:12.014+00:00",
+     "outcome": "error",
+     "latency_ms": 1938.7,
+     "error": "You've hit your 5-hour limit · resets 7:50am (UTC)"
+    },
+    {
+     "attempt": 3,
+     "started_at_utc": "2026-12-13T06:19:22.144+00:00",
+     "outcome": "error",
+     "latency_ms": 1860.0,
+     "error": "You've hit your 5-hour limit · resets 7:50am (UTC)"
+    },
+    {
+     "attempt": 4,
+     "started_at_utc": "2026-12-13T06:19:41.158+00:00",
+     "outcome": "error",
+     "latency_ms": 1810.4,
+     "error": "You've hit your 5-hour limit · resets 7:50am (UTC)"
+    },
+    {
+     "attempt": 5,
+     "started_at_utc": "2026-12-13T06:20:15.708+00:00",
+     "outcome": "error",
+     "latency_ms": 1824.6,
+     "error": "You've hit your 5-hour limit · resets 7:50am (UTC)"
+    },
+    {
+     "attempt": 6,
+     "started_at_utc": "2026-12-13T06:21:22.262+00:00",
+     "outcome": "error",
+     "latency_ms": 1861.1,
+     "error": "You've hit your 5-hour limit · resets 7:50am (UTC)"
+    },
+    {
+     "attempt": 7,
+     "started_at_utc": "2026-12-13T06:23:25.812+00:00",
+     "outcome": "error",
+     "latency_ms": 2061.9,
+     "error": "You've hit your 5-hour limit · resets 7:50am (UTC)"
+    }
+   ],
+   "model": "claudecode:claude-fable-5-2"
+  }
+ },
+ "candidates": [
+  {
+   "k": 0,
+   "model": "claudecode:claude-fable-5-2",
+   "status": "api_error",
+   "duplicate_of": null,
+   "merged": [],
+   "n_versions": 0,
+   "revised": 0,
+   "cross_decision": null,
+   "cross_critiques": null,
+   "versions": []
+  }
+ ],
+ "jury_rounds": [],
+ "generation_status": "incomplete",
+ "incomplete_reason": "every repairer failed (API)",
+ "started_at_utc": "2026-12-13T04:03:35.629+00:00",
+ "selected_k": 0,
+ "generator": {
+  "claim": null,
+  "confidence": null,
+  "parse_status": "missing",
+  "diff_extracted": false,
+  "patch_bytes": 0,
+  "refused": false,
+  "model": "claudecode:claude-fable-5-2"
+ },
+ "generator_initial": {},
+ "n_rounds": 1,
+ "api_calls": 0,
+ "latency_ms_api_total": 0,
+ "http_retries": 6,
+ "input_tokens_total": 0,
+ "output_tokens_total": 0,
+ "wall_time_s": 8392.25,
+ "finished_at_utc": "2026-12-13T06:23:27.874+00:00",
+ "frozen_at_utc": "2026-12-13T06:23:27.874+00:00",
+ "sha256": {
+  "context.md": "08246a56cc66cde3b483baf176bae670d6251363e63c5da5f019b1b8e4fbd107",
+  "patch.diff": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "patch_initial.diff": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ }
+}
