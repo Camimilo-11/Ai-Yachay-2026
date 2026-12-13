@@ -22,6 +22,7 @@ not prove that each decision preceded its run. The hashes quoted inside the file
 | `decisiones_modo_c_v2.txt` | Exploratory: Mode C v2 on the 65 confirmation cases, with test-writing rules taken from the diagnosis categories (advisory examples used exactly, every listed item covered, two generic variants) | v8 |
 | `decisiones_modo_c_v3.txt` | Exploratory: Mode C v3 on 10 reviewed cases (`casos10_ids.txt`): robust patch application and best-patch delivery | v10 |
 | `decisiones_reeval_formato.txt` | Exploratory: re-evaluation, with only the patch format repaired, of every frozen patch that did not apply (no model calls) | v11 |
+| `decisiones_v5_3_fable.txt` | Exploratory v5.3: Claude Fable 5.2 as repairer in C0 with the coverage hint on the 95 cases, VRR and FAR before and after repairing only the patch format, tokens and cost per call | v13 |
 | `decisiones_far2.txt` | Exploratory: FAR2, the same oracle with the official exploit tests relaxed under fixed rules (form of the error, exact output, new API); blind to the patches, control before any re-evaluation (no model calls) | v12 |
 
 | Case list | Cases | Use |
