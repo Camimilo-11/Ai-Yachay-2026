@@ -34,7 +34,7 @@ import eval_harness as H  # noqa: E402
 import vul4py  # noqa: E402
 
 SESSION = "far2"
-NOT_COPIED = {"CAMBIOS.md"}
+NOT_COPIED = {"CAMBIOS.md", "solo_forma.txt"}
 SKIP_PARTS = {"_baseline", "_reference", "far2", "_overrides"}
 
 
@@ -95,9 +95,15 @@ def cmd_control(a) -> int:
         env = H.env_check(case, a.out, a.tools, SESSION)
         orig = failing_ids(a.baseline / vid / "exploit_envcheck_unpatched.junit.xml")
         now = failing_ids(a.out / "_baseline" / vid / "exploit_envcheck_unpatched.junit.xml")
-        lost = sorted(orig - now)
+        sf = d / "solo_forma.txt"
+        forma = {x.strip() for x in sf.read_text().splitlines() if x.strip()} if sf.exists() else set()
+        def is_form(tid: str) -> bool:
+            name = tid.split("::")[-1]
+            return name in forma or name.split("[")[0] in forma
+        form_lost = sorted(t for t in orig - now if is_form(t))
+        lost = sorted(t for t in orig - now if not is_form(t))
         sano = bool(env.get("healthy"))
-        entra = sano and bool(orig) and not lost
+        entra = sano and bool(orig) and not lost and bool(now)
         motivo = "" if entra else "; ".join(x for x in (
             env.get("reason", "") if not sano else "",
             "sin control v5 de referencia" if not orig else "",
@@ -105,10 +111,11 @@ def cmd_control(a) -> int:
         rows.append({**row, "entra": int(entra), "motivo": motivo,
                      "exploit_sin_parche": env.get("exploit_unpatched"),
                      "exploit_fix_oficial": env.get("exploit_reference"),
-                     "discriminantes_v5": len(orig), "discriminantes_far2": len(now)})
+                     "discriminantes_v5": len(orig), "discriminantes_far2": len(now),
+                     "solo_forma_que_ya_pasan": "; ".join(form_lost)})
         M.log(f"[far2 control] {vid}: entra={int(entra)} {motivo}")
     cols = ["vuln_id", "entra", "motivo", "exploit_sin_parche", "exploit_fix_oficial",
-            "discriminantes_v5", "discriminantes_far2", "sha256"]
+            "discriminantes_v5", "discriminantes_far2", "solo_forma_que_ya_pasan", "sha256"]
     with open(a.out / "control.csv", "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=cols, extrasaction="ignore")
         w.writeheader()

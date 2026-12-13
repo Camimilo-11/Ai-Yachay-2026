@@ -1,0 +1,8 @@
+{
+  "tests.test_lib_radiusserver.RADIUSServerTestCase::test_01_create_radius": {
+    "archivo": "tests/test_lib_radiusserver.py"
+  },
+  "tests.test_lib_radiusserver.RADIUSServerTestCase::test_08_RADIUS_request_ma": {
+    "archivo": "tests/test_lib_radiusserver.py"
+  }
+}

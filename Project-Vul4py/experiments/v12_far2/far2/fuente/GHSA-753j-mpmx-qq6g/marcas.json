@@ -1,0 +1,20 @@
+{
+  "tornado.test.httpserver_test.HTTPServerRawTest::test_chunked_request_body_duplicate_header": {
+    "archivo": "tornado/test/httpserver_test.py"
+  },
+  "tornado.test.httpserver_test.HTTPServerRawTest::test_chunked_request_body_transfer_encoding_and_content_length": {
+    "archivo": "tornado/test/httpserver_test.py"
+  },
+  "tornado.test.httpserver_test.HTTPServerRawTest::test_chunked_request_body_unsupported_transfer_encoding": {
+    "archivo": "tornado/test/httpserver_test.py"
+  },
+  "tornado.test.httputil_test.HTTPHeadersTest::test_unicode_whitespace": {
+    "archivo": "tornado/test/httputil_test.py"
+  },
+  "tornado.test.simple_httpclient_test.ChunkedWithContentLengthTest::test_chunked_with_content_length": {
+    "archivo": "tornado/test/simple_httpclient_test.py",
+    "tipo_excepcion": [
+      "with self.assertRaises(HTTPStreamClosedError):"
+    ]
+  }
+}

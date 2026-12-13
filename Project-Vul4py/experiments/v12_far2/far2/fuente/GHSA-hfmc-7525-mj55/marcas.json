@@ -1,0 +1,48 @@
+{
+  "tests.test_connection._TestConnection::test_message_before_kexinit_strict_kex": {
+    "archivo": "tests/test_connection.py",
+    "tipo_excepcion": [
+      "with self.assertRaises(asyncssh.ProtocolError):"
+    ]
+  },
+  "tests.test_connection._TestConnection::test_message_during_kex_strict_kex": {
+    "archivo": "tests/test_connection.py",
+    "tipo_excepcion": [
+      "with self.assertRaises(asyncssh.ProtocolError):"
+    ]
+  },
+  "tests.test_connection._TestConnection::test_unknown_message_during_kex_strict_kex": {
+    "archivo": "tests/test_connection.py",
+    "tipo_excepcion": [
+      "with self.assertRaises(asyncssh.ProtocolError):"
+    ]
+  },
+  "tests.test_connection._TestConnectionNoStrictKex::test_message_before_kexinit": {
+    "archivo": "tests/test_connection.py"
+  },
+  "tests.test_connection._TestConnectionNoStrictKex::test_message_during_kex": {
+    "archivo": "tests/test_connection.py"
+  },
+  "tests.test_connection._TestConnectionNoStrictKex::test_sequence_wrap_during_kex": {
+    "archivo": "tests/test_connection.py",
+    "tipo_excepcion": [
+      "with self.assertRaises(asyncssh.ProtocolError):",
+      "with self.assertRaises(asyncssh.ProtocolError):"
+    ]
+  },
+  "tests.test_connection._TestConnectionNoStrictKex::test_skip_ext_info": {
+    "archivo": "tests/test_connection.py"
+  },
+  "tests.test_connection_auth._TestHostBasedAsyncServerAuth::test_no_server_signature_algs": {
+    "archivo": "tests/test_connection_auth.py"
+  },
+  "tests.test_connection_auth._TestHostBasedAuth::test_no_server_signature_algs": {
+    "archivo": "tests/test_connection_auth.py"
+  },
+  "tests.test_connection_auth._TestPublicKeyAsyncServerAuth::test_no_server_signature_algs": {
+    "no_encontrado": true
+  },
+  "tests.test_connection_auth._TestPublicKeyAuth::test_no_server_signature_algs": {
+    "archivo": "tests/test_connection_auth.py"
+  }
+}

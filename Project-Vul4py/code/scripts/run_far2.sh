@@ -13,7 +13,7 @@ mkdir -p runs/far2 runs/servicio
 say() { echo "[$(date -u +%FT%TZ)] $*" | tee -a "$LOG"; }
 check() { [ "$(sha256sum "$1" | cut -d' ' -f1)" = "$2" ] || { say "$1 cambio, me detengo"; exit 1; }; }
 check scripts/far2_extraer.py 0fa7829c2b78554964b2e9ff138d437aa8d23517f11511ef8affd406fcf485a0
-check scripts/far2_eval.py 6057156f4e82410fa31f860a4bd439a3d5fbddf155df0f98293546d8ff1abbac
+check scripts/far2_eval.py 5c9504c76e3942b6141c85570c3f0646e4544918113e415e470c5b48750d368f
 FASE=${1:-}
 case "$FASE" in
   extraer)

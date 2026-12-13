@@ -1,0 +1,9 @@
+{
+  "tornado.test.httpclient_test.HTTPClientCommonTestCase::test_header_crlf": {
+    "archivo": "tornado/test/httpclient_test.py",
+    "tipo_excepcion": [
+      "with self.assertRaises(ValueError):",
+      "with self.assertRaises(ValueError):"
+    ]
+  }
+}
