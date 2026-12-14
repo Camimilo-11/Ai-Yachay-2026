@@ -1,0 +1,35 @@
+--- a/src/picklescan/scanner.py
++++ b/src/picklescan/scanner.py
+@@ -134,10 +134,24 @@
+     "ssl": "*",  # DNS exfiltration via ssl.get_server_certificate()
+     "subprocess": "*",
+     "sys": "*",
++    "cProfile": "*",  # cProfile.run("import os; os.system('echo pwned')") / cProfile.runctx()
++    "code": "*",  # code.InteractiveInterpreter().runcode() / runsource()
++    "ctypes": "*",  # Arbitrary native code loading/execution
++    "doctest": "*",  # doctest.debug_script() executes arbitrary source
++    "ensurepip": "*",  # ensurepip._run_pip() runs arbitrary code
++    "idlelib.autocomplete": "*",  # AutoComplete.get_entity() / fetch_completions() call eval()
++    "idlelib.calltip": "*",  # Calltip.get_entity() / fetch_tip() call eval()
++    "idlelib.debugobj": "*",  # ObjectTreeItem.SetText() calls eval()
++    "idlelib.pyshell": "*",  # ModifiedInterpreter.runcode() / runcommand()
++    "idlelib.run": "*",  # Executive.runcode()
++    "lib2to3.pgen2.grammar": "*",  # Grammar.loads() / load() unpickle arbitrary data
++    "lib2to3.pgen2.pgen": "*",  # ParserGenerator.make_label() calls eval()
+     "pdb": "*",
+     "pickle": "*",
+     "_pickle": "*",
+     "pip": "*",
++    "profile": "*",  # profile.run() / profile.Profile().run() / runctx() exec arbitrary code
++    "pty": "*",  # pty.spawn("sh")
+     "pydoc": "pipepager",  # pydoc.pipepager('help','echo pwned')
+     "timeit": "*",
+     "torch._dynamo.guards": {"GuardBuilder.get"},
+@@ -153,6 +167,7 @@
+     "torch.utils.data.datapipes.utils.decoder": {
+         "basichandlers"
+     },  # allows storing a pickle inside a pickle (if this has valid use cases, scan the input bytes instead of flagging the global)
++    "trace": "*",  # trace.Trace().run() / runctx() exec arbitrary code
+     "venv": "*",
+     "webbrowser": "*",  # Includes webbrowser.open()
+ }

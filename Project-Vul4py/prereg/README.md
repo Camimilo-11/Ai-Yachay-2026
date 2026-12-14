@@ -26,6 +26,7 @@ not prove that each decision preceded its run. The hashes quoted inside the file
 | `decisiones_modo_b_fable.txt` | Exploratory: Mode B (oracle feedback, up to 2 corrections) with Claude Fable 5.2 on the 14 repairable cases it failed in C0; 8 cases excluded beforehand (7 depend on the official fix design, 1 data error) | v14 |
 | `decisiones_modo_c_v3_65.txt` | Exploratory: Mode C v3 (robust patch application, best-patch delivery) of Opus on the 65 confirmation cases, against the original Mode C on the same cases | v15 |
 | `decisiones_modo_c_fable.txt` | Exploratory: Mode C v3 with Claude Fable 5.2 on the 65 confirmation cases (round 0 = its frozen C0 patch, same generated tests as Opus); calibrated claim rule fixed separately before opening its records | v16 |
+| `decisiones_atacante.txt` | Exploratory: independent attacker (Opus) writing attack variants against the 58 patches that Mode C with Fable claimed; the attacker breaking a patch blocks the claim | v17 |
 | `decisiones_far2.txt` | Exploratory: FAR2, the same oracle with the official exploit tests relaxed under fixed rules (form of the error, exact output, new API); blind to the patches, control before any re-evaluation (no model calls) | v12 |
 
 | Case list | Cases | Use |

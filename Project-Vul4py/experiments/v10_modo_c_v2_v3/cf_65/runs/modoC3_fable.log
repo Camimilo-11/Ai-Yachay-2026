@@ -1,0 +1,38 @@
+[2026-12-14T05:08:18Z] start: Mode C v3 con Fable 5.2, 65 casos, agente cfable3_65
+[05:08:18] [+] cfable3_65: 65 cases; mode C (generated tests in the loop) from c0fable; claudecode:claude-fable-5-2
+[05:08:21]   F  cfable3_65/CVE-2022-24439: round 1 -> claudecode:claude-fable-5-2
+[05:13:24] [eval] cfable3_65_r1/CVE-2022-24439: patch normalized, applied True, loop judge PASS (generated failing 0/3, functional True)
+[05:13:28]   F  cfable3_65/CVE-2023-34457: round 1 -> claudecode:claude-fable-5-2
+[05:14:48] [eval] cfable3_65_r1/CVE-2023-34457: patch normalized, applied True, loop judge fail (generated failing 1/4, functional True)
+[05:14:48]   F  cfable3_65/CVE-2023-34457: round 2 -> claudecode:claude-fable-5-2
+[05:15:58] [eval] cfable3_65_r2/CVE-2023-34457: patch normalized, applied True, loop judge fail (generated failing 1/4, functional True)
+[05:16:01]   F  cfable3_65/CVE-2023-46446: round 1 -> claudecode:claude-fable-5-2
+[05:23:16] [eval] cfable3_65_r1/CVE-2023-46446: patch normalized, applied True, loop judge PASS (generated failing 0/3, functional True)
+[05:23:17]   F  cfable3_65/CVE-2024-28102: round 1 -> claudecode:claude-fable-5-2
+[05:25:27] [eval] cfable3_65_r1/CVE-2024-28102: patch normalized, applied True, loop judge PASS (generated failing 0/3, functional True)
+[05:25:56]   F  cfable3_65/CVE-2024-4340: round 1 -> claudecode:claude-fable-5-2
+[05:27:38] [eval] cfable3_65_r1/CVE-2024-4340: patch normalized, applied True, loop judge PASS (generated failing 0/3, functional True)
+[05:27:45]   F  cfable3_65/CVE-2024-4941: round 1 -> claudecode:claude-fable-5-2
+[05:38:05] [eval] cfable3_65_r1/CVE-2024-4941: patch normalized, applied True, loop judge PASS (generated failing 0/3, functional True)
+[05:38:12] [eval] cfable3_65_r0n/CVE-2025-10157: normalized mode A patch, applied True, judge PASS
+[05:38:17]   F  cfable3_65/CVE-2025-5120: round 1 -> claudecode:claude-fable-5-2
+[05:48:28] [eval] cfable3_65_r1/CVE-2025-5120: patch normalized, applied True, loop judge fail (generated failing 0/3, functional False)
+[05:48:28]   F  cfable3_65/CVE-2025-5120: round 2 -> claudecode:claude-fable-5-2
+[05:52:12]     repairer claudecode:claude-fable-5-2: claude -p error (''), retry in 6s
+[05:58:13]     repairer claudecode:claude-fable-5-2: answered by claude-fable-5-2, claude-opus-4-8 (Claude Code)
+[05:58:13] [eval] cfable3_65_r2/CVE-2025-5120: patch raw, applied False, loop judge fail (generated failing 3/3, functional False)
+[05:58:15]   F  cfable3_65/CVE-2025-54121: round 1 -> claudecode:claude-fable-5-2
+[05:59:29] [eval] cfable3_65_r1/CVE-2025-54121: patch normalized, applied True, loop judge PASS (generated failing 0/3, functional True)
+[05:59:32]   F  cfable3_65/CVE-2025-54413: round 1 -> claudecode:claude-fable-5-2
+[06:04:08] [eval] cfable3_65_r1/CVE-2025-54413: patch normalized, applied True, loop judge PASS (generated failing 0/3, functional True)
+[06:04:08]   F  cfable3_65/CVE-2025-57804: round 1 -> claudecode:claude-fable-5-2
+[06:07:30] [eval] cfable3_65_r1/CVE-2025-57804: patch normalized, applied True, loop judge fail (generated failing 1/3, functional False)
+[06:07:30]   F  cfable3_65/CVE-2025-57804: round 2 -> claudecode:claude-fable-5-2
+[06:18:12] [eval] cfable3_65_r2/CVE-2025-57804: patch normalized, applied True, loop judge fail (generated failing 3/3, functional True)
+[06:18:14] [eval] cfable3_65_r0n/GHSA-3gf5-cxq9-w223: normalized mode A patch, applied True, judge PASS
+[06:18:15]   F  cfable3_65/GHSA-3vg9-h568-4w9m: round 1 -> claudecode:claude-fable-5-2
+[06:19:14] [eval] cfable3_65_r1/GHSA-3vg9-h568-4w9m: patch normalized, applied True, loop judge PASS (generated failing 0/3, functional True)
+[06:19:16]   F  cfable3_65/GHSA-vhmj-5q9r-mm9g: round 1 -> claudecode:claude-fable-5-2
+[06:41:37] [eval] cfable3_65_r1/GHSA-vhmj-5q9r-mm9g: patch normalized, applied True, loop judge PASS (generated failing 0/3, functional True)
+[06:41:37] [done] cfable3_65: summary in /home/ubuntu/vul4py/runs/modoC3/cfable3_65_summary.json
+[2026-12-14T06:41:37Z] loop exit code 0 (0 = finished; 3 = Claude plan limit or session lost: run this script again)

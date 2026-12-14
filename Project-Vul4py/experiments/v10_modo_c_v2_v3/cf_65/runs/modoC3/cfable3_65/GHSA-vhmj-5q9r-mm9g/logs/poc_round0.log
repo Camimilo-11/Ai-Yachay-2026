@@ -1,0 +1,19 @@
+$ ulimit -v 6000000; python -m pytest -q -p no:cacheprovider -p no:randomly --junitxml=/home/ubuntu/vul4py/runs/modoC3/cfable3_65/GHSA-vhmj-5q9r-mm9g/logs/poc_round0.junit.xml test_vul4py_poc.py
+[exit 0]
+
+STDOUT:
+VENV_PY=/home/ubuntu/vul4py/workspaces/GHSA-vhmj-5q9r-mm9g/vulnerable/.venv/bin/python
+VENV_PYTEST=/home/ubuntu/vul4py/workspaces/GHSA-vhmj-5q9r-mm9g/vulnerable/.venv/bin/pytest
+GCC_BIN=/usr/bin/gcc
+...                                                                      [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.11/site-packages/passlib/utils/__init__.py:854
+  /home/ubuntu/vul4py/workspaces/GHSA-vhmj-5q9r-mm9g/vulnerable/.venv/lib/python3.11/site-packages/passlib/utils/__init__.py:854: DeprecationWarning: 'crypt' is deprecated and slated for removal in Python 3.13
+    from crypt import crypt as _crypt
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /home/ubuntu/vul4py/runs/modoC3/cfable3_65/GHSA-vhmj-5q9r-mm9g/logs/poc_round0.junit.xml -
+3 passed, 1 warning in 1.07s
+
+STDERR:
+
