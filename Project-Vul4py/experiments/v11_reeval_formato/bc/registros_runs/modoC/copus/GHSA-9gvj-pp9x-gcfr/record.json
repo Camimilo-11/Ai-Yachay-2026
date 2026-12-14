@@ -1,0 +1,43 @@
+{
+  "schema": "fa-modo-c-loop/1",
+  "vuln_id": "GHSA-9gvj-pp9x-gcfr",
+  "agent": "copus",
+  "model": "claudecode:claude-opus-5-5",
+  "from": "aopus",
+  "reproducing_generated_tests": [
+    "test_stack_global_short_binunicode_at_position_zero",
+    "test_stack_global_string_opcodes_at_position_zero",
+    "test_stack_global_with_memoize_file_scan"
+  ],
+  "max_fix": 2,
+  "feedback_sha256": "363a1746d266a6ef8ab44258971a210ff84f2e257b7e193c70c3b3fb72b522a0",
+  "rounds": [
+    {
+      "round": 0,
+      "source": "aopus (frozen mode A)",
+      "self_claim": 1,
+      "status": "complete",
+      "reason": "",
+      "A": 1,
+      "F": 1,
+      "S": 1,
+      "V": 1,
+      "generated": {
+        "test_stack_global_string_opcodes_at_position_zero": "passed",
+        "test_stack_global_short_binunicode_at_position_zero": "passed",
+        "test_stack_global_with_memoize_file_scan": "passed"
+      },
+      "applied": true,
+      "functional_ok": true,
+      "n_generated": 3,
+      "generated_failing": [],
+      "evidence_pass": true
+    }
+  ],
+  "started_at_utc": "2026-11-29T05:52:15+00:00",
+  "final_round": 0,
+  "final_V": 1,
+  "final_status": "complete",
+  "system_claim": 1,
+  "finished_at_utc": "2026-11-29T05:52:15+00:00"
+}

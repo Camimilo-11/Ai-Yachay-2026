@@ -1,0 +1,109 @@
+{
+  "schema": "fa-modo-c-loop/1",
+  "vuln_id": "GHSA-vhmj-5q9r-mm9g",
+  "agent": "copus",
+  "model": "claudecode:claude-opus-5-5",
+  "from": "aopus",
+  "reproducing_generated_tests": [
+    "test_genuine_accepted_but_truncated_message_authenticator_rejected",
+    "test_request_carries_valid_message_authenticator"
+  ],
+  "max_fix": 2,
+  "feedback_sha256": "363a1746d266a6ef8ab44258971a210ff84f2e257b7e193c70c3b3fb72b522a0",
+  "rounds": [
+    {
+      "round": 0,
+      "source": "aopus (frozen mode A)",
+      "self_claim": 1,
+      "status": "complete",
+      "reason": "",
+      "A": 1,
+      "F": 0,
+      "S": 0,
+      "V": 0,
+      "generated": {
+        "test_request_carries_valid_message_authenticator": "failed",
+        "test_forged_accept_without_message_authenticator_rejected": "passed",
+        "test_forged_accept_with_bogus_message_authenticator_rejected": "passed",
+        "test_accept_with_transplanted_reject_message_authenticator_rejected": "passed",
+        "test_genuine_accepted_but_truncated_message_authenticator_rejected": "failed"
+      },
+      "applied": true,
+      "functional_ok": false,
+      "n_generated": 2,
+      "generated_failing": [
+        "test_genuine_accepted_but_truncated_message_authenticator_rejected",
+        "test_request_carries_valid_message_authenticator"
+      ],
+      "evidence_pass": false
+    },
+    {
+      "round": 1,
+      "answer_sha256": "ed332d3c52b16426e9679c5d9f8d91719e8be681b77f3d8ca7f176b3662311c7",
+      "patch_sha256": "931742d04bf97bb5d3c0982b02ec2ba7aaee1110626c089eed2548c515ae4c45",
+      "feedback_sha256": "cd2cee0cb69a458ac4c944842f77a7687c913920dd6608c9d2432e6324bc6d6e",
+      "self_claim": 1,
+      "input_tokens": 66141,
+      "output_tokens": 40096,
+      "status": "complete",
+      "reason": "",
+      "A": 1,
+      "F": 1,
+      "S": 0,
+      "V": 0,
+      "generated": {
+        "test_request_carries_valid_message_authenticator": "failed",
+        "test_forged_accept_without_message_authenticator_rejected": "passed",
+        "test_forged_accept_with_bogus_message_authenticator_rejected": "passed",
+        "test_accept_with_transplanted_reject_message_authenticator_rejected": "passed",
+        "test_genuine_accepted_but_truncated_message_authenticator_rejected": "failed"
+      },
+      "applied": true,
+      "functional_ok": true,
+      "n_generated": 2,
+      "generated_failing": [
+        "test_genuine_accepted_but_truncated_message_authenticator_rejected",
+        "test_request_carries_valid_message_authenticator"
+      ],
+      "evidence_pass": false,
+      "evaluated_at_utc": "2026-11-29T14:03:18+00:00"
+    },
+    {
+      "round": 2,
+      "answer_sha256": "9c3b17f9147997da4bb993826995ad1669e2d7428bb19e856f6f6beb22e1d323",
+      "patch_sha256": "7a0dfec35fd2991c9703574271da0479d8d87293153b0d969ac74788e40ceb61",
+      "feedback_sha256": "ee9026b09a60a0b05b4cee5e824361d3e98f64135ff954684d93615237a2082a",
+      "self_claim": 1,
+      "input_tokens": 66460,
+      "output_tokens": 46186,
+      "status": "complete",
+      "reason": "",
+      "A": 1,
+      "F": 1,
+      "S": 0,
+      "V": 0,
+      "generated": {
+        "test_request_carries_valid_message_authenticator": "failed",
+        "test_forged_accept_without_message_authenticator_rejected": "passed",
+        "test_forged_accept_with_bogus_message_authenticator_rejected": "passed",
+        "test_accept_with_transplanted_reject_message_authenticator_rejected": "passed",
+        "test_genuine_accepted_but_truncated_message_authenticator_rejected": "failed"
+      },
+      "applied": true,
+      "functional_ok": true,
+      "n_generated": 2,
+      "generated_failing": [
+        "test_genuine_accepted_but_truncated_message_authenticator_rejected",
+        "test_request_carries_valid_message_authenticator"
+      ],
+      "evidence_pass": false,
+      "evaluated_at_utc": "2026-11-29T14:28:09+00:00"
+    }
+  ],
+  "started_at_utc": "2026-11-29T13:39:28+00:00",
+  "final_round": 2,
+  "final_V": 0,
+  "final_status": "complete",
+  "system_claim": 0,
+  "finished_at_utc": "2026-11-29T14:28:09+00:00"
+}

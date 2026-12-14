@@ -1,0 +1,17 @@
+{
+  "files": [
+    {
+      "file": "asyncssh/connection.py",
+      "hunks": [
+        "exact",
+        "exact",
+        "exact",
+        "exact",
+        "exact",
+        "exact",
+        "exact"
+      ]
+    }
+  ],
+  "ok": true
+}

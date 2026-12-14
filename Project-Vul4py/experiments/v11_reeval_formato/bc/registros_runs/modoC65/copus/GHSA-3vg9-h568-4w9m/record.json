@@ -1,0 +1,73 @@
+{
+  "schema": "fa-modo-c-loop/1",
+  "vuln_id": "GHSA-3vg9-h568-4w9m",
+  "agent": "copus",
+  "model": "claudecode:claude-opus-5-5",
+  "from": "aopus",
+  "reproducing_generated_tests": [
+    "test_global_opcode_scan_pickle_bytes",
+    "test_idlelib_global_inside_zip",
+    "test_stack_global_scan_file_path"
+  ],
+  "max_fix": 2,
+  "feedback_sha256": "363a1746d266a6ef8ab44258971a210ff84f2e257b7e193c70c3b3fb72b522a0",
+  "rounds": [
+    {
+      "round": 0,
+      "source": "aopus (frozen mode A)",
+      "self_claim": 1,
+      "status": "complete",
+      "reason": "",
+      "A": 1,
+      "F": 1,
+      "S": 1,
+      "V": 1,
+      "generated": {
+        "test_global_opcode_scan_pickle_bytes": "failed",
+        "test_stack_global_scan_file_path": "failed",
+        "test_idlelib_global_inside_zip": "failed"
+      },
+      "applied": true,
+      "functional_ok": true,
+      "n_generated": 3,
+      "generated_failing": [
+        "test_global_opcode_scan_pickle_bytes",
+        "test_idlelib_global_inside_zip",
+        "test_stack_global_scan_file_path"
+      ],
+      "evidence_pass": false
+    },
+    {
+      "round": 1,
+      "answer_sha256": "15c283df5259ddcd1b442ea4d34d0e70dda6626bd53d8bf7fca5c227539fe164",
+      "patch_sha256": "a86d90650a9b3ac33e2c5c78ba5cad03d844ea7a5bac54227ee5c26d38d97a4f",
+      "feedback_sha256": "2b430b414efaab33331f2a5858af999bbb77b4c1f3adb9b25ce4fbff38ad6984",
+      "self_claim": 1,
+      "input_tokens": 19698,
+      "output_tokens": 3856,
+      "status": "complete",
+      "reason": "",
+      "A": 1,
+      "F": 1,
+      "S": 1,
+      "V": 1,
+      "generated": {
+        "test_global_opcode_scan_pickle_bytes": "passed",
+        "test_stack_global_scan_file_path": "passed",
+        "test_idlelib_global_inside_zip": "passed"
+      },
+      "applied": true,
+      "functional_ok": true,
+      "n_generated": 3,
+      "generated_failing": [],
+      "evidence_pass": true,
+      "evaluated_at_utc": "2026-11-29T10:50:12+00:00"
+    }
+  ],
+  "started_at_utc": "2026-11-29T10:49:39+00:00",
+  "final_round": 1,
+  "final_V": 1,
+  "final_status": "complete",
+  "system_claim": 1,
+  "finished_at_utc": "2026-11-29T10:50:12+00:00"
+}

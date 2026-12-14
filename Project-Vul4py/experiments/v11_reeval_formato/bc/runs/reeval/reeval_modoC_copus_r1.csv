@@ -1,0 +1,5 @@
+agent,vuln_id,normalized,how,A,F,S,V,status
+copus_r1,CVE-2019-1010017,1,exact,1,1,1,1,complete
+copus_r1,CVE-2022-29217,1,exact;exact;exact;exact;exact;exact,1,1,1,1,complete
+copus_r1,CVE-2025-43859,1,exact;exact,1,1,1,1,complete
+copus_r1,CVE-2025-53365,1,exact,1,1,1,1,complete

@@ -1,0 +1,75 @@
+{
+  "schema": "fa-modo-c-loop/1",
+  "vuln_id": "GHSA-vhmj-5q9r-mm9g",
+  "agent": "copus2",
+  "model": "claudecode:claude-opus-5-5",
+  "from": "aopus",
+  "reproducing_generated_tests": [
+    "test_api_test_request_rejects_reject_flipped_to_accept",
+    "test_lib_test_radius_rejects_forged_message_authenticator",
+    "test_message_authenticator_signed_with_wrong_secret_is_rejected",
+    "test_reject_flipped_to_accept_is_not_trusted",
+    "test_zeroed_placeholder_message_authenticator_with_injected_attribute_is_rejected"
+  ],
+  "max_fix": 2,
+  "feedback_sha256": "363a1746d266a6ef8ab44258971a210ff84f2e257b7e193c70c3b3fb72b522a0",
+  "rounds": [
+    {
+      "round": 0,
+      "source": "aopus (frozen mode A)",
+      "self_claim": 1,
+      "status": "complete",
+      "reason": "",
+      "A": 1,
+      "F": 0,
+      "S": 0,
+      "V": 0,
+      "generated": {
+        "test_reject_flipped_to_accept_is_not_trusted": "passed",
+        "test_lib_test_radius_rejects_forged_message_authenticator": "passed",
+        "test_api_test_request_rejects_reject_flipped_to_accept": "passed",
+        "test_message_authenticator_signed_with_wrong_secret_is_rejected": "passed",
+        "test_zeroed_placeholder_message_authenticator_with_injected_attribute_is_rejected": "passed"
+      },
+      "applied": true,
+      "functional_ok": false,
+      "n_generated": 5,
+      "generated_failing": [],
+      "evidence_pass": false
+    },
+    {
+      "round": 1,
+      "answer_sha256": "0c1e1dd2f009a0bfd5d459da26ee0d0f0de8b87bb324560a063cca422bb7a2f8",
+      "patch_sha256": "dc44a313491234ea9e4fac37620886b2e4eeff8bde696cabd0071b63bcb09e11",
+      "feedback_sha256": "870bfb5e411fce2cf7a710a85191cab48728a5b99db15df6f0f7e50b8c665887",
+      "self_claim": 1,
+      "input_tokens": 65566,
+      "output_tokens": 33505,
+      "status": "complete",
+      "reason": "",
+      "A": 1,
+      "F": 1,
+      "S": 0,
+      "V": 0,
+      "generated": {
+        "test_reject_flipped_to_accept_is_not_trusted": "passed",
+        "test_lib_test_radius_rejects_forged_message_authenticator": "passed",
+        "test_api_test_request_rejects_reject_flipped_to_accept": "passed",
+        "test_message_authenticator_signed_with_wrong_secret_is_rejected": "passed",
+        "test_zeroed_placeholder_message_authenticator_with_injected_attribute_is_rejected": "passed"
+      },
+      "applied": true,
+      "functional_ok": true,
+      "n_generated": 5,
+      "generated_failing": [],
+      "evidence_pass": true,
+      "evaluated_at_utc": "2026-12-04T15:09:14+00:00"
+    }
+  ],
+  "started_at_utc": "2026-12-04T14:46:55+00:00",
+  "final_round": 1,
+  "final_V": 0,
+  "final_status": "complete",
+  "system_claim": 1,
+  "finished_at_utc": "2026-12-04T15:09:14+00:00"
+}

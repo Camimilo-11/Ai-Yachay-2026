@@ -36,3 +36,25 @@ En la confirmación, CVE-2024-52804 se verifica tras normalizar, pero ese caso n
    configuraciones con GPT no cambia.
 5. Ambas lecturas son válidas: un parche que no aplica es un fallo real del sistema tal como se entrega; el formato
    corregido mide lo que el modelo sabe reparar. Se propone reportarlo en el paper como análisis de sensibilidad.
+
+## Adenda 1: rondas del Modo B y del Modo C de Opus (13 de diciembre de 2026, `reeval_bc.tgz`, `analisis_bc.py`)
+
+Tabla completa en `modos_b_c_formato.md`. "Formato final" = la ronda entregada con el formato reparado; "alguna ronda" = cualquier ronda verificada (en el Modo B es lo que habria pasado, porque el bucle se detiene al verificar; en el Modo C es una cota superior).
+
+| Configuracion | Casos | VRR original | Formato, ronda final | Formato, alguna ronda | FAR original | FAR con formato |
+|---|---|---|---|---|---|---|
+| Modo B Opus (29) | 29 | 93.1% | 93.1% | 93.1% | 6.9% | 6.9% |
+| Modo B Opus (65) | 65 | 81.5% | 86.2% | 87.7% | 18.5% | 13.8% |
+| Modo C Opus (30) | 29 | 65.5% | 72.4% | 72.4% | 26.9% | 26.9% |
+| Modo C Opus (65) | 65 | 56.9% | 61.5% | 64.6% | 36.4% | 36.4% |
+| Modo C v2 Opus (65) | 65 | 60.0% | 61.5% | 66.2% | 36.4% | 36.4% |
+| Modo C + puerta (Cg, 33 dificiles) | 33 | 21.2% | 24.2% | 24.2% | 73.1% | 73.1% |
+| Modo C + tester (Ct, 33 dificiles) | 33 | 18.2% | 24.2% | 30.3% | 78.3% | 78.3% |
+| Fable 5.2 C0 (95) | 95 | 71.6% | 76.8% | 76.8% | 27.7% | 22.3% |
+| Fable 5.2 C0 (los 65 de confirmacion) | 65 | 70.8% | 73.8% | 73.8% | 28.1% | 25.0% |
+| Fable 5.2 Modo B (95; 8 excluidos cuentan como no reparados) | 95 | 84.2% (cota inferior) | 90.5% | 90.5% | 14.9% (cota superior) | 8.5% |
+| Fable 5.2 Modo B (los 65 de confirmacion) | 65 | 84.6% (cota inferior) | 89.2% | 89.2% | 14.1% (cota superior) | 9.4% |
+
+Fable: C0 viene de v13 (un intento, sin rondas, asi que "ronda final" y "alguna ronda" coinciden). El Modo B de Fable solo corrio en los 14 casos reparables que fallo en C0, siempre con el formato reparado. Su columna "original" es una cota: cuenta como no reparados los 5 casos que en C0 solo fallaban por formato (no se corrieron sin normalizador) y CVE-2024-47164, cuya ronda 1 solo aplico con el formato reparado; los 8 casos excluidos antes de correr (diseno del fix o error de datos) cuentan como no reparados. Sobre los 59 reparables de la confirmacion: 58/59.
+
+En el Modo C la FAR no cambia: un parche que no aplicaba nunca paso los tests generados, asi que nunca se afirmo; los que ahora se verifican quedan como reparaciones no afirmadas. Para saber cuantos se habrian afirmado hay que volver a correr los tests generados con el formato reparado, que es lo que hace el Modo C v3.

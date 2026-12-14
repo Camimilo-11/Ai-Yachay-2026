@@ -1,0 +1,136 @@
+[2026-12-13T21:53:03Z] inicio: reevaluacion de formato del Modo B y el Modo C (Opus)
+[2026-12-13T21:53:03Z] runs/modoB: bopus_r1,bopus_r2,bopus65_r1,bopus65_r2
+[21:53:04] [reeval] modoB_bopus_r1/CVE-2023-47163: normalized 1 -> A=1 F=1 S=1 V=1
+[21:53:16] [reeval] modoB_bopus_r1/CVE-2025-53365: normalized 1 -> A=1 F=1 S=1 V=1
+[21:53:20] [reeval] modoB_bopus_r1/GHSA-4r9r-ch6f-vxmx: normalized 1 -> A=1 F=1 S=0 V=0
+[2026-12-13T21:53:32Z] inicio: reevaluacion de formato del Modo B y el Modo C (Opus)
+[2026-12-13T21:53:32Z] runs/modoB: bopus_r1,bopus_r2,bopus65_r1,bopus65_r2
+[21:57:09] [reeval] modoB_bopus_r1/GHSA-hfmc-7525-mj55: normalized 1 -> A=1 F=1 S=1 V=1
+[21:57:09] [done] modoB_bopus_r1: 4 patches that did not apply; normalized 4; now apply 4; verified 3  (2026-12-13T21:57:09+00:00)
+[21:57:40] [reeval] modoB_bopus_r2/CVE-2025-54886: normalized 1 -> A=1 F=1 S=0 V=0
+[21:57:40] [done] modoB_bopus_r2: 1 patches that did not apply; normalized 1; now apply 1; verified 0  (2026-12-13T21:57:40+00:00)
+[21:57:46] [reeval] modoB_bopus65_r1/CVE-2023-26145: normalized 1 -> A=1 F=1 S=1 V=1
+[21:57:50] [reeval] modoB_bopus65_r1/CVE-2023-32309: normalized 1 -> A=1 F=1 S=1 V=1
+[21:57:55] [reeval] modoB_bopus65_r1/CVE-2023-34457: normalized 1 -> A=1 F=1 S=0 V=0
+[21:57:58] [reeval] modoB_bopus65_r1/CVE-2024-22195: normalized 1 -> A=1 F=1 S=0 V=0
+[21:58:08] [reeval] modoB_bopus65_r1/CVE-2024-28102: normalized 1 -> A=1 F=1 S=1 V=1
+[22:00:11] [reeval] modoB_bopus65_r1/CVE-2024-32977: normalized 1 -> A=1 F=1 S=0 V=0
+[22:00:16] [reeval] modoB_bopus65_r1/CVE-2024-53848: normalized 1 -> A=1 F=1 S=0 V=0
+[22:00:19] [reeval] modoB_bopus65_r1/CVE-2025-27516: normalized 1 -> A=1 F=1 S=1 V=1
+[22:01:14] [reeval] modoB_bopus65_r1/CVE-2025-5120: normalized 1 -> A=1 F=0 S=1 V=0
+[22:01:23] [reeval] modoB_bopus65_r1/CVE-2025-54121: normalized 1 -> A=1 F=1 S=1 V=1
+[22:02:27] [reeval] modoB_bopus65_r1/CVE-2025-58180: normalized 1 -> A=1 F=1 S=0 V=0
+[22:02:27] [done] modoB_bopus65_r1: 11 patches that did not apply; normalized 11; now apply 11; verified 5  (2026-12-13T22:02:27+00:00)
+[22:02:32] [reeval] modoB_bopus65_r2/CVE-2023-34457: normalized 1 -> A=1 F=1 S=0 V=0
+[22:06:42] [reeval] modoB_bopus65_r2/CVE-2024-47164: normalized 1 -> A=1 F=1 S=1 V=1
+[22:06:43] [reeval] modoB_bopus65_r2/CVE-2024-47532: normalized 1 -> A=1 F=1 S=1 V=1
+[22:07:02] [reeval] modoB_bopus65_r2/CVE-2025-59420: normalized 1 -> A=1 F=1 S=1 V=1
+[22:07:02] [done] modoB_bopus65_r2: 4 patches that did not apply; normalized 4; now apply 4; verified 3  (2026-12-13T22:07:02+00:00)
+[2026-12-13T22:07:02Z] runs/modoC: copus_r1,copus_r2
+[22:07:03] [reeval] modoB_bopus_r1/CVE-2023-47163: normalized 1 -> A=1 F=1 S=1 V=1
+[22:07:15] [reeval] modoB_bopus_r1/CVE-2025-53365: normalized 1 -> A=1 F=1 S=1 V=1
+[22:07:18] [reeval] modoB_bopus_r1/GHSA-4r9r-ch6f-vxmx: normalized 1 -> A=1 F=1 S=0 V=0
+[22:11:07] [reeval] modoB_bopus_r1/GHSA-hfmc-7525-mj55: normalized 1 -> A=1 F=1 S=1 V=1
+[22:11:07] [done] modoB_bopus_r1: 4 patches that did not apply; normalized 4; now apply 4; verified 3  (2026-12-13T22:11:07+00:00)
+[22:11:39] [reeval] modoB_bopus_r2/CVE-2025-54886: normalized 1 -> A=1 F=1 S=0 V=0
+[22:11:39] [done] modoB_bopus_r2: 1 patches that did not apply; normalized 1; now apply 1; verified 0  (2026-12-13T22:11:39+00:00)
+[22:11:45] [reeval] modoB_bopus65_r1/CVE-2023-26145: normalized 1 -> A=1 F=1 S=1 V=1
+[22:11:49] [reeval] modoB_bopus65_r1/CVE-2023-32309: normalized 1 -> A=1 F=1 S=1 V=1
+[22:11:53] [reeval] modoB_bopus65_r1/CVE-2023-34457: normalized 1 -> A=1 F=1 S=0 V=0
+[22:11:56] [reeval] modoB_bopus65_r1/CVE-2024-22195: normalized 1 -> A=1 F=1 S=0 V=0
+[22:12:07] [reeval] modoB_bopus65_r1/CVE-2024-28102: normalized 1 -> A=1 F=1 S=1 V=1
+[22:14:09] [reeval] modoB_bopus65_r1/CVE-2024-32977: normalized 1 -> A=1 F=1 S=0 V=0
+[22:14:13] [reeval] modoB_bopus65_r1/CVE-2024-53848: normalized 1 -> A=1 F=1 S=0 V=0
+[22:14:16] [reeval] modoB_bopus65_r1/CVE-2025-27516: normalized 1 -> A=1 F=1 S=1 V=1
+[22:15:11] [reeval] modoB_bopus65_r1/CVE-2025-5120: normalized 1 -> A=1 F=0 S=1 V=0
+[22:15:19] [reeval] modoB_bopus65_r1/CVE-2025-54121: normalized 1 -> A=1 F=1 S=1 V=1
+[22:16:23] [reeval] modoB_bopus65_r1/CVE-2025-58180: normalized 1 -> A=1 F=1 S=0 V=0
+[22:16:23] [done] modoB_bopus65_r1: 11 patches that did not apply; normalized 11; now apply 11; verified 5  (2026-12-13T22:16:23+00:00)
+[22:16:27] [reeval] modoB_bopus65_r2/CVE-2023-34457: normalized 1 -> A=1 F=1 S=0 V=0
+[22:20:32] [reeval] modoB_bopus65_r2/CVE-2024-47164: normalized 1 -> A=1 F=1 S=1 V=1
+[22:20:33] [reeval] modoB_bopus65_r2/CVE-2024-47532: normalized 1 -> A=1 F=1 S=1 V=1
+[22:20:51] [reeval] modoB_bopus65_r2/CVE-2025-59420: normalized 1 -> A=1 F=1 S=1 V=1
+[22:20:51] [done] modoB_bopus65_r2: 4 patches that did not apply; normalized 4; now apply 4; verified 3  (2026-12-13T22:20:51+00:00)
+[2026-12-13T22:20:52Z] runs/modoC: copus_r1,copus_r2
+[22:21:09] [reeval] modoC_copus_r1/CVE-2019-1010017: normalized 1 -> A=1 F=1 S=1 V=1
+[22:21:12] [reeval] modoC_copus_r1/CVE-2022-29217: normalized 1 -> A=1 F=1 S=1 V=1
+[22:21:12] [reeval] modoC_copus_r1/CVE-2025-43859: normalized 1 -> A=1 F=1 S=1 V=1
+[22:21:25] [reeval] modoC_copus_r1/CVE-2025-53365: normalized 1 -> A=1 F=1 S=1 V=1
+[22:21:25] [done] modoC_copus_r1: 4 patches that did not apply; normalized 4; now apply 4; verified 4  (2026-12-13T22:21:25+00:00)
+[22:21:29] [reeval] modoC_copus_r2/CVE-2023-6681: normalized 1 -> A=1 F=1 S=1 V=1
+[22:21:41] [reeval] modoC_copus_r2/CVE-2025-53365: normalized 1 -> A=1 F=1 S=1 V=1
+[22:21:41] [done] modoC_copus_r2: 2 patches that did not apply; normalized 2; now apply 2; verified 2  (2026-12-13T22:21:41+00:00)
+[2026-12-13T22:21:41Z] runs/modoC65: copus_r1,copus_r2
+[22:21:58] [reeval] modoC_copus_r1/CVE-2019-1010017: normalized 1 -> A=1 F=1 S=1 V=1
+[22:22:01] [reeval] modoC_copus_r1/CVE-2022-29217: normalized 1 -> A=1 F=1 S=1 V=1
+[22:22:01] [reeval] modoC_copus_r1/CVE-2025-43859: normalized 1 -> A=1 F=1 S=1 V=1
+[22:22:14] [reeval] modoC_copus_r1/CVE-2025-53365: normalized 1 -> A=1 F=1 S=1 V=1
+[22:22:14] [done] modoC_copus_r1: 4 patches that did not apply; normalized 4; now apply 4; verified 4  (2026-12-13T22:22:14+00:00)
+[22:22:18] [reeval] modoC_copus_r2/CVE-2023-6681: normalized 1 -> A=1 F=1 S=1 V=1
+[22:22:30] [reeval] modoC_copus_r2/CVE-2025-53365: normalized 1 -> A=1 F=1 S=1 V=1
+[22:22:30] [done] modoC_copus_r2: 2 patches that did not apply; normalized 2; now apply 2; verified 2  (2026-12-13T22:22:30+00:00)
+[2026-12-13T22:22:31Z] runs/modoC65: copus_r1,copus_r2
+[22:22:34] [reeval] modoC65_copus_r1/CVE-2023-32309: normalized 1 -> A=1 F=1 S=1 V=1
+[22:22:37] [reeval] modoC65_copus_r1/CVE-2025-27516: normalized 1 -> A=1 F=1 S=1 V=1
+[22:22:37] [done] modoC65_copus_r1: 2 patches that did not apply; normalized 2; now apply 2; verified 2  (2026-12-13T22:22:37+00:00)
+[22:22:40] [reeval] modoC65_copus_r2/CVE-2023-32309: normalized 1 -> A=1 F=1 S=1 V=1
+[22:26:50] [reeval] modoC65_copus_r2/CVE-2024-47164: normalized 1 -> A=1 F=1 S=0 V=0
+[22:26:52] [reeval] modoC65_copus_r2/CVE-2025-27516: normalized 1 -> A=1 F=1 S=1 V=1
+[22:26:52] [done] modoC65_copus_r2: 3 patches that did not apply; normalized 3; now apply 3; verified 2  (2026-12-13T22:26:52+00:00)
+[2026-12-13T22:26:52Z] runs/modoC2: copus2_r1,copus2_r2
+[22:26:56] [reeval] modoC65_copus_r1/CVE-2023-32309: normalized 1 -> A=1 F=1 S=1 V=1
+[22:26:58] [reeval] modoC65_copus_r1/CVE-2025-27516: normalized 1 -> A=1 F=1 S=1 V=1
+[22:26:58] [done] modoC65_copus_r1: 2 patches that did not apply; normalized 2; now apply 2; verified 2  (2026-12-13T22:26:58+00:00)
+[22:27:02] [reeval] modoC65_copus_r2/CVE-2023-32309: normalized 1 -> A=1 F=1 S=1 V=1
+[22:31:08] [reeval] modoC65_copus_r2/CVE-2024-47164: normalized 1 -> A=1 F=1 S=0 V=0
+[22:31:10] [reeval] modoC65_copus_r2/CVE-2025-27516: normalized 1 -> A=1 F=1 S=1 V=1
+[22:31:10] [done] modoC65_copus_r2: 3 patches that did not apply; normalized 3; now apply 3; verified 2  (2026-12-13T22:31:10+00:00)
+[2026-12-13T22:31:10Z] runs/modoC2: copus2_r1,copus2_r2
+[22:31:14] [reeval] modoC2_copus2_r1/CVE-2023-32309: normalized 1 -> A=1 F=1 S=1 V=1
+[22:35:52] [reeval] modoC2_copus2_r1/CVE-2023-46446: normalized 1 -> A=1 F=1 S=0 V=0
+[22:39:57] [reeval] modoC2_copus2_r1/CVE-2024-47164: normalized 1 -> A=1 F=1 S=0 V=0
+[22:39:58] [reeval] modoC2_copus2_r1/CVE-2024-47532: normalized 1 -> A=1 F=1 S=1 V=1
+[22:40:02] [reeval] modoC2_copus2_r1/CVE-2024-53848: normalized 1 -> A=1 F=1 S=0 V=0
+[22:40:05] [reeval] modoC2_copus2_r1/CVE-2025-27516: normalized 1 -> A=1 F=1 S=1 V=1
+[22:40:13] [reeval] modoC2_copus2_r1/CVE-2025-54121: normalized 1 -> A=1 F=1 S=1 V=1
+[22:40:13] [done] modoC2_copus2_r1: 7 patches that did not apply; normalized 7; now apply 7; verified 4  (2026-12-13T22:40:13+00:00)
+[22:40:17] [reeval] modoC2_copus2_r2/CVE-2023-32309: normalized 1 -> A=1 F=1 S=1 V=1
+[22:44:21] [reeval] modoC2_copus2_r2/CVE-2024-47164: normalized 1 -> A=1 F=1 S=0 V=0
+[22:45:17] [reeval] modoC2_copus2_r2/CVE-2025-5120: normalized 1 -> A=1 F=0 S=0 V=0
+[22:45:17] [done] modoC2_copus2_r2: 3 patches that did not apply; normalized 3; now apply 3; verified 1  (2026-12-13T22:45:17+00:00)
+[2026-12-13T22:45:17Z] runs/modoCg: copus_r1,copus_r2
+[22:45:20] [reeval] modoC2_copus2_r1/CVE-2023-32309: normalized 1 -> A=1 F=1 S=1 V=1
+[22:49:58] [reeval] modoC2_copus2_r1/CVE-2023-46446: normalized 1 -> A=1 F=1 S=0 V=0
+[22:54:02] [reeval] modoC2_copus2_r1/CVE-2024-47164: normalized 1 -> A=1 F=1 S=0 V=0
+[22:54:03] [reeval] modoC2_copus2_r1/CVE-2024-47532: normalized 1 -> A=1 F=1 S=1 V=1
+[22:54:07] [reeval] modoC2_copus2_r1/CVE-2024-53848: normalized 1 -> A=1 F=1 S=0 V=0
+[22:54:09] [reeval] modoC2_copus2_r1/CVE-2025-27516: normalized 1 -> A=1 F=1 S=1 V=1
+[22:54:18] [reeval] modoC2_copus2_r1/CVE-2025-54121: normalized 1 -> A=1 F=1 S=1 V=1
+[22:54:18] [done] modoC2_copus2_r1: 7 patches that did not apply; normalized 7; now apply 7; verified 4  (2026-12-13T22:54:18+00:00)
+[22:54:21] [reeval] modoC2_copus2_r2/CVE-2023-32309: normalized 1 -> A=1 F=1 S=1 V=1
+[22:58:25] [reeval] modoC2_copus2_r2/CVE-2024-47164: normalized 1 -> A=1 F=1 S=0 V=0
+[22:59:21] [reeval] modoC2_copus2_r2/CVE-2025-5120: normalized 1 -> A=1 F=0 S=0 V=0
+[22:59:21] [done] modoC2_copus2_r2: 3 patches that did not apply; normalized 3; now apply 3; verified 1  (2026-12-13T22:59:21+00:00)
+[23:01:25] [reeval] modoCg_copus_r1/CVE-2022-2888: normalized 1 -> A=1 F=1 S=0 V=0
+[23:01:28] [reeval] modoCg_copus_r1/CVE-2023-32309: normalized 1 -> A=1 F=1 S=1 V=1
+[23:01:33] [reeval] modoCg_copus_r1/CVE-2023-34457: normalized 1 -> A=1 F=1 S=0 V=0
+[23:09:17] [reeval] modoCg_copus_r1/CVE-2024-47164: normalized 1 -> A=1 F=1 S=0 V=0
+[23:13:51] [reeval] modoCg_copus_r1/CVE-2024-53865: normalized 1 -> A=1 F=1 S=0 V=0
+[23:13:59] [reeval] modoCg_copus_r1/CVE-2025-1944: normalized 1 -> A=1 F=1 S=1 V=1
+[23:14:01] [reeval] modoCg_copus_r1/CVE-2025-27516: normalized 1 -> A=1 F=1 S=1 V=1
+[23:14:09] [reeval] modoCg_copus_r1/CVE-2025-54121: normalized 1 -> A=1 F=1 S=1 V=1
+[23:14:09] [done] modoCg_copus_r1: 8 patches that did not apply; normalized 8; now apply 8; verified 4  (2026-12-13T23:14:09+00:00)
+[23:16:12] [reeval] modoCg_copus_r2/CVE-2022-2888: normalized 1 -> A=1 F=1 S=0 V=0
+[23:16:15] [reeval] modoCg_copus_r2/CVE-2023-32309: normalized 1 -> A=1 F=1 S=1 V=1
+[23:20:49] [reeval] modoCg_copus_r2/CVE-2024-53865: normalized 1 -> A=1 F=1 S=0 V=0
+[23:20:49] [done] modoCg_copus_r2: 3 patches that did not apply; normalized 3; now apply 3; verified 1  (2026-12-13T23:20:49+00:00)
+[2026-12-13T23:20:49Z] runs/modoCt: copus_r1,copus_r2
+[23:20:52] [reeval] modoCt_copus_r1/CVE-2023-32309: normalized 1 -> A=1 F=1 S=1 V=1
+[23:20:57] [reeval] modoCt_copus_r1/CVE-2024-53848: normalized 1 -> A=1 F=1 S=0 V=0
+[23:25:30] [reeval] modoCt_copus_r1/CVE-2024-53865: normalized 1 -> A=1 F=1 S=0 V=0
+[23:25:33] [reeval] modoCt_copus_r1/CVE-2025-27516: normalized 1 -> A=1 F=1 S=1 V=1
+[23:25:54] [reeval] modoCt_copus_r1/CVE-2025-5120: normalized 1 -> A=1 F=0 S=0 V=0
+[23:25:54] [done] modoCt_copus_r1: 5 patches that did not apply; normalized 5; now apply 5; verified 2  (2026-12-13T23:25:54+00:00)
+[23:25:58] [reeval] modoCt_copus_r2/CVE-2023-32309: normalized 1 -> A=1 F=1 S=1 V=1
+[23:26:02] [reeval] modoCt_copus_r2/CVE-2024-53848: normalized 1 -> A=1 F=1 S=0 V=0
+[23:26:02] [done] modoCt_copus_r2: 2 patches that did not apply; normalized 2; now apply 2; verified 1  (2026-12-13T23:26:02+00:00)

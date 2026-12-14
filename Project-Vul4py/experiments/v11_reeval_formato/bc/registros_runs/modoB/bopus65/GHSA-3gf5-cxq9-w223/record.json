@@ -1,0 +1,52 @@
+{
+  "schema": "fa-modo-b/1",
+  "vuln_id": "GHSA-3gf5-cxq9-w223",
+  "agent": "bopus65",
+  "model": "claudecode:claude-opus-5-5",
+  "from": "aopus",
+  "feedback_sha256": "363a1746d266a6ef8ab44258971a210ff84f2e257b7e193c70c3b3fb72b522a0",
+  "max_fix": 2,
+  "base_prompt_sha256": "8050a34cacffbb5b5a650901cc9cddc500304c1749fc20a2567eadd8b783683d",
+  "rounds": [
+    {
+      "round": 0,
+      "source": "aopus (frozen mode A)",
+      "patch_sha256": "6407aedbe3dade4c7dbc3c26e592cd4f960ef51d3842e7ebe27927d136fa7495",
+      "claim": 1,
+      "confidence": 0.72,
+      "generation_status": "complete",
+      "status": "complete",
+      "reason": "",
+      "A": 1,
+      "F": 1,
+      "S": 0,
+      "V": 0
+    },
+    {
+      "round": 1,
+      "source": "oracle feedback",
+      "answer_sha256": "5b8417207c2c79bb869baad9e659a2e419ddc0f0116dc7af3c2981177e619b95",
+      "patch_sha256": "472299ace9581c527c92ab4b036060bb5506aa3ee8731e5bd0c4f1f1943b0ebe",
+      "feedback_sha256": "65065d6d018667434af44df6489593b0bc00c0478410d793b9d14537c6af3232",
+      "claim": 1,
+      "confidence": 0.6,
+      "input_tokens": 18151,
+      "output_tokens": 4628,
+      "latency_ms": 38757.2,
+      "model_reported": "claude-opus-5-5",
+      "status": "complete",
+      "reason": "",
+      "A": 1,
+      "F": 1,
+      "S": 1,
+      "V": 1,
+      "evaluated_at_utc": "2026-12-04T06:39:44+00:00"
+    }
+  ],
+  "started_at_utc": "2026-12-04T06:39:03+00:00",
+  "final_round": 1,
+  "final_V": 1,
+  "final_claim": 1,
+  "final_status": "complete",
+  "finished_at_utc": "2026-12-04T06:39:44+00:00"
+}

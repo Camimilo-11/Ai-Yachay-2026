@@ -1,0 +1,5 @@
+agent,vuln_id,normalized,how,A,F,S,V,status
+bopus65_r2,CVE-2023-34457,1,exact;exact;exact;exact;exact;exact;exact;exact;exact,1,1,0,0,complete
+bopus65_r2,CVE-2024-47164,1,exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact,1,1,1,1,complete
+bopus65_r2,CVE-2024-47532,1,exact,1,1,1,1,complete
+bopus65_r2,CVE-2025-59420,1,exact;exact;exact;exact;exact;exact;exact,1,1,1,1,complete

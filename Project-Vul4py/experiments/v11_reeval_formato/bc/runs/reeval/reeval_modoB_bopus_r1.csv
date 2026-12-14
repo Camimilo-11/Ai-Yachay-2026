@@ -1,0 +1,5 @@
+agent,vuln_id,normalized,how,A,F,S,V,status
+bopus_r1,CVE-2023-47163,1,exact;exact;exact;exact;exact;exact;exact,1,1,1,1,complete
+bopus_r1,CVE-2025-53365,1,exact,1,1,1,1,complete
+bopus_r1,GHSA-4r9r-ch6f-vxmx,1,exact;exact;exact;exact;exact;exact,1,1,0,0,complete
+bopus_r1,GHSA-hfmc-7525-mj55,1,exact;exact;exact;exact;exact;exact;exact,1,1,1,1,complete

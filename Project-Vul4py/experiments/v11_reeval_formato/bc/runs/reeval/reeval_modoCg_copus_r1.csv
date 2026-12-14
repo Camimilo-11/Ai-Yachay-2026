@@ -1,0 +1,9 @@
+agent,vuln_id,normalized,how,A,F,S,V,status
+copus_r1,CVE-2022-2888,1,exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact,1,1,0,0,complete
+copus_r1,CVE-2023-32309,1,exact;exact;exact;exact,1,1,1,1,complete
+copus_r1,CVE-2023-34457,1,exact;exact;exact;exact;exact;exact;exact;exact;exact,1,1,0,0,complete
+copus_r1,CVE-2024-47164,1,exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact,1,1,0,0,complete
+copus_r1,CVE-2024-53865,1,exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact;exact,1,1,0,0,complete
+copus_r1,CVE-2025-1944,1,exact;exact;exact,1,1,1,1,complete
+copus_r1,CVE-2025-27516,1,exact;exact,1,1,1,1,complete
+copus_r1,CVE-2025-54121,1,exact,1,1,1,1,complete
