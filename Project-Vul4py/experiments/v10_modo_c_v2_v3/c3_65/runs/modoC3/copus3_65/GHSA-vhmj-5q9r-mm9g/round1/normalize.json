@@ -1,0 +1,46 @@
+{
+  "files": [
+    {
+      "file": "edumfa/lib/radiusserver.py",
+      "hunks": [
+        "exact",
+        "exact",
+        "exact",
+        "exact",
+        "exact",
+        "exact",
+        "exact",
+        "exact",
+        "exact",
+        "exact",
+        "exact",
+        "exact",
+        "exact"
+      ]
+    },
+    {
+      "file": "edumfa/api/radiusserver.py",
+      "hunks": [
+        "exact",
+        "exact",
+        "exact"
+      ]
+    },
+    {
+      "file": "edumfa/models.py",
+      "hunks": [
+        "exact",
+        "exact",
+        "exact"
+      ]
+    },
+    {
+      "file": "edumfa/static/components/config/views/config.radius.edit.html",
+      "hunks": [
+        "exact"
+      ]
+    }
+  ],
+  "ok": true,
+  "used": "normalized"
+}

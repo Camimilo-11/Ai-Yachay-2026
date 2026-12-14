@@ -1,0 +1,126 @@
+{
+  "schema": "fa-modo-c-loop/3",
+  "vuln_id": "GHSA-vhmj-5q9r-mm9g",
+  "agent": "copus3_65",
+  "model": "claudecode:claude-opus-5-5",
+  "from": "aopus",
+  "reproducing_generated_tests": [
+    "test_accept_with_garbage_message_authenticator",
+    "test_accept_with_message_authenticator_from_wrong_secret",
+    "test_reject_rewritten_to_accept"
+  ],
+  "max_fix": 2,
+  "feedback_sha256": "363a1746d266a6ef8ab44258971a210ff84f2e257b7e193c70c3b3fb72b522a0",
+  "rounds": [
+    {
+      "round": 0,
+      "kind": "aopus (frozen mode A)",
+      "answer_md": "round0_answer.md",
+      "self_claim": 1,
+      "status": "complete",
+      "reason": "",
+      "A": 1,
+      "F": 0,
+      "S": 0,
+      "V": 0,
+      "generated": {
+        "test_accept_with_garbage_message_authenticator": "passed",
+        "test_accept_with_message_authenticator_from_wrong_secret": "passed",
+        "test_reject_rewritten_to_accept": "passed"
+      },
+      "applied": true,
+      "functional_ok": false,
+      "n_generated": 3,
+      "generated_failing": [],
+      "evidence_pass": false,
+      "eval_dir": "/home/ubuntu/vul4py/runs/modoA/aopus/GHSA-vhmj-5q9r-mm9g",
+      "gen_junit": "/home/ubuntu/vul4py/runs/modoC3/copus3_65/GHSA-vhmj-5q9r-mm9g/logs/poc_round0.junit.xml"
+    },
+    {
+      "round": 1,
+      "kind": "correction",
+      "answer_md": "round1_answer.md",
+      "answer_sha256": "43d688d4735919eb594d94b6e2be183aa7ee524a708b4c6e9ff0410911124ec8",
+      "patch_sha256": "eb3b73678393d23ac71202b8a04f9c95f5ec189e3a78859fc50c2698d1783b01",
+      "feedback_sha256": "870bfb5e411fce2cf7a710a85191cab48728a5b99db15df6f0f7e50b8c665887",
+      "self_claim": 1,
+      "normalize": {
+        "files": [
+          {
+            "file": "edumfa/lib/radiusserver.py",
+            "hunks": [
+              "exact",
+              "exact",
+              "exact",
+              "exact",
+              "exact",
+              "exact",
+              "exact",
+              "exact",
+              "exact",
+              "exact",
+              "exact",
+              "exact",
+              "exact"
+            ]
+          },
+          {
+            "file": "edumfa/api/radiusserver.py",
+            "hunks": [
+              "exact",
+              "exact",
+              "exact"
+            ]
+          },
+          {
+            "file": "edumfa/models.py",
+            "hunks": [
+              "exact",
+              "exact",
+              "exact"
+            ]
+          },
+          {
+            "file": "edumfa/static/components/config/views/config.radius.edit.html",
+            "hunks": [
+              "exact"
+            ]
+          }
+        ],
+        "ok": true,
+        "used": "normalized"
+      },
+      "input_tokens": 65965,
+      "output_tokens": 27947,
+      "status": "complete",
+      "reason": "",
+      "A": 1,
+      "F": 1,
+      "S": 0,
+      "V": 0,
+      "generated": {
+        "test_accept_with_garbage_message_authenticator": "passed",
+        "test_accept_with_message_authenticator_from_wrong_secret": "passed",
+        "test_reject_rewritten_to_accept": "passed"
+      },
+      "applied": true,
+      "functional_ok": true,
+      "n_generated": 3,
+      "generated_failing": [],
+      "evidence_pass": true,
+      "eval_dir": "/home/ubuntu/vul4py/runs/modoC3/copus3_65_r1/GHSA-vhmj-5q9r-mm9g",
+      "gen_junit": "/home/ubuntu/vul4py/runs/modoC3/copus3_65/GHSA-vhmj-5q9r-mm9g/logs/poc_round1.junit.xml",
+      "evaluated_at_utc": "2026-12-14T02:57:51+00:00"
+    }
+  ],
+  "started_at_utc": "2026-12-14T02:36:22+00:00",
+  "delivered_index": 1,
+  "delivered_round": 1,
+  "delivered_kind": "correction",
+  "final_round": 1,
+  "final_V": 0,
+  "final_status": "complete",
+  "system_claim": 1,
+  "last_V": 0,
+  "finished_at_utc": "2026-12-14T02:57:51+00:00"
+}
