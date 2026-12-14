@@ -52,9 +52,9 @@ Tabla completa en `modos_b_c_formato.md`. "Formato final" = la ronda entregada c
 | Modo C + tester (Ct, 33 dificiles) | 33 | 18.2% | 24.2% | 30.3% | 78.3% | 78.3% |
 | Fable 5.2 C0 (95) | 95 | 71.6% | 76.8% | 76.8% | 27.7% | 22.3% |
 | Fable 5.2 C0 (los 65 de confirmacion) | 65 | 70.8% | 73.8% | 73.8% | 28.1% | 25.0% |
-| Fable 5.2 Modo B (95; 8 excluidos cuentan como no reparados) | 95 | 84.2% (cota inferior) | 90.5% | 90.5% | 14.9% (cota superior) | 8.5% |
-| Fable 5.2 Modo B (los 65 de confirmacion) | 65 | 84.6% (cota inferior) | 89.2% | 89.2% | 14.1% (cota superior) | 9.4% |
+| Fable 5.2 Modo B (95; 8 excluidos cuentan como no reparados) | 95 | 89.5% | 90.5% | 90.5% | 9.6% | 8.5% |
+| Fable 5.2 Modo B (los 65 de confirmacion) | 65 | 87.7% | 89.2% | 89.2% | 10.9% | 9.4% |
 
-Fable: C0 viene de v13 (un intento, sin rondas, asi que "ronda final" y "alguna ronda" coinciden). El Modo B de Fable solo corrio en los 14 casos reparables que fallo en C0, siempre con el formato reparado. Su columna "original" es una cota: cuenta como no reparados los 5 casos que en C0 solo fallaban por formato (no se corrieron sin normalizador) y CVE-2024-47164, cuya ronda 1 solo aplico con el formato reparado; los 8 casos excluidos antes de correr (diseno del fix o error de datos) cuentan como no reparados. Sobre los 59 reparables de la confirmacion: 58/59.
+Fable: C0 viene de v13 (un intento, sin rondas, asi que "ronda final" y "alguna ronda" coinciden). El Modo B de Fable solo corrio en los 14 casos reparables que fallo en C0, siempre con el formato reparado. Su columna "original" sale de la corrida sin normalizador (bfable_orig, adenda 1 de decisiones_modo_b_fable.txt): los 5 casos que en C0 solo fallaban por formato se repararon en la ronda 1 y CVE-2024-47164 no se reparo en la ronda 2; los 8 casos excluidos antes de correr (diseno del fix o error de datos) cuentan como no reparados. Sobre los 59 reparables de la confirmacion: 58/59.
 
 En el Modo C la FAR no cambia: un parche que no aplicaba nunca paso los tests generados, asi que nunca se afirmo; los que ahora se verifican quedan como reparaciones no afirmadas. Para saber cuantos se habrian afirmado hay que volver a correr los tests generados con el formato reparado, que es lo que hace el Modo C v3.

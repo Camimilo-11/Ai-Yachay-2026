@@ -56,3 +56,15 @@ Retroalimentacion del oraculo (tests que fallaron), hasta 2 correcciones, format
 | Afirmaciones en los 14 | 14, 1 falsa (CVE-2025-5120) |
 
 Costo: 15 llamadas, 0.74 M tokens de entrada y 0.37 M de salida, 26.62 USD al precio de API (por el plan). Datos en `modoB_fable14.tgz` y `modoB/`.
+
+## Modo B "original", sin normalizador (bfable_orig, 14 de diciembre de 2026, 00:5x-01:17 UTC)
+
+Los 6 casos donde intervino el normalizador, con modo_b.py sin cambios: los 5 que en C0 fallaban solo por formato se reparan en la ronda 1; CVE-2024-47164, continuando su registro desde la ronda 1 sin normalizar, no se repara en la ronda 2 (rompe 1 test funcional y fallan 3 de exploit).
+
+| Modo B de Fable | Original (sin normalizador) | Con formato reparado |
+|---|---|---|
+| 95 casos (8 excluidos como no reparados) | 85/95 = 89.5% (81.7-94.2) | 86/95 = 90.5% (83.0-94.9) |
+| 87 reparables | 85/87 = 97.7% (92.0-99.4) | 86/87 = 98.9% (93.8-99.8) |
+| 65 de confirmacion | 57/65 = 87.7% (77.5-93.6) | 58/65 = 89.2% (79.4-94.7) |
+| FAR, 95 casos (94 reclamos) | 9/94 = 9.6% (5.1-17.2) | 8/94 = 8.5% |
+| FAR, 65 casos (64 reclamos) | 7/64 = 10.9% (5.4-20.9) | 6/64 = 9.4% |
