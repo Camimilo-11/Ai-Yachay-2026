@@ -1,0 +1,44 @@
+--- a/src/picklescan/scanner.py
++++ b/src/picklescan/scanner.py
+@@ -133,25 +133,39 @@
+     "socket": "*",
+     "ssl": "*",  # DNS exfiltration via ssl.get_server_certificate()
+     "subprocess": "*",
+     "sys": "*",
++    "code": {"InteractiveInterpreter.runcode"},  # runs arbitrary code
++    "cProfile": {"runctx", "run"},  # cProfile.run("__import__('os').system('echo pwned')")
++    "doctest": {"debug_script"},  # exec of a source string
++    "ensurepip": {"_run_pip"},  # exec of code
++    "idlelib.autocomplete": {"AutoComplete.get_entity", "AutoComplete.fetch_completions"},  # eval
++    "idlelib.calltip": {"Calltip.fetch_tip", "get_entity"},  # eval
++    "idlelib.debugobj": {"ObjectTreeItem.SetText"},  # eval
++    "idlelib.pyshell": {"ModifiedInterpreter.runcode", "ModifiedInterpreter.runcommand"},  # exec
++    "idlelib.run": {"Executive.runcode"},  # exec
++    "lib2to3.pgen2.grammar": {"Grammar.loads"},  # loads a pickle inside a pickle
++    "lib2to3.pgen2.pgen": {"ParserGenerator.make_label"},  # eval
+     "pdb": "*",
+     "pickle": "*",
+     "_pickle": "*",
+     "pip": "*",
++    "profile": {"Profile.run", "Profile.runctx"},  # exec
+     "pydoc": "pipepager",  # pydoc.pipepager('help','echo pwned')
+     "timeit": "*",
+     "torch._dynamo.guards": {"GuardBuilder.get"},
+     "torch._inductor.codecache": "compile_file",  # compile_file('', '', ['sh', '-c','$(echo pwned)'])
+     "torch.fx.experimental.symbolic_shapes": {"ShapeEnv.evaluate_guards_expression"},
+     "torch.jit.unsupported_tensor_ops": {"execWrapper"},
+     "torch.serialization": "load",  # pickle could be used to load a different file
+     "torch.utils._config_module": {
+         "ConfigModule.load_config"
+     },  # allows storing a pickle inside a pickle (if this has valid use cases, scan the input bytes instead of flagging the global)
+-    "torch.utils.bottleneck.__main__": {"run_cprofile"},
++    "torch.utils.bottleneck.__main__": {"run_cprofile", "run_autograd_prof"},
+     "torch.utils.collect_env": {"run"},
+     "torch.utils.data.datapipes.utils.decoder": {
+         "basichandlers"
+     },  # allows storing a pickle inside a pickle (if this has valid use cases, scan the input bytes instead of flagging the global)
++    "trace": {"Trace.run", "Trace.runctx"},  # exec
++    "_operator": {"attrgetter", "methodcaller"},  # C alias of 'operator'
+     "venv": "*",
+     "webbrowser": "*",  # Includes webbrowser.open()
+ }

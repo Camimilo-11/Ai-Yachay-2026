@@ -1,0 +1,143 @@
+--- a/src/picklescan/scanner.py
++++ b/src/picklescan/scanner.py
+@@ -196,6 +196,20 @@ def _is_7z_file(f: IO[bytes]) -> bool:
+     return read_bytes == local_header_magic_number
+ 
+ 
++def _looks_like_pickle_or_archive(data: IO[bytes]) -> bool:
++    """Decide from the content (not from the attacker-chosen name) whether a file
++    may be loaded through pickle and must therefore be scanned."""
++    start = data.tell()
++    header = data.read(8)
++    data.seek(start)
++    return (
++        header.startswith(b"PK\x03\x04")
++        or header.startswith(b"PK\x05\x06")
++        or header.startswith(b"7z\xbc\xaf\x27\x1c")
++        or any(header.startswith(mn) for mn in _pickle_magic_bytes)
++    )
++
++
+ def _http_get(url) -> bytes:
+     _log.debug(f"Request: GET {url}")
+ 
+@@ -299,17 +313,34 @@ def _list_globals(data: IO[bytes], multiple_pickles=True) -> Set[Tuple[str, str]]:
+     return globals
+ 
+ 
++def _get_unsafe_filter(module: str):
++    """Return the unsafe filter for a module, normalised to "*" or a set of names.
++    Submodules of modules denylisted with "*" inherit the denylisting."""
++    unsafe_filter = _unsafe_globals.get(module)
++    if unsafe_filter is None:
++        parts = module.split(".")
++        for i in range(len(parts) - 1, 0, -1):
++            if _unsafe_globals.get(".".join(parts[:i])) == "*":
++                return "*"
++        return None
++    if unsafe_filter == "*":
++        return "*"
++    if isinstance(unsafe_filter, str):
++        return {unsafe_filter}
++    return unsafe_filter
++
++
+ def _build_scan_result_from_raw_globals(
+     raw_globals: Set[Tuple[str, str]],
+     file_id,
+     scan_err=False,
+ ) -> ScanResult:
+     globals = []
+     issues_count = 0
+     for rg in raw_globals:
+         g = Global(rg[0], rg[1], SafetyLevel.Dangerous)
+         safe_filter = _safe_globals.get(g.module)
+-        unsafe_filter = _unsafe_globals.get(g.module)
++        unsafe_filter = _get_unsafe_filter(g.module)
+         if "unknown" in g.module or "unknown" in g.name:
+             g.safety = SafetyLevel.Dangerous
+             _log.warning(
+@@ -365,13 +396,22 @@ def scan_7z_bytes(data: IO[bytes], file_id) -> ScanResult:
+     with py7zr.SevenZipFile(data, mode="r") as archive:
+         file_names = archive.getnames()
+-        targets = [f for f in file_names if f.endswith(tuple(_pickle_file_extensions))]
++        # Do not select members by their (attacker-chosen) name only: extract them all
++        targets = file_names
+         _log.debug("Files in 7z archive %s: %s", file_id, targets)
+         with TemporaryDirectory() as tmpdir:
+             archive.extract(path=tmpdir, targets=targets)
+             for file_name in targets:
+                 file_path = os.path.join(tmpdir, file_name)
+-                _log.debug("Scanning file %s in 7z archive %s", file_name, file_id)
+-                if os.path.isfile(file_path):
+-                    result.merge(scan_file_path(file_path))
++                if not os.path.isfile(file_path):
++                    continue
++                if file_name.endswith(tuple(_pickle_file_extensions)):
++                    _log.debug("Scanning file %s in 7z archive %s", file_name, file_id)
++                    result.merge(scan_file_path(file_path))
++                    continue
++                # Unlisted extension: decide from the content
++                with open(file_path, "rb") as file:
++                    if _looks_like_pickle_or_archive(file):
++                        _log.debug("Scanning file %s in 7z archive %s", file_name, file_id)
++                        result.merge(scan_bytes(file, f"{file_id}:{file_name}"))
+ 
+             return result
+@@ -504,15 +544,20 @@ def scan_huggingface_model(repo_id):
+     scan_result = ScanResult([])
+     for file_name in file_names:
+         file_ext = os.path.splitext(file_name)[1]
+-        if (
+-            file_ext not in _zip_file_extensions
+-            and file_ext not in _pickle_file_extensions
+-            and file_ext not in _pytorch_file_extensions
+-        ):
+-            continue
+-        _log.debug("Scanning file %s in model %s", file_name, repo_id)
+         url = f"https://huggingface.co/{repo_id}/resolve/main/{file_name}"
+         data = io.BytesIO(_http_get(url))
++        known_ext = (
++            file_ext in _zip_file_extensions
++            or file_ext in _pickle_file_extensions
++            or file_ext in _pytorch_file_extensions
++        )
++        if not known_ext:
++            # The name comes from the remote listing and is not trusted: check the content
++            if not _looks_like_pickle_or_archive(data):
++                _log.debug("Skipping file %s in model %s: not a pickle or archive", file_name, repo_id)
++                continue
++            file_ext = None
++        _log.debug("Scanning file %s in model %s", file_name, repo_id)
+         scan_result.merge(scan_bytes(data, url, file_ext))
+ 
+     return scan_result
+@@ -524,15 +569,21 @@ def scan_directory_path(path) -> ScanResult:
+     for base_path, _, file_names in os.walk(path):
+         for file_name in file_names:
+             file_ext = os.path.splitext(file_name)[1]
+-            if (
+-                file_ext not in _zip_file_extensions
+-                and file_ext not in _pickle_file_extensions
+-                and file_ext not in _pytorch_file_extensions
+-            ):
+-                continue
+             file_path = os.path.join(base_path, file_name)
+-            _log.debug("Scanning file %s", file_path)
++            known_ext = (
++                file_ext in _zip_file_extensions
++                or file_ext in _pickle_file_extensions
++                or file_ext in _pytorch_file_extensions
++            )
++            if not known_ext and not os.path.isfile(file_path):
++                continue  # do not open FIFOs, devices, etc. with unlisted extensions
+             with open(file_path, "rb") as file:
++                if not known_ext:
++                    # Do not trust the file name: check the content
++                    if not _looks_like_pickle_or_archive(file):
++                        continue
++                    file_ext = None
++                _log.debug("Scanning file %s", file_path)
+                 scan_result.merge(scan_bytes(file, file_path, file_ext))
+ 
+     return scan_result

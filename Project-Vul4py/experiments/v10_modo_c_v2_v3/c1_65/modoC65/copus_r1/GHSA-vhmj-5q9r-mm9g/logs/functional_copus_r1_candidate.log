@@ -1,0 +1,114 @@
+$ pytest -q --deselect tests/test_lib_importotp.py::GPGTestCase::test_00_gpg_decrypt --deselect tests/test_api_token.py::APITokenTestCase::test_11_load_tokens --deselect tests/test_api_token.py::APITokenTestCase::test_14_get_serial_by_otp --deselect tests/test_lib_utils.py::UtilsTestCase::test_36_imagefile_to_dataimage --deselect tests/test_api_ttype.py::TtypePushAPITestCase::test_02_api_push_poll --deselect tests/test_api_ttype.py::TtypeEduPushAPITestCase::test_02_api_push_poll --deselect tests/test_lib_tokens_push.py::PushTokenTestCase::test_04_decline_auth_request --deselect tests/test_lib_tokens_push.py::EduPushTokenTestCase::test_04_decline_auth_request --deselect tests/test_api_roles.py::APISelfserviceTestCase::test_10_authz_lastauth --deselect tests/test_api_roles.py::APISelfserviceTestCase::test_12_authz_tokeninfo --deselect tests/test_api_roles.py::APISelfserviceTestCase::test_13_authz_tokenserial --deselect tests/test_api_roles.py::APISelfserviceTestCase::test_31_user_is_not_allowed_for_some_api_calls --deselect tests/test_api_roles.py::APISelfserviceTestCase::test_41_webui_settings --deselect tests/test_api_roles.py::APISelfserviceTestCase::test_42_auth_timelimit_maxfail --deselect tests/test_lib_crypto.py::SignObjectTestCase::test_01_sign_and_verify_data --deselect tests/test_api_lib_policy.py::PostPolicyDecoratorTestCase::test_07_sign_response --junitxml=/home/ubuntu/vul4py/workspaces/GHSA-vhmj-5q9r-mm9g/logs/functional_vulnerable.junit.xml tests/mscamock.py tests/test_lib_apps.py tests/test_lib_realm.py tests/test_api_edumfaserver.py tests/test_lib_tokens_ssh.py tests/test_lib_tasks.py tests/test_lib_tokens_paper.py tests/test_api_monitoring.py tests/test_lib_tokens_questionnaire.py tests/test_lib_tokens_daplug.py tests/test_lib_tokens_radius.py tests/test_lib_applications.py tests/test_lib_tokens_yubico.py tests/test_lib_usercache.py tests/test_lib_periodictask.py tests/test_lib_radiusserver.py tests/test_lib_tokens_push.py tests/test_api_serviceids.py tests/test_lib_tokens_tiqr.py tests/test_api_roles.py tests/test_api_policy.py tests/test_lib_eventhandler_usernotification.py tests/test_lib_audit.py tests/test_api_audit.py tests/test_lib_authcache.py tests/__init__.py tests/test_api_u2f.py tests/test_lib_monitoringstats.py tests/test_lib_events.py tests/test_lib_tokens_registration.py tests/test_api_system.py tests/test_lib_queue.py tests/test_mock_ldap3.py tests/test_lib_smsprovider.py tests/test_lib_tokens_email.py tests/test_lib_caconnector.py tests/test_api_events.py tests/redismock.py tests/test_api_caconnector.py tests/test_lib_utils.py tests/test_api_machines_serviceid.py tests/test_lib_policydecorator.py tests/test_lib_tokens_hotp.py tests/test_db_model.py tests/base.py tests/test_lib_token.py tests/test_lib_tokens_webauthn.py tests/test_lib_user.py tests/test_api_2stepinit.py tests/test_api_auth.py tests/test_api_machineresolver.py tests/test_lib_tokens_certificate.py tests/test_lib_tokens_passwordtoken.py tests/test_lib_edumfaserver.py tests/test_resolver_realm.py tests/test_api_tokengroup.py tests/test_lib_challenges.py tests/test_lib_framework.py tests/test_api_applications.py tests/test_lib_tokens_u2f.py tests/test_api_smtpserver.py tests/test_lib_resolver.py tests/test_scripts.py tests/test_lib_tokens_indexedsecret.py tests/test_lib_tokens_spass.py tests/test_lib_tokens_daypassword.py tests/test_lib_tokens_sms.py tests/test_ui_certificate.py tests/test_lib_lifecycle.py tests/ldap3mock.py tests/smtpmock.py tests/test_lib_counter.py tests/test_api_ttype.py tests/test_lib_smtpserver.py tests/test_lib_tokens_vasco.py tests/test_lib_eventhandler_logging.py tests/test_lib_recovery.py tests/test_api_token.py tests/queuemock.py tests/test_api_machines.py tests/test_api_validate.py tests/test_lib_tokens_totp.py tests/test_lib_tokens_remote.py tests/test_api_periodictask.py tests/test_lib_serviceid.py tests/test_lib_config.py tests/test_api_users.py tests/pkcs11mock.py tests/test_api_push_validate.py tests/test_lib_auth.py tests/conftest.py tests/test_lib_task_eventcounter.py tests/radiusmock.py tests/test_lib_subscriptions.py tests/test_api_register.py tests/test_api_radiusserver.py tests/test_api_offline_no_token.py tests/test_lib_machinetokens.py tests/smppmock.py tests/test_lib_machines.py tests/test_lib_tokens_yubikey.py tests/test_api_lib_utils.py tests/test_lib_task_simplestats.py tests/test_lib_tokens_foureyes.py tests/test_ui_login.py tests/test_lib_sqlutils.py tests/test_lib_policy.py tests/test_lib_pooling.py tests/test_lib_utils_compare.py tests/test_lib_tokengroup.py tests/test_lib_machine_resolver_ldap.py tests/test_app.py tests/test_lib_importotp.py tests/test_api_smsgateway.py tests/test_lib_tokens_tan.py tests/test_lib_crypto.py tests/test_lib_tokenclass.py tests/test_api_lib_policy.py tests/test_lib_clientapplication.py tests/test_lib_tokens_motp.py tests/test_api_clienttype.py tests/testdata/__init__.py tests/testdata/fancytoken.py
+[exit 0]
+
+STDOUT:
+VENV_PY=/home/ubuntu/vul4py/workspaces/GHSA-vhmj-5q9r-mm9g/vulnerable/.venv/bin/python
+VENV_PYTEST=/home/ubuntu/vul4py/workspaces/GHSA-vhmj-5q9r-mm9g/vulnerable/.venv/bin/pytest
+GCC_BIN=/usr/bin/gcc
+........................................................................ [  4%]
+........................................................................ [  9%]
+........................................................................ [ 13%]
+........................................................................ [ 18%]
+........................................................................ [ 22%]
+........................................................................ [ 27%]
+..............................sssssssss................................. [ 31%]
+........................................................................ [ 36%]
+........................................................................ [ 40%]
+........................................................................ [ 45%]
+............................................ssss........................ [ 50%]
+........................................................................ [ 54%]
+........................................................................ [ 59%]
+........................................................................ [ 63%]
+.....................................sss................................ [ 68%]
+........................................................................ [ 72%]
+........................................................................ [ 77%]
+........................................................................ [ 81%]
+........................................................................ [ 86%]
+........................................................................ [ 90%]
+........................................................................ [ 95%]
+.......................................................................  [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.11/site-packages/passlib/utils/__init__.py:854
+  /home/ubuntu/vul4py/workspaces/GHSA-vhmj-5q9r-mm9g/vulnerable/.venv/lib/python3.11/site-packages/passlib/utils/__init__.py:854: DeprecationWarning: 'crypt' is deprecated and slated for removal in Python 3.13
+    from crypt import crypt as _crypt
+
+edumfa/api/policy.py:57
+  /home/ubuntu/vul4py/workspaces/GHSA-vhmj-5q9r-mm9g/vulnerable/edumfa/api/policy.py:57: DeprecationWarning: 'cgi' is deprecated and slated for removal in Python 3.13
+    from cgi import FieldStorage
+
+tests/test_lib_apps.py::AppsTestCase::test_01_apps_urls
+  /home/ubuntu/vul4py/workspaces/GHSA-vhmj-5q9r-mm9g/vulnerable/.venv/lib/python3.11/site-packages/passlib/handlers/argon2.py:716: DeprecationWarning: Accessing argon2.__version__ is deprecated and will be removed in a future release. Use importlib.metadata directly to query for structlog's packaging metadata.
+    _argon2_cffi.__version__, max_version)
+
+tests/test_lib_usercache.py: 12 warnings
+  /home/ubuntu/vul4py/workspaces/GHSA-vhmj-5q9r-mm9g/vulnerable/edumfa/lib/usercache.py:176: SADeprecationWarning: Invoking and_() without arguments is deprecated, and will be disallowed in a future release.   For an empty and_() construct, use 'and_(true(), *args)' or 'and_(True, *args)'.
+    filter_condition = and_(*conditions)
+
+tests/test_lib_usercache.py::UserCacheTestCase::test_02_get_resolvers
+tests/test_lib_usercache.py::UserCacheTestCase::test_03_get_identifiers
+  /home/ubuntu/vul4py/workspaces/GHSA-vhmj-5q9r-mm9g/vulnerable/edumfa/models.py:91: SAWarning: Identity map already had an identity for (<class 'edumfa.models.UserCache'>, (1,), None), replacing it with newly flushed object.   Are there load operations occurring inside of an event handler within the flush?
+    db.session.commit()
+
+tests/test_lib_tokens_push.py::PushTokenTestCase::test_03b_api_authenticate_client
+tests/test_lib_tokens_push.py::EduPushTokenTestCase::test_03b_api_authenticate_client
+  /home/ubuntu/vul4py/workspaces/GHSA-vhmj-5q9r-mm9g/vulnerable/edumfa/models.py:91: SAWarning: Identity map already had an identity for (<class 'edumfa.models.Challenge'>, (1,), None), replacing it with newly flushed object.   Are there load operations occurring inside of an event handler within the flush?
+    db.session.commit()
+
+tests/test_api_roles.py: 2 warnings
+tests/test_lib_audit.py: 15 warnings
+tests/test_api_audit.py: 5 warnings
+  /home/ubuntu/vul4py/workspaces/GHSA-vhmj-5q9r-mm9g/vulnerable/edumfa/lib/auditmodules/sqlaudit.py:255: SADeprecationWarning: Invoking and_() without arguments is deprecated, and will be disallowed in a future release.   For an empty and_() construct, use 'and_(true(), *args)' or 'and_(True, *args)'.
+    filter_condition = and_(*conditions)
+
+tests/test_api_audit.py::APIAuditTestCase::test_03_get_allowed_audit_realm
+tests/test_api_audit.py::APIAuditTestCase::test_03_get_allowed_audit_realm
+  /home/ubuntu/vul4py/workspaces/GHSA-vhmj-5q9r-mm9g/vulnerable/edumfa/lib/auditmodules/sqlaudit.py:224: SADeprecationWarning: Invoking or_() without arguments is deprecated, and will be disallowed in a future release.   For an empty or_() construct, use 'or_(false(), *args)' or 'or_(False, *args)'.
+    filter_realm = or_(*realm_conditions)
+
+tests/test_api_u2f.py: 4 warnings
+tests/test_lib_tokens_u2f.py: 6 warnings
+  /home/ubuntu/vul4py/workspaces/GHSA-vhmj-5q9r-mm9g/vulnerable/edumfa/lib/tokens/u2f.py:195: DeprecationWarning: verify() is deprecated. Use the equivalent APIs in cryptography.
+    crypto.verify(attestation_cert,
+
+tests/test_lib_smsprovider.py::HttpSMSTestCase::test_12_send_sms_post_success_as_json
+tests/test_lib_smsprovider.py::HttpMessageToUidTestCase::test_11_send_sms_post_success_as_json
+  /home/ubuntu/vul4py/workspaces/GHSA-vhmj-5q9r-mm9g/vulnerable/.venv/lib/python3.11/site-packages/responses/__init__.py:129: DeprecationWarning: Function is deprecated. Use 'from responses.matchers import json_params_matcher'
+    warn(
+
+tests/test_lib_caconnector.py::LocalCATestCase::test_02_sign_cert
+  /home/ubuntu/vul4py/workspaces/GHSA-vhmj-5q9r-mm9g/vulnerable/tests/test_lib_caconnector.py:314: DeprecationWarning: CRL support in pyOpenSSL is deprecated. You should use the APIs in cryptography.
+    crl = crypto.load_crl(crypto.FILETYPE_PEM, buff)
+
+tests/test_lib_caconnector.py::LocalCATestCase::test_02_sign_cert
+tests/test_lib_caconnector.py::LocalCATestCase::test_02_sign_cert
+  /home/ubuntu/vul4py/workspaces/GHSA-vhmj-5q9r-mm9g/vulnerable/edumfa/lib/caconnectors/localca.py:200: DeprecationWarning: CRL support in pyOpenSSL is deprecated. You should use the APIs in cryptography.
+    crl_obj = crypto.load_crl(crypto.FILETYPE_PEM, crl_buff)
+
+tests/test_lib_caconnector.py::LocalCATestCase::test_02_sign_cert
+tests/test_lib_caconnector.py::LocalCATestCase::test_02_sign_cert
+  /home/ubuntu/vul4py/workspaces/GHSA-vhmj-5q9r-mm9g/vulnerable/edumfa/lib/caconnectors/localca.py:205: DeprecationWarning: CRL support in pyOpenSSL is deprecated. You should use the APIs in cryptography.
+    crl_text = to_unicode(crypto.dump_crl(crypto.FILETYPE_TEXT, crl_obj))
+
+tests/test_api_auth.py::EventHandlerTest::test_02_post_eventhandler
+  /home/ubuntu/vul4py/workspaces/.vul4py_tools/pyenvs/py311/lib/python3.11/unittest/case.py:678: DeprecationWarning: It is deprecated to return a value that is not None from a test case (<bound method wrap.<locals>.wrapper of <tests.test_api_auth.EventHandlerTest testMethod=test_02_post_eventhandler>>)
+    return self.run(*args, **kwds)
+
+tests/test_lib_resolver.py::SQLResolverTestCase::test_01_sqlite_resolver
+  /home/ubuntu/vul4py/workspaces/GHSA-vhmj-5q9r-mm9g/vulnerable/edumfa/lib/resolvers/SQLIdResolver.py:404: SADeprecationWarning: Invoking and_() without arguments is deprecated, and will be disallowed in a future release.   For an empty and_() construct, use 'and_(true(), *args)' or 'and_(True, *args)'.
+    filter_condition = and_(*conditions)
+
+tests/test_lib_resolver.py::SQLResolverTestCase::test_03_testconnection
+  /home/ubuntu/vul4py/workspaces/GHSA-vhmj-5q9r-mm9g/vulnerable/edumfa/lib/resolvers/SQLIdResolver.py:598: SADeprecationWarning: Invoking and_() without arguments is deprecated, and will be disallowed in a future release.   For an empty and_() construct, use 'and_(true(), *args)' or 'and_(True, *args)'.
+    filter_condition = and_(*conditions)
+
+tests/test_lib_importotp.py::ImportOTPTestCase::test_03_import_pskc
+tests/test_lib_importotp.py::ImportOTPTestCase::test_05_import_pskc_password
+  /home/ubuntu/vul4py/workspaces/GHSA-vhmj-5q9r-mm9g/vulnerable/edumfa/lib/importotp.py:462: XMLParsedAsHTMLWarning: It looks like you're parsing an XML document using an HTML parser. If this really is an HTML document (maybe it's XHTML?), you can ignore or filter this warning. If it's XML, you should know that using an XML parser will be more reliable. To parse this document as XML, make sure you have the lxml package installed, and pass the keyword argument `features="xml"` into the BeautifulSoup constructor.
+    xml = strip_prefix_from_soup(BeautifulSoup(xml_data, "lxml"))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /home/ubuntu/vul4py/workspaces/GHSA-vhmj-5q9r-mm9g/logs/functional_vulnerable.junit.xml -
+1567 passed, 16 skipped, 18 deselected, 65 warnings in 1079.28s (0:17:59)
+
+STDERR:
+

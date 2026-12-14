@@ -1,0 +1,117 @@
+--- a/asyncssh/connection.py
++++ b/asyncssh/connection.py
+@@ -860,7 +860,8 @@
+         self._kex: Optional[Kex] = None
+         self._kexinit_sent = False
+         self._kex_complete = False
+         self._ignore_first_kex = False
++        self._strict_kex = False
+ 
+         self._gss: Optional[GSSBase] = None
+         self._gss_kex = False
+@@ -1400,8 +1401,11 @@
+ 
+-    def _get_ext_info_kex_alg(self) -> List[bytes]:
+-        """Return the kex alg to add if any to request extension info"""
++    def _get_extra_kex_algs(self) -> List[bytes]:
++        """Return the extra kex algs to add for ext info and strict kex"""
+ 
+-        return [b'ext-info-c' if self.is_client() else b'ext-info-s']
++        if self.is_client():
++            return [b'ext-info-c', b'kex-strict-c-v00@openssh.com']
++        else:
++            return [b'ext-info-s', b'kex-strict-s-v00@openssh.com']
+ 
+     def _send(self, data: bytes) -> None:
+         """Send data to the SSH connection"""
+@@ -1546,6 +1550,12 @@
+                 skip_reason = 'auth not in progress'
+                 exc_reason = 'Authentication not in progress'
+-        elif pkttype > MSG_KEX_LAST and not self._recv_encryption:
+-            skip_reason = 'invalid request before kex complete'
+-            exc_reason = 'Invalid request before key exchange was complete'
++        elif not self._recv_encryption and (pkttype > MSG_KEX_LAST or
++                                            self._strict_kex):
++            if pkttype > MSG_KEX_LAST:
++                skip_reason = 'invalid request before kex complete'
++                exc_reason = 'Invalid request before key exchange was complete'
++            elif pkttype not in (MSG_DISCONNECT, MSG_KEXINIT, MSG_NEWKEYS):
++                skip_reason = 'strict kex violation'
++                exc_reason = 'Strict key exchange violation: ' \
++                             'unexpected packet type %d received' % pkttype
+         elif pkttype > MSG_USERAUTH_LAST and not self._auth_complete:
+@@ -1583,14 +1593,25 @@
+ 
+         if self._transport:
+-            self._recv_seq = (seq + 1) & 0xffffffff
++            if pkttype == MSG_NEWKEYS and self._strict_kex:
++                self._recv_seq = 0
++            else:
++                self._recv_seq = (seq + 1) & 0xffffffff
+             self._recv_handler = self._recv_pkthdr
+ 
+         return True
+ 
+     def send_packet(self, pkttype: int, *args: bytes,
+                     handler: Optional[SSHPacketLogger] = None) -> None:
+         """Send an SSH packet"""
+ 
++        if (self._strict_kex and not self._send_encryption and
++                pkttype in (MSG_IGNORE, MSG_UNIMPLEMENTED, MSG_DEBUG)):
++            # Under strict kex, the peer rejects any non-kex message sent
++            # before the initial key exchange completes, so hold these
++            # until encryption is enabled
++            self._deferred_packets.append((pkttype, args))
++            return
++
+         if (self._auth_complete and self._kex_complete and
+                 (self._rekey_bytes_sent >= self._rekey_bytes or
+                  (self._rekey_seconds and
+@@ -1646,6 +1667,9 @@
+ 
+         self._send(packet + mac)
+-        self._send_seq = (seq + 1) & 0xffffffff
++        if pkttype == MSG_NEWKEYS and self._strict_kex:
++            self._send_seq = 0
++        else:
++            self._send_seq = (seq + 1) & 0xffffffff
+ 
+         if self._kex_complete:
+             self._rekey_bytes_sent += pktlen
+@@ -1690,5 +1714,5 @@
+         kex_algs = expand_kex_algs(self._kex_algs, gss_mechs,
+                                    bool(self._server_host_key_algs)) + \
+-                   self._get_ext_info_kex_alg()
++                   self._get_extra_kex_algs()
+ 
+         host_key_algs = self._server_host_key_algs or [b'null']
+@@ -2191,13 +2215,25 @@
+         if self.is_server():
+             self._client_kexinit = packet.get_consumed_payload()
+ 
+-            if b'ext-info-c' in peer_kex_algs and not self._session_id:
+-                self._can_send_ext_info = True
++            if not self._session_id:
++                if b'ext-info-c' in peer_kex_algs:
++                    self._can_send_ext_info = True
++
++                if b'kex-strict-c-v00@openssh.com' in peer_kex_algs:
++                    self._strict_kex = True
+         else:
+             self._server_kexinit = packet.get_consumed_payload()
+ 
+-            if b'ext-info-s' in peer_kex_algs and not self._session_id:
+-                self._can_send_ext_info = True
++            if not self._session_id:
++                if b'ext-info-s' in peer_kex_algs:
++                    self._can_send_ext_info = True
++
++                if b'kex-strict-s-v00@openssh.com' in peer_kex_algs:
++                    self._strict_kex = True
++
++        if self._strict_kex and not self._session_id and self._recv_seq != 0:
++            raise ProtocolError('Strict key exchange violation: '
++                                'KEXINIT was not the first packet')
+ 
+         if self._kexinit_sent:
+             self._kexinit_sent = False

@@ -1,0 +1,136 @@
+--- a/tornado/httputil.py
++++ b/tornado/httputil.py
+@@ -61,6 +61,9 @@
+     from typing import Deque  # noqa: F401
+     from asyncio import Future  # noqa: F401
+     import unittest  # noqa: F401
++
++# To be used with str.strip() and related methods.
++HTTP_WHITESPACE = " \t"
+ 
+ 
+ @lru_cache(1000)
+@@ -171,15 +174,15 @@
+             # continuation of a multi-line header
+             if self._last_key is None:
+                 raise HTTPInputError("first header line cannot start with whitespace")
+-            new_part = " " + line.lstrip()
++            new_part = " " + line.lstrip(HTTP_WHITESPACE)
+             self._as_list[self._last_key][-1] += new_part
+             self._dict[self._last_key] += new_part
+         else:
+             try:
+                 name, value = line.split(":", 1)
+             except ValueError:
+                 raise HTTPInputError("no colon in header line")
+-            self.add(name, value.strip())
++            self.add(name, value.strip(HTTP_WHITESPACE))
+ 
+     @classmethod
+     def parse(cls, headers: str) -> "HTTPHeaders":
+--- a/tornado/http1connection.py
++++ b/tornado/http1connection.py
+@@ -391,14 +391,11 @@
+             self._request_start_line = start_line
+             lines.append(utf8("%s %s HTTP/1.1" % (start_line[0], start_line[1])))
+             # Client requests with a non-empty body must have either a
+-            # Content-Length or a Transfer-Encoding.
++            # Content-Length or a Transfer-Encoding. If Content-Length is not
++            # present we'll add our own Transfer-Encoding.
+             self._chunking_output = (
+                 start_line.method in ("POST", "PUT", "PATCH")
+                 and "Content-Length" not in headers
+-                and (
+-                    "Transfer-Encoding" not in headers
+-                    or headers["Transfer-Encoding"] == "chunked"
+-                )
+             )
+         else:
+             assert isinstance(start_line, httputil.ResponseStartLine)
+@@ -420,9 +417,6 @@
+                 and (start_line.code < 100 or start_line.code >= 200)
+                 # No need to chunk the output if a Content-Length is specified.
+                 and "Content-Length" not in headers
+-                # Applications are discouraged from touching Transfer-Encoding,
+-                # but if they do, leave it alone.
+-                and "Transfer-Encoding" not in headers
+             )
+             # If connection to a 1.1 client will be closed, inform client
+             if (
+@@ -562,7 +556,7 @@
+             return connection_header != "close"
+         elif (
+             "Content-Length" in headers
+-            or headers.get("Transfer-Encoding", "").lower() == "chunked"
++            or is_transfer_encoding_chunked(headers)
+             or getattr(start_line, "method", None) in ("HEAD", "GET")
+         ):
+             # start_line may be a request or response start line; only
+@@ -599,14 +593,7 @@
+         headers: httputil.HTTPHeaders,
+         delegate: httputil.HTTPMessageDelegate,
+     ) -> Optional[Awaitable[None]]:
+         if "Content-Length" in headers:
+-            if "Transfer-Encoding" in headers:
+-                # Response cannot contain both Content-Length and
+-                # Transfer-Encoding headers.
+-                # http://tools.ietf.org/html/rfc7230#section-3.3.3
+-                raise httputil.HTTPInputError(
+-                    "Response with both Transfer-Encoding and Content-Length"
+-                )
+             if "," in headers["Content-Length"]:
+                 # Proxies sometimes cause Content-Length headers to get
+                 # duplicated.  If all the values are identical then we can
+@@ -632,21 +619,23 @@
+                 raise httputil.HTTPInputError("Content-Length too long")
+         else:
+             content_length = None
+ 
++        is_chunked = is_transfer_encoding_chunked(headers)
++
+         if code == 204:
+             # This response code is not allowed to have a non-empty body,
+             # and has an implicit length of zero instead of read-until-close.
+             # http://www.w3.org/Protocols/rfc2616/rfc2616-sec4.html#sec4.3
+-            if "Transfer-Encoding" in headers or content_length not in (None, 0):
++            if is_chunked or content_length not in (None, 0):
+                 raise httputil.HTTPInputError(
+                     "Response with code %d should not have body" % code
+                 )
+             content_length = 0
+ 
++        if is_chunked:
++            return self._read_chunked_body(delegate)
+         if content_length is not None:
+             return self._read_fixed_body(content_length, delegate)
+-        if headers.get("Transfer-Encoding", "").lower() == "chunked":
+-            return self._read_chunked_body(delegate)
+         if self.is_client:
+             return self._read_body_until_close(delegate)
+         return None
+@@ -864,3 +853,25 @@
+     if HEXDIGITS.fullmatch(s) is None:
+         raise ValueError("not a hexadecimal integer: %r" % s)
+     return int(s, 16)
++
++
++def is_transfer_encoding_chunked(headers: httputil.HTTPHeaders) -> bool:
++    """Returns true if the headers specify Transfer-Encoding: chunked.
++
++    Raise httputil.HTTPInputError if any other transfer encoding is used.
++    """
++    if "Transfer-Encoding" not in headers:
++        return False
++    if "Content-Length" in headers:
++        # Message cannot contain both Content-Length and
++        # Transfer-Encoding headers.
++        # http://tools.ietf.org/html/rfc7230#section-3.3.3
++        raise httputil.HTTPInputError(
++            "Message with both Transfer-Encoding and Content-Length"
++        )
++    if headers["Transfer-Encoding"].lower() == "chunked":
++        return True
++    # Only chunked is supported; any other value is rejected, never ignored.
++    raise httputil.HTTPInputError(
++        "Unsupported Transfer-Encoding %s" % headers["Transfer-Encoding"]
++    )

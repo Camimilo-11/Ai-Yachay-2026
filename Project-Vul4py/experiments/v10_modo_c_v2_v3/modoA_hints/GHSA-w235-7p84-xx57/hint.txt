@@ -1,0 +1,2 @@
+- tornado/curl_httpclient.py: lines 21, 46, 350-357
+- tornado/http1connection.py: lines 40, 456-457

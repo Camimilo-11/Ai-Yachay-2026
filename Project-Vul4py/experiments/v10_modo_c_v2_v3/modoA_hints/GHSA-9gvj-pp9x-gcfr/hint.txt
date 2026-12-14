@@ -1,0 +1,1 @@
+- src/picklescan/scanner.py: lines 255, 269
