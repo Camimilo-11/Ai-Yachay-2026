@@ -1,0 +1,48 @@
+[2026-12-14T05:36:41Z] start: Mode C v3 con Fable 5.2, 30 casos, agente cfable3_30
+[2026-12-14T06:14:37Z] start: Mode C v3 con Fable 5.2, 30 casos, agente cfable3_30
+[06:41:37] [+] cfable3_30: 30 cases; mode C (generated tests in the loop) from c0fable; claudecode:claude-fable-5-2
+[06:41:40]   F  cfable3_30/CVE-2023-25577: round 1 -> claudecode:claude-fable-5-2
+[06:45:40] [eval] cfable3_30_r1/CVE-2023-25577: patch normalized, applied True, loop judge PASS (generated failing 0/3, functional True)
+[06:46:05] [eval] cfable3_30_r0n/CVE-2024-27454: normalized mode A patch, applied True, judge fail
+[06:46:05]   F  cfable3_30/CVE-2024-27454: round 1 -> claudecode:claude-fable-5-2
+[06:51:10] [eval] cfable3_30_r1/CVE-2024-27454: patch normalized, applied True, loop judge fail (generated failing 3/3, functional True)
+[06:51:10]   F  cfable3_30/CVE-2024-27454: round 2 -> claudecode:claude-fable-5-2
+[07:03:04] [eval] cfable3_30_r2/CVE-2024-27454: patch normalized, applied True, loop judge fail (generated failing 3/3, functional True)
+[07:03:05]   F  cfable3_30/CVE-2024-56201: round 1 -> claudecode:claude-fable-5-2
+[07:04:29] [eval] cfable3_30_r1/CVE-2024-56201: patch normalized, applied True, loop judge PASS (generated failing 0/3, functional True)
+[07:04:32] [eval] cfable3_30_r0n/CVE-2025-43859: normalized mode A patch, applied True, judge PASS
+[07:04:36]   F  cfable3_30/CVE-2025-53365: round 1 -> claudecode:claude-fable-5-2
+[07:19:36]     repairer claudecode:claude-fable-5-2: claude -p error ('timeout after 900s'), retry in 5s
+[07:34:41]     repairer claudecode:claude-fable-5-2: claude -p error ('timeout after 900s'), retry in 10s
+[07:49:50]     repairer claudecode:claude-fable-5-2: claude -p error ('timeout after 900s'), retry in 18s
+[08:05:08]     repairer claudecode:claude-fable-5-2: claude -p error ('timeout after 900s'), retry in 32s
+[08:20:41]     repairer claudecode:claude-fable-5-2: claude -p error ('timeout after 900s'), retry in 66s
+[08:36:47]     repairer claudecode:claude-fable-5-2: claude -p error ('timeout after 900s'), retry in 120s
+[08:38:49]     repairer claudecode:claude-fable-5-2: Claude plan usage limit; waiting 10 min (0/600 min so far)
+[08:48:51]     repairer claudecode:claude-fable-5-2: Claude plan usage limit; waiting 10 min (10/600 min so far)
+[08:58:53]     repairer claudecode:claude-fable-5-2: Claude plan usage limit; waiting 10 min (20/600 min so far)
+[09:08:56]     repairer claudecode:claude-fable-5-2: Claude plan usage limit; waiting 10 min (30/600 min so far)
+[09:18:58]     repairer claudecode:claude-fable-5-2: Claude plan usage limit; waiting 10 min (40/600 min so far)
+[09:29:00]     repairer claudecode:claude-fable-5-2: Claude plan usage limit; waiting 10 min (50/600 min so far)
+[09:39:02]     repairer claudecode:claude-fable-5-2: Claude plan usage limit; waiting 10 min (60/600 min so far)
+[09:49:04]     repairer claudecode:claude-fable-5-2: Claude plan usage limit; waiting 10 min (70/600 min so far)
+[09:59:06]     repairer claudecode:claude-fable-5-2: Claude plan usage limit; waiting 10 min (80/600 min so far)
+[10:09:08]     repairer claudecode:claude-fable-5-2: Claude plan usage limit; waiting 10 min (90/600 min so far)
+[10:19:10]     repairer claudecode:claude-fable-5-2: Claude plan usage limit; waiting 10 min (100/600 min so far)
+[10:29:12]     repairer claudecode:claude-fable-5-2: Claude plan usage limit; waiting 10 min (110/600 min so far)
+[2026-12-19T21:07:24Z] start: Mode C v3 con Fable 5.2, 30 casos, agente cfable3_30
+[21:07:24] [+] cfable3_30: 30 cases; mode C (generated tests in the loop) from c0fable; claudecode:claude-fable-5-2
+[21:07:24]   F  cfable3_30/CVE-2025-53365: round 1 -> claudecode:claude-fable-5-2
+[21:22:24]     repairer claudecode:claude-fable-5-2: claude -p error ('timeout after 900s'), retry in 4s
+[21:23:23]     repairer claudecode:claude-fable-5-2: claude -p error (''), retry in 9s
+[21:38:32]     repairer claudecode:claude-fable-5-2: claude -p error ('timeout after 900s'), retry in 16s
+[21:53:48]     repairer claudecode:claude-fable-5-2: claude -p error ('timeout after 900s'), retry in 33s
+[22:09:21]     repairer claudecode:claude-fable-5-2: claude -p error ('timeout after 900s'), retry in 66s
+[22:25:27]     repairer claudecode:claude-fable-5-2: claude -p error ('timeout after 900s'), retry in 120s
+[22:42:39] [eval] cfable3_30_r0n/CVE-2025-59940: normalized mode A patch, applied True, judge PASS
+[22:42:44]   F  cfable3_30/CVE-2025-62708: round 1 -> claudecode:claude-fable-5-2
+[22:48:47] [eval] cfable3_30_r1/CVE-2025-62708: patch normalized, applied True, loop judge PASS (generated failing 0/3, functional True)
+[22:48:50]   F  cfable3_30/CVE-2025-62727: round 1 -> claudecode:claude-fable-5-2
+[22:50:06] [eval] cfable3_30_r1/CVE-2025-62727: patch normalized, applied True, loop judge PASS (generated failing 0/2, functional True)
+[22:50:10] [done] cfable3_30: summary in /home/ubuntu/vul4py/runs/modoC3/cfable3_30_summary.json
+[2026-12-19T22:50:10Z] loop exit code 0 (0 = finished; 3 = Claude plan limit or session lost: run this script again)
