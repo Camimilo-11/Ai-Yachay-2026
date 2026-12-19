@@ -1,0 +1,39 @@
+{
+  "vuln_id": "GHSA-3gf5-cxq9-w223",
+  "parche_aplico": true,
+  "fix_oficial_aplico": true,
+  "tests": [
+    {
+      "test": "test_protocol1_inst_opcode_is_flagged",
+      "vulnerable": "failed",
+      "parche": "passed",
+      "fix_oficial": "passed",
+      "reproduce": true,
+      "rompe_parche": false,
+      "estricto_con_fix_oficial": false
+    },
+    {
+      "test": "test_scan_bytes_without_extension_finds_protocol2_payload",
+      "vulnerable": "failed",
+      "parche": "passed",
+      "fix_oficial": "passed",
+      "reproduce": true,
+      "rompe_parche": false,
+      "estricto_con_fix_oficial": false
+    },
+    {
+      "test": "test_scan_directory_path_finds_protocol4_stack_global_payload",
+      "vulnerable": "failed",
+      "parche": "passed",
+      "fix_oficial": "passed",
+      "reproduce": true,
+      "rompe_parche": false,
+      "estricto_con_fix_oficial": false
+    }
+  ],
+  "n": 3,
+  "reproducen": 3,
+  "rompe": false,
+  "estrictos": 0,
+  "validated_at_utc": "2026-12-19T05:03:35+00:00"
+}

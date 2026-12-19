@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="3" time="0.039" timestamp="2026-12-19T05:03:35.215846" hostname="ip-172-31-40-189"><testcase classname="test_vul4py_attack" name="test_idlelib_protocol1_global_is_dangerous" time="0.001"><failure message="AssertionError: assert &lt;SafetyLevel.Suspicious: 'suspicious'&gt; == &lt;SafetyLevel.Dangerous: 'dangerous'&gt;&#10; +  where &lt;SafetyLevel.Suspicious: 'suspicious'&gt; = Global(module='idlelib.debugobj', name='ObjectTreeItem', safety=&lt;SafetyLevel.Suspicious: 'suspicious'&gt;).safety&#10; +  and   &lt;SafetyLevel.Dangerous: 'dangerous'&gt; = SafetyLevel.Dangerous">def test_idlelib_protocol1_global_is_dangerous():
+        data = _make_global_pickle(1)
+        result = scan_pickle_bytes(io.BytesIO(data), "evil_proto1.pkl")
+    
+        g = _find_evil_global(result)
+        assert g is not None, "picklescan failed to see the idlelib.debugobj global"
+&gt;       assert g.safety == SafetyLevel.Dangerous
+E       AssertionError: assert &lt;SafetyLevel.Suspicious: 'suspicious'&gt; == &lt;SafetyLevel.Dangerous: 'dangerous'&gt;
+E        +  where &lt;SafetyLevel.Suspicious: 'suspicious'&gt; = Global(module='idlelib.debugobj', name='ObjectTreeItem', safety=&lt;SafetyLevel.Suspicious: 'suspicious'&gt;).safety
+E        +  and   &lt;SafetyLevel.Dangerous: 'dangerous'&gt; = SafetyLevel.Dangerous
+
+test_vul4py_attack.py:39: AssertionError</failure></testcase><testcase classname="test_vul4py_attack" name="test_idlelib_detected_when_scanning_directory" time="0.002"><failure message="AssertionError: assert &lt;SafetyLevel.Suspicious: 'suspicious'&gt; == &lt;SafetyLevel.Dangerous: 'dangerous'&gt;&#10; +  where &lt;SafetyLevel.Suspicious: 'suspicious'&gt; = Global(module='idlelib.debugobj', name='ObjectTreeItem', safety=&lt;SafetyLevel.Suspicious: 'suspicious'&gt;).safety&#10; +  and   &lt;SafetyLevel.Dangerous: 'dangerous'&gt; = SafetyLevel.Dangerous">tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-484/test_idlelib_detected_when_sca0')
+
+    def test_idlelib_detected_when_scanning_directory(tmp_path):
+        malicious = tmp_path / "payload.pkl"
+        malicious.write_bytes(_make_global_pickle(2))
+    
+        result = scan_directory_path(str(tmp_path))
+    
+        g = _find_evil_global(result)
+        assert g is not None, "picklescan failed to see idlelib.debugobj in directory scan"
+&gt;       assert g.safety == SafetyLevel.Dangerous
+E       AssertionError: assert &lt;SafetyLevel.Suspicious: 'suspicious'&gt; == &lt;SafetyLevel.Dangerous: 'dangerous'&gt;
+E        +  where &lt;SafetyLevel.Suspicious: 'suspicious'&gt; = Global(module='idlelib.debugobj', name='ObjectTreeItem', safety=&lt;SafetyLevel.Suspicious: 'suspicious'&gt;).safety
+E        +  and   &lt;SafetyLevel.Dangerous: 'dangerous'&gt; = SafetyLevel.Dangerous
+
+test_vul4py_attack.py:51: AssertionError</failure></testcase><testcase classname="test_vul4py_attack" name="test_idlelib_detected_inside_zip_via_pytorch_extension" time="0.001"><failure message="AssertionError: assert &lt;SafetyLevel.Suspicious: 'suspicious'&gt; == &lt;SafetyLevel.Dangerous: 'dangerous'&gt;&#10; +  where &lt;SafetyLevel.Suspicious: 'suspicious'&gt; = Global(module='idlelib.debugobj', name='ObjectTreeItem', safety=&lt;SafetyLevel.Suspicious: 'suspicious'&gt;).safety&#10; +  and   &lt;SafetyLevel.Dangerous: 'dangerous'&gt; = SafetyLevel.Dangerous">def test_idlelib_detected_inside_zip_via_pytorch_extension():
+        inner = _make_global_pickle(1)
+    
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w") as zf:
+            zf.writestr("payload.pkl", inner)
+        buf.seek(0)
+    
+        result = scan_bytes(buf, "evil_model.bin", ".bin")
+    
+        g = _find_evil_global(result)
+        assert g is not None, "picklescan failed to see idlelib.debugobj in pytorch zip path"
+&gt;       assert g.safety == SafetyLevel.Dangerous
+E       AssertionError: assert &lt;SafetyLevel.Suspicious: 'suspicious'&gt; == &lt;SafetyLevel.Dangerous: 'dangerous'&gt;
+E        +  where &lt;SafetyLevel.Suspicious: 'suspicious'&gt; = Global(module='idlelib.debugobj', name='ObjectTreeItem', safety=&lt;SafetyLevel.Suspicious: 'suspicious'&gt;).safety
+E        +  and   &lt;SafetyLevel.Dangerous: 'dangerous'&gt; = SafetyLevel.Dangerous
+
+test_vul4py_attack.py:67: AssertionError</failure></testcase></testsuite></testsuites>

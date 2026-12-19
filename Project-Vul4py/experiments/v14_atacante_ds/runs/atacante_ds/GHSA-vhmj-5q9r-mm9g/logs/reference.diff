@@ -1,0 +1,2897 @@
+diff --git a/deploy/edumfa/dictionary b/deploy/edumfa/dictionary
+index 2edcb9f65..c6e3f9784 100644
+--- a/deploy/edumfa/dictionary
++++ b/deploy/edumfa/dictionary
+@@ -5,6 +5,9 @@
+ #
+ #	$Id$
+ #
++# M-A has to be first item as pyrad uses an OrderedDict
++# and CVE-2024-3596
++ATTRIBUTE   Message-Authenticator   80  string
+ ATTRIBUTE	User-Name				1	string
+ ATTRIBUTE	User-Password				2	string encrypt=1
+ ATTRIBUTE	CHAP-Password				3	octets
+diff --git a/edumfa/api/radiusserver.py b/edumfa/api/radiusserver.py
+index 69d64f1d9..0ef152c2f 100644
+--- a/edumfa/api/radiusserver.py
++++ b/edumfa/api/radiusserver.py
+@@ -66,13 +66,14 @@ def create(identifier=None):
+     secret = getParam(param, "secret", required)
+     retries = int(getParam(param, "retries", default=3))
+     timeout = int(getParam(param, "timeout", default=5))
++    enforce_ma = bool(getParam(param, "enforce_ma", default=False))
+     description = getParam(param, "description", default="")
+     dictionary = getParam(param, "dictionary",
+                           default="/etc/edumfa/dictionary")
+ 
+     r = add_radius(identifier, server, secret, port=port,
+                    description=description, dictionary=dictionary,
+-                   retries=retries, timeout=timeout)
++                   retries=retries, timeout=timeout, enforce_ma=enforce_ma)
+ 
+     g.audit_object.log({'success': r > 0,
+                         'info':  r})
+@@ -125,13 +126,15 @@ def test():
+     secret = getParam(param, "secret", required)
+     retries = int(getParam(param, "retries", default=3))
+     timeout = int(getParam(param, "timeout", default=5))
++    enforce_ma = bool(getParam(param, "enforce_ma", default=False))
+     user = getParam(param, "username", required)
+     password = getParam(param, "password", required)
+     dictionary = getParam(param, "dictionary",
+                           default="/etc/edumfa/dictionary")
+ 
+     r = test_radius(identifier, server, secret, user, password, port=port,
+-                    dictionary=dictionary, retries=retries, timeout=timeout)
++                    dictionary=dictionary, retries=retries, timeout=timeout,
++                    enforce_ma=enforce_ma)
+     g.audit_object.log({'success': r > 0,
+                         'info':  r})
+     return send_result(r > 0)
+diff --git a/edumfa/lib/radiusserver.py b/edumfa/lib/radiusserver.py
+index 184edb31b..fe1a04900 100644
+--- a/edumfa/lib/radiusserver.py
++++ b/edumfa/lib/radiusserver.py
+@@ -77,6 +77,7 @@ class RADIUSServer:
+         * config.secret
+         * config.retries
+         * config.timeout
++        * config.enforce_ma
+ 
+         :param config: The RADIUS configuration
+         :type config: RADIUSServer Database Model
+@@ -110,14 +111,30 @@ class RADIUSServer:
+         if config.retries:
+             srv.retries = config.retries
+ 
++        
+         req = srv.CreateAuthPacket(code=pyrad.packet.AccessRequest,
+-                                   User_Name=user.encode('utf-8'),
+-                                   NAS_Identifier=nas_identifier.encode('ascii'))
++                                    User_Name=user.encode('utf-8'),
++                                    NAS_Identifier=nas_identifier.encode('ascii'))
++        if config.enforce_ma:
++            req.add_message_authenticator()
+ 
+         # PwCrypt encodes unicode strings to UTF-8
+         req["User-Password"] = req.PwCrypt(password)
+         try:
+             response = srv.SendPacket(req)
++            if config.enforce_ma:
++                # verify_message_authenticator() raised a generic exception
++                # if M-A attribute is missing .. check for it before!
++                if "Message-Authenticator" in response:
++                    success = response.verify_message_authenticator()
++                    if not success:
++                        log.info("Radiusserver %s sent broken"
++                                 "Message-Authenticator" % (config.server))
++                        return False
++                else:
++                    log.info("Radiusserver %s sent no "
++                             "Message-Authenticator" % (config.server))
++                    return False
+ 
+             if response.code == pyrad.packet.AccessAccept:
+                 log.info("Radiusserver %s granted "
+@@ -192,14 +209,15 @@ def list_radiusservers(identifier=None, server=None):
+                                          "description": server.config.description,
+                                          "password": decrypted_password,
+                                          "timeout": server.config.timeout,
+-                                         "retries": server.config.retries}
++                                         "retries": server.config.retries,
++                                         "enforce_ma": server.config.enforce_ma}
+ 
+     return res
+ 
+ 
+ @log_with(log)
+ def add_radius(identifier, server=None, secret=None, port=1812, description="",
+-               dictionary='/etc/edumfa/dictionary', retries=3, timeout=5):
++               dictionary='/etc/edumfa/dictionary', retries=3, timeout=5, enforce_ma=False):
+     """
+     This adds a RADIUS server to the RADIUSServer database table.
+ 
+@@ -219,6 +237,8 @@ def add_radius(identifier, server=None, secret=None, port=1812, description="",
+     :param description: Human readable description of the RADIUS server
+         definition
+     :param dictionary: The RADIUS dictionary
++    :param enforce_ma: Enforce usage and check of Message-Authenticator
++    :type enforce_ma: boolean
+     :return: The Id of the database object
+     """
+     cryptedSecret = encryptPassword(secret)
+@@ -228,13 +248,13 @@ def add_radius(identifier, server=None, secret=None, port=1812, description="",
+     r = RADIUSServerDB(identifier=identifier, server=server, port=port,
+                        secret=cryptedSecret, description=description,
+                        dictionary=dictionary,
+-                       retries=retries, timeout=timeout).save()
++                       retries=retries, timeout=timeout, enforce_ma=enforce_ma).save()
+     return r
+ 
+ 
+ @log_with(log)
+ def test_radius(identifier, server, secret, user, password, port=1812, description="",
+-               dictionary='/etc/edumfa/dictionary', retries=3, timeout=5):
++               dictionary='/etc/edumfa/dictionary', retries=3, timeout=5, enforce_ma=False):
+     """
+     This tests a RADIUS server configuration by sending an access request.
+ 
+@@ -251,6 +271,8 @@ def test_radius(identifier, server, secret, user, password, port=1812, descripti
+     :param description: Human readable description of the RADIUS server
+         definition
+     :param dictionary: The RADIUS dictionary
++    :param enforce_ma: Enforce usage and check of Message-Authenticator
++    :type enforce_ma: boolean
+     :return: The result of the access request
+     """
+     cryptedSecret = encryptPassword(secret)
+@@ -260,7 +282,7 @@ def test_radius(identifier, server, secret, user, password, port=1812, descripti
+     s = RADIUSServerDB(identifier=identifier, server=server, port=port,
+                        secret=cryptedSecret, dictionary=dictionary,
+                        retries=retries, timeout=timeout,
+-                       description=description)
++                       description=description, enforce_ma=enforce_ma)
+     return RADIUSServer.request(s, user, password)
+ 
+ 
+@@ -290,5 +312,5 @@ def import_radiusserver(data, name=None):
+             continue
+         res_data['secret'] = res_data.pop('password')
+         rid = add_radius(res_name, **res_data)
+-        log.info('Import of smtpserver "{0!s}" finished,'
++        log.info('Import of radiusserver "{0!s}" finished,'
+                  ' id: {1!s}'.format(res_name, rid))
+diff --git a/edumfa/models.py b/edumfa/models.py
+index 3a7e7cadf..4cc4dba6d 100644
+--- a/edumfa/models.py
++++ b/edumfa/models.py
+@@ -2425,6 +2425,7 @@ class RADIUSServer(MethodsMixin, db.Model):
+     * a secret
+     * timeout in seconds (default 5)
+     * retries (default 3)
++    * Enforcement of the Message-Authenticator attribute
+ 
+     These RADIUS server definition can be used in RADIUS tokens or in a
+     radius passthru policy.
+@@ -2443,6 +2444,7 @@ class RADIUSServer(MethodsMixin, db.Model):
+     description = db.Column(db.Unicode(2000), default='')
+     timeout = db.Column(db.Integer, default=5)
+     retries = db.Column(db.Integer, default=3)
++    enforce_ma = db.Column(db.Boolean(), default=False)
+ 
+     def save(self):
+         """
+@@ -2471,6 +2473,8 @@ class RADIUSServer(MethodsMixin, db.Model):
+                 values["timeout"] = int(self.timeout)
+             if self.retries is not None:
+                 values["retries"] = int(self.retries)
++            if self.enforce_ma is not None:
++                values["enforce_ma"] = self.enforce_ma
+             RADIUSServer.query.filter(RADIUSServer.identifier ==
+                                       self.identifier).update(values)
+             ret = radius.id
+diff --git a/edumfa/static/components/config/views/config.radius.edit.html b/edumfa/static/components/config/views/config.radius.edit.html
+index f28e63b88..a648428f9 100644
+--- a/edumfa/static/components/config/views/config.radius.edit.html
++++ b/edumfa/static/components/config/views/config.radius.edit.html
+@@ -63,6 +63,20 @@
+         </div>
+     </div>
+ 
++    <div class="form-group">
++        <label for="enforce_ma"
++            class="col-sm-3 control-label" translate>
++            Enforce Message-Authenticator
++        </label>
++        <div class="col-sm-9">
++            <input name="enforce_ma" id="enforce_ma"
++                   ng-model="params.enforce_ma"
++                   type="checkbox"/>
++            <p class="help-block" translate>
++                Enforce usage of Message-Authenticator attribute
++            </p>
++        </div>
++    </div>
+ 
+     <div class="form-group">
+         <label for="secret" class="col-sm-3 control-label"
+@@ -125,4 +139,3 @@
+     </div>
+ 
+ </form>
+-
+diff --git a/migrations/versions/7d82d8b680a9_.py b/migrations/versions/7d82d8b680a9_.py
+new file mode 100644
+index 000000000..a7922f7bd
+--- /dev/null
++++ b/migrations/versions/7d82d8b680a9_.py
+@@ -0,0 +1,29 @@
++"""Add RADIUS option to enforce Message-Autenticator attribute
++
++Revision ID: 7d82d8b680a9
++Revises: 0d011e94a8e8
++Create Date: 2024-07-15 17:25:38.602934
++
++"""
++
++# revision identifiers, used by Alembic.
++revision = '7d82d8b680a9'
++down_revision = '0d011e94a8e8'
++
++from alembic import op
++import sqlalchemy as sa
++
++
++def upgrade():
++    try:
++        # ### commands auto generated by Alembic - please adjust! ###
++        op.add_column('radiusserver', sa.Column('enforce_ma', sa.Boolean(), nullable=True))
++        # ### end Alembic commands ###
++    except Exception as exx:
++        print("Could not add column 'enforce_ma' in table radiusserver")
++        print(exx)
++
++def downgrade():
++    # ### commands auto generated by Alembic - please adjust! ###
++    op.drop_column('radiusserver', 'enforce_ma')
++    # ### end Alembic commands ###
+diff --git a/po/cs.po b/po/cs.po
+index 21c6612e6..28d8556e7 100644
+--- a/po/cs.po
++++ b/po/cs.po
+@@ -871,7 +871,7 @@ msgstr "Odstranit uživatele"
+ #: edumfa/static/components/config/views/config.events.list.html:13
+ #: edumfa/static/components/config/views/config.periodictasks.details.html:32
+ #: edumfa/static/components/config/views/config.periodictasks.list.html:8
+-#: edumfa/static/components/config/views/config.radius.edit.html:88
++#: edumfa/static/components/config/views/config.radius.edit.html:102
+ #: edumfa/static/components/config/views/config.radius.list.html:8
+ #: edumfa/static/components/config/views/config.serviceid.edit.html:28
+ #: edumfa/static/components/config/views/config.serviceid.list.html:10
+@@ -908,7 +908,7 @@ msgstr ""
+ msgid "Details for user {{ username }} in realm"
+ msgstr "Detaily uživatele {{ username }} v doméně"
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:79
++#: edumfa/static/components/config/views/config.radius.edit.html:93
+ #: edumfa/static/components/config/views/config.radius.list.html:7
+ msgid "Dictionary"
+ msgstr "Slovník"
+@@ -1164,6 +1164,14 @@ msgstr "Datum konce nemůže být před datem začátku."
+ msgid "Endpoint (URL)"
+ msgstr "Endpoint (URL)"
+ 
++#: edumfa/static/components/config/views/config.radius.edit.html:67
++msgid "Enforce Message-Authenticator"
++msgstr ""
++
++#: edumfa/static/components/config/views/config.radius.edit.html:75
++msgid "Enforce usage of Message-Authenticator attribute"
++msgstr ""
++
+ #: edumfa/static/components/user/views/user.details.html:189
+ msgid "Enroll New Token"
+ msgstr "Přidat další token"
+@@ -1350,6 +1358,7 @@ msgid ""
+ "a>!"
+ msgstr ""
+ 
++#: edumfa/static/components/token/views/token.enroll.edupush.html:6
+ #: edumfa/static/components/token/views/token.enroll.push.html:6
+ msgid ""
+ "For the enrollment process and for the authentication process your "
+@@ -1724,6 +1733,7 @@ msgstr "Informace"
+ msgid "Interval"
+ msgstr "Interval"
+ 
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:22
+ #: edumfa/static/components/token/views/token.enrolled.push.html:22
+ msgid "It will send the missing registration data to the configured endpoint."
+ msgstr ""
+@@ -2196,7 +2206,7 @@ msgid "Parameters"
+ msgstr "Parametry"
+ 
+ #: edumfa/static/components/config/views/config.edumfaserver.edit.html:57
+-#: edumfa/static/components/config/views/config.radius.edit.html:105
++#: edumfa/static/components/config/views/config.radius.edit.html:119
+ #: edumfa/static/components/config/views/config.resolvers.sql.html:79
+ #: edumfa/static/components/config/views/config.smtp.edit.html:86
+ #: edumfa/static/components/dialogs/views/dialog.lock.html:20
+@@ -2254,6 +2264,7 @@ msgstr "Prosím odpovězte na alespoň {{ num_answers }} z následujících otá
+ msgid "Please confirm with one of these tokens:"
+ msgstr "Prosím potvrďte jedním z těchto tokenů:"
+ 
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:4
+ #: edumfa/static/components/token/views/token.enrolled.push.html:4
+ msgid ""
+ "Please note, that your smartphone needs internet access during the "
+@@ -2270,6 +2281,19 @@ msgstr ""
+ msgid "Please provide the base URL of the eduMFA server."
+ msgstr ""
+ 
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:9
++#, fuzzy
++msgid ""
++"Please scan the QR code with the eduMFA Authenticator App\n"
++"            or click <a href=\"{{ enrolledToken.pushurl.value }}\">this "
++"link</a> on your\n"
++"            smartphone."
++msgstr ""
++"Naskenujte QR kód aplikací privacyIDEA Authenticator\n"
++"            nebo klikněte na <a href=\"{{ enrolledToken.pushurl."
++"value }}\">tento odkaz</a> ze svého\n"
++"            chytrého telefonu."
++
+ #: edumfa/static/components/token/views/token.enrolled.push.html:9
+ msgid ""
+ "Please scan the QR code with the privacyIDEA Authenticator App\n"
+@@ -2771,7 +2795,7 @@ msgstr "Uložit možnosti"
+ msgid "Save Policy"
+ msgstr "Uložit politiku"
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:120
++#: edumfa/static/components/config/views/config.radius.edit.html:134
+ msgid "Save RADIUS server"
+ msgstr ""
+ 
+@@ -2844,7 +2868,7 @@ msgstr "Vyhledávací filtr"
+ msgid "Searching token..."
+ msgstr "Vyhledávání tokenu..."
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:68
++#: edumfa/static/components/config/views/config.radius.edit.html:82
+ #: edumfa/static/components/config/views/config.resolvers.scim.html:62
+ #: edumfa/static/components/token/views/token.enroll.indexedsecret.html:11
+ msgid "Secret"
+@@ -2905,7 +2929,7 @@ msgstr "Odeslat testovací e-mail"
+ msgid "Send mail from job queue"
+ msgstr "Odeslat e-mail z fronty"
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:111
++#: edumfa/static/components/config/views/config.radius.edit.html:125
+ msgid "Send test RADIUS request"
+ msgstr ""
+ 
+@@ -4329,7 +4353,7 @@ msgstr "Použít dvoufázovou registraci s aplikací privacyIDEA Authenticator"
+ #: edumfa/static/components/config/views/config.edumfaserver.edit.html:51
+ #: edumfa/static/components/config/views/config.policies.details.html:212
+ #: edumfa/static/components/config/views/config.policies.list.html:24
+-#: edumfa/static/components/config/views/config.radius.edit.html:99
++#: edumfa/static/components/config/views/config.radius.edit.html:113
+ #: edumfa/static/templates/menu.html:62
+ msgid "User"
+ msgstr "Uživatel"
+@@ -4470,6 +4494,7 @@ msgstr "Vítejte"
+ msgid "Where statement"
+ msgstr ""
+ 
++#: edumfa/static/components/token/views/token.enroll.edupush.html:1
+ #: edumfa/static/components/token/views/token.enroll.push.html:1
+ msgid ""
+ "With the PUSH token eduMFA sends a notification to your registered "
+@@ -4652,6 +4677,7 @@ msgstr ""
+ "                pro token {{ pin_change_serial }}."
+ 
+ #: edumfa/static/components/token/views/token.enrolled.daypassword.html:43
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:19
+ #: edumfa/static/components/token/views/token.enrolled.hotp.html:43
+ #: edumfa/static/components/token/views/token.enrolled.push.html:19
+ #: edumfa/static/components/token/views/token.enrolled.totp.html:43
+diff --git a/po/de.po b/po/de.po
+index 5d07ffe7d..b87194a1d 100644
+--- a/po/de.po
++++ b/po/de.po
+@@ -890,7 +890,7 @@ msgstr "Benutzer löschen"
+ #: edumfa/static/components/config/views/config.events.list.html:13
+ #: edumfa/static/components/config/views/config.periodictasks.details.html:32
+ #: edumfa/static/components/config/views/config.periodictasks.list.html:8
+-#: edumfa/static/components/config/views/config.radius.edit.html:88
++#: edumfa/static/components/config/views/config.radius.edit.html:102
+ #: edumfa/static/components/config/views/config.radius.list.html:8
+ #: edumfa/static/components/config/views/config.serviceid.edit.html:28
+ #: edumfa/static/components/config/views/config.serviceid.list.html:10
+@@ -929,7 +929,7 @@ msgstr ""
+ msgid "Details for user {{ username }} in realm"
+ msgstr "Details zum Benutzer {{ username }} in Realm"
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:79
++#: edumfa/static/components/config/views/config.radius.edit.html:93
+ #: edumfa/static/components/config/views/config.radius.list.html:7
+ msgid "Dictionary"
+ msgstr "Wörterbuch"
+@@ -1178,6 +1178,14 @@ msgstr "Enddatum vor dem Startdatum!"
+ msgid "Endpoint (URL)"
+ msgstr "Endpunkt (URL)"
+ 
++#: edumfa/static/components/config/views/config.radius.edit.html:67
++msgid "Enforce Message-Authenticator"
++msgstr ""
++
++#: edumfa/static/components/config/views/config.radius.edit.html:75
++msgid "Enforce usage of Message-Authenticator attribute"
++msgstr ""
++
+ #: edumfa/static/components/user/views/user.details.html:189
+ msgid "Enroll New Token"
+ msgstr "Neuen Token ausrollen"
+@@ -1373,6 +1381,7 @@ msgstr ""
+ "Damit Yubico-Token richtig funktionieren, müssen Sie die <a ui-sref=\"config."
+ "tokens({tokentype:'yubico'})\">Yubico-Token Konfiguration</a> setzen!"
+ 
++#: edumfa/static/components/token/views/token.enroll.edupush.html:6
+ #: edumfa/static/components/token/views/token.enroll.push.html:6
+ msgid ""
+ "For the enrollment process and for the authentication process your "
+@@ -1765,6 +1774,7 @@ msgstr "Info"
+ msgid "Interval"
+ msgstr "Intervall"
+ 
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:22
+ #: edumfa/static/components/token/views/token.enrolled.push.html:22
+ msgid "It will send the missing registration data to the configured endpoint."
+ msgstr ""
+@@ -2230,7 +2240,7 @@ msgid "Parameters"
+ msgstr "Parameter"
+ 
+ #: edumfa/static/components/config/views/config.edumfaserver.edit.html:57
+-#: edumfa/static/components/config/views/config.radius.edit.html:105
++#: edumfa/static/components/config/views/config.radius.edit.html:119
+ #: edumfa/static/components/config/views/config.resolvers.sql.html:79
+ #: edumfa/static/components/config/views/config.smtp.edit.html:86
+ #: edumfa/static/components/dialogs/views/dialog.lock.html:20
+@@ -2289,6 +2299,7 @@ msgstr ""
+ msgid "Please confirm with one of these tokens:"
+ msgstr "Bitte bestätigen Sie mit einem dieser Token:"
+ 
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:4
+ #: edumfa/static/components/token/views/token.enrolled.push.html:4
+ msgid ""
+ "Please note, that your smartphone needs internet access during the "
+@@ -2309,6 +2320,18 @@ msgstr ""
+ msgid "Please provide the base URL of the eduMFA server."
+ msgstr "Geben Sie die Basis-URL des eduMFA Servers an."
+ 
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:9
++#, fuzzy
++msgid ""
++"Please scan the QR code with the eduMFA Authenticator App\n"
++"            or click <a href=\"{{ enrolledToken.pushurl.value }}\">this "
++"link</a> on your\n"
++"            smartphone."
++msgstr ""
++"Bitte scannen Sie den QR-Code mit der eingeschränkt unterstützten "
++"PrivacyIDEA Authenticator-App oder klicken Sie <a href=\"{{ enrolledToken."
++"pushurl.value }}\">den Link</a> auf Ihrem Smartphone."
++
+ #: edumfa/static/components/token/views/token.enrolled.push.html:9
+ msgid ""
+ "Please scan the QR code with the privacyIDEA Authenticator App\n"
+@@ -2817,7 +2840,7 @@ msgstr "Optionen speichern"
+ msgid "Save Policy"
+ msgstr "Richtlinie speichern"
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:120
++#: edumfa/static/components/config/views/config.radius.edit.html:134
+ msgid "Save RADIUS server"
+ msgstr "RADIUS-Server speichern"
+ 
+@@ -2890,7 +2913,7 @@ msgstr "Suchfilter"
+ msgid "Searching token..."
+ msgstr "Suche Token..."
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:68
++#: edumfa/static/components/config/views/config.radius.edit.html:82
+ #: edumfa/static/components/config/views/config.resolvers.scim.html:62
+ #: edumfa/static/components/token/views/token.enroll.indexedsecret.html:11
+ msgid "Secret"
+@@ -2962,7 +2985,7 @@ msgstr "Sende Test-Email"
+ msgid "Send mail from job queue"
+ msgstr "Sende Email über die Job-Queue"
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:111
++#: edumfa/static/components/config/views/config.radius.edit.html:125
+ msgid "Send test RADIUS request"
+ msgstr "RADIUS-Anfrage senden"
+ 
+@@ -4547,7 +4570,7 @@ msgstr "Ausrollen mit Zwei-Schritt und der privacyIDEA Authenticator App"
+ #: edumfa/static/components/config/views/config.edumfaserver.edit.html:51
+ #: edumfa/static/components/config/views/config.policies.details.html:212
+ #: edumfa/static/components/config/views/config.policies.list.html:24
+-#: edumfa/static/components/config/views/config.radius.edit.html:99
++#: edumfa/static/components/config/views/config.radius.edit.html:113
+ #: edumfa/static/templates/menu.html:62
+ msgid "User"
+ msgstr "Benutzer"
+@@ -4686,6 +4709,7 @@ msgstr "Willkommen"
+ msgid "Where statement"
+ msgstr "WHERE-Ausdruck"
+ 
++#: edumfa/static/components/token/views/token.enroll.edupush.html:1
+ #: edumfa/static/components/token/views/token.enroll.push.html:1
+ msgid ""
+ "With the PUSH token eduMFA sends a notification to your registered "
+@@ -4877,6 +4901,7 @@ msgstr ""
+ "{{ pin_change_serial }} ändern."
+ 
+ #: edumfa/static/components/token/views/token.enrolled.daypassword.html:43
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:19
+ #: edumfa/static/components/token/views/token.enrolled.hotp.html:43
+ #: edumfa/static/components/token/views/token.enrolled.push.html:19
+ #: edumfa/static/components/token/views/token.enrolled.totp.html:43
+diff --git a/po/es.po b/po/es.po
+index fc1b5c49b..96c9ffb46 100644
+--- a/po/es.po
++++ b/po/es.po
+@@ -890,7 +890,7 @@ msgstr "Borrar usuario"
+ #: edumfa/static/components/config/views/config.events.list.html:13
+ #: edumfa/static/components/config/views/config.periodictasks.details.html:32
+ #: edumfa/static/components/config/views/config.periodictasks.list.html:8
+-#: edumfa/static/components/config/views/config.radius.edit.html:88
++#: edumfa/static/components/config/views/config.radius.edit.html:102
+ #: edumfa/static/components/config/views/config.radius.list.html:8
+ #: edumfa/static/components/config/views/config.serviceid.edit.html:28
+ #: edumfa/static/components/config/views/config.serviceid.list.html:10
+@@ -929,7 +929,7 @@ msgstr ""
+ msgid "Details for user {{ username }} in realm"
+ msgstr "Detalles del usuario {{username}} en el Dominio"
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:79
++#: edumfa/static/components/config/views/config.radius.edit.html:93
+ #: edumfa/static/components/config/views/config.radius.list.html:7
+ msgid "Dictionary"
+ msgstr "Diccionario"
+@@ -1185,6 +1185,14 @@ msgstr "¡Fecha de finalización antes de la fecha de inicio!"
+ msgid "Endpoint (URL)"
+ msgstr "Endpoint (URL)"
+ 
++#: edumfa/static/components/config/views/config.radius.edit.html:67
++msgid "Enforce Message-Authenticator"
++msgstr ""
++
++#: edumfa/static/components/config/views/config.radius.edit.html:75
++msgid "Enforce usage of Message-Authenticator attribute"
++msgstr ""
++
+ #: edumfa/static/components/user/views/user.details.html:189
+ msgid "Enroll New Token"
+ msgstr "Inscribir nuevo token"
+@@ -1385,6 +1393,7 @@ msgstr ""
+ "ui-sref=\"config.tokens({tokentype:'yubico'})\"> Configuración de Token "
+ "Yubico</a>."
+ 
++#: edumfa/static/components/token/views/token.enroll.edupush.html:6
+ #: edumfa/static/components/token/views/token.enroll.push.html:6
+ msgid ""
+ "For the enrollment process and for the authentication process your "
+@@ -1777,6 +1786,7 @@ msgstr "Info"
+ msgid "Interval"
+ msgstr "Intervalo"
+ 
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:22
+ #: edumfa/static/components/token/views/token.enrolled.push.html:22
+ msgid "It will send the missing registration data to the configured endpoint."
+ msgstr "Enviará los datos de registro que faltan al \"endpoint\" configurado."
+@@ -2247,7 +2257,7 @@ msgid "Parameters"
+ msgstr "Parámetros"
+ 
+ #: edumfa/static/components/config/views/config.edumfaserver.edit.html:57
+-#: edumfa/static/components/config/views/config.radius.edit.html:105
++#: edumfa/static/components/config/views/config.radius.edit.html:119
+ #: edumfa/static/components/config/views/config.resolvers.sql.html:79
+ #: edumfa/static/components/config/views/config.smtp.edit.html:86
+ #: edumfa/static/components/dialogs/views/dialog.lock.html:20
+@@ -2305,6 +2315,7 @@ msgstr "Responda al menos {{num_answers}} de las siguientes preguntas."
+ msgid "Please confirm with one of these tokens:"
+ msgstr "Confirme con uno de estos tokens:"
+ 
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:4
+ #: edumfa/static/components/token/views/token.enrolled.push.html:4
+ msgid ""
+ "Please note, that your smartphone needs internet access during the "
+@@ -2323,6 +2334,18 @@ msgstr "Pase la clave pública y la huella digital al proveedor del token."
+ msgid "Please provide the base URL of the eduMFA server."
+ msgstr "Proporcione la URL base del servidor de eduMFA."
+ 
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:9
++#, fuzzy
++msgid ""
++"Please scan the QR code with the eduMFA Authenticator App\n"
++"            or click <a href=\"{{ enrolledToken.pushurl.value }}\">this "
++"link</a> on your\n"
++"            smartphone."
++msgstr ""
++"Escanee el código QR con la aplicación privacyIDEA Authenticator o haga clic "
++"en <a href=\"{{ enrolledToken.pushurl.value }}\"> este enlace </a> en su "
++"Smartphone."
++
+ #: edumfa/static/components/token/views/token.enrolled.push.html:9
+ msgid ""
+ "Please scan the QR code with the privacyIDEA Authenticator App\n"
+@@ -2826,7 +2849,7 @@ msgstr "Guardar Opciones"
+ msgid "Save Policy"
+ msgstr "Crear política"
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:120
++#: edumfa/static/components/config/views/config.radius.edit.html:134
+ msgid "Save RADIUS server"
+ msgstr "Guardar Servidor RADIUS"
+ 
+@@ -2900,7 +2923,7 @@ msgstr "Filtro de búsqueda"
+ msgid "Searching token..."
+ msgstr "Buscando token..."
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:68
++#: edumfa/static/components/config/views/config.radius.edit.html:82
+ #: edumfa/static/components/config/views/config.resolvers.scim.html:62
+ #: edumfa/static/components/token/views/token.enroll.indexedsecret.html:11
+ msgid "Secret"
+@@ -2973,7 +2996,7 @@ msgstr "Envia correo electrónico de prueba"
+ msgid "Send mail from job queue"
+ msgstr "Enviar correo desde la cola de trabajos"
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:111
++#: edumfa/static/components/config/views/config.radius.edit.html:125
+ msgid "Send test RADIUS request"
+ msgstr "Enviar solicitud de prueba RADIUS"
+ 
+@@ -4345,7 +4368,7 @@ msgstr ""
+ #: edumfa/static/components/config/views/config.edumfaserver.edit.html:51
+ #: edumfa/static/components/config/views/config.policies.details.html:212
+ #: edumfa/static/components/config/views/config.policies.list.html:24
+-#: edumfa/static/components/config/views/config.radius.edit.html:99
++#: edumfa/static/components/config/views/config.radius.edit.html:113
+ #: edumfa/static/templates/menu.html:62
+ msgid "User"
+ msgstr ""
+@@ -4483,6 +4506,7 @@ msgstr ""
+ msgid "Where statement"
+ msgstr ""
+ 
++#: edumfa/static/components/token/views/token.enroll.edupush.html:1
+ #: edumfa/static/components/token/views/token.enroll.push.html:1
+ msgid ""
+ "With the PUSH token eduMFA sends a notification to your registered "
+@@ -4630,6 +4654,7 @@ msgid ""
+ msgstr ""
+ 
+ #: edumfa/static/components/token/views/token.enrolled.daypassword.html:43
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:19
+ #: edumfa/static/components/token/views/token.enrolled.hotp.html:43
+ #: edumfa/static/components/token/views/token.enrolled.push.html:19
+ #: edumfa/static/components/token/views/token.enrolled.totp.html:43
+diff --git a/po/fr.po b/po/fr.po
+index 9e88ef331..b0c78b2fd 100644
+--- a/po/fr.po
++++ b/po/fr.po
+@@ -898,7 +898,7 @@ msgstr "Supprimer l'utilisateur"
+ #: edumfa/static/components/config/views/config.events.list.html:13
+ #: edumfa/static/components/config/views/config.periodictasks.details.html:32
+ #: edumfa/static/components/config/views/config.periodictasks.list.html:8
+-#: edumfa/static/components/config/views/config.radius.edit.html:88
++#: edumfa/static/components/config/views/config.radius.edit.html:102
+ #: edumfa/static/components/config/views/config.radius.list.html:8
+ #: edumfa/static/components/config/views/config.serviceid.edit.html:28
+ #: edumfa/static/components/config/views/config.serviceid.list.html:10
+@@ -935,7 +935,7 @@ msgstr ""
+ msgid "Details for user {{ username }} in realm"
+ msgstr "Informations sur l'utilisateur {{ username }} dans le domaine"
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:79
++#: edumfa/static/components/config/views/config.radius.edit.html:93
+ #: edumfa/static/components/config/views/config.radius.list.html:7
+ msgid "Dictionary"
+ msgstr "Dictionnaire"
+@@ -1207,6 +1207,14 @@ msgstr "La date de fin est située avant la date de début !"
+ msgid "Endpoint (URL)"
+ msgstr "Point de sortie (URL)"
+ 
++#: edumfa/static/components/config/views/config.radius.edit.html:67
++msgid "Enforce Message-Authenticator"
++msgstr ""
++
++#: edumfa/static/components/config/views/config.radius.edit.html:75
++msgid "Enforce usage of Message-Authenticator attribute"
++msgstr ""
++
+ #: edumfa/static/components/user/views/user.details.html:189
+ msgid "Enroll New Token"
+ msgstr "Inscrire un nouveau jeton"
+@@ -1400,6 +1408,7 @@ msgid ""
+ "a>!"
+ msgstr ""
+ 
++#: edumfa/static/components/token/views/token.enroll.edupush.html:6
+ #: edumfa/static/components/token/views/token.enroll.push.html:6
+ msgid ""
+ "For the enrollment process and for the authentication process your "
+@@ -1764,6 +1773,7 @@ msgstr "Informations"
+ msgid "Interval"
+ msgstr "Intervalle"
+ 
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:22
+ #: edumfa/static/components/token/views/token.enrolled.push.html:22
+ msgid "It will send the missing registration data to the configured endpoint."
+ msgstr ""
+@@ -2231,7 +2241,7 @@ msgid "Parameters"
+ msgstr "Paramètres"
+ 
+ #: edumfa/static/components/config/views/config.edumfaserver.edit.html:57
+-#: edumfa/static/components/config/views/config.radius.edit.html:105
++#: edumfa/static/components/config/views/config.radius.edit.html:119
+ #: edumfa/static/components/config/views/config.resolvers.sql.html:79
+ #: edumfa/static/components/config/views/config.smtp.edit.html:86
+ #: edumfa/static/components/dialogs/views/dialog.lock.html:20
+@@ -2291,6 +2301,7 @@ msgstr ""
+ msgid "Please confirm with one of these tokens:"
+ msgstr ""
+ 
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:4
+ #: edumfa/static/components/token/views/token.enrolled.push.html:4
+ msgid ""
+ "Please note, that your smartphone needs internet access during the "
+@@ -2309,6 +2320,14 @@ msgstr ""
+ msgid "Please provide the base URL of the eduMFA server."
+ msgstr "Veuillez indiquer l'URL de base du serveur eduMFA."
+ 
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:9
++msgid ""
++"Please scan the QR code with the eduMFA Authenticator App\n"
++"            or click <a href=\"{{ enrolledToken.pushurl.value }}\">this "
++"link</a> on your\n"
++"            smartphone."
++msgstr ""
++
+ #: edumfa/static/components/token/views/token.enrolled.push.html:9
+ msgid ""
+ "Please scan the QR code with the privacyIDEA Authenticator App\n"
+@@ -2807,7 +2826,7 @@ msgstr "Enregistrer les options"
+ msgid "Save Policy"
+ msgstr "Créer une politique"
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:120
++#: edumfa/static/components/config/views/config.radius.edit.html:134
+ msgid "Save RADIUS server"
+ msgstr "Enregistrer le serveur RADIUS"
+ 
+@@ -2881,7 +2900,7 @@ msgstr "Filtre de recherche"
+ msgid "Searching token..."
+ msgstr "Recherche du jeton…"
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:68
++#: edumfa/static/components/config/views/config.radius.edit.html:82
+ #: edumfa/static/components/config/views/config.resolvers.scim.html:62
+ #: edumfa/static/components/token/views/token.enroll.indexedsecret.html:11
+ msgid "Secret"
+@@ -2946,7 +2965,7 @@ msgstr "Envoyer un courriel de test"
+ msgid "Send mail from job queue"
+ msgstr "Envoyer des courriels depuis la file d'attente des travaux"
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:111
++#: edumfa/static/components/config/views/config.radius.edit.html:125
+ msgid "Send test RADIUS request"
+ msgstr "Envoyer une requête RADIUS de test"
+ 
+@@ -4327,7 +4346,7 @@ msgstr ""
+ #: edumfa/static/components/config/views/config.edumfaserver.edit.html:51
+ #: edumfa/static/components/config/views/config.policies.details.html:212
+ #: edumfa/static/components/config/views/config.policies.list.html:24
+-#: edumfa/static/components/config/views/config.radius.edit.html:99
++#: edumfa/static/components/config/views/config.radius.edit.html:113
+ #: edumfa/static/templates/menu.html:62
+ msgid "User"
+ msgstr ""
+@@ -4465,6 +4484,7 @@ msgstr ""
+ msgid "Where statement"
+ msgstr ""
+ 
++#: edumfa/static/components/token/views/token.enroll.edupush.html:1
+ #: edumfa/static/components/token/views/token.enroll.push.html:1
+ msgid ""
+ "With the PUSH token eduMFA sends a notification to your registered "
+@@ -4614,6 +4634,7 @@ msgstr ""
+ "                pour le jeton {{ pin_change_serial }}."
+ 
+ #: edumfa/static/components/token/views/token.enrolled.daypassword.html:43
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:19
+ #: edumfa/static/components/token/views/token.enrolled.hotp.html:43
+ #: edumfa/static/components/token/views/token.enrolled.push.html:19
+ #: edumfa/static/components/token/views/token.enrolled.totp.html:43
+diff --git a/po/hu.po b/po/hu.po
+index 61a78cdd6..7cd5ee206 100644
+--- a/po/hu.po
++++ b/po/hu.po
+@@ -840,7 +840,7 @@ msgstr ""
+ #: edumfa/static/components/config/views/config.events.list.html:13
+ #: edumfa/static/components/config/views/config.periodictasks.details.html:32
+ #: edumfa/static/components/config/views/config.periodictasks.list.html:8
+-#: edumfa/static/components/config/views/config.radius.edit.html:88
++#: edumfa/static/components/config/views/config.radius.edit.html:102
+ #: edumfa/static/components/config/views/config.radius.list.html:8
+ #: edumfa/static/components/config/views/config.serviceid.edit.html:28
+ #: edumfa/static/components/config/views/config.serviceid.list.html:10
+@@ -877,7 +877,7 @@ msgstr ""
+ msgid "Details for user {{ username }} in realm"
+ msgstr ""
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:79
++#: edumfa/static/components/config/views/config.radius.edit.html:93
+ #: edumfa/static/components/config/views/config.radius.list.html:7
+ msgid "Dictionary"
+ msgstr ""
+@@ -1124,6 +1124,14 @@ msgstr ""
+ msgid "Endpoint (URL)"
+ msgstr ""
+ 
++#: edumfa/static/components/config/views/config.radius.edit.html:67
++msgid "Enforce Message-Authenticator"
++msgstr ""
++
++#: edumfa/static/components/config/views/config.radius.edit.html:75
++msgid "Enforce usage of Message-Authenticator attribute"
++msgstr ""
++
+ #: edumfa/static/components/user/views/user.details.html:189
+ msgid "Enroll New Token"
+ msgstr ""
+@@ -1308,6 +1316,7 @@ msgid ""
+ "a>!"
+ msgstr ""
+ 
++#: edumfa/static/components/token/views/token.enroll.edupush.html:6
+ #: edumfa/static/components/token/views/token.enroll.push.html:6
+ msgid ""
+ "For the enrollment process and for the authentication process your "
+@@ -1660,6 +1669,7 @@ msgstr ""
+ msgid "Interval"
+ msgstr ""
+ 
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:22
+ #: edumfa/static/components/token/views/token.enrolled.push.html:22
+ msgid "It will send the missing registration data to the configured endpoint."
+ msgstr ""
+@@ -2118,7 +2128,7 @@ msgid "Parameters"
+ msgstr ""
+ 
+ #: edumfa/static/components/config/views/config.edumfaserver.edit.html:57
+-#: edumfa/static/components/config/views/config.radius.edit.html:105
++#: edumfa/static/components/config/views/config.radius.edit.html:119
+ #: edumfa/static/components/config/views/config.resolvers.sql.html:79
+ #: edumfa/static/components/config/views/config.smtp.edit.html:86
+ #: edumfa/static/components/dialogs/views/dialog.lock.html:20
+@@ -2176,6 +2186,7 @@ msgstr ""
+ msgid "Please confirm with one of these tokens:"
+ msgstr ""
+ 
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:4
+ #: edumfa/static/components/token/views/token.enrolled.push.html:4
+ msgid ""
+ "Please note, that your smartphone needs internet access during the "
+@@ -2192,6 +2203,14 @@ msgstr ""
+ msgid "Please provide the base URL of the eduMFA server."
+ msgstr ""
+ 
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:9
++msgid ""
++"Please scan the QR code with the eduMFA Authenticator App\n"
++"            or click <a href=\"{{ enrolledToken.pushurl.value }}\">this "
++"link</a> on your\n"
++"            smartphone."
++msgstr ""
++
+ #: edumfa/static/components/token/views/token.enrolled.push.html:9
+ msgid ""
+ "Please scan the QR code with the privacyIDEA Authenticator App\n"
+@@ -2681,7 +2700,7 @@ msgstr ""
+ msgid "Save Policy"
+ msgstr ""
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:120
++#: edumfa/static/components/config/views/config.radius.edit.html:134
+ msgid "Save RADIUS server"
+ msgstr ""
+ 
+@@ -2754,7 +2773,7 @@ msgstr ""
+ msgid "Searching token..."
+ msgstr ""
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:68
++#: edumfa/static/components/config/views/config.radius.edit.html:82
+ #: edumfa/static/components/config/views/config.resolvers.scim.html:62
+ #: edumfa/static/components/token/views/token.enroll.indexedsecret.html:11
+ msgid "Secret"
+@@ -2815,7 +2834,7 @@ msgstr ""
+ msgid "Send mail from job queue"
+ msgstr ""
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:111
++#: edumfa/static/components/config/views/config.radius.edit.html:125
+ msgid "Send test RADIUS request"
+ msgstr ""
+ 
+@@ -4124,7 +4143,7 @@ msgstr ""
+ #: edumfa/static/components/config/views/config.edumfaserver.edit.html:51
+ #: edumfa/static/components/config/views/config.policies.details.html:212
+ #: edumfa/static/components/config/views/config.policies.list.html:24
+-#: edumfa/static/components/config/views/config.radius.edit.html:99
++#: edumfa/static/components/config/views/config.radius.edit.html:113
+ #: edumfa/static/templates/menu.html:62
+ msgid "User"
+ msgstr ""
+@@ -4262,6 +4281,7 @@ msgstr ""
+ msgid "Where statement"
+ msgstr ""
+ 
++#: edumfa/static/components/token/views/token.enroll.edupush.html:1
+ #: edumfa/static/components/token/views/token.enroll.push.html:1
+ msgid ""
+ "With the PUSH token eduMFA sends a notification to your registered "
+@@ -4408,6 +4428,7 @@ msgid ""
+ msgstr ""
+ 
+ #: edumfa/static/components/token/views/token.enrolled.daypassword.html:43
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:19
+ #: edumfa/static/components/token/views/token.enrolled.hotp.html:43
+ #: edumfa/static/components/token/views/token.enrolled.push.html:19
+ #: edumfa/static/components/token/views/token.enrolled.totp.html:43
+diff --git a/po/it.po b/po/it.po
+index 5a9af0b8f..0cf8c9611 100644
+--- a/po/it.po
++++ b/po/it.po
+@@ -922,7 +922,7 @@ msgstr "Elimina utente"
+ #: edumfa/static/components/config/views/config.events.list.html:13
+ #: edumfa/static/components/config/views/config.periodictasks.details.html:32
+ #: edumfa/static/components/config/views/config.periodictasks.list.html:8
+-#: edumfa/static/components/config/views/config.radius.edit.html:88
++#: edumfa/static/components/config/views/config.radius.edit.html:102
+ #: edumfa/static/components/config/views/config.radius.list.html:8
+ #: edumfa/static/components/config/views/config.serviceid.edit.html:28
+ #: edumfa/static/components/config/views/config.serviceid.list.html:10
+@@ -961,7 +961,7 @@ msgstr ""
+ msgid "Details for user {{ username }} in realm"
+ msgstr "Dettagli per l'utente {{ nome utente }} nel realm"
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:79
++#: edumfa/static/components/config/views/config.radius.edit.html:93
+ #: edumfa/static/components/config/views/config.radius.list.html:7
+ msgid "Dictionary"
+ msgstr "Dizionario"
+@@ -1225,6 +1225,14 @@ msgstr "La data di fine precede la data di inizio!"
+ msgid "Endpoint (URL)"
+ msgstr "Endpoint (URL)"
+ 
++#: edumfa/static/components/config/views/config.radius.edit.html:67
++msgid "Enforce Message-Authenticator"
++msgstr ""
++
++#: edumfa/static/components/config/views/config.radius.edit.html:75
++msgid "Enforce usage of Message-Authenticator attribute"
++msgstr ""
++
+ #: edumfa/static/components/user/views/user.details.html:189
+ msgid "Enroll New Token"
+ msgstr "Registra un nuovo token"
+@@ -1426,6 +1434,7 @@ msgstr ""
+ "   <a ui-sref=\"config.tokens({tokentype:'yubico'})\">Yubico Token Config</"
+ "a>!"
+ 
++#: edumfa/static/components/token/views/token.enroll.edupush.html:6
+ #: edumfa/static/components/token/views/token.enroll.push.html:6
+ msgid ""
+ "For the enrollment process and for the authentication process your "
+@@ -1828,6 +1837,7 @@ msgstr "Info"
+ msgid "Interval"
+ msgstr "Intervallo"
+ 
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:22
+ #: edumfa/static/components/token/views/token.enrolled.push.html:22
+ msgid "It will send the missing registration data to the configured endpoint."
+ msgstr "Invierà i dati di registrazione mancanti all'endpoint configurato."
+@@ -2307,7 +2317,7 @@ msgid "Parameters"
+ msgstr "Parametri"
+ 
+ #: edumfa/static/components/config/views/config.edumfaserver.edit.html:57
+-#: edumfa/static/components/config/views/config.radius.edit.html:105
++#: edumfa/static/components/config/views/config.radius.edit.html:119
+ #: edumfa/static/components/config/views/config.resolvers.sql.html:79
+ #: edumfa/static/components/config/views/config.smtp.edit.html:86
+ #: edumfa/static/components/dialogs/views/dialog.lock.html:20
+@@ -2365,6 +2375,7 @@ msgstr "Rispondi ad almeno {{ num_answers }} delle seguenti domande."
+ msgid "Please confirm with one of these tokens:"
+ msgstr "Conferma con uno di questi token:"
+ 
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:4
+ #: edumfa/static/components/token/views/token.enrolled.push.html:4
+ msgid ""
+ "Please note, that your smartphone needs internet access during the "
+@@ -2385,6 +2396,20 @@ msgstr ""
+ msgid "Please provide the base URL of the eduMFA server."
+ msgstr "Indicare l'URL di base del server eduMFA."
+ 
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:9
++#, fuzzy
++msgid ""
++"Please scan the QR code with the eduMFA Authenticator App\n"
++"            or click <a href=\"{{ enrolledToken.pushurl.value }}\">this "
++"link</a> on your\n"
++"            smartphone."
++msgstr ""
++"Eseguire la scansione del codice QR con l'applicazione privacyIDEA "
++"Authenticator\n"
++"            o fare clic su <a href=\"{{ enrolledToken.pushurl."
++"value }}\">questo link</a> sul vostro\n"
++"            smartphone."
++
+ #: edumfa/static/components/token/views/token.enrolled.push.html:9
+ msgid ""
+ "Please scan the QR code with the privacyIDEA Authenticator App\n"
+@@ -2893,7 +2918,7 @@ msgstr "Salva le opzioni"
+ msgid "Save Policy"
+ msgstr "Salva la Policy"
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:120
++#: edumfa/static/components/config/views/config.radius.edit.html:134
+ msgid "Save RADIUS server"
+ msgstr "Salva il server RADIUS"
+ 
+@@ -2967,7 +2992,7 @@ msgstr "Filtro di ricerca"
+ msgid "Searching token..."
+ msgstr "Sto cercando il token..."
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:68
++#: edumfa/static/components/config/views/config.radius.edit.html:82
+ #: edumfa/static/components/config/views/config.resolvers.scim.html:62
+ #: edumfa/static/components/token/views/token.enroll.indexedsecret.html:11
+ msgid "Secret"
+@@ -3040,7 +3065,7 @@ msgstr "Invia e-mail di prova"
+ msgid "Send mail from job queue"
+ msgstr "Invia e-mail dalla coda dei processi"
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:111
++#: edumfa/static/components/config/views/config.radius.edit.html:125
+ msgid "Send test RADIUS request"
+ msgstr "Invia richiesta RADIUS di prova"
+ 
+@@ -4704,7 +4729,7 @@ msgstr ""
+ #: edumfa/static/components/config/views/config.edumfaserver.edit.html:51
+ #: edumfa/static/components/config/views/config.policies.details.html:212
+ #: edumfa/static/components/config/views/config.policies.list.html:24
+-#: edumfa/static/components/config/views/config.radius.edit.html:99
++#: edumfa/static/components/config/views/config.radius.edit.html:113
+ #: edumfa/static/templates/menu.html:62
+ msgid "User"
+ msgstr "Utente"
+@@ -4845,6 +4870,7 @@ msgstr "Benvenuto"
+ msgid "Where statement"
+ msgstr "Dove la dichiarazione"
+ 
++#: edumfa/static/components/token/views/token.enroll.edupush.html:1
+ #: edumfa/static/components/token/views/token.enroll.push.html:1
+ msgid ""
+ "With the PUSH token eduMFA sends a notification to your registered "
+@@ -5048,6 +5074,7 @@ msgstr ""
+ "                per il token {{ pin_change_serial }}."
+ 
+ #: edumfa/static/components/token/views/token.enrolled.daypassword.html:43
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:19
+ #: edumfa/static/components/token/views/token.enrolled.hotp.html:43
+ #: edumfa/static/components/token/views/token.enrolled.push.html:19
+ #: edumfa/static/components/token/views/token.enrolled.totp.html:43
+diff --git a/po/mn.po b/po/mn.po
+index 843daed82..4d3f25e07 100644
+--- a/po/mn.po
++++ b/po/mn.po
+@@ -852,7 +852,7 @@ msgstr ""
+ #: edumfa/static/components/config/views/config.events.list.html:13
+ #: edumfa/static/components/config/views/config.periodictasks.details.html:32
+ #: edumfa/static/components/config/views/config.periodictasks.list.html:8
+-#: edumfa/static/components/config/views/config.radius.edit.html:88
++#: edumfa/static/components/config/views/config.radius.edit.html:102
+ #: edumfa/static/components/config/views/config.radius.list.html:8
+ #: edumfa/static/components/config/views/config.serviceid.edit.html:28
+ #: edumfa/static/components/config/views/config.serviceid.list.html:10
+@@ -889,7 +889,7 @@ msgstr ""
+ msgid "Details for user {{ username }} in realm"
+ msgstr ""
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:79
++#: edumfa/static/components/config/views/config.radius.edit.html:93
+ #: edumfa/static/components/config/views/config.radius.list.html:7
+ msgid "Dictionary"
+ msgstr ""
+@@ -1136,6 +1136,14 @@ msgstr ""
+ msgid "Endpoint (URL)"
+ msgstr ""
+ 
++#: edumfa/static/components/config/views/config.radius.edit.html:67
++msgid "Enforce Message-Authenticator"
++msgstr ""
++
++#: edumfa/static/components/config/views/config.radius.edit.html:75
++msgid "Enforce usage of Message-Authenticator attribute"
++msgstr ""
++
+ #: edumfa/static/components/user/views/user.details.html:189
+ msgid "Enroll New Token"
+ msgstr ""
+@@ -1322,6 +1330,7 @@ msgid ""
+ "a>!"
+ msgstr ""
+ 
++#: edumfa/static/components/token/views/token.enroll.edupush.html:6
+ #: edumfa/static/components/token/views/token.enroll.push.html:6
+ msgid ""
+ "For the enrollment process and for the authentication process your "
+@@ -1674,6 +1683,7 @@ msgstr ""
+ msgid "Interval"
+ msgstr ""
+ 
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:22
+ #: edumfa/static/components/token/views/token.enrolled.push.html:22
+ msgid "It will send the missing registration data to the configured endpoint."
+ msgstr ""
+@@ -2133,7 +2143,7 @@ msgid "Parameters"
+ msgstr ""
+ 
+ #: edumfa/static/components/config/views/config.edumfaserver.edit.html:57
+-#: edumfa/static/components/config/views/config.radius.edit.html:105
++#: edumfa/static/components/config/views/config.radius.edit.html:119
+ #: edumfa/static/components/config/views/config.resolvers.sql.html:79
+ #: edumfa/static/components/config/views/config.smtp.edit.html:86
+ #: edumfa/static/components/dialogs/views/dialog.lock.html:20
+@@ -2191,6 +2201,7 @@ msgstr ""
+ msgid "Please confirm with one of these tokens:"
+ msgstr ""
+ 
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:4
+ #: edumfa/static/components/token/views/token.enrolled.push.html:4
+ msgid ""
+ "Please note, that your smartphone needs internet access during the "
+@@ -2207,6 +2218,14 @@ msgstr ""
+ msgid "Please provide the base URL of the eduMFA server."
+ msgstr ""
+ 
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:9
++msgid ""
++"Please scan the QR code with the eduMFA Authenticator App\n"
++"            or click <a href=\"{{ enrolledToken.pushurl.value }}\">this "
++"link</a> on your\n"
++"            smartphone."
++msgstr ""
++
+ #: edumfa/static/components/token/views/token.enrolled.push.html:9
+ msgid ""
+ "Please scan the QR code with the privacyIDEA Authenticator App\n"
+@@ -2697,7 +2716,7 @@ msgstr ""
+ msgid "Save Policy"
+ msgstr ""
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:120
++#: edumfa/static/components/config/views/config.radius.edit.html:134
+ msgid "Save RADIUS server"
+ msgstr ""
+ 
+@@ -2770,7 +2789,7 @@ msgstr ""
+ msgid "Searching token..."
+ msgstr ""
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:68
++#: edumfa/static/components/config/views/config.radius.edit.html:82
+ #: edumfa/static/components/config/views/config.resolvers.scim.html:62
+ #: edumfa/static/components/token/views/token.enroll.indexedsecret.html:11
+ msgid "Secret"
+@@ -2831,7 +2850,7 @@ msgstr ""
+ msgid "Send mail from job queue"
+ msgstr ""
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:111
++#: edumfa/static/components/config/views/config.radius.edit.html:125
+ msgid "Send test RADIUS request"
+ msgstr ""
+ 
+@@ -4142,7 +4161,7 @@ msgstr ""
+ #: edumfa/static/components/config/views/config.edumfaserver.edit.html:51
+ #: edumfa/static/components/config/views/config.policies.details.html:212
+ #: edumfa/static/components/config/views/config.policies.list.html:24
+-#: edumfa/static/components/config/views/config.radius.edit.html:99
++#: edumfa/static/components/config/views/config.radius.edit.html:113
+ #: edumfa/static/templates/menu.html:62
+ msgid "User"
+ msgstr ""
+@@ -4280,6 +4299,7 @@ msgstr "Тавтай морил"
+ msgid "Where statement"
+ msgstr ""
+ 
++#: edumfa/static/components/token/views/token.enroll.edupush.html:1
+ #: edumfa/static/components/token/views/token.enroll.push.html:1
+ msgid ""
+ "With the PUSH token eduMFA sends a notification to your registered "
+@@ -4427,6 +4447,7 @@ msgid ""
+ msgstr ""
+ 
+ #: edumfa/static/components/token/views/token.enrolled.daypassword.html:43
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:19
+ #: edumfa/static/components/token/views/token.enrolled.hotp.html:43
+ #: edumfa/static/components/token/views/token.enrolled.push.html:19
+ #: edumfa/static/components/token/views/token.enrolled.totp.html:43
+diff --git a/po/nb_NO.po b/po/nb_NO.po
+index 287c24a9d..c60418bec 100644
+--- a/po/nb_NO.po
++++ b/po/nb_NO.po
+@@ -842,7 +842,7 @@ msgstr ""
+ #: edumfa/static/components/config/views/config.events.list.html:13
+ #: edumfa/static/components/config/views/config.periodictasks.details.html:32
+ #: edumfa/static/components/config/views/config.periodictasks.list.html:8
+-#: edumfa/static/components/config/views/config.radius.edit.html:88
++#: edumfa/static/components/config/views/config.radius.edit.html:102
+ #: edumfa/static/components/config/views/config.radius.list.html:8
+ #: edumfa/static/components/config/views/config.serviceid.edit.html:28
+ #: edumfa/static/components/config/views/config.serviceid.list.html:10
+@@ -879,7 +879,7 @@ msgstr ""
+ msgid "Details for user {{ username }} in realm"
+ msgstr ""
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:79
++#: edumfa/static/components/config/views/config.radius.edit.html:93
+ #: edumfa/static/components/config/views/config.radius.list.html:7
+ msgid "Dictionary"
+ msgstr ""
+@@ -1126,6 +1126,14 @@ msgstr ""
+ msgid "Endpoint (URL)"
+ msgstr ""
+ 
++#: edumfa/static/components/config/views/config.radius.edit.html:67
++msgid "Enforce Message-Authenticator"
++msgstr ""
++
++#: edumfa/static/components/config/views/config.radius.edit.html:75
++msgid "Enforce usage of Message-Authenticator attribute"
++msgstr ""
++
+ #: edumfa/static/components/user/views/user.details.html:189
+ msgid "Enroll New Token"
+ msgstr ""
+@@ -1309,6 +1317,7 @@ msgid ""
+ "a>!"
+ msgstr ""
+ 
++#: edumfa/static/components/token/views/token.enroll.edupush.html:6
+ #: edumfa/static/components/token/views/token.enroll.push.html:6
+ msgid ""
+ "For the enrollment process and for the authentication process your "
+@@ -1661,6 +1670,7 @@ msgstr ""
+ msgid "Interval"
+ msgstr ""
+ 
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:22
+ #: edumfa/static/components/token/views/token.enrolled.push.html:22
+ msgid "It will send the missing registration data to the configured endpoint."
+ msgstr ""
+@@ -2119,7 +2129,7 @@ msgid "Parameters"
+ msgstr ""
+ 
+ #: edumfa/static/components/config/views/config.edumfaserver.edit.html:57
+-#: edumfa/static/components/config/views/config.radius.edit.html:105
++#: edumfa/static/components/config/views/config.radius.edit.html:119
+ #: edumfa/static/components/config/views/config.resolvers.sql.html:79
+ #: edumfa/static/components/config/views/config.smtp.edit.html:86
+ #: edumfa/static/components/dialogs/views/dialog.lock.html:20
+@@ -2177,6 +2187,7 @@ msgstr ""
+ msgid "Please confirm with one of these tokens:"
+ msgstr ""
+ 
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:4
+ #: edumfa/static/components/token/views/token.enrolled.push.html:4
+ msgid ""
+ "Please note, that your smartphone needs internet access during the "
+@@ -2193,6 +2204,14 @@ msgstr ""
+ msgid "Please provide the base URL of the eduMFA server."
+ msgstr ""
+ 
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:9
++msgid ""
++"Please scan the QR code with the eduMFA Authenticator App\n"
++"            or click <a href=\"{{ enrolledToken.pushurl.value }}\">this "
++"link</a> on your\n"
++"            smartphone."
++msgstr ""
++
+ #: edumfa/static/components/token/views/token.enrolled.push.html:9
+ msgid ""
+ "Please scan the QR code with the privacyIDEA Authenticator App\n"
+@@ -2682,7 +2701,7 @@ msgstr ""
+ msgid "Save Policy"
+ msgstr ""
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:120
++#: edumfa/static/components/config/views/config.radius.edit.html:134
+ msgid "Save RADIUS server"
+ msgstr ""
+ 
+@@ -2755,7 +2774,7 @@ msgstr ""
+ msgid "Searching token..."
+ msgstr ""
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:68
++#: edumfa/static/components/config/views/config.radius.edit.html:82
+ #: edumfa/static/components/config/views/config.resolvers.scim.html:62
+ #: edumfa/static/components/token/views/token.enroll.indexedsecret.html:11
+ msgid "Secret"
+@@ -2816,7 +2835,7 @@ msgstr ""
+ msgid "Send mail from job queue"
+ msgstr ""
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:111
++#: edumfa/static/components/config/views/config.radius.edit.html:125
+ msgid "Send test RADIUS request"
+ msgstr ""
+ 
+@@ -4126,7 +4145,7 @@ msgstr ""
+ #: edumfa/static/components/config/views/config.edumfaserver.edit.html:51
+ #: edumfa/static/components/config/views/config.policies.details.html:212
+ #: edumfa/static/components/config/views/config.policies.list.html:24
+-#: edumfa/static/components/config/views/config.radius.edit.html:99
++#: edumfa/static/components/config/views/config.radius.edit.html:113
+ #: edumfa/static/templates/menu.html:62
+ msgid "User"
+ msgstr ""
+@@ -4264,6 +4283,7 @@ msgstr ""
+ msgid "Where statement"
+ msgstr ""
+ 
++#: edumfa/static/components/token/views/token.enroll.edupush.html:1
+ #: edumfa/static/components/token/views/token.enroll.push.html:1
+ msgid ""
+ "With the PUSH token eduMFA sends a notification to your registered "
+@@ -4410,6 +4430,7 @@ msgid ""
+ msgstr ""
+ 
+ #: edumfa/static/components/token/views/token.enrolled.daypassword.html:43
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:19
+ #: edumfa/static/components/token/views/token.enrolled.hotp.html:43
+ #: edumfa/static/components/token/views/token.enrolled.push.html:19
+ #: edumfa/static/components/token/views/token.enrolled.totp.html:43
+diff --git a/po/nl.po b/po/nl.po
+index 854802074..affa78804 100644
+--- a/po/nl.po
++++ b/po/nl.po
+@@ -914,7 +914,7 @@ msgstr "Verwijder gebruiker"
+ #: edumfa/static/components/config/views/config.events.list.html:13
+ #: edumfa/static/components/config/views/config.periodictasks.details.html:32
+ #: edumfa/static/components/config/views/config.periodictasks.list.html:8
+-#: edumfa/static/components/config/views/config.radius.edit.html:88
++#: edumfa/static/components/config/views/config.radius.edit.html:102
+ #: edumfa/static/components/config/views/config.radius.list.html:8
+ #: edumfa/static/components/config/views/config.serviceid.edit.html:28
+ #: edumfa/static/components/config/views/config.serviceid.list.html:10
+@@ -953,7 +953,7 @@ msgstr ""
+ msgid "Details for user {{ username }} in realm"
+ msgstr "Details voor gebruiker {{ username }} in realm"
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:79
++#: edumfa/static/components/config/views/config.radius.edit.html:93
+ #: edumfa/static/components/config/views/config.radius.list.html:7
+ msgid "Dictionary"
+ msgstr "Woordenlijst"
+@@ -1217,6 +1217,14 @@ msgstr "Einddatum voor startdatum!"
+ msgid "Endpoint (URL)"
+ msgstr "Eindpunt (URL)"
+ 
++#: edumfa/static/components/config/views/config.radius.edit.html:67
++msgid "Enforce Message-Authenticator"
++msgstr ""
++
++#: edumfa/static/components/config/views/config.radius.edit.html:75
++msgid "Enforce usage of Message-Authenticator attribute"
++msgstr ""
++
+ #: edumfa/static/components/user/views/user.details.html:189
+ msgid "Enroll New Token"
+ msgstr "Nieuw token registreren"
+@@ -1417,6 +1425,7 @@ msgstr ""
+ "    <a ui-sref=\"config.tokens({tokentype:'yubico'})\">Yubico token-"
+ "configuratie</a> instellen!"
+ 
++#: edumfa/static/components/token/views/token.enroll.edupush.html:6
+ #: edumfa/static/components/token/views/token.enroll.push.html:6
+ msgid ""
+ "For the enrollment process and for the authentication process your "
+@@ -1820,6 +1829,7 @@ msgstr "Info"
+ msgid "Interval"
+ msgstr "Interval"
+ 
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:22
+ #: edumfa/static/components/token/views/token.enrolled.push.html:22
+ msgid "It will send the missing registration data to the configured endpoint."
+ msgstr ""
+@@ -2299,7 +2309,7 @@ msgid "Parameters"
+ msgstr "Parameters"
+ 
+ #: edumfa/static/components/config/views/config.edumfaserver.edit.html:57
+-#: edumfa/static/components/config/views/config.radius.edit.html:105
++#: edumfa/static/components/config/views/config.radius.edit.html:119
+ #: edumfa/static/components/config/views/config.resolvers.sql.html:79
+ #: edumfa/static/components/config/views/config.smtp.edit.html:86
+ #: edumfa/static/components/dialogs/views/dialog.lock.html:20
+@@ -2357,6 +2367,7 @@ msgstr "Beantwoord minstens {{ num_answers }} van volgende vragen."
+ msgid "Please confirm with one of these tokens:"
+ msgstr "Bevestig met minstens één van deze tokens:"
+ 
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:4
+ #: edumfa/static/components/token/views/token.enrolled.push.html:4
+ msgid ""
+ "Please note, that your smartphone needs internet access during the "
+@@ -2377,6 +2388,19 @@ msgstr ""
+ msgid "Please provide the base URL of the eduMFA server."
+ msgstr "Geef de basis-URL van de eduMFA-server."
+ 
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:9
++#, fuzzy
++msgid ""
++"Please scan the QR code with the eduMFA Authenticator App\n"
++"            or click <a href=\"{{ enrolledToken.pushurl.value }}\">this "
++"link</a> on your\n"
++"            smartphone."
++msgstr ""
++"San de QR-code met de privacyIDEA Authenticator app \n"
++"of klik op <a href=\"{{ enrolledToken.pushurl.value }}\">deze link</a> op "
++"uw \n"
++"smartphone."
++
+ #: edumfa/static/components/token/views/token.enrolled.push.html:9
+ msgid ""
+ "Please scan the QR code with the privacyIDEA Authenticator App\n"
+@@ -2880,7 +2904,7 @@ msgstr "Bewaar opties"
+ msgid "Save Policy"
+ msgstr "Bewaar beleid"
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:120
++#: edumfa/static/components/config/views/config.radius.edit.html:134
+ msgid "Save RADIUS server"
+ msgstr "Bewaar RADIUS-server"
+ 
+@@ -2954,7 +2978,7 @@ msgstr "Zoekfilter"
+ msgid "Searching token..."
+ msgstr "Token zoeken ..."
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:68
++#: edumfa/static/components/config/views/config.radius.edit.html:82
+ #: edumfa/static/components/config/views/config.resolvers.scim.html:62
+ #: edumfa/static/components/token/views/token.enroll.indexedsecret.html:11
+ msgid "Secret"
+@@ -3027,7 +3051,7 @@ msgstr "Stuur test e-mail"
+ msgid "Send mail from job queue"
+ msgstr "Stuur een mail van de takenwachtrij"
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:111
++#: edumfa/static/components/config/views/config.radius.edit.html:125
+ msgid "Send test RADIUS request"
+ msgstr "Stuur een test RADIUS-vraag"
+ 
+@@ -4677,7 +4701,7 @@ msgstr "Gebruik twee-stap aanmelding met de privacyIDEA Authenticator App"
+ #: edumfa/static/components/config/views/config.edumfaserver.edit.html:51
+ #: edumfa/static/components/config/views/config.policies.details.html:212
+ #: edumfa/static/components/config/views/config.policies.list.html:24
+-#: edumfa/static/components/config/views/config.radius.edit.html:99
++#: edumfa/static/components/config/views/config.radius.edit.html:113
+ #: edumfa/static/templates/menu.html:62
+ msgid "User"
+ msgstr "Gebruiker"
+@@ -4818,6 +4842,7 @@ msgstr "Welkom"
+ msgid "Where statement"
+ msgstr "Where statement"
+ 
++#: edumfa/static/components/token/views/token.enroll.edupush.html:1
+ #: edumfa/static/components/token/views/token.enroll.push.html:1
+ msgid ""
+ "With the PUSH token eduMFA sends a notification to your registered "
+@@ -5016,6 +5041,7 @@ msgstr ""
+ "     instellen voor token {{ pin_change_serial }}."
+ 
+ #: edumfa/static/components/token/views/token.enrolled.daypassword.html:43
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:19
+ #: edumfa/static/components/token/views/token.enrolled.hotp.html:43
+ #: edumfa/static/components/token/views/token.enrolled.push.html:19
+ #: edumfa/static/components/token/views/token.enrolled.totp.html:43
+diff --git a/po/pl.po b/po/pl.po
+index 2a7f6054d..2f8d7fc07 100644
+--- a/po/pl.po
++++ b/po/pl.po
+@@ -832,7 +832,7 @@ msgstr ""
+ #: edumfa/static/components/config/views/config.events.list.html:13
+ #: edumfa/static/components/config/views/config.periodictasks.details.html:32
+ #: edumfa/static/components/config/views/config.periodictasks.list.html:8
+-#: edumfa/static/components/config/views/config.radius.edit.html:88
++#: edumfa/static/components/config/views/config.radius.edit.html:102
+ #: edumfa/static/components/config/views/config.radius.list.html:8
+ #: edumfa/static/components/config/views/config.serviceid.edit.html:28
+ #: edumfa/static/components/config/views/config.serviceid.list.html:10
+@@ -869,7 +869,7 @@ msgstr ""
+ msgid "Details for user {{ username }} in realm"
+ msgstr ""
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:79
++#: edumfa/static/components/config/views/config.radius.edit.html:93
+ #: edumfa/static/components/config/views/config.radius.list.html:7
+ msgid "Dictionary"
+ msgstr ""
+@@ -1116,6 +1116,14 @@ msgstr ""
+ msgid "Endpoint (URL)"
+ msgstr ""
+ 
++#: edumfa/static/components/config/views/config.radius.edit.html:67
++msgid "Enforce Message-Authenticator"
++msgstr ""
++
++#: edumfa/static/components/config/views/config.radius.edit.html:75
++msgid "Enforce usage of Message-Authenticator attribute"
++msgstr ""
++
+ #: edumfa/static/components/user/views/user.details.html:189
+ msgid "Enroll New Token"
+ msgstr ""
+@@ -1299,6 +1307,7 @@ msgid ""
+ "a>!"
+ msgstr ""
+ 
++#: edumfa/static/components/token/views/token.enroll.edupush.html:6
+ #: edumfa/static/components/token/views/token.enroll.push.html:6
+ msgid ""
+ "For the enrollment process and for the authentication process your "
+@@ -1651,6 +1660,7 @@ msgstr ""
+ msgid "Interval"
+ msgstr ""
+ 
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:22
+ #: edumfa/static/components/token/views/token.enrolled.push.html:22
+ msgid "It will send the missing registration data to the configured endpoint."
+ msgstr ""
+@@ -2109,7 +2119,7 @@ msgid "Parameters"
+ msgstr ""
+ 
+ #: edumfa/static/components/config/views/config.edumfaserver.edit.html:57
+-#: edumfa/static/components/config/views/config.radius.edit.html:105
++#: edumfa/static/components/config/views/config.radius.edit.html:119
+ #: edumfa/static/components/config/views/config.resolvers.sql.html:79
+ #: edumfa/static/components/config/views/config.smtp.edit.html:86
+ #: edumfa/static/components/dialogs/views/dialog.lock.html:20
+@@ -2167,6 +2177,7 @@ msgstr ""
+ msgid "Please confirm with one of these tokens:"
+ msgstr ""
+ 
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:4
+ #: edumfa/static/components/token/views/token.enrolled.push.html:4
+ msgid ""
+ "Please note, that your smartphone needs internet access during the "
+@@ -2183,6 +2194,14 @@ msgstr ""
+ msgid "Please provide the base URL of the eduMFA server."
+ msgstr ""
+ 
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:9
++msgid ""
++"Please scan the QR code with the eduMFA Authenticator App\n"
++"            or click <a href=\"{{ enrolledToken.pushurl.value }}\">this "
++"link</a> on your\n"
++"            smartphone."
++msgstr ""
++
+ #: edumfa/static/components/token/views/token.enrolled.push.html:9
+ msgid ""
+ "Please scan the QR code with the privacyIDEA Authenticator App\n"
+@@ -2671,7 +2690,7 @@ msgstr ""
+ msgid "Save Policy"
+ msgstr ""
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:120
++#: edumfa/static/components/config/views/config.radius.edit.html:134
+ msgid "Save RADIUS server"
+ msgstr ""
+ 
+@@ -2744,7 +2763,7 @@ msgstr ""
+ msgid "Searching token..."
+ msgstr ""
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:68
++#: edumfa/static/components/config/views/config.radius.edit.html:82
+ #: edumfa/static/components/config/views/config.resolvers.scim.html:62
+ #: edumfa/static/components/token/views/token.enroll.indexedsecret.html:11
+ msgid "Secret"
+@@ -2805,7 +2824,7 @@ msgstr ""
+ msgid "Send mail from job queue"
+ msgstr ""
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:111
++#: edumfa/static/components/config/views/config.radius.edit.html:125
+ msgid "Send test RADIUS request"
+ msgstr ""
+ 
+@@ -4114,7 +4133,7 @@ msgstr ""
+ #: edumfa/static/components/config/views/config.edumfaserver.edit.html:51
+ #: edumfa/static/components/config/views/config.policies.details.html:212
+ #: edumfa/static/components/config/views/config.policies.list.html:24
+-#: edumfa/static/components/config/views/config.radius.edit.html:99
++#: edumfa/static/components/config/views/config.radius.edit.html:113
+ #: edumfa/static/templates/menu.html:62
+ msgid "User"
+ msgstr ""
+@@ -4252,6 +4271,7 @@ msgstr ""
+ msgid "Where statement"
+ msgstr ""
+ 
++#: edumfa/static/components/token/views/token.enroll.edupush.html:1
+ #: edumfa/static/components/token/views/token.enroll.push.html:1
+ msgid ""
+ "With the PUSH token eduMFA sends a notification to your registered "
+@@ -4398,6 +4418,7 @@ msgid ""
+ msgstr ""
+ 
+ #: edumfa/static/components/token/views/token.enrolled.daypassword.html:43
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:19
+ #: edumfa/static/components/token/views/token.enrolled.hotp.html:43
+ #: edumfa/static/components/token/views/token.enrolled.push.html:19
+ #: edumfa/static/components/token/views/token.enrolled.totp.html:43
+diff --git a/po/pt_BR.po b/po/pt_BR.po
+index 231e1ad27..f1c12a692 100644
+--- a/po/pt_BR.po
++++ b/po/pt_BR.po
+@@ -838,7 +838,7 @@ msgstr ""
+ #: edumfa/static/components/config/views/config.events.list.html:13
+ #: edumfa/static/components/config/views/config.periodictasks.details.html:32
+ #: edumfa/static/components/config/views/config.periodictasks.list.html:8
+-#: edumfa/static/components/config/views/config.radius.edit.html:88
++#: edumfa/static/components/config/views/config.radius.edit.html:102
+ #: edumfa/static/components/config/views/config.radius.list.html:8
+ #: edumfa/static/components/config/views/config.serviceid.edit.html:28
+ #: edumfa/static/components/config/views/config.serviceid.list.html:10
+@@ -875,7 +875,7 @@ msgstr ""
+ msgid "Details for user {{ username }} in realm"
+ msgstr ""
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:79
++#: edumfa/static/components/config/views/config.radius.edit.html:93
+ #: edumfa/static/components/config/views/config.radius.list.html:7
+ msgid "Dictionary"
+ msgstr ""
+@@ -1122,6 +1122,14 @@ msgstr ""
+ msgid "Endpoint (URL)"
+ msgstr ""
+ 
++#: edumfa/static/components/config/views/config.radius.edit.html:67
++msgid "Enforce Message-Authenticator"
++msgstr ""
++
++#: edumfa/static/components/config/views/config.radius.edit.html:75
++msgid "Enforce usage of Message-Authenticator attribute"
++msgstr ""
++
+ #: edumfa/static/components/user/views/user.details.html:189
+ msgid "Enroll New Token"
+ msgstr ""
+@@ -1305,6 +1313,7 @@ msgid ""
+ "a>!"
+ msgstr ""
+ 
++#: edumfa/static/components/token/views/token.enroll.edupush.html:6
+ #: edumfa/static/components/token/views/token.enroll.push.html:6
+ msgid ""
+ "For the enrollment process and for the authentication process your "
+@@ -1657,6 +1666,7 @@ msgstr ""
+ msgid "Interval"
+ msgstr ""
+ 
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:22
+ #: edumfa/static/components/token/views/token.enrolled.push.html:22
+ msgid "It will send the missing registration data to the configured endpoint."
+ msgstr ""
+@@ -2115,7 +2125,7 @@ msgid "Parameters"
+ msgstr ""
+ 
+ #: edumfa/static/components/config/views/config.edumfaserver.edit.html:57
+-#: edumfa/static/components/config/views/config.radius.edit.html:105
++#: edumfa/static/components/config/views/config.radius.edit.html:119
+ #: edumfa/static/components/config/views/config.resolvers.sql.html:79
+ #: edumfa/static/components/config/views/config.smtp.edit.html:86
+ #: edumfa/static/components/dialogs/views/dialog.lock.html:20
+@@ -2173,6 +2183,7 @@ msgstr ""
+ msgid "Please confirm with one of these tokens:"
+ msgstr ""
+ 
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:4
+ #: edumfa/static/components/token/views/token.enrolled.push.html:4
+ msgid ""
+ "Please note, that your smartphone needs internet access during the "
+@@ -2189,6 +2200,14 @@ msgstr ""
+ msgid "Please provide the base URL of the eduMFA server."
+ msgstr ""
+ 
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:9
++msgid ""
++"Please scan the QR code with the eduMFA Authenticator App\n"
++"            or click <a href=\"{{ enrolledToken.pushurl.value }}\">this "
++"link</a> on your\n"
++"            smartphone."
++msgstr ""
++
+ #: edumfa/static/components/token/views/token.enrolled.push.html:9
+ msgid ""
+ "Please scan the QR code with the privacyIDEA Authenticator App\n"
+@@ -2677,7 +2696,7 @@ msgstr ""
+ msgid "Save Policy"
+ msgstr ""
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:120
++#: edumfa/static/components/config/views/config.radius.edit.html:134
+ msgid "Save RADIUS server"
+ msgstr ""
+ 
+@@ -2750,7 +2769,7 @@ msgstr ""
+ msgid "Searching token..."
+ msgstr ""
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:68
++#: edumfa/static/components/config/views/config.radius.edit.html:82
+ #: edumfa/static/components/config/views/config.resolvers.scim.html:62
+ #: edumfa/static/components/token/views/token.enroll.indexedsecret.html:11
+ msgid "Secret"
+@@ -2811,7 +2830,7 @@ msgstr ""
+ msgid "Send mail from job queue"
+ msgstr ""
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:111
++#: edumfa/static/components/config/views/config.radius.edit.html:125
+ msgid "Send test RADIUS request"
+ msgstr ""
+ 
+@@ -4120,7 +4139,7 @@ msgstr ""
+ #: edumfa/static/components/config/views/config.edumfaserver.edit.html:51
+ #: edumfa/static/components/config/views/config.policies.details.html:212
+ #: edumfa/static/components/config/views/config.policies.list.html:24
+-#: edumfa/static/components/config/views/config.radius.edit.html:99
++#: edumfa/static/components/config/views/config.radius.edit.html:113
+ #: edumfa/static/templates/menu.html:62
+ msgid "User"
+ msgstr ""
+@@ -4258,6 +4277,7 @@ msgstr ""
+ msgid "Where statement"
+ msgstr ""
+ 
++#: edumfa/static/components/token/views/token.enroll.edupush.html:1
+ #: edumfa/static/components/token/views/token.enroll.push.html:1
+ msgid ""
+ "With the PUSH token eduMFA sends a notification to your registered "
+@@ -4404,6 +4424,7 @@ msgid ""
+ msgstr ""
+ 
+ #: edumfa/static/components/token/views/token.enrolled.daypassword.html:43
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:19
+ #: edumfa/static/components/token/views/token.enrolled.hotp.html:43
+ #: edumfa/static/components/token/views/token.enrolled.push.html:19
+ #: edumfa/static/components/token/views/token.enrolled.totp.html:43
+diff --git a/po/ro.po b/po/ro.po
+index d9f3dcee0..76523b8ea 100644
+--- a/po/ro.po
++++ b/po/ro.po
+@@ -876,7 +876,7 @@ msgstr ""
+ #: edumfa/static/components/config/views/config.events.list.html:13
+ #: edumfa/static/components/config/views/config.periodictasks.details.html:32
+ #: edumfa/static/components/config/views/config.periodictasks.list.html:8
+-#: edumfa/static/components/config/views/config.radius.edit.html:88
++#: edumfa/static/components/config/views/config.radius.edit.html:102
+ #: edumfa/static/components/config/views/config.radius.list.html:8
+ #: edumfa/static/components/config/views/config.serviceid.edit.html:28
+ #: edumfa/static/components/config/views/config.serviceid.list.html:10
+@@ -913,7 +913,7 @@ msgstr ""
+ msgid "Details for user {{ username }} in realm"
+ msgstr ""
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:79
++#: edumfa/static/components/config/views/config.radius.edit.html:93
+ #: edumfa/static/components/config/views/config.radius.list.html:7
+ msgid "Dictionary"
+ msgstr ""
+@@ -1160,6 +1160,14 @@ msgstr ""
+ msgid "Endpoint (URL)"
+ msgstr ""
+ 
++#: edumfa/static/components/config/views/config.radius.edit.html:67
++msgid "Enforce Message-Authenticator"
++msgstr ""
++
++#: edumfa/static/components/config/views/config.radius.edit.html:75
++msgid "Enforce usage of Message-Authenticator attribute"
++msgstr ""
++
+ #: edumfa/static/components/user/views/user.details.html:189
+ msgid "Enroll New Token"
+ msgstr ""
+@@ -1343,6 +1351,7 @@ msgid ""
+ "a>!"
+ msgstr ""
+ 
++#: edumfa/static/components/token/views/token.enroll.edupush.html:6
+ #: edumfa/static/components/token/views/token.enroll.push.html:6
+ msgid ""
+ "For the enrollment process and for the authentication process your "
+@@ -1695,6 +1704,7 @@ msgstr ""
+ msgid "Interval"
+ msgstr ""
+ 
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:22
+ #: edumfa/static/components/token/views/token.enrolled.push.html:22
+ msgid "It will send the missing registration data to the configured endpoint."
+ msgstr ""
+@@ -2153,7 +2163,7 @@ msgid "Parameters"
+ msgstr ""
+ 
+ #: edumfa/static/components/config/views/config.edumfaserver.edit.html:57
+-#: edumfa/static/components/config/views/config.radius.edit.html:105
++#: edumfa/static/components/config/views/config.radius.edit.html:119
+ #: edumfa/static/components/config/views/config.resolvers.sql.html:79
+ #: edumfa/static/components/config/views/config.smtp.edit.html:86
+ #: edumfa/static/components/dialogs/views/dialog.lock.html:20
+@@ -2211,6 +2221,7 @@ msgstr ""
+ msgid "Please confirm with one of these tokens:"
+ msgstr ""
+ 
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:4
+ #: edumfa/static/components/token/views/token.enrolled.push.html:4
+ msgid ""
+ "Please note, that your smartphone needs internet access during the "
+@@ -2227,6 +2238,14 @@ msgstr ""
+ msgid "Please provide the base URL of the eduMFA server."
+ msgstr ""
+ 
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:9
++msgid ""
++"Please scan the QR code with the eduMFA Authenticator App\n"
++"            or click <a href=\"{{ enrolledToken.pushurl.value }}\">this "
++"link</a> on your\n"
++"            smartphone."
++msgstr ""
++
+ #: edumfa/static/components/token/views/token.enrolled.push.html:9
+ msgid ""
+ "Please scan the QR code with the privacyIDEA Authenticator App\n"
+@@ -2715,7 +2734,7 @@ msgstr ""
+ msgid "Save Policy"
+ msgstr ""
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:120
++#: edumfa/static/components/config/views/config.radius.edit.html:134
+ msgid "Save RADIUS server"
+ msgstr ""
+ 
+@@ -2788,7 +2807,7 @@ msgstr ""
+ msgid "Searching token..."
+ msgstr ""
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:68
++#: edumfa/static/components/config/views/config.radius.edit.html:82
+ #: edumfa/static/components/config/views/config.resolvers.scim.html:62
+ #: edumfa/static/components/token/views/token.enroll.indexedsecret.html:11
+ msgid "Secret"
+@@ -2849,7 +2868,7 @@ msgstr ""
+ msgid "Send mail from job queue"
+ msgstr ""
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:111
++#: edumfa/static/components/config/views/config.radius.edit.html:125
+ msgid "Send test RADIUS request"
+ msgstr ""
+ 
+@@ -4158,7 +4177,7 @@ msgstr ""
+ #: edumfa/static/components/config/views/config.edumfaserver.edit.html:51
+ #: edumfa/static/components/config/views/config.policies.details.html:212
+ #: edumfa/static/components/config/views/config.policies.list.html:24
+-#: edumfa/static/components/config/views/config.radius.edit.html:99
++#: edumfa/static/components/config/views/config.radius.edit.html:113
+ #: edumfa/static/templates/menu.html:62
+ msgid "User"
+ msgstr ""
+@@ -4296,6 +4315,7 @@ msgstr ""
+ msgid "Where statement"
+ msgstr ""
+ 
++#: edumfa/static/components/token/views/token.enroll.edupush.html:1
+ #: edumfa/static/components/token/views/token.enroll.push.html:1
+ msgid ""
+ "With the PUSH token eduMFA sends a notification to your registered "
+@@ -4442,6 +4462,7 @@ msgid ""
+ msgstr ""
+ 
+ #: edumfa/static/components/token/views/token.enrolled.daypassword.html:43
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:19
+ #: edumfa/static/components/token/views/token.enrolled.hotp.html:43
+ #: edumfa/static/components/token/views/token.enrolled.push.html:19
+ #: edumfa/static/components/token/views/token.enrolled.totp.html:43
+diff --git a/po/ru.po b/po/ru.po
+index 0e4c4cac4..0d406fd5b 100644
+--- a/po/ru.po
++++ b/po/ru.po
+@@ -869,7 +869,7 @@ msgstr ""
+ #: edumfa/static/components/config/views/config.events.list.html:13
+ #: edumfa/static/components/config/views/config.periodictasks.details.html:32
+ #: edumfa/static/components/config/views/config.periodictasks.list.html:8
+-#: edumfa/static/components/config/views/config.radius.edit.html:88
++#: edumfa/static/components/config/views/config.radius.edit.html:102
+ #: edumfa/static/components/config/views/config.radius.list.html:8
+ #: edumfa/static/components/config/views/config.serviceid.edit.html:28
+ #: edumfa/static/components/config/views/config.serviceid.list.html:10
+@@ -906,7 +906,7 @@ msgstr ""
+ msgid "Details for user {{ username }} in realm"
+ msgstr ""
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:79
++#: edumfa/static/components/config/views/config.radius.edit.html:93
+ #: edumfa/static/components/config/views/config.radius.list.html:7
+ msgid "Dictionary"
+ msgstr ""
+@@ -1153,6 +1153,14 @@ msgstr ""
+ msgid "Endpoint (URL)"
+ msgstr ""
+ 
++#: edumfa/static/components/config/views/config.radius.edit.html:67
++msgid "Enforce Message-Authenticator"
++msgstr ""
++
++#: edumfa/static/components/config/views/config.radius.edit.html:75
++msgid "Enforce usage of Message-Authenticator attribute"
++msgstr ""
++
+ #: edumfa/static/components/user/views/user.details.html:189
+ msgid "Enroll New Token"
+ msgstr ""
+@@ -1339,6 +1347,7 @@ msgid ""
+ "a>!"
+ msgstr ""
+ 
++#: edumfa/static/components/token/views/token.enroll.edupush.html:6
+ #: edumfa/static/components/token/views/token.enroll.push.html:6
+ msgid ""
+ "For the enrollment process and for the authentication process your "
+@@ -1691,6 +1700,7 @@ msgstr ""
+ msgid "Interval"
+ msgstr ""
+ 
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:22
+ #: edumfa/static/components/token/views/token.enrolled.push.html:22
+ msgid "It will send the missing registration data to the configured endpoint."
+ msgstr ""
+@@ -2153,7 +2163,7 @@ msgid "Parameters"
+ msgstr ""
+ 
+ #: edumfa/static/components/config/views/config.edumfaserver.edit.html:57
+-#: edumfa/static/components/config/views/config.radius.edit.html:105
++#: edumfa/static/components/config/views/config.radius.edit.html:119
+ #: edumfa/static/components/config/views/config.resolvers.sql.html:79
+ #: edumfa/static/components/config/views/config.smtp.edit.html:86
+ #: edumfa/static/components/dialogs/views/dialog.lock.html:20
+@@ -2211,6 +2221,7 @@ msgstr ""
+ msgid "Please confirm with one of these tokens:"
+ msgstr ""
+ 
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:4
+ #: edumfa/static/components/token/views/token.enrolled.push.html:4
+ msgid ""
+ "Please note, that your smartphone needs internet access during the "
+@@ -2227,6 +2238,14 @@ msgstr ""
+ msgid "Please provide the base URL of the eduMFA server."
+ msgstr ""
+ 
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:9
++msgid ""
++"Please scan the QR code with the eduMFA Authenticator App\n"
++"            or click <a href=\"{{ enrolledToken.pushurl.value }}\">this "
++"link</a> on your\n"
++"            smartphone."
++msgstr ""
++
+ #: edumfa/static/components/token/views/token.enrolled.push.html:9
+ msgid ""
+ "Please scan the QR code with the privacyIDEA Authenticator App\n"
+@@ -2718,7 +2737,7 @@ msgstr ""
+ msgid "Save Policy"
+ msgstr "Активные политики"
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:120
++#: edumfa/static/components/config/views/config.radius.edit.html:134
+ msgid "Save RADIUS server"
+ msgstr ""
+ 
+@@ -2791,7 +2810,7 @@ msgstr ""
+ msgid "Searching token..."
+ msgstr ""
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:68
++#: edumfa/static/components/config/views/config.radius.edit.html:82
+ #: edumfa/static/components/config/views/config.resolvers.scim.html:62
+ #: edumfa/static/components/token/views/token.enroll.indexedsecret.html:11
+ msgid "Secret"
+@@ -2852,7 +2871,7 @@ msgstr ""
+ msgid "Send mail from job queue"
+ msgstr ""
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:111
++#: edumfa/static/components/config/views/config.radius.edit.html:125
+ msgid "Send test RADIUS request"
+ msgstr ""
+ 
+@@ -4163,7 +4182,7 @@ msgstr ""
+ #: edumfa/static/components/config/views/config.edumfaserver.edit.html:51
+ #: edumfa/static/components/config/views/config.policies.details.html:212
+ #: edumfa/static/components/config/views/config.policies.list.html:24
+-#: edumfa/static/components/config/views/config.radius.edit.html:99
++#: edumfa/static/components/config/views/config.radius.edit.html:113
+ #: edumfa/static/templates/menu.html:62
+ msgid "User"
+ msgstr ""
+@@ -4301,6 +4320,7 @@ msgstr ""
+ msgid "Where statement"
+ msgstr ""
+ 
++#: edumfa/static/components/token/views/token.enroll.edupush.html:1
+ #: edumfa/static/components/token/views/token.enroll.push.html:1
+ msgid ""
+ "With the PUSH token eduMFA sends a notification to your registered "
+@@ -4448,6 +4468,7 @@ msgid ""
+ msgstr ""
+ 
+ #: edumfa/static/components/token/views/token.enrolled.daypassword.html:43
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:19
+ #: edumfa/static/components/token/views/token.enrolled.hotp.html:43
+ #: edumfa/static/components/token/views/token.enrolled.push.html:19
+ #: edumfa/static/components/token/views/token.enrolled.totp.html:43
+diff --git a/po/si.po b/po/si.po
+index 614d9c0ed..8d379a1f6 100644
+--- a/po/si.po
++++ b/po/si.po
+@@ -838,7 +838,7 @@ msgstr ""
+ #: edumfa/static/components/config/views/config.events.list.html:13
+ #: edumfa/static/components/config/views/config.periodictasks.details.html:32
+ #: edumfa/static/components/config/views/config.periodictasks.list.html:8
+-#: edumfa/static/components/config/views/config.radius.edit.html:88
++#: edumfa/static/components/config/views/config.radius.edit.html:102
+ #: edumfa/static/components/config/views/config.radius.list.html:8
+ #: edumfa/static/components/config/views/config.serviceid.edit.html:28
+ #: edumfa/static/components/config/views/config.serviceid.list.html:10
+@@ -875,7 +875,7 @@ msgstr ""
+ msgid "Details for user {{ username }} in realm"
+ msgstr ""
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:79
++#: edumfa/static/components/config/views/config.radius.edit.html:93
+ #: edumfa/static/components/config/views/config.radius.list.html:7
+ msgid "Dictionary"
+ msgstr ""
+@@ -1122,6 +1122,14 @@ msgstr ""
+ msgid "Endpoint (URL)"
+ msgstr ""
+ 
++#: edumfa/static/components/config/views/config.radius.edit.html:67
++msgid "Enforce Message-Authenticator"
++msgstr ""
++
++#: edumfa/static/components/config/views/config.radius.edit.html:75
++msgid "Enforce usage of Message-Authenticator attribute"
++msgstr ""
++
+ #: edumfa/static/components/user/views/user.details.html:189
+ msgid "Enroll New Token"
+ msgstr ""
+@@ -1305,6 +1313,7 @@ msgid ""
+ "a>!"
+ msgstr ""
+ 
++#: edumfa/static/components/token/views/token.enroll.edupush.html:6
+ #: edumfa/static/components/token/views/token.enroll.push.html:6
+ msgid ""
+ "For the enrollment process and for the authentication process your "
+@@ -1657,6 +1666,7 @@ msgstr ""
+ msgid "Interval"
+ msgstr ""
+ 
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:22
+ #: edumfa/static/components/token/views/token.enrolled.push.html:22
+ msgid "It will send the missing registration data to the configured endpoint."
+ msgstr ""
+@@ -2115,7 +2125,7 @@ msgid "Parameters"
+ msgstr ""
+ 
+ #: edumfa/static/components/config/views/config.edumfaserver.edit.html:57
+-#: edumfa/static/components/config/views/config.radius.edit.html:105
++#: edumfa/static/components/config/views/config.radius.edit.html:119
+ #: edumfa/static/components/config/views/config.resolvers.sql.html:79
+ #: edumfa/static/components/config/views/config.smtp.edit.html:86
+ #: edumfa/static/components/dialogs/views/dialog.lock.html:20
+@@ -2173,6 +2183,7 @@ msgstr ""
+ msgid "Please confirm with one of these tokens:"
+ msgstr ""
+ 
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:4
+ #: edumfa/static/components/token/views/token.enrolled.push.html:4
+ msgid ""
+ "Please note, that your smartphone needs internet access during the "
+@@ -2189,6 +2200,14 @@ msgstr ""
+ msgid "Please provide the base URL of the eduMFA server."
+ msgstr ""
+ 
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:9
++msgid ""
++"Please scan the QR code with the eduMFA Authenticator App\n"
++"            or click <a href=\"{{ enrolledToken.pushurl.value }}\">this "
++"link</a> on your\n"
++"            smartphone."
++msgstr ""
++
+ #: edumfa/static/components/token/views/token.enrolled.push.html:9
+ msgid ""
+ "Please scan the QR code with the privacyIDEA Authenticator App\n"
+@@ -2677,7 +2696,7 @@ msgstr ""
+ msgid "Save Policy"
+ msgstr ""
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:120
++#: edumfa/static/components/config/views/config.radius.edit.html:134
+ msgid "Save RADIUS server"
+ msgstr ""
+ 
+@@ -2750,7 +2769,7 @@ msgstr ""
+ msgid "Searching token..."
+ msgstr ""
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:68
++#: edumfa/static/components/config/views/config.radius.edit.html:82
+ #: edumfa/static/components/config/views/config.resolvers.scim.html:62
+ #: edumfa/static/components/token/views/token.enroll.indexedsecret.html:11
+ msgid "Secret"
+@@ -2811,7 +2830,7 @@ msgstr ""
+ msgid "Send mail from job queue"
+ msgstr ""
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:111
++#: edumfa/static/components/config/views/config.radius.edit.html:125
+ msgid "Send test RADIUS request"
+ msgstr ""
+ 
+@@ -4120,7 +4139,7 @@ msgstr ""
+ #: edumfa/static/components/config/views/config.edumfaserver.edit.html:51
+ #: edumfa/static/components/config/views/config.policies.details.html:212
+ #: edumfa/static/components/config/views/config.policies.list.html:24
+-#: edumfa/static/components/config/views/config.radius.edit.html:99
++#: edumfa/static/components/config/views/config.radius.edit.html:113
+ #: edumfa/static/templates/menu.html:62
+ msgid "User"
+ msgstr ""
+@@ -4258,6 +4277,7 @@ msgstr ""
+ msgid "Where statement"
+ msgstr ""
+ 
++#: edumfa/static/components/token/views/token.enroll.edupush.html:1
+ #: edumfa/static/components/token/views/token.enroll.push.html:1
+ msgid ""
+ "With the PUSH token eduMFA sends a notification to your registered "
+@@ -4404,6 +4424,7 @@ msgid ""
+ msgstr ""
+ 
+ #: edumfa/static/components/token/views/token.enrolled.daypassword.html:43
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:19
+ #: edumfa/static/components/token/views/token.enrolled.hotp.html:43
+ #: edumfa/static/components/token/views/token.enrolled.push.html:19
+ #: edumfa/static/components/token/views/token.enrolled.totp.html:43
+diff --git a/po/template.pot b/po/template.pot
+index 2e42822ea..d800c7785 100644
+--- a/po/template.pot
++++ b/po/template.pot
+@@ -817,7 +817,7 @@ msgstr ""
+ #: edumfa/static/components/config/views/config.events.list.html:13
+ #: edumfa/static/components/config/views/config.periodictasks.details.html:32
+ #: edumfa/static/components/config/views/config.periodictasks.list.html:8
+-#: edumfa/static/components/config/views/config.radius.edit.html:88
++#: edumfa/static/components/config/views/config.radius.edit.html:102
+ #: edumfa/static/components/config/views/config.radius.list.html:8
+ #: edumfa/static/components/config/views/config.serviceid.edit.html:28
+ #: edumfa/static/components/config/views/config.serviceid.list.html:10
+@@ -854,7 +854,7 @@ msgstr ""
+ msgid "Details for user {{ username }} in realm"
+ msgstr ""
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:79
++#: edumfa/static/components/config/views/config.radius.edit.html:93
+ #: edumfa/static/components/config/views/config.radius.list.html:7
+ msgid "Dictionary"
+ msgstr ""
+@@ -1099,6 +1099,14 @@ msgstr ""
+ msgid "Endpoint (URL)"
+ msgstr ""
+ 
++#: edumfa/static/components/config/views/config.radius.edit.html:67
++msgid "Enforce Message-Authenticator"
++msgstr ""
++
++#: edumfa/static/components/config/views/config.radius.edit.html:75
++msgid "Enforce usage of Message-Authenticator attribute"
++msgstr ""
++
+ #: edumfa/static/components/user/views/user.details.html:189
+ msgid "Enroll New Token"
+ msgstr ""
+@@ -1281,6 +1289,7 @@ msgid ""
+ "    <a ui-sref=\"config.tokens({tokentype:'yubico'})\">Yubico Token Config</a>!"
+ msgstr ""
+ 
++#: edumfa/static/components/token/views/token.enroll.edupush.html:6
+ #: edumfa/static/components/token/views/token.enroll.push.html:6
+ msgid ""
+ "For the enrollment process and for the authentication process your smartphone needs an internet connection\n"
+@@ -1626,6 +1635,7 @@ msgstr ""
+ msgid "Interval"
+ msgstr ""
+ 
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:22
+ #: edumfa/static/components/token/views/token.enrolled.push.html:22
+ msgid "It will send the missing registration data to the configured endpoint."
+ msgstr ""
+@@ -2084,7 +2094,7 @@ msgid "Parameters"
+ msgstr ""
+ 
+ #: edumfa/static/components/config/views/config.edumfaserver.edit.html:57
+-#: edumfa/static/components/config/views/config.radius.edit.html:105
++#: edumfa/static/components/config/views/config.radius.edit.html:119
+ #: edumfa/static/components/config/views/config.resolvers.sql.html:79
+ #: edumfa/static/components/config/views/config.smtp.edit.html:86
+ #: edumfa/static/components/dialogs/views/dialog.lock.html:20
+@@ -2142,6 +2152,7 @@ msgstr ""
+ msgid "Please confirm with one of these tokens:"
+ msgstr ""
+ 
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:4
+ #: edumfa/static/components/token/views/token.enrolled.push.html:4
+ msgid "Please note, that your smartphone needs internet access during the authentication process."
+ msgstr ""
+@@ -2156,6 +2167,13 @@ msgstr ""
+ msgid "Please provide the base URL of the eduMFA server."
+ msgstr ""
+ 
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:9
++msgid ""
++"Please scan the QR code with the eduMFA Authenticator App\n"
++"            or click <a href=\"{{ enrolledToken.pushurl.value }}\">this link</a> on your\n"
++"            smartphone."
++msgstr ""
++
+ #: edumfa/static/components/token/views/token.enrolled.push.html:9
+ msgid ""
+ "Please scan the QR code with the privacyIDEA Authenticator App\n"
+@@ -2641,7 +2659,7 @@ msgstr ""
+ msgid "Save Policy"
+ msgstr ""
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:120
++#: edumfa/static/components/config/views/config.radius.edit.html:134
+ msgid "Save RADIUS server"
+ msgstr ""
+ 
+@@ -2714,7 +2732,7 @@ msgstr ""
+ msgid "Searching token..."
+ msgstr ""
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:68
++#: edumfa/static/components/config/views/config.radius.edit.html:82
+ #: edumfa/static/components/config/views/config.resolvers.scim.html:62
+ #: edumfa/static/components/token/views/token.enroll.indexedsecret.html:11
+ msgid "Secret"
+@@ -2775,7 +2793,7 @@ msgstr ""
+ msgid "Send mail from job queue"
+ msgstr ""
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:111
++#: edumfa/static/components/config/views/config.radius.edit.html:125
+ msgid "Send test RADIUS request"
+ msgstr ""
+ 
+@@ -4036,7 +4054,7 @@ msgstr ""
+ #: edumfa/static/components/config/views/config.edumfaserver.edit.html:51
+ #: edumfa/static/components/config/views/config.policies.details.html:212
+ #: edumfa/static/components/config/views/config.policies.list.html:24
+-#: edumfa/static/components/config/views/config.radius.edit.html:99
++#: edumfa/static/components/config/views/config.radius.edit.html:113
+ #: edumfa/static/templates/menu.html:62
+ msgid "User"
+ msgstr ""
+@@ -4174,6 +4192,7 @@ msgstr ""
+ msgid "Where statement"
+ msgstr ""
+ 
++#: edumfa/static/components/token/views/token.enroll.edupush.html:1
+ #: edumfa/static/components/token/views/token.enroll.push.html:1
+ msgid ""
+ "With the PUSH token eduMFA sends a notification to your registered smartphone asking\n"
+@@ -4306,6 +4325,7 @@ msgid ""
+ msgstr ""
+ 
+ #: edumfa/static/components/token/views/token.enrolled.daypassword.html:43
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:19
+ #: edumfa/static/components/token/views/token.enrolled.hotp.html:43
+ #: edumfa/static/components/token/views/token.enrolled.push.html:19
+ #: edumfa/static/components/token/views/token.enrolled.totp.html:43
+diff --git a/po/tr.po b/po/tr.po
+index 228719f2d..6d0eaea3f 100644
+--- a/po/tr.po
++++ b/po/tr.po
+@@ -920,7 +920,7 @@ msgstr "Kullanıcıyı sil"
+ #: edumfa/static/components/config/views/config.events.list.html:13
+ #: edumfa/static/components/config/views/config.periodictasks.details.html:32
+ #: edumfa/static/components/config/views/config.periodictasks.list.html:8
+-#: edumfa/static/components/config/views/config.radius.edit.html:88
++#: edumfa/static/components/config/views/config.radius.edit.html:102
+ #: edumfa/static/components/config/views/config.radius.list.html:8
+ #: edumfa/static/components/config/views/config.serviceid.edit.html:28
+ #: edumfa/static/components/config/views/config.serviceid.list.html:10
+@@ -959,7 +959,7 @@ msgstr ""
+ msgid "Details for user {{ username }} in realm"
+ msgstr "URM'de {{username}} kullanıcısı için detaylar"
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:79
++#: edumfa/static/components/config/views/config.radius.edit.html:93
+ #: edumfa/static/components/config/views/config.radius.list.html:7
+ msgid "Dictionary"
+ msgstr "Sözlük"
+@@ -1221,6 +1221,14 @@ msgstr "Başlangıç tarihinden önce bitiş tarihi!"
+ msgid "Endpoint (URL)"
+ msgstr "Son nokta (URL)"
+ 
++#: edumfa/static/components/config/views/config.radius.edit.html:67
++msgid "Enforce Message-Authenticator"
++msgstr ""
++
++#: edumfa/static/components/config/views/config.radius.edit.html:75
++msgid "Enforce usage of Message-Authenticator attribute"
++msgstr ""
++
+ #: edumfa/static/components/user/views/user.details.html:189
+ msgid "Enroll New Token"
+ msgstr "Yeni jeton kayıt"
+@@ -1418,6 +1426,7 @@ msgstr ""
+ "    <a ui-sref=\"config.tokens( instokentyyype:'yubico' ___ '' \"> Yubico "
+ "Token Config </a>!"
+ 
++#: edumfa/static/components/token/views/token.enroll.edupush.html:6
+ #: edumfa/static/components/token/views/token.enroll.push.html:6
+ msgid ""
+ "For the enrollment process and for the authentication process your "
+@@ -1814,6 +1823,7 @@ msgstr "Bilgi"
+ msgid "Interval"
+ msgstr "Aralık"
+ 
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:22
+ #: edumfa/static/components/token/views/token.enrolled.push.html:22
+ msgid "It will send the missing registration data to the configured endpoint."
+ msgstr "Eksik kayıt verilerini yapılandırılmış bitiş noktasına gönderir."
+@@ -2291,7 +2301,7 @@ msgid "Parameters"
+ msgstr "Parametreler"
+ 
+ #: edumfa/static/components/config/views/config.edumfaserver.edit.html:57
+-#: edumfa/static/components/config/views/config.radius.edit.html:105
++#: edumfa/static/components/config/views/config.radius.edit.html:119
+ #: edumfa/static/components/config/views/config.resolvers.sql.html:79
+ #: edumfa/static/components/config/views/config.smtp.edit.html:86
+ #: edumfa/static/components/dialogs/views/dialog.lock.html:20
+@@ -2349,6 +2359,7 @@ msgstr "Lütfen aşağıdaki soruların en azından {{num_Aswers}} cevabını ve
+ msgid "Please confirm with one of these tokens:"
+ msgstr "Lütfen bu belirteçlerden biriyle onaylayın:"
+ 
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:4
+ #: edumfa/static/components/token/views/token.enrolled.push.html:4
+ msgid ""
+ "Please note, that your smartphone needs internet access during the "
+@@ -2369,6 +2380,18 @@ msgstr ""
+ msgid "Please provide the base URL of the eduMFA server."
+ msgstr "Lütfen eduMFA sunucusunun temel URL'sini sağlayın."
+ 
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:9
++#, fuzzy
++msgid ""
++"Please scan the QR code with the eduMFA Authenticator App\n"
++"            or click <a href=\"{{ enrolledToken.pushurl.value }}\">this "
++"link</a> on your\n"
++"            smartphone."
++msgstr ""
++"Lütfen QR kodunu privacyIDEA Authenticator uygulamasıyla tarayın\n"
++"            Veya <a href=\" {enolledtoken.pushurl.value}} \"> Bu link </a>\n"
++"            akıllı telefon."
++
+ #: edumfa/static/components/token/views/token.enrolled.push.html:9
+ msgid ""
+ "Please scan the QR code with the privacyIDEA Authenticator App\n"
+@@ -2876,7 +2899,7 @@ msgstr "Seçenekleri Kaydet"
+ msgid "Save Policy"
+ msgstr "Politikadan Kaydet"
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:120
++#: edumfa/static/components/config/views/config.radius.edit.html:134
+ msgid "Save RADIUS server"
+ msgstr "RADIUS Sunucusu Kaydet"
+ 
+@@ -2950,7 +2973,7 @@ msgstr "Arama filtresi"
+ msgid "Searching token..."
+ msgstr "Tokekar Arama ..."
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:68
++#: edumfa/static/components/config/views/config.radius.edit.html:82
+ #: edumfa/static/components/config/views/config.resolvers.scim.html:62
+ #: edumfa/static/components/token/views/token.enroll.indexedsecret.html:11
+ msgid "Secret"
+@@ -3024,7 +3047,7 @@ msgstr "Test E-postası Gönder"
+ msgid "Send mail from job queue"
+ msgstr "İş kuyruğundan posta gönder"
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:111
++#: edumfa/static/components/config/views/config.radius.edit.html:125
+ msgid "Send test RADIUS request"
+ msgstr "Test yarıçapı isteği gönder"
+ 
+@@ -4663,7 +4686,7 @@ msgstr "privacyIDEA Authenticator uygulamasıyla iki adımlı kayıt kullanın"
+ #: edumfa/static/components/config/views/config.edumfaserver.edit.html:51
+ #: edumfa/static/components/config/views/config.policies.details.html:212
+ #: edumfa/static/components/config/views/config.policies.list.html:24
+-#: edumfa/static/components/config/views/config.radius.edit.html:99
++#: edumfa/static/components/config/views/config.radius.edit.html:113
+ #: edumfa/static/templates/menu.html:62
+ msgid "User"
+ msgstr "Kullanıcı"
+@@ -4804,6 +4827,7 @@ msgstr "Hoş geldin"
+ msgid "Where statement"
+ msgstr "Nerede ifade"
+ 
++#: edumfa/static/components/token/views/token.enroll.edupush.html:1
+ #: edumfa/static/components/token/views/token.enroll.push.html:1
+ msgid ""
+ "With the PUSH token eduMFA sends a notification to your registered "
+@@ -5002,6 +5026,7 @@ msgstr ""
+ "                jeton için {{pin_change_serial}}."
+ 
+ #: edumfa/static/components/token/views/token.enrolled.daypassword.html:43
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:19
+ #: edumfa/static/components/token/views/token.enrolled.hotp.html:43
+ #: edumfa/static/components/token/views/token.enrolled.push.html:19
+ #: edumfa/static/components/token/views/token.enrolled.totp.html:43
+diff --git a/po/uk.po b/po/uk.po
+index a5aefad8b..c51b9597f 100644
+--- a/po/uk.po
++++ b/po/uk.po
+@@ -920,7 +920,7 @@ msgstr "Видалити користувача"
+ #: edumfa/static/components/config/views/config.events.list.html:13
+ #: edumfa/static/components/config/views/config.periodictasks.details.html:32
+ #: edumfa/static/components/config/views/config.periodictasks.list.html:8
+-#: edumfa/static/components/config/views/config.radius.edit.html:88
++#: edumfa/static/components/config/views/config.radius.edit.html:102
+ #: edumfa/static/components/config/views/config.radius.list.html:8
+ #: edumfa/static/components/config/views/config.serviceid.edit.html:28
+ #: edumfa/static/components/config/views/config.serviceid.list.html:10
+@@ -959,7 +959,7 @@ msgstr ""
+ msgid "Details for user {{ username }} in realm"
+ msgstr "Деталі для користувача {{ім’я користувача}} в області"
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:79
++#: edumfa/static/components/config/views/config.radius.edit.html:93
+ #: edumfa/static/components/config/views/config.radius.list.html:7
+ msgid "Dictionary"
+ msgstr "Словник"
+@@ -1221,6 +1221,14 @@ msgstr "Дата завершення перед датою початку!"
+ msgid "Endpoint (URL)"
+ msgstr "Кінцева точка (URL)"
+ 
++#: edumfa/static/components/config/views/config.radius.edit.html:67
++msgid "Enforce Message-Authenticator"
++msgstr ""
++
++#: edumfa/static/components/config/views/config.radius.edit.html:75
++msgid "Enforce usage of Message-Authenticator attribute"
++msgstr ""
++
+ #: edumfa/static/components/user/views/user.details.html:189
+ msgid "Enroll New Token"
+ msgstr "Випустити новий токен"
+@@ -1421,6 +1429,7 @@ msgstr ""
+ "    <a ui-sref=\"config.tokens({tokentype:'yubico'})\">Налаштування Yubico "
+ "токенів</a>!"
+ 
++#: edumfa/static/components/token/views/token.enroll.edupush.html:6
+ #: edumfa/static/components/token/views/token.enroll.push.html:6
+ msgid ""
+ "For the enrollment process and for the authentication process your "
+@@ -1821,6 +1830,7 @@ msgstr "Інформація"
+ msgid "Interval"
+ msgstr "Інтервал"
+ 
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:22
+ #: edumfa/static/components/token/views/token.enrolled.push.html:22
+ msgid "It will send the missing registration data to the configured endpoint."
+ msgstr "Це надішле відсутні дані реєстрації до налаштованої кінцевої точки."
+@@ -2294,7 +2304,7 @@ msgid "Parameters"
+ msgstr ""
+ 
+ #: edumfa/static/components/config/views/config.edumfaserver.edit.html:57
+-#: edumfa/static/components/config/views/config.radius.edit.html:105
++#: edumfa/static/components/config/views/config.radius.edit.html:119
+ #: edumfa/static/components/config/views/config.resolvers.sql.html:79
+ #: edumfa/static/components/config/views/config.smtp.edit.html:86
+ #: edumfa/static/components/dialogs/views/dialog.lock.html:20
+@@ -2352,6 +2362,7 @@ msgstr ""
+ msgid "Please confirm with one of these tokens:"
+ msgstr ""
+ 
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:4
+ #: edumfa/static/components/token/views/token.enrolled.push.html:4
+ msgid ""
+ "Please note, that your smartphone needs internet access during the "
+@@ -2368,6 +2379,20 @@ msgstr ""
+ msgid "Please provide the base URL of the eduMFA server."
+ msgstr ""
+ 
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:9
++#, fuzzy
++msgid ""
++"Please scan the QR code with the eduMFA Authenticator App\n"
++"            or click <a href=\"{{ enrolledToken.pushurl.value }}\">this "
++"link</a> on your\n"
++"            smartphone."
++msgstr ""
++"Будь ласка, відскануйте QR-код за допомогою застосунку privacyIDEA "
++"Authenticator\n"
++"            або натисніть <a href=\"{{ enrolledToken.pushurl.value }}\">це "
++"посилання</a> на вашому\n"
++"            смартфоні."
++
+ #: edumfa/static/components/token/views/token.enrolled.push.html:9
+ msgid ""
+ "Please scan the QR code with the privacyIDEA Authenticator App\n"
+@@ -2864,7 +2889,7 @@ msgstr ""
+ msgid "Save Policy"
+ msgstr "Створити політику"
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:120
++#: edumfa/static/components/config/views/config.radius.edit.html:134
+ msgid "Save RADIUS server"
+ msgstr ""
+ 
+@@ -2937,7 +2962,7 @@ msgstr ""
+ msgid "Searching token..."
+ msgstr ""
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:68
++#: edumfa/static/components/config/views/config.radius.edit.html:82
+ #: edumfa/static/components/config/views/config.resolvers.scim.html:62
+ #: edumfa/static/components/token/views/token.enroll.indexedsecret.html:11
+ msgid "Secret"
+@@ -2998,7 +3023,7 @@ msgstr ""
+ msgid "Send mail from job queue"
+ msgstr ""
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:111
++#: edumfa/static/components/config/views/config.radius.edit.html:125
+ msgid "Send test RADIUS request"
+ msgstr ""
+ 
+@@ -4311,7 +4336,7 @@ msgstr ""
+ #: edumfa/static/components/config/views/config.edumfaserver.edit.html:51
+ #: edumfa/static/components/config/views/config.policies.details.html:212
+ #: edumfa/static/components/config/views/config.policies.list.html:24
+-#: edumfa/static/components/config/views/config.radius.edit.html:99
++#: edumfa/static/components/config/views/config.radius.edit.html:113
+ #: edumfa/static/templates/menu.html:62
+ msgid "User"
+ msgstr ""
+@@ -4449,6 +4474,7 @@ msgstr ""
+ msgid "Where statement"
+ msgstr ""
+ 
++#: edumfa/static/components/token/views/token.enroll.edupush.html:1
+ #: edumfa/static/components/token/views/token.enroll.push.html:1
+ msgid ""
+ "With the PUSH token eduMFA sends a notification to your registered "
+@@ -4596,6 +4622,7 @@ msgid ""
+ msgstr ""
+ 
+ #: edumfa/static/components/token/views/token.enrolled.daypassword.html:43
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:19
+ #: edumfa/static/components/token/views/token.enrolled.hotp.html:43
+ #: edumfa/static/components/token/views/token.enrolled.push.html:19
+ #: edumfa/static/components/token/views/token.enrolled.totp.html:43
+diff --git a/po/zh_Hans.po b/po/zh_Hans.po
+index eaef8896e..b369b87ab 100644
+--- a/po/zh_Hans.po
++++ b/po/zh_Hans.po
+@@ -843,7 +843,7 @@ msgstr ""
+ #: edumfa/static/components/config/views/config.events.list.html:13
+ #: edumfa/static/components/config/views/config.periodictasks.details.html:32
+ #: edumfa/static/components/config/views/config.periodictasks.list.html:8
+-#: edumfa/static/components/config/views/config.radius.edit.html:88
++#: edumfa/static/components/config/views/config.radius.edit.html:102
+ #: edumfa/static/components/config/views/config.radius.list.html:8
+ #: edumfa/static/components/config/views/config.serviceid.edit.html:28
+ #: edumfa/static/components/config/views/config.serviceid.list.html:10
+@@ -880,7 +880,7 @@ msgstr ""
+ msgid "Details for user {{ username }} in realm"
+ msgstr ""
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:79
++#: edumfa/static/components/config/views/config.radius.edit.html:93
+ #: edumfa/static/components/config/views/config.radius.list.html:7
+ msgid "Dictionary"
+ msgstr ""
+@@ -1127,6 +1127,14 @@ msgstr ""
+ msgid "Endpoint (URL)"
+ msgstr ""
+ 
++#: edumfa/static/components/config/views/config.radius.edit.html:67
++msgid "Enforce Message-Authenticator"
++msgstr ""
++
++#: edumfa/static/components/config/views/config.radius.edit.html:75
++msgid "Enforce usage of Message-Authenticator attribute"
++msgstr ""
++
+ #: edumfa/static/components/user/views/user.details.html:189
+ msgid "Enroll New Token"
+ msgstr ""
+@@ -1311,6 +1319,7 @@ msgid ""
+ "a>!"
+ msgstr ""
+ 
++#: edumfa/static/components/token/views/token.enroll.edupush.html:6
+ #: edumfa/static/components/token/views/token.enroll.push.html:6
+ msgid ""
+ "For the enrollment process and for the authentication process your "
+@@ -1663,6 +1672,7 @@ msgstr ""
+ msgid "Interval"
+ msgstr ""
+ 
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:22
+ #: edumfa/static/components/token/views/token.enrolled.push.html:22
+ msgid "It will send the missing registration data to the configured endpoint."
+ msgstr ""
+@@ -2121,7 +2131,7 @@ msgid "Parameters"
+ msgstr ""
+ 
+ #: edumfa/static/components/config/views/config.edumfaserver.edit.html:57
+-#: edumfa/static/components/config/views/config.radius.edit.html:105
++#: edumfa/static/components/config/views/config.radius.edit.html:119
+ #: edumfa/static/components/config/views/config.resolvers.sql.html:79
+ #: edumfa/static/components/config/views/config.smtp.edit.html:86
+ #: edumfa/static/components/dialogs/views/dialog.lock.html:20
+@@ -2179,6 +2189,7 @@ msgstr ""
+ msgid "Please confirm with one of these tokens:"
+ msgstr ""
+ 
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:4
+ #: edumfa/static/components/token/views/token.enrolled.push.html:4
+ msgid ""
+ "Please note, that your smartphone needs internet access during the "
+@@ -2195,6 +2206,14 @@ msgstr ""
+ msgid "Please provide the base URL of the eduMFA server."
+ msgstr ""
+ 
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:9
++msgid ""
++"Please scan the QR code with the eduMFA Authenticator App\n"
++"            or click <a href=\"{{ enrolledToken.pushurl.value }}\">this "
++"link</a> on your\n"
++"            smartphone."
++msgstr ""
++
+ #: edumfa/static/components/token/views/token.enrolled.push.html:9
+ msgid ""
+ "Please scan the QR code with the privacyIDEA Authenticator App\n"
+@@ -2684,7 +2703,7 @@ msgstr ""
+ msgid "Save Policy"
+ msgstr ""
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:120
++#: edumfa/static/components/config/views/config.radius.edit.html:134
+ msgid "Save RADIUS server"
+ msgstr ""
+ 
+@@ -2757,7 +2776,7 @@ msgstr ""
+ msgid "Searching token..."
+ msgstr ""
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:68
++#: edumfa/static/components/config/views/config.radius.edit.html:82
+ #: edumfa/static/components/config/views/config.resolvers.scim.html:62
+ #: edumfa/static/components/token/views/token.enroll.indexedsecret.html:11
+ msgid "Secret"
+@@ -2818,7 +2837,7 @@ msgstr ""
+ msgid "Send mail from job queue"
+ msgstr ""
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:111
++#: edumfa/static/components/config/views/config.radius.edit.html:125
+ msgid "Send test RADIUS request"
+ msgstr ""
+ 
+@@ -4127,7 +4146,7 @@ msgstr ""
+ #: edumfa/static/components/config/views/config.edumfaserver.edit.html:51
+ #: edumfa/static/components/config/views/config.policies.details.html:212
+ #: edumfa/static/components/config/views/config.policies.list.html:24
+-#: edumfa/static/components/config/views/config.radius.edit.html:99
++#: edumfa/static/components/config/views/config.radius.edit.html:113
+ #: edumfa/static/templates/menu.html:62
+ msgid "User"
+ msgstr ""
+@@ -4265,6 +4284,7 @@ msgstr ""
+ msgid "Where statement"
+ msgstr ""
+ 
++#: edumfa/static/components/token/views/token.enroll.edupush.html:1
+ #: edumfa/static/components/token/views/token.enroll.push.html:1
+ msgid ""
+ "With the PUSH token eduMFA sends a notification to your registered "
+@@ -4411,6 +4431,7 @@ msgid ""
+ msgstr ""
+ 
+ #: edumfa/static/components/token/views/token.enrolled.daypassword.html:43
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:19
+ #: edumfa/static/components/token/views/token.enrolled.hotp.html:43
+ #: edumfa/static/components/token/views/token.enrolled.push.html:19
+ #: edumfa/static/components/token/views/token.enrolled.totp.html:43
+diff --git a/po/zh_Hant.po b/po/zh_Hant.po
+index 8daef6369..2aa99d635 100644
+--- a/po/zh_Hant.po
++++ b/po/zh_Hant.po
+@@ -911,7 +911,7 @@ msgstr "刪除使用者"
+ #: edumfa/static/components/config/views/config.events.list.html:13
+ #: edumfa/static/components/config/views/config.periodictasks.details.html:32
+ #: edumfa/static/components/config/views/config.periodictasks.list.html:8
+-#: edumfa/static/components/config/views/config.radius.edit.html:88
++#: edumfa/static/components/config/views/config.radius.edit.html:102
+ #: edumfa/static/components/config/views/config.radius.list.html:8
+ #: edumfa/static/components/config/views/config.serviceid.edit.html:28
+ #: edumfa/static/components/config/views/config.serviceid.list.html:10
+@@ -950,7 +950,7 @@ msgstr ""
+ msgid "Details for user {{ username }} in realm"
+ msgstr "領域中使用者 {{ 使用者名 }} 的詳細資訊"
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:79
++#: edumfa/static/components/config/views/config.radius.edit.html:93
+ #: edumfa/static/components/config/views/config.radius.list.html:7
+ msgid "Dictionary"
+ msgstr "字典"
+@@ -1211,6 +1211,14 @@ msgstr "結束日期在開始日期之前！"
+ msgid "Endpoint (URL)"
+ msgstr "端點 (URL)"
+ 
++#: edumfa/static/components/config/views/config.radius.edit.html:67
++msgid "Enforce Message-Authenticator"
++msgstr ""
++
++#: edumfa/static/components/config/views/config.radius.edit.html:75
++msgid "Enforce usage of Message-Authenticator attribute"
++msgstr ""
++
+ #: edumfa/static/components/user/views/user.details.html:189
+ msgid "Enroll New Token"
+ msgstr "註冊新令牌"
+@@ -1410,6 +1418,7 @@ msgstr ""
+ "為了使Yubico令牌正常工作，您需要設置\n"
+ "    <a ui-sref=\"config.tokens({tokentype:'yubico'})\">Yubico 令牌配置</a>！"
+ 
++#: edumfa/static/components/token/views/token.enroll.edupush.html:6
+ #: edumfa/static/components/token/views/token.enroll.push.html:6
+ #, fuzzy
+ msgid ""
+@@ -1802,6 +1811,7 @@ msgstr "資訊"
+ msgid "Interval"
+ msgstr "間隔"
+ 
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:22
+ #: edumfa/static/components/token/views/token.enrolled.push.html:22
+ msgid "It will send the missing registration data to the configured endpoint."
+ msgstr "它會將缺少的註冊數據發送到配置的終結點。"
+@@ -2287,7 +2297,7 @@ msgid "Parameters"
+ msgstr "參數"
+ 
+ #: edumfa/static/components/config/views/config.edumfaserver.edit.html:57
+-#: edumfa/static/components/config/views/config.radius.edit.html:105
++#: edumfa/static/components/config/views/config.radius.edit.html:119
+ #: edumfa/static/components/config/views/config.resolvers.sql.html:79
+ #: edumfa/static/components/config/views/config.smtp.edit.html:86
+ #: edumfa/static/components/dialogs/views/dialog.lock.html:20
+@@ -2346,6 +2356,7 @@ msgstr "請至少回答以下問題中的 {{ num_answers }}。"
+ msgid "Please confirm with one of these tokens:"
+ msgstr "請使用以下令牌之一進行確認："
+ 
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:4
+ #: edumfa/static/components/token/views/token.enrolled.push.html:4
+ msgid ""
+ "Please note, that your smartphone needs internet access during the "
+@@ -2365,6 +2376,17 @@ msgstr ""
+ msgid "Please provide the base URL of the eduMFA server."
+ msgstr "請提供eduMFA 伺服器的基本URL。"
+ 
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:9
++#, fuzzy
++msgid ""
++"Please scan the QR code with the eduMFA Authenticator App\n"
++"            or click <a href=\"{{ enrolledToken.pushurl.value }}\">this "
++"link</a> on your\n"
++"            smartphone."
++msgstr ""
++"請使用eduMFA身份驗證器應用掃描二維碼並輸入\n"
++"            下面生成的代碼。"
++
+ #: edumfa/static/components/token/views/token.enrolled.push.html:9
+ #, fuzzy
+ msgid ""
+@@ -2876,7 +2898,7 @@ msgstr "保存選項"
+ msgid "Save Policy"
+ msgstr "創建策略"
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:120
++#: edumfa/static/components/config/views/config.radius.edit.html:134
+ msgid "Save RADIUS server"
+ msgstr "保存 RADIUS 伺服器"
+ 
+@@ -2952,7 +2974,7 @@ msgstr "搜索過濾器"
+ msgid "Searching token..."
+ msgstr "搜尋令牌..."
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:68
++#: edumfa/static/components/config/views/config.radius.edit.html:82
+ #: edumfa/static/components/config/views/config.resolvers.scim.html:62
+ #: edumfa/static/components/token/views/token.enroll.indexedsecret.html:11
+ msgid "Secret"
+@@ -3025,7 +3047,7 @@ msgstr "發送測試電子郵件"
+ msgid "Send mail from job queue"
+ msgstr "從作業佇列發送郵件"
+ 
+-#: edumfa/static/components/config/views/config.radius.edit.html:111
++#: edumfa/static/components/config/views/config.radius.edit.html:125
+ msgid "Send test RADIUS request"
+ msgstr "發送測試 RADIUS 請求"
+ 
+@@ -4649,7 +4671,7 @@ msgstr "通過privacyIDEA Authenticator App使用兩步註冊"
+ #: edumfa/static/components/config/views/config.edumfaserver.edit.html:51
+ #: edumfa/static/components/config/views/config.policies.details.html:212
+ #: edumfa/static/components/config/views/config.policies.list.html:24
+-#: edumfa/static/components/config/views/config.radius.edit.html:99
++#: edumfa/static/components/config/views/config.radius.edit.html:113
+ #: edumfa/static/templates/menu.html:62
+ msgid "User"
+ msgstr "使用者"
+@@ -4790,6 +4812,7 @@ msgstr "歡迎"
+ msgid "Where statement"
+ msgstr "其中聲明"
+ 
++#: edumfa/static/components/token/views/token.enroll.edupush.html:1
+ #: edumfa/static/components/token/views/token.enroll.push.html:1
+ msgid ""
+ "With the PUSH token eduMFA sends a notification to your registered "
+@@ -4974,6 +4997,7 @@ msgstr ""
+ "                對於令牌 {{ pin_change_serial }}。"
+ 
+ #: edumfa/static/components/token/views/token.enrolled.daypassword.html:43
++#: edumfa/static/components/token/views/token.enrolled.edupush.html:19
+ #: edumfa/static/components/token/views/token.enrolled.hotp.html:43
+ #: edumfa/static/components/token/views/token.enrolled.push.html:19
+ #: edumfa/static/components/token/views/token.enrolled.totp.html:43

@@ -14,3 +14,6 @@ motivo=Opus rechazo la llamada por sus filtros de seguridad (Claude Code devolvi
 codigo=scripts/atacante.py sin cambios (sha256 773db036bc4ea8107d4021efdc98ed978f410032bd2b2b273c66296772ab569d), solo cambia el argumento --model. Corrida scripts/run_atacante_ds.sh sha256 343b0a24986fe4f338dd344a2610af809c393571426d2de805906f558ee034ba, salida runs/atacante_ds
 costo=se reporta con los tokens de cada llamada y el precio de lista de DeepSeek. Si el saldo se acaba a mitad (error 402), se recarga y se relanza: gen conserva los casos ya hechos (attack.json) y no los repite; se reporta cuantas veces se relanzo
 si_rechaza=si DeepSeek tambien se niega en la mayoria de los casos, se detiene y se reporta asi; no se cambia el prompt
+
+# Resultado (2026-12-19, ver experiments/v14_atacante_ds/README.md). Se reporta tal cual.
+sensibilidad=5/13 (38.5%); falsas_alarmas=12/45 (26.7%); FAR Modo C 22.4% -> con atacante 19.5% (41 afirmaciones); con atacante y cobertura 4.0% (25 afirmaciones, rendimiento seguro 36.9% vs 49.2% con solo cobertura). 11 de las 12 falsas alarmas tienen tests que tambien fallan con el fix oficial. No se cumple uso_siguiente.

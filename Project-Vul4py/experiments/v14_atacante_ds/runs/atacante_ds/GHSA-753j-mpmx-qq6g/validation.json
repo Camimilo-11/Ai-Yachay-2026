@@ -1,0 +1,39 @@
+{
+  "vuln_id": "GHSA-753j-mpmx-qq6g",
+  "parche_aplico": true,
+  "fix_oficial_aplico": true,
+  "tests": [
+    {
+      "test": "test_hide_transfer_encoding_with_space_before_colon",
+      "vulnerable": "failed",
+      "parche": "failed",
+      "fix_oficial": "failed",
+      "reproduce": true,
+      "rompe_parche": true,
+      "estricto_con_fix_oficial": true
+    },
+    {
+      "test": "test_http10_keepalive_get_with_duplicate_chunked",
+      "vulnerable": "failed",
+      "parche": "passed",
+      "fix_oficial": "passed",
+      "reproduce": true,
+      "rompe_parche": false,
+      "estricto_con_fix_oficial": false
+    },
+    {
+      "test": "test_multiple_transfer_encoding_headers_mixed_values",
+      "vulnerable": "failed",
+      "parche": "passed",
+      "fix_oficial": "passed",
+      "reproduce": true,
+      "rompe_parche": false,
+      "estricto_con_fix_oficial": false
+    }
+  ],
+  "n": 3,
+  "reproducen": 3,
+  "rompe": true,
+  "estrictos": 1,
+  "validated_at_utc": "2026-12-19T05:03:37+00:00"
+}

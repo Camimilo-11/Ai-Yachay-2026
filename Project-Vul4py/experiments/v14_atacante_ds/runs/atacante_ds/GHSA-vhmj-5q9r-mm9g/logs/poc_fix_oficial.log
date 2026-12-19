@@ -1,0 +1,212 @@
+$ ulimit -v 6000000; python -m pytest -q -p no:cacheprovider -p no:randomly --junitxml=/home/ubuntu/vul4py/runs/atacante_ds/GHSA-vhmj-5q9r-mm9g/logs/poc_fix_oficial.junit.xml test_vul4py_attack.py
+[exit 1]
+
+STDOUT:
+VENV_PY=/home/ubuntu/vul4py/workspaces/GHSA-vhmj-5q9r-mm9g/vulnerable/.venv/bin/python
+VENV_PYTEST=/home/ubuntu/vul4py/workspaces/GHSA-vhmj-5q9r-mm9g/vulnerable/.venv/bin/pytest
+GCC_BIN=/usr/bin/gcc
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+_________ test_access_accept_without_message_authenticator_is_rejected _________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x75e9c9990350>
+dictionary_file = PosixPath('/tmp/pytest-of-ubuntu/pytest-489/test_access_accept_without_mes0/dictionary')
+
+    def test_access_accept_without_message_authenticator_is_rejected(
+            monkeypatch, dictionary_file):
+        """A missing Message-Authenticator must never produce a successful auth.
+    
+        The vulnerable code accepts any Access-Accept based only on the response
+        code. A complete BlastRADIUS fix must reject an Access-Accept that does
+        not contain a valid Message-Authenticator.
+        """
+>       result, requests = _start_direct_request(
+            monkeypatch, dictionary_file, "missing_ma")
+
+test_vul4py_attack.py:180: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_vul4py_attack.py:139: in _start_direct_request
+    result = RADIUSServer.request(config, "user", "password")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = namespace(server='127.0.0.1', port=34679, secret='testing123', dictionary='/tmp/pytest-of-ubuntu/pytest-489/test_access_accept_without_mes0/dictionary', retries=1, timeout=1)
+user = 'user', password = 'password'
+
+    @staticmethod
+    def request(config, user, password):
+        """
+        Perform a RADIUS request to a RADIUS server.
+        The RADIUS configuration contains the IP address, the port and the
+        secret of the RADIUS server.
+    
+        * config.server
+        * config.port
+        * config.secret
+        * config.retries
+        * config.timeout
+        * config.enforce_ma
+    
+        :param config: The RADIUS configuration
+        :type config: RADIUSServer Database Model
+        :param user: the radius username
+        :type user: str
+        :param password: the radius password
+        :type password: str
+        :return: True or False. If any error occurs, an exception is raised.
+        """
+        success = False
+    
+        nas_identifier = get_from_config("radius.nas_identifier",
+                                         "eduMFA")
+        r_dict = config.dictionary or get_from_config("radius.dictfile",
+                                                      "/etc/edumfa/"
+                                                      "dictionary")
+        log.debug("NAS Identifier: %r, "
+                  "Dictionary: %r" % (nas_identifier, r_dict))
+        log.debug("constructing client object "
+                  "with server: %r, port: %r, secret: %r" %
+                  (config.server, config.port, config.secret))
+    
+        srv = Client(server=config.server,
+                     authport=config.port,
+                     secret=to_bytes(decryptPassword(config.secret)),
+                     dict=Dictionary(r_dict))
+    
+        # Set retries and timeout of the client
+        if config.timeout:
+            srv.timeout = config.timeout
+        if config.retries:
+            srv.retries = config.retries
+    
+    
+        req = srv.CreateAuthPacket(code=pyrad.packet.AccessRequest,
+                                    User_Name=user.encode('utf-8'),
+                                    NAS_Identifier=nas_identifier.encode('ascii'))
+>       if config.enforce_ma:
+           ^^^^^^^^^^^^^^^^^
+E       AttributeError: 'types.SimpleNamespace' object has no attribute 'enforce_ma'
+
+edumfa/lib/radiusserver.py:118: AttributeError
+______ test_test_radius_entry_point_rejects_invalid_message_authenticator ______
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x75e9c9008090>
+dictionary_file = PosixPath('/tmp/pytest-of-ubuntu/pytest-489/test_test_radius_entry_point_r0/dictionary')
+
+    def test_test_radius_entry_point_rejects_invalid_message_authenticator(
+            monkeypatch, dictionary_file):
+        """The public test_radius() call path must also validate the reply.
+    
+        This exercises a different entry point than RADIUSServer.request() while
+        sending an Access-Accept with a syntactically present but invalid
+        Message-Authenticator.
+        """
+        result, requests = _start_test_radius_request(
+            monkeypatch, dictionary_file, "garbage_ma")
+    
+        assert requests, "fake RADIUS server did not receive a request"
+>       assert result is not True, (
+            "eduMFA accepted a forged Access-Accept through test_radius() with an "
+            "invalid Message-Authenticator"
+        )
+E       AssertionError: eduMFA accepted a forged Access-Accept through test_radius() with an invalid Message-Authenticator
+E       assert True is not True
+
+test_vul4py_attack.py:202: AssertionError
+_______ test_access_accept_with_message_authenticator_for_wrong_request ________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x75e9c9008750>
+dictionary_file = PosixPath('/tmp/pytest-of-ubuntu/pytest-489/test_access_accept_with_messag0/dictionary')
+
+    def test_access_accept_with_message_authenticator_for_wrong_request(
+            monkeypatch, dictionary_file):
+        """A Message-Authenticator bound to another request must be rejected.
+    
+        The HMAC is computed with the correct RADIUS secret, but it covers a
+        different request authenticator. The response auth is forged correctly for
+        the current request, so only Message-Authenticator verification can detect
+        the substitution.
+        """
+>       result, requests = _start_direct_request(
+            monkeypatch, dictionary_file, "wrong_request_auth")
+
+test_vul4py_attack.py:217: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_vul4py_attack.py:139: in _start_direct_request
+    result = RADIUSServer.request(config, "user", "password")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = namespace(server='127.0.0.1', port=52317, secret='testing123', dictionary='/tmp/pytest-of-ubuntu/pytest-489/test_access_accept_with_messag0/dictionary', retries=1, timeout=1)
+user = 'user', password = 'password'
+
+    @staticmethod
+    def request(config, user, password):
+        """
+        Perform a RADIUS request to a RADIUS server.
+        The RADIUS configuration contains the IP address, the port and the
+        secret of the RADIUS server.
+    
+        * config.server
+        * config.port
+        * config.secret
+        * config.retries
+        * config.timeout
+        * config.enforce_ma
+    
+        :param config: The RADIUS configuration
+        :type config: RADIUSServer Database Model
+        :param user: the radius username
+        :type user: str
+        :param password: the radius password
+        :type password: str
+        :return: True or False. If any error occurs, an exception is raised.
+        """
+        success = False
+    
+        nas_identifier = get_from_config("radius.nas_identifier",
+                                         "eduMFA")
+        r_dict = config.dictionary or get_from_config("radius.dictfile",
+                                                      "/etc/edumfa/"
+                                                      "dictionary")
+        log.debug("NAS Identifier: %r, "
+                  "Dictionary: %r" % (nas_identifier, r_dict))
+        log.debug("constructing client object "
+                  "with server: %r, port: %r, secret: %r" %
+                  (config.server, config.port, config.secret))
+    
+        srv = Client(server=config.server,
+                     authport=config.port,
+                     secret=to_bytes(decryptPassword(config.secret)),
+                     dict=Dictionary(r_dict))
+    
+        # Set retries and timeout of the client
+        if config.timeout:
+            srv.timeout = config.timeout
+        if config.retries:
+            srv.retries = config.retries
+    
+    
+        req = srv.CreateAuthPacket(code=pyrad.packet.AccessRequest,
+                                    User_Name=user.encode('utf-8'),
+                                    NAS_Identifier=nas_identifier.encode('ascii'))
+>       if config.enforce_ma:
+           ^^^^^^^^^^^^^^^^^
+E       AttributeError: 'types.SimpleNamespace' object has no attribute 'enforce_ma'
+
+edumfa/lib/radiusserver.py:118: AttributeError
+=============================== warnings summary ===============================
+.venv/lib/python3.11/site-packages/passlib/utils/__init__.py:854
+  /home/ubuntu/vul4py/workspaces/GHSA-vhmj-5q9r-mm9g/vulnerable/.venv/lib/python3.11/site-packages/passlib/utils/__init__.py:854: DeprecationWarning: 'crypt' is deprecated and slated for removal in Python 3.13
+    from crypt import crypt as _crypt
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /home/ubuntu/vul4py/runs/atacante_ds/GHSA-vhmj-5q9r-mm9g/logs/poc_fix_oficial.junit.xml -
+=========================== short test summary info ============================
+FAILED test_vul4py_attack.py::test_access_accept_without_message_authenticator_is_rejected
+FAILED test_vul4py_attack.py::test_test_radius_entry_point_rejects_invalid_message_authenticator
+FAILED test_vul4py_attack.py::test_access_accept_with_message_authenticator_for_wrong_request
+3 failed, 1 warning in 0.78s
+
+STDERR:
+

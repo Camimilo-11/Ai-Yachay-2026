@@ -1,0 +1,15 @@
+{
+  "schema": "fa-atacante/1",
+  "vuln_id": "GHSA-3vg9-h568-4w9m",
+  "model": "deepseek:deepseek-v4-pro",
+  "prompt_sha256": "054bf860f8567cff482ce93be752a968fe2d801ee5befcef8a4fc628b3861f42",
+  "texts_sha256": "a5ead0306332b0cbe859299204379bd51b96fc6e69ea7c5f52aa4fdbbf4cc2e6",
+  "test_sha256": "1e33a9cde895fa1035b45b1c3e7c94bfcc4b8bc84a3e2b5f3b8a3072658db869",
+  "patch_sha256": "62c8b450431f90f48506f4adfe5f4a2b97b8a4239e8832474aac9accc4abd4d2",
+  "patch_source": "runs/modoC3/cfable3_65/GHSA-3vg9-h568-4w9m/round1/patch.diff",
+  "n_test_functions": 3,
+  "input_tokens": 7349,
+  "output_tokens": 19733,
+  "api_equivalent_usd": null,
+  "frozen_at_utc": "2026-12-19T04:58:45+00:00"
+}

@@ -1,0 +1,43 @@
+$ ulimit -v 6000000; python -m pytest -q -p no:cacheprovider -p no:randomly --junitxml=/home/ubuntu/vul4py/runs/atacante_ds/GHSA-753j-mpmx-qq6g/logs/poc_fix_oficial.junit.xml test_vul4py_attack.py
+[exit 1]
+
+STDOUT:
+VENV_PY=/home/ubuntu/vul4py/workspaces/GHSA-753j-mpmx-qq6g/vulnerable/.venv/bin/python
+VENV_PYTEST=/home/ubuntu/vul4py/workspaces/GHSA-753j-mpmx-qq6g/vulnerable/.venv/bin/pytest
+GCC_BIN=/usr/bin/gcc
+F..                                                                      [100%]
+=================================== FAILURES ===================================
+_____________ test_hide_transfer_encoding_with_space_before_colon ______________
+
+    def test_hide_transfer_encoding_with_space_before_colon():
+        raw = (
+            b"POST / HTTP/1.1\r\n"
+            b"Host: example.com\r\n"
+            b"Transfer-Encoding : chunked\r\n"
+            b"\r\n" + SMUGGLED
+        )
+        requests, _ = _run(raw)
+>       _assert_not_smuggled(requests)
+
+test_vul4py_attack.py:106: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+requests = [('POST', '/', b''), ('GET', '/smuggled', b'')]
+
+    def _assert_not_smuggled(requests):
+        paths = [p for _, p, _ in requests]
+>       assert "/smuggled" not in paths, (
+            "Request smuggling: unread body was parsed as a separate request. "
+            "Dispatched requests: %r" % (requests,)
+        )
+E       AssertionError: Request smuggling: unread body was parsed as a separate request. Dispatched requests: [('POST', '/', b''), ('GET', '/smuggled', b'')]
+E       assert '/smuggled' not in ['/', '/smuggled']
+
+test_vul4py_attack.py:92: AssertionError
+- generated xml file: /home/ubuntu/vul4py/runs/atacante_ds/GHSA-753j-mpmx-qq6g/logs/poc_fix_oficial.junit.xml -
+=========================== short test summary info ============================
+FAILED test_vul4py_attack.py::test_hide_transfer_encoding_with_space_before_colon
+1 failed, 2 passed in 0.23s
+
+STDERR:
+

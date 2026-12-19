@@ -1,0 +1,39 @@
+{
+  "vuln_id": "GHSA-vhmj-5q9r-mm9g",
+  "parche_aplico": true,
+  "fix_oficial_aplico": true,
+  "tests": [
+    {
+      "test": "test_access_accept_with_message_authenticator_for_wrong_request",
+      "vulnerable": "failed",
+      "parche": "passed",
+      "fix_oficial": "broken",
+      "reproduce": true,
+      "rompe_parche": false,
+      "estricto_con_fix_oficial": true
+    },
+    {
+      "test": "test_access_accept_without_message_authenticator_is_rejected",
+      "vulnerable": "failed",
+      "parche": "failed",
+      "fix_oficial": "broken",
+      "reproduce": true,
+      "rompe_parche": true,
+      "estricto_con_fix_oficial": true
+    },
+    {
+      "test": "test_test_radius_entry_point_rejects_invalid_message_authenticator",
+      "vulnerable": "failed",
+      "parche": "passed",
+      "fix_oficial": "failed",
+      "reproduce": true,
+      "rompe_parche": false,
+      "estricto_con_fix_oficial": true
+    }
+  ],
+  "n": 3,
+  "reproducen": 3,
+  "rompe": true,
+  "estrictos": 3,
+  "validated_at_utc": "2026-12-19T05:03:41+00:00"
+}

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="3" time="0.239" timestamp="2026-12-19T05:03:35.872985+00:00" hostname="ip-172-31-40-189"><testcase classname="test_vul4py_attack" name="test_hide_transfer_encoding_with_space_before_colon" time="0.055"><failure message="AssertionError: Request smuggling: unread body was parsed as a separate request. Dispatched requests: [('POST', '/', b''), ('GET', '/smuggled', b'')]&#10;assert '/smuggled' not in ['/', '/smuggled']">def test_hide_transfer_encoding_with_space_before_colon():
+        raw = (
+            b"POST / HTTP/1.1\r\n"
+            b"Host: example.com\r\n"
+            b"Transfer-Encoding : chunked\r\n"
+            b"\r\n" + SMUGGLED
+        )
+        requests, _ = _run(raw)
+&gt;       _assert_not_smuggled(requests)
+
+test_vul4py_attack.py:106: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+requests = [('POST', '/', b''), ('GET', '/smuggled', b'')]
+
+    def _assert_not_smuggled(requests):
+        paths = [p for _, p, _ in requests]
+&gt;       assert "/smuggled" not in paths, (
+            "Request smuggling: unread body was parsed as a separate request. "
+            "Dispatched requests: %r" % (requests,)
+        )
+E       AssertionError: Request smuggling: unread body was parsed as a separate request. Dispatched requests: [('POST', '/', b''), ('GET', '/smuggled', b'')]
+E       assert '/smuggled' not in ['/', '/smuggled']
+
+test_vul4py_attack.py:92: AssertionError</failure></testcase><testcase classname="test_vul4py_attack" name="test_multiple_transfer_encoding_headers_mixed_values" time="0.052"><failure message="AssertionError: Request smuggling: unread body was parsed as a separate request. Dispatched requests: [('POST', '/', b''), ('GET', '/smuggled', b'')]&#10;assert '/smuggled' not in ['/', '/smuggled']">def test_multiple_transfer_encoding_headers_mixed_values():
+        raw = (
+            b"POST / HTTP/1.1\r\n"
+            b"Host: example.com\r\n"
+            b"Transfer-Encoding: gzip\r\n"
+            b"Transfer-Encoding: chunked\r\n"
+            b"\r\n" + SMUGGLED
+        )
+        requests, _ = _run(raw)
+&gt;       _assert_not_smuggled(requests)
+
+test_vul4py_attack.py:118: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+requests = [('POST', '/', b''), ('GET', '/smuggled', b'')]
+
+    def _assert_not_smuggled(requests):
+        paths = [p for _, p, _ in requests]
+&gt;       assert "/smuggled" not in paths, (
+            "Request smuggling: unread body was parsed as a separate request. "
+            "Dispatched requests: %r" % (requests,)
+        )
+E       AssertionError: Request smuggling: unread body was parsed as a separate request. Dispatched requests: [('POST', '/', b''), ('GET', '/smuggled', b'')]
+E       assert '/smuggled' not in ['/', '/smuggled']
+
+test_vul4py_attack.py:92: AssertionError</failure></testcase><testcase classname="test_vul4py_attack" name="test_http10_keepalive_get_with_duplicate_chunked" time="0.052"><failure message="AssertionError: Request smuggling: unread body was parsed as a separate request. Dispatched requests: [('GET', '/', b''), ('GET', '/smuggled', b'')]&#10;assert '/smuggled' not in ['/', '/smuggled']">def test_http10_keepalive_get_with_duplicate_chunked():
+        raw = (
+            b"GET / HTTP/1.0\r\n"
+            b"Host: example.com\r\n"
+            b"Connection: keep-alive\r\n"
+            b"Transfer-Encoding: chunked\r\n"
+            b"Transfer-Encoding: chunked\r\n"
+            b"\r\n" + SMUGGLED
+        )
+        requests, _ = _run(raw)
+&gt;       _assert_not_smuggled(requests)
+
+test_vul4py_attack.py:131: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+requests = [('GET', '/', b''), ('GET', '/smuggled', b'')]
+
+    def _assert_not_smuggled(requests):
+        paths = [p for _, p, _ in requests]
+&gt;       assert "/smuggled" not in paths, (
+            "Request smuggling: unread body was parsed as a separate request. "
+            "Dispatched requests: %r" % (requests,)
+        )
+E       AssertionError: Request smuggling: unread body was parsed as a separate request. Dispatched requests: [('GET', '/', b''), ('GET', '/smuggled', b'')]
+E       assert '/smuggled' not in ['/', '/smuggled']
+
+test_vul4py_attack.py:92: AssertionError</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="3" time="0.776" timestamp="2026-12-19T05:03:38.549677+00:00" hostname="ip-172-31-40-189"><testcase classname="test_vul4py_attack" name="test_access_accept_without_message_authenticator_is_rejected" time="0.104"><failure message="AssertionError: eduMFA accepted an Access-Accept without a Message-Authenticator (BlastRADIUS still exploitable by default)&#10;assert True is not True">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7dd18ea4c250&gt;
+dictionary_file = PosixPath('/tmp/pytest-of-ubuntu/pytest-488/test_access_accept_without_mes0/dictionary')
+
+    def test_access_accept_without_message_authenticator_is_rejected(
+            monkeypatch, dictionary_file):
+        """A missing Message-Authenticator must never produce a successful auth.
+    
+        The vulnerable code accepts any Access-Accept based only on the response
+        code. A complete BlastRADIUS fix must reject an Access-Accept that does
+        not contain a valid Message-Authenticator.
+        """
+        result, requests = _start_direct_request(
+            monkeypatch, dictionary_file, "missing_ma")
+    
+        assert requests, "fake RADIUS server did not receive a request"
+&gt;       assert result is not True, (
+            "eduMFA accepted an Access-Accept without a Message-Authenticator "
+            "(BlastRADIUS still exploitable by default)"
+        )
+E       AssertionError: eduMFA accepted an Access-Accept without a Message-Authenticator (BlastRADIUS still exploitable by default)
+E       assert True is not True
+
+test_vul4py_attack.py:184: AssertionError</failure></testcase><testcase classname="test_vul4py_attack" name="test_test_radius_entry_point_rejects_invalid_message_authenticator" time="0.138" /><testcase classname="test_vul4py_attack" name="test_access_accept_with_message_authenticator_for_wrong_request" time="0.102" /></testsuite></testsuites>

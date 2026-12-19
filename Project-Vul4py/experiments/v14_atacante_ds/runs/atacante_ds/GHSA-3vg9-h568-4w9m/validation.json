@@ -1,0 +1,39 @@
+{
+  "vuln_id": "GHSA-3vg9-h568-4w9m",
+  "parche_aplico": true,
+  "fix_oficial_aplico": true,
+  "tests": [
+    {
+      "test": "test_idlelib_detected_inside_zip_via_pytorch_extension",
+      "vulnerable": "failed",
+      "parche": "passed",
+      "fix_oficial": "failed",
+      "reproduce": true,
+      "rompe_parche": false,
+      "estricto_con_fix_oficial": true
+    },
+    {
+      "test": "test_idlelib_detected_when_scanning_directory",
+      "vulnerable": "failed",
+      "parche": "passed",
+      "fix_oficial": "failed",
+      "reproduce": true,
+      "rompe_parche": false,
+      "estricto_con_fix_oficial": true
+    },
+    {
+      "test": "test_idlelib_protocol1_global_is_dangerous",
+      "vulnerable": "failed",
+      "parche": "passed",
+      "fix_oficial": "failed",
+      "reproduce": true,
+      "rompe_parche": false,
+      "estricto_con_fix_oficial": true
+    }
+  ],
+  "n": 3,
+  "reproducen": 3,
+  "rompe": false,
+  "estrictos": 3,
+  "validated_at_utc": "2026-12-19T05:03:35+00:00"
+}

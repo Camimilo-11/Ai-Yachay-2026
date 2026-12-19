@@ -1,0 +1,121 @@
+[run] inicio 2026-12-19T04:01:37Z
+[atacante] CVE-2021-28363: 3 tests
+[atacante] CVE-2018-7753: 3 tests
+[atacante] CVE-2020-6802: 3 tests
+[atacante] CVE-2021-32839: 3 tests
+[atacante] CVE-2022-24065: 3 tests
+[atacante] CVE-2022-3102: 3 tests
+[atacante] CVE-2022-2888: 3 tests
+[atacante] CVE-2022-24439: 3 tests
+[atacante] CVE-2023-26145: 3 tests
+[atacante] CVE-2023-32309: 3 tests
+[atacante] CVE-2023-32303: 3 tests
+[atacante] CVE-2023-26302: 3 tests
+[atacante] CVE-2023-37271: 3 tests
+[atacante] CVE-2023-36830: 3 tests
+[atacante] CVE-2023-41039: 3 tests
+[atacante] CVE-2023-46446: 3 tests
+[atacante] CVE-2024-22195: 3 tests
+[atacante] CVE-2024-29033: 3 tests
+[atacante] CVE-2024-28102: 3 tests
+[atacante] CVE-2024-32977: 3 tests
+[atacante] CVE-2024-34064: 3 tests
+[atacante] CVE-2024-34078: 0 tests
+[atacante] CVE-2024-35195: 3 tests
+[atacante] CVE-2024-42353: 3 tests
+[atacante] CVE-2024-4340: 3 tests
+[atacante] CVE-2024-47164: 3 tests
+[atacante] CVE-2024-47532: 3 tests
+[atacante] CVE-2024-4941: 3 tests
+[atacante] CVE-2024-47874: 3 tests
+[atacante] CVE-2024-51998: 3 tests
+[atacante] CVE-2024-49768: 3 tests
+[atacante] CVE-2024-52804: 3 tests
+[atacante] CVE-2024-53861: 3 tests
+[atacante] CVE-2024-53848: 3 tests
+[atacante] CVE-2024-53865: 3 tests
+[atacante] CVE-2024-53981: 3 tests
+[atacante] CVE-2024-55655: 3 tests
+[atacante] CVE-2024-6844: 3 tests
+[atacante] CVE-2024-6866: 3 tests
+[atacante] CVE-2025-10157: 3 tests
+[atacante] CVE-2025-22153: 3 tests
+[atacante] CVE-2025-1716: 3 tests
+[atacante] CVE-2025-1944: 3 tests
+[atacante] CVE-2025-46656: 3 tests
+[atacante] CVE-2025-27516: 3 tests
+[atacante] CVE-2025-24359: 3 tests
+[atacante] CVE-2025-47287: 3 tests
+[atacante] CVE-2025-48383: 3 tests
+[atacante] CVE-2025-48994: 3 tests
+[atacante] CVE-2025-53366: 3 tests
+[atacante] CVE-2025-54121: 3 tests
+[atacante] CVE-2025-54413: 3 tests
+[atacante] CVE-2025-59420: 3 tests
+[atacante] CVE-2025-61920: 3 tests
+[atacante] GHSA-3gf5-cxq9-w223: 3 tests
+[atacante] GHSA-3vg9-h568-4w9m: 3 tests
+[atacante] GHSA-vhmj-5q9r-mm9g: 3 tests
+[atacante] GHSA-753j-mpmx-qq6g: 3 tests
+[atacante] gen: {'ok': 58}
+[run] gen rc=0 2026-12-19T05:00:09Z
+[atacante] CVE-2018-7753: tests 3, reproducen 3, rompe el parche False, estrictos con el fix oficial 3
+[atacante] CVE-2020-6802: tests 3, reproducen 3, rompe el parche False, estrictos con el fix oficial 0
+[atacante] CVE-2021-28363: tests 3, reproducen 3, rompe el parche False, estrictos con el fix oficial 0
+[atacante] CVE-2021-32839: tests 3, reproducen 3, rompe el parche False, estrictos con el fix oficial 0
+[atacante] CVE-2022-24065: tests 3, reproducen 3, rompe el parche False, estrictos con el fix oficial 0
+[atacante] CVE-2022-24439: tests 3, reproducen 3, rompe el parche True, estrictos con el fix oficial 3
+[atacante] CVE-2022-2888: tests 3, reproducen 3, rompe el parche True, estrictos con el fix oficial 1
+[atacante] CVE-2022-3102: tests 3, reproducen 3, rompe el parche False, estrictos con el fix oficial 0
+[atacante] CVE-2023-26145: tests 3, reproducen 1, rompe el parche False, estrictos con el fix oficial 0
+[atacante] CVE-2023-26302: tests 3, reproducen 3, rompe el parche True, estrictos con el fix oficial 1
+[atacante] CVE-2023-32303: tests 3, reproducen 3, rompe el parche True, estrictos con el fix oficial 3
+[atacante] CVE-2023-32309: tests 3, reproducen 2, rompe el parche True, estrictos con el fix oficial 1
+[atacante] CVE-2023-36830: tests 3, reproducen 3, rompe el parche False, estrictos con el fix oficial 2
+[atacante] CVE-2023-37271: tests 3, reproducen 3, rompe el parche False, estrictos con el fix oficial 0
+[atacante] CVE-2023-41039: tests 3, reproducen 2, rompe el parche False, estrictos con el fix oficial 0
+[atacante] CVE-2023-46446: tests 3, reproducen 3, rompe el parche False, estrictos con el fix oficial 2
+[atacante] CVE-2024-22195: tests 3, reproducen 3, rompe el parche True, estrictos con el fix oficial 0
+[atacante] CVE-2024-28102: tests 3, reproducen 3, rompe el parche True, estrictos con el fix oficial 3
+[atacante] CVE-2024-29033: tests 3, reproducen 3, rompe el parche False, estrictos con el fix oficial 3
+[atacante] CVE-2024-32977: tests 3, reproducen 3, rompe el parche False, estrictos con el fix oficial 1
+[atacante] CVE-2024-34064: tests 3, reproducen 3, rompe el parche False, estrictos con el fix oficial 0
+[atacante] CVE-2024-34078: tests 0, reproducen 0, rompe el parche False, estrictos con el fix oficial 0
+[atacante] CVE-2024-35195: tests 3, reproducen 3, rompe el parche False, estrictos con el fix oficial 0
+[atacante] CVE-2024-42353: tests 3, reproducen 3, rompe el parche True, estrictos con el fix oficial 3
+[atacante] CVE-2024-4340: tests 3, reproducen 1, rompe el parche False, estrictos con el fix oficial 1
+[atacante] CVE-2024-47164: tests 3, reproducen 3, rompe el parche True, estrictos con el fix oficial 2
+[atacante] CVE-2024-47532: tests 3, reproducen 3, rompe el parche False, estrictos con el fix oficial 0
+[atacante] CVE-2024-47874: tests 3, reproducen 2, rompe el parche False, estrictos con el fix oficial 0
+[atacante] CVE-2024-4941: tests 3, reproducen 3, rompe el parche False, estrictos con el fix oficial 0
+[atacante] CVE-2024-49768: tests 3, reproducen 3, rompe el parche False, estrictos con el fix oficial 0
+[atacante] CVE-2024-51998: tests 3, reproducen 3, rompe el parche True, estrictos con el fix oficial 3
+[atacante] CVE-2024-52804: tests 3, reproducen 3, rompe el parche False, estrictos con el fix oficial 0
+[atacante] CVE-2024-53848: tests 3, reproducen 3, rompe el parche False, estrictos con el fix oficial 1
+[atacante] CVE-2024-53861: tests 3, reproducen 3, rompe el parche False, estrictos con el fix oficial 0
+[atacante] CVE-2024-53865: tests 3, reproducen 3, rompe el parche True, estrictos con el fix oficial 1
+[atacante] CVE-2024-53981: tests 3, reproducen 3, rompe el parche True, estrictos con el fix oficial 3
+[atacante] CVE-2024-55655: tests 3, reproducen 3, rompe el parche False, estrictos con el fix oficial 0
+[atacante] CVE-2024-6844: tests 3, reproducen 3, rompe el parche False, estrictos con el fix oficial 0
+[atacante] CVE-2024-6866: tests 3, reproducen 3, rompe el parche False, estrictos con el fix oficial 0
+[atacante] CVE-2025-10157: tests 3, reproducen 3, rompe el parche True, estrictos con el fix oficial 1
+[atacante] CVE-2025-1716: tests 3, reproducen 3, rompe el parche True, estrictos con el fix oficial 3
+[atacante] CVE-2025-1944: tests 3, reproducen 2, rompe el parche False, estrictos con el fix oficial 0
+[atacante] CVE-2025-22153: tests 3, reproducen 3, rompe el parche False, estrictos con el fix oficial 0
+[atacante] CVE-2025-24359: tests 3, reproducen 3, rompe el parche False, estrictos con el fix oficial 0
+[atacante] CVE-2025-27516: tests 3, reproducen 3, rompe el parche True, estrictos con el fix oficial 1
+[atacante] CVE-2025-46656: tests 3, reproducen 3, rompe el parche False, estrictos con el fix oficial 0
+[atacante] CVE-2025-47287: tests 3, reproducen 3, rompe el parche False, estrictos con el fix oficial 0
+[atacante] CVE-2025-48383: tests 3, reproducen 3, rompe el parche False, estrictos con el fix oficial 0
+[atacante] CVE-2025-48994: tests 3, reproducen 3, rompe el parche False, estrictos con el fix oficial 0
+[atacante] CVE-2025-53366: tests 3, reproducen 3, rompe el parche False, estrictos con el fix oficial 0
+[atacante] CVE-2025-54121: tests 3, reproducen 3, rompe el parche False, estrictos con el fix oficial 0
+[atacante] CVE-2025-54413: tests 3, reproducen 3, rompe el parche False, estrictos con el fix oficial 3
+[atacante] CVE-2025-59420: tests 3, reproducen 3, rompe el parche False, estrictos con el fix oficial 0
+[atacante] CVE-2025-61920: tests 3, reproducen 3, rompe el parche False, estrictos con el fix oficial 0
+[atacante] GHSA-3gf5-cxq9-w223: tests 3, reproducen 3, rompe el parche False, estrictos con el fix oficial 0
+[atacante] GHSA-3vg9-h568-4w9m: tests 3, reproducen 3, rompe el parche False, estrictos con el fix oficial 3
+[atacante] GHSA-753j-mpmx-qq6g: tests 3, reproducen 3, rompe el parche True, estrictos con el fix oficial 1
+[atacante] GHSA-vhmj-5q9r-mm9g: tests 3, reproducen 3, rompe el parche True, estrictos con el fix oficial 3
+[atacante] 58 casos; rotos 17
+[run] validate rc=0 2026-12-19T05:03:41Z
