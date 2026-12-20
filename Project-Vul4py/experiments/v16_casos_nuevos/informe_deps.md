@@ -121,3 +121,34 @@ escritos 45, con override previo 0
 7. Relanzada a las 19:53Z con el mismo comando (`runs/build_nuevos2.log`). Al minuto: paso apply_overrides y empezo el scan (12 workers).
    **apply_overrides dio applied=13, no 37**: los `meta.json` ya tenian los install_cmds v1 y solo cambiaron los 13 con pytest9=True.
    Se comprobo que los 45 `meta.json` tienen exactamente los install_cmds de los overrides v2. No se vigilo la construccion.
+
+## Adenda 3 y 3b (2026-12-20, TAREA_DEPS3_WSL.md)
+
+1. Se detuvo la construccion v2 durante la ronda 1 (auto_skip ya habia aplicado 22 overrides):
+   `pkill -f build_environment.sh; pkill -f scan_wrapper.py; pkill -f auto_skip.py; pkill -f "workspaces_nuevos2/.*/.venv/bin/python"` -> `pgrep` vacio.
+   Se conservan `workspaces_nuevos2/scan_report.tsv` y `scan_report_round0.tsv` (ronda 0 v2: OK=4, UNEXPECTED=36, INFRA_BROKEN=4, NON_ORACLE=1).
+2. Se copio deps_prueba.py v3 (sha256 `2f22334b…62dea2`, coincide con la adenda 3). Al leerlo se vieron dos fallos en la regla (6):
+   solo leia `requires-python` de pyproject.toml, y comparaba contra X.Y.0. Se corrigieron en la **adenda 3b**: se copio la v3 final,
+   sha256 `8a9f439d52865e33f03ef5fbb8a41f51b381ee4f2956e4e77a068522826fcfea`, **coincide**. Los overrides se generaron con la v3 final.
+3. 45 overrides movidos a `dataset/meta_overrides_deps_v2/` (v2 + auto_skip; 22 llevan deselecciones de auto_skip). Quedan los 91 originales.
+4. Comprobaciones (solo lectura), las tres se cumplen:
+   a) `vul4py.py:create_and_install` toma `meta["python_version"]` (`_get_requested_python_version`, error si falta) y `ensure_python_interpreter`
+      crea `<tools>/pyenvs/pyXY` con micromamba (conda-forge, `python=X.Y pip`); el venv se recrea si su version no coincide. `scan_wrapper.py` envuelve
+      la misma funcion. `micromamba create --dry-run` resuelve python 3.12.16, 3.13.18 y 3.14.11. `apply_overrides.py` copia cualquier clave de `set`.
+   b) `vul4py.py:run_functional` ejecuta `meta["functional_test_cmd_base"]` (+ `--junitxml` y los `baseline_test_files`).
+   c) `auto_skip.py` lee el comando actual de `meta.json`, `strip_sandbox` solo quita sus propios `--deselect`, y `append_deselects` **agrega** al final
+      `--deselect`/`--ignore`, asi que `--continue-on-collection-errors` se conserva. Escribe solo `set.<campo>` (y `drop.baseline_test_files`) sin borrar
+      `install_cmds` ni `python_version` del override.
+5. `nohup python scripts/prepare_robust.py --csv dataset/nuevos_lote1.csv --workspace-root workspaces_nuevos3 --jobs 4 > runs/prepare_nuevos3.log 2>&1`
+   -> OK=45, ERROR=0 (sin fallos de red, sin reintento). `touch workspaces_nuevos3/prepare_done`.
+6. `python scripts/deps_prueba.py --workspaces workspaces_nuevos3 --overrides dataset/meta_overrides` (`runs/deps_prueba_v3.log`): escritos 45, override previo 0.
+   Los 45 tienen `python_version` y `functional_test_cmd_base` con `--continue-on-collection-errors`; siguen 13 con pytest9=True.
+   **Version de Python: 3.11 -> 43 casos; 3.13 -> 2 casos** (CVE-2026-141546 y GHSA-v853-p72q-4cfw, `requires-python >=3.13`); ninguno con 3.12 ni 3.14.
+   Comprobacion aparte: de los 43 con 3.11, 2 no declaran version (CVE-2026-142652, CVE-2026-58659) y 1 tiene un `python_requires` que no se puede
+   leer sin ejecutar setup.py (CVE-2026-117601, `'>={}'.format(MIN_PYTHON_VERSION)`, con `MIN_PYTHON_VERSION = "3.10.0"`); el respaldo 3.11 es
+   correcto en los tres. El resto declara una version que admite 3.11.
+7. `CSV=dataset/nuevos_lote1.csv WS=workspaces_nuevos3 PREFLIGHT_DIR=runs/preflight_nuevos3 nohup bash scripts/build_environment.sh "$(nproc)" 3 > runs/build_nuevos3.log 2>&1 &`
+   lanzada a las 22:33Z. Al minuto: apply_overrides `applied=45 skipped=91`, scan iniciado con 12 workers; los 45 `meta.json` coinciden con los overrides v3.
+   No se vigilo la construccion.
+
+Errores: ninguno en esta adenda (solo los dos fallos de la regla (6), corregidos en la 3b antes de generar overrides).

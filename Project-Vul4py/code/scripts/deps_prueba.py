@@ -16,7 +16,8 @@ casos y sin mirar resultados de modelos:
      requisitos que se instalan), todos sus comandos de instalacion corren sin la restriccion global pytest<9 y al
      final se instala pytest>=9 (adenda 2: en la version 1 solo se miraba minversion)
 Adenda 3 (v3), tres reglas generales mas, iguales para todos los casos:
-  6. version de Python: la mas baja de 3.11, 3.12, 3.13 y 3.14 que acepte el requires-python del proyecto (antes,
+  6. version de Python: la mas baja de 3.11, 3.12, 3.13 y 3.14 cuya ultima version de parche acepte el
+     requires-python del proyecto (pyproject.toml, o python_requires de setup.cfg o setup.py) (antes,
      todos con 3.11); sin requires-python o si ninguna cumple, 3.11 como antes
   7. los comandos de dependencias de prueba (todo lo que va despues de la instalacion base) no detienen el caso si
      fallan: un paquete de desarrollo que no esta en PyPI o no compila ya no tumba la instalacion (si un grupo
@@ -152,6 +153,14 @@ PYS = ["3.11", "3.12", "3.13", "3.14"]
 def python_version(root: Path) -> str:
     py = load_toml(root / "pyproject.toml") if (root / "pyproject.toml").exists() else {}
     rp = (py.get("project") or {}).get("requires-python")
+    if not rp and (root / "setup.cfg").exists():
+        c = ini(root / "setup.cfg")
+        if c.has_section("options"):
+            rp = c["options"].get("python_requires")
+    if not rp and (root / "setup.py").exists():
+        m = re.search(r"""python_requires\s*=\s*['"]([^'"]+)['"]""",
+                      (root / "setup.py").read_text(encoding="utf-8", errors="replace"))
+        rp = m.group(1) if m else None
     if not rp:
         return "3.11"
     try:
@@ -160,7 +169,7 @@ def python_version(root: Path) -> str:
     except Exception:  # noqa: BLE001
         return "3.11"
     for v in PYS:
-        if spec.contains(v + ".0", prereleases=True):
+        if spec.contains(v + ".99", prereleases=True):  # cualquier parche de la serie (>=3.13.2 -> 3.13)
             return v
     return "3.11"
 

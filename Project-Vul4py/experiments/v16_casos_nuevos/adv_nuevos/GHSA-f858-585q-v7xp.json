@@ -1,0 +1,19 @@
+{
+ "ghsa_id": "GHSA-f858-585q-v7xp",
+ "cve_id": null,
+ "summary": "FlexViz: Cross-site scripting through a map style in a shared or imported dashboard spec",
+ "description": "### Impact\n\nFlexViz 0.1.0b1 to 0.1.0b4 load plotly.js 3.0.0, which bundles maplibre-gl 4.7.1. This maplibre-gl version has CVE-2026-85061: its attribution sanitizer can let an HTML event handler through.\n\nFlexViz passes the layout of each figure in a spec to Plotly unchanged. A crafted spec with a map figure can set an inline map style whose source attribution holds HTML. When a person opens such a spec, for example through a `/view` share URL or the Import button, script runs in their browser on the origin of the FlexViz server. No click is necessary.\n\nThe FlexViz server has no authentication. So the script can query the data sources registered on that server and send the results elsewhere. The attacker only needs the victim to open a link to a FlexViz server that the victim can reach, also on localhost or a trusted network.\n\n### Patches\n\nFlexViz 0.1.0b5 loads plotly.js 4.1.1, which bundles maplibre-gl 6.9.0 with the fix. Upgrade to 0.1.0b5 or later.\n\n### Workarounds\n\n```py\npip install flexviz==0.1.0b5\n```\n\nA more recent version can be used as well.",
+ "severity": "high",
+ "cwes": [
+  {
+   "cwe_id": "CWE-79",
+   "name": "Improper Neutralization of Input During Web Page Generation"
+  },
+  {
+   "cwe_id": "CWE-1395",
+   "name": "Dependency on Vulnerable Third-Party Component"
+  }
+ ],
+ "published_at": "2026-12-01T17:41:14Z",
+ "html_url": "https://github.com/advisories/GHSA-f858-585q-v7xp"
+}
