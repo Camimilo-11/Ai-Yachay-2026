@@ -11,3 +11,13 @@ comparacion=en los mismos casos, pareado (McNemar exacto): frente a C0 de Fable 
 expectativa_escrita_antes=VRR del agente entre el de C0 y el del Modo C v3 (65 a 78 %); FAR parecida a la de C0 (20 a 30 %), porque el agente tambien afirma casi siempre
 limites=el agente no ejecuta pruebas (OpenHands y SWE-agent si lo hacen), asi que es una linea base de exploracion y edicion, no de agente con ejecucion; darle terminal exige un aislamiento (contenedor sin red y sin el fix oficial en disco) que no esta montado. Claude Code no es un sistema de terceros publicado como pipeline de reparacion
 codigo=scripts/agente_cc.py sha256 52369d17b09637f796af9d8c3267fb3a2ce7aea89eba3cfacf0cd3aea6221813; corrida scripts/run_agente_cc.sh sha256 038bcfb3d5039221b96c120c5157fb7c3a9799a0e41c9a6a13f0ef5f8d112e12
+
+# Adenda 1, escrita el 2026-12-20T02:23:05Z, con 25 de 65 casos hechos y sin abrir ningun resultado por caso mas alla del resumen del piloto
+piloto=los 5 casos del piloto terminaron sin cambios (4 de 5 verificados, 5 afirmaciones, sin contaminados ni timeouts, 2.04 USD equivalentes); cuentan, y se lanzaron los 60 restantes el 2026-12-20 00:43 UTC
+limite=la corrida se detuvo por el limite de 5 horas del plan con 25 casos hechos (el script detecto el limite; ningun registro con 0 llamadas o parche vacio)
+doble_lanzamiento=al relanzar el 2026-12-20 02:16 UTC el comando se ejecuto dos veces a la vez. Las sesiones del agente comparten la carpeta de trabajo por caso, asi que los 6 casos terminados en ese intervalo (CVE-2024-32977, CVE-2024-34078, CVE-2024-35195, CVE-2024-42353, CVE-2024-4340, CVE-2024-47874) se apartaron a runs/agente/_apartados_doble sin mirar su resultado y se repiten con una sola corrida. No habia ninguna evaluacion del oraculo de esos 6. El script no cambia
+
+# Adenda 2, escrita el 2026-12-20T02:37:07Z, sin abrir resultados por caso
+fallo=al relanzar, la preparacion de la copia fallo en un caso (git: "not a tree object 1570e708..."): el commit vulnerable_ref de su meta.json no esta en el clon local, y el error detuvo la generacion entera
+cambio=(1) si vulnerable_ref no esta en el clon, la copia se hace del commit que el clon tiene extraido (HEAD), que es el codigo contra el que el arnes aplica y evalua el parche; el commit usado queda en agent.json (copy_ref); (2) un fallo al preparar la copia ya no detiene la corrida: el caso queda pendiente y se reporta. No cambian el prompt, las herramientas, el aislamiento ni la evaluacion; los casos ya hechos no se repiten
+codigo=scripts/agente_cc.py sha256 681afcbe27992e9c6e7aede5a09ac82448ff549ade9e8598f13d454961ab038a; scripts/run_agente_cc.sh sha256 6f1cd2d6ee0455b35c9a41e7ce9ef13f4bba74f4c555fac0cb2a1ed6e1c390f0

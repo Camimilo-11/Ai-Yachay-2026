@@ -121,6 +121,11 @@ def make_copy(case: Path, meta: dict, dest: Path):
         shutil.rmtree(dest)
     dest.mkdir(parents=True)
     ref = meta.get("vulnerable_ref") or meta["versions"]["vulnerable"]["git_ref"]
+    # adenda 2: si ese commit no esta en el clon (se preparo por otra via), se usa el commit que el clon tiene
+    # extraido (HEAD), que es el codigo contra el que el arnes aplica el parche
+    if subprocess.run(["git", "-C", str(case / "vulnerable"), "cat-file", "-e", ref + "^{tree}"],
+                      capture_output=True).returncode:
+        ref = "HEAD"
     ar = subprocess.Popen(["git", "-C", str(case / "vulnerable"), "archive", "--format=tar", ref], stdout=subprocess.PIPE)
     tx = subprocess.run(["tar", "-x", "-C", str(dest)], stdin=ar.stdout)
     ar.wait()
@@ -131,6 +136,7 @@ def make_copy(case: Path, meta: dict, dest: Path):
     c = git(["commit", "-q", "-m", "vulnerable"], dest)
     if c.returncode:
         raise RuntimeError("commit inicial fallo: " + c.stderr[:200])
+    return ref
 
 
 async def gen(a):
@@ -159,7 +165,11 @@ async def gen(a):
         async with sem:
             if stop["limit"]:
                 return "pendiente"
-            make_copy(case, meta, dest)
+            try:
+                copy_ref = make_copy(case, meta, dest)
+            except Exception as e:  # noqa: BLE001
+                print(f"[agente] {vid}: no se pudo preparar la copia ({e}); queda pendiente", flush=True)
+                return "error_copia"
             sf.write_text(SYSTEM, encoding="utf-8")
             (out / "prompt.json").write_text(json.dumps({"system": SYSTEM, "user": user}, indent=2))
             t0 = datetime.now(timezone.utc)
@@ -208,7 +218,7 @@ async def gen(a):
         m = re.findall(r"^\s*CLAIM:\s*(FIXED|NOT_FIXED)\s*$", final, flags=re.M)
         usage = (result or {}).get("usage") or {}
         (out / "agent.json").write_text(json.dumps({
-            "schema": SCHEMA, "vuln_id": vid, "agent": a.agent, "model": a.model, "effort": a.effort, "tools": TOOLS,
+            "schema": SCHEMA, "vuln_id": vid, "agent": a.agent, "model": a.model, "effort": a.effort, "tools": TOOLS, "copy_ref": copy_ref,
             "status": "timeout" if timed_out else ("ok" if result and not result.get("is_error") else "error"),
             "seconds": round(secs, 1), "num_turns": (result or {}).get("num_turns"), "tool_calls": len(calls),
             "claim_text": m[-1] if m else None,

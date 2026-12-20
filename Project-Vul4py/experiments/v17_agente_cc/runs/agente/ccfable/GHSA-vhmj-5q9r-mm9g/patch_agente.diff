@@ -1,0 +1,634 @@
+diff --git a/doc/configuration/radiusserver_config.rst b/doc/configuration/radiusserver_config.rst
+index febded8..b67115d 100644
+--- a/doc/configuration/radiusserver_config.rst
++++ b/doc/configuration/radiusserver_config.rst
+@@ -18,6 +18,27 @@ and in the :ref:`Passthru Policy <passthru_policy>`.
+    To receive RADIUS requests you need to install
+    the :ref:`eduMFA FreeRADIUS plugin <rlm_perl>`.
+ 
++Message-Authenticator
++~~~~~~~~~~~~~~~~~~~~~
++
++.. index:: BlastRADIUS, Message-Authenticator
++
++To mitigate the *BlastRADIUS* attack (CVE-2024-3596) eduMFA adds a
++*Message-Authenticator* attribute to all outgoing Access-Requests and
++verifies the *Message-Authenticator* attribute in the responses of the RADIUS
++server. Responses with an invalid *Message-Authenticator* are always discarded.
++
++With the option **Enforce Message-Authenticator** (``enforce_ma``), which is
++enabled by default, responses that do not contain a *Message-Authenticator*
++attribute are discarded as well. Only disable this option if your RADIUS
++server is not capable of sending the *Message-Authenticator* attribute,
++since without it the communication is vulnerable to the attack.
++
++RADIUS tokens, which do not use a RADIUS server definition but the system wide
++or the token specific RADIUS settings, also enforce the *Message-Authenticator*.
++This can be disabled by setting the system config entry ``radius.enforce_ma``
++to ``False``.
++
+ 
+ .. figure:: images/radius-server-chain.png
+    :width: 700
+diff --git a/edumfa/api/radiusserver.py b/edumfa/api/radiusserver.py
+index 69d64f1..cac774b 100644
+--- a/edumfa/api/radiusserver.py
++++ b/edumfa/api/radiusserver.py
+@@ -38,7 +38,8 @@ from ..api.lib.prepolicy import prepolicy, check_base_action
+ from flask import g
+ import logging
+ from edumfa.lib.radiusserver import (add_radius, list_radiusservers,
+-                                          delete_radius, test_radius)
++                                          delete_radius, test_radius,
++                                          is_enforce_ma)
+ 
+ 
+ log = logging.getLogger(__name__)
+@@ -58,6 +59,10 @@ def create(identifier=None):
+     :param port: The port of the RADIUS server
+     :param secret: The RADIUS secret of the RADIUS server
+     :param description: A description for the definition
++    :param enforce_ma: Whether the responses of the RADIUS server need to
++        contain a valid Message-Authenticator attribute. This defaults to
++        true and should only be disabled, if the RADIUS server is not able to
++        send the Message-Authenticator attribute.
+     """
+     param = request.all_data
+     identifier = identifier.replace(" ", "_")
+@@ -66,13 +71,14 @@ def create(identifier=None):
+     secret = getParam(param, "secret", required)
+     retries = int(getParam(param, "retries", default=3))
+     timeout = int(getParam(param, "timeout", default=5))
++    enforce_ma = is_enforce_ma(getParam(param, "enforce_ma", default=True))
+     description = getParam(param, "description", default="")
+     dictionary = getParam(param, "dictionary",
+                           default="/etc/edumfa/dictionary")
+ 
+     r = add_radius(identifier, server, secret, port=port,
+                    description=description, dictionary=dictionary,
+-                   retries=retries, timeout=timeout)
++                   retries=retries, timeout=timeout, enforce_ma=enforce_ma)
+ 
+     g.audit_object.log({'success': r > 0,
+                         'info':  r})
+@@ -125,13 +131,15 @@ def test():
+     secret = getParam(param, "secret", required)
+     retries = int(getParam(param, "retries", default=3))
+     timeout = int(getParam(param, "timeout", default=5))
++    enforce_ma = is_enforce_ma(getParam(param, "enforce_ma", default=True))
+     user = getParam(param, "username", required)
+     password = getParam(param, "password", required)
+     dictionary = getParam(param, "dictionary",
+                           default="/etc/edumfa/dictionary")
+ 
+     r = test_radius(identifier, server, secret, user, password, port=port,
+-                    dictionary=dictionary, retries=retries, timeout=timeout)
++                    dictionary=dictionary, retries=retries, timeout=timeout,
++                    enforce_ma=enforce_ma)
+     g.audit_object.log({'success': r > 0,
+                         'info':  r})
+     return send_result(r > 0)
+diff --git a/edumfa/lib/radiusserver.py b/edumfa/lib/radiusserver.py
+index 184edb3..75629e7 100644
+--- a/edumfa/lib/radiusserver.py
++++ b/edumfa/lib/radiusserver.py
+@@ -24,7 +24,10 @@ from edumfa.models import RADIUSServer as RADIUSServerDB
+ from edumfa.lib.crypto import (decryptPassword, encryptPassword,
+                                     FAILED_TO_DECRYPT_PASSWORD)
+ from edumfa.lib.config import get_from_config
++import hashlib
++import hmac
+ import logging
++import struct
+ from edumfa.lib.log import log_with
+ from edumfa.lib.error import ConfigAdminError, eduMFAError
+ import pyrad.packet
+@@ -46,6 +49,230 @@ This module is tested in tests/test_lib_radiusserver.py
+ 
+ log = logging.getLogger(__name__)
+ 
++# The RADIUS attribute Message-Authenticator (RFC 3579, section 3.2)
++MESSAGE_AUTHENTICATOR_TYPE = 80
++MESSAGE_AUTHENTICATOR_LENGTH = 16
++RADIUS_HEADER_LENGTH = 20
++
++
++def is_enforce_ma(value):
++    """
++    Evaluate a configuration value, which defines if the Message-Authenticator
++    attribute is required in the responses of a RADIUS server.
++
++    To be on the safe side the Message-Authenticator is enforced unless it
++    was explicitly switched off. I.e. an unset value (None) or an
++    unknown value results in enforcing the Message-Authenticator.
++
++    :param value: The configuration value
++    :return: True, if the Message-Authenticator must be enforced
++    :rtype: bool
++    """
++    return value not in [0, "0", False, "False", "false", "FALSE"]
++
++
++def _find_message_authenticators(raw_packet):
++    """
++    Walk through the attributes of an encoded RADIUS packet and return the
++    offsets of the values of all contained Message-Authenticator attributes.
++
++    :param raw_packet: The encoded RADIUS packet
++    :type raw_packet: bytes
++    :return: list of offsets
++    :raises ValueError: if the attributes of the packet are malformed
++    """
++    offsets = []
++    end = len(raw_packet)
++    pos = RADIUS_HEADER_LENGTH
++    while pos < end:
++        if pos + 2 > end:
++            raise ValueError("Truncated attribute header")
++        attr_type, attr_len = struct.unpack("!BB", raw_packet[pos:pos + 2])
++        if attr_len < 2 or pos + attr_len > end:
++            raise ValueError("Invalid attribute length")
++        if attr_type == MESSAGE_AUTHENTICATOR_TYPE:
++            if attr_len != MESSAGE_AUTHENTICATOR_LENGTH + 2:
++                raise ValueError("Invalid length of the Message-Authenticator")
++            offsets.append(pos + 2)
++        pos += attr_len
++    return offsets
++
++
++def verify_message_authenticator(raw_reply, request_authenticator, secret,
++                                 required=True):
++    """
++    Verify the Message-Authenticator attribute of the response of a RADIUS
++    server (Access-Accept, Access-Reject, Access-Challenge) as described in
++    RFC 3579, section 3.2.
++
++    The Message-Authenticator is an HMAC-MD5 over the complete response packet,
++    using the Request Authenticator of the corresponding Access-Request
++    and with the value of the Message-Authenticator being set to zero.
++
++    Checking the Message-Authenticator is the mitigation for the
++    BlastRADIUS attack (CVE-2024-3596).
++
++    :param raw_reply: The response packet as received from the network
++    :type raw_reply: bytes
++    :param request_authenticator: The authenticator of the Access-Request
++    :type request_authenticator: bytes
++    :param secret: The shared RADIUS secret
++    :type secret: bytes
++    :param required: If True a response without a Message-Authenticator is
++        treated as invalid. If False, a missing Message-Authenticator is
++        accepted. However, an existing but wrong Message-Authenticator
++        is always treated as invalid.
++    :return: True if the response may be trusted
++    :rtype: bool
++    """
++    if raw_reply is None:
++        if required:
++            log.warning("Can not verify the Message-Authenticator, since the "
++                        "raw RADIUS response is not available.")
++        return not required
++
++    try:
++        raw_reply = bytes(raw_reply)
++        if len(raw_reply) < RADIUS_HEADER_LENGTH or not request_authenticator:
++            raise ValueError("Packet or request authenticator too short")
++        (length,) = struct.unpack("!H", raw_reply[2:4])
++        if length < RADIUS_HEADER_LENGTH or length > len(raw_reply):
++            raise ValueError("Invalid packet length")
++        # Octets outside the range of the length field are padding
++        raw_reply = raw_reply[:length]
++        offsets = _find_message_authenticators(raw_reply)
++    except (ValueError, TypeError, struct.error) as exx:
++        log.warning("Received a malformed RADIUS response: {0!s}".format(exx))
++        return False
++
++    if not offsets:
++        if required:
++            log.warning("The RADIUS response does not contain a "
++                        "Message-Authenticator attribute. Discarding response.")
++        return not required
++
++    if len(offsets) != 1:
++        log.warning("The RADIUS response contains more than one "
++                    "Message-Authenticator attribute. Discarding response.")
++        return False
++
++    offset = offsets[0]
++    received_ma = raw_reply[offset:offset + MESSAGE_AUTHENTICATOR_LENGTH]
++    data = (raw_reply[0:4] + request_authenticator +
++            raw_reply[RADIUS_HEADER_LENGTH:offset] +
++            MESSAGE_AUTHENTICATOR_LENGTH * b"\x00" +
++            raw_reply[offset + MESSAGE_AUTHENTICATOR_LENGTH:])
++    expected_ma = hmac.new(secret, data, hashlib.md5).digest()
++    if not hmac.compare_digest(received_ma, expected_ma):
++        log.warning("The RADIUS response contains an invalid "
++                    "Message-Authenticator attribute. Discarding response.")
++        return False
++
++    return True
++
++
++class MessageAuthenticatorAuthPacket(pyrad.packet.AuthPacket):
++    """
++    An Access-Request packet, that
++
++    * always contains a valid Message-Authenticator attribute and
++    * verifies the Message-Authenticator attribute of the response.
++
++    This mitigates the BlastRADIUS attack (CVE-2024-3596).
++    """
++
++    # Responses without a Message-Authenticator are discarded
++    enforce_ma = True
++
++    def RequestPacket(self):
++        """
++        Create the encoded Access-Request, which contains the
++        Message-Authenticator as the first attribute.
++
++        :return: The encoded packet
++        :rtype: bytes
++        """
++        # Add the Message-Authenticator with a zeroed value as the
++        # first attribute.
++        self[MESSAGE_AUTHENTICATOR_TYPE] = [MESSAGE_AUTHENTICATOR_LENGTH * b"\x00"]
++        if hasattr(self, "move_to_end"):
++            self.move_to_end(MESSAGE_AUTHENTICATOR_TYPE, last=False)
++
++        raw_packet = pyrad.packet.AuthPacket.RequestPacket(self)
++
++        try:
++            offsets = _find_message_authenticators(raw_packet)
++        except ValueError as exx:
++            raise pyrad.packet.PacketError("Failed to encode the RADIUS "
++                                           "request: {0!s}".format(exx))
++        if len(offsets) != 1:
++            raise pyrad.packet.PacketError("The RADIUS request needs to contain "
++                                           "exactly one Message-Authenticator.")
++        offset = offsets[0]
++        # For an Access-Request the HMAC-MD5 is calculated over the complete
++        # packet (including the Request Authenticator) with a zeroed
++        # Message-Authenticator.
++        digest = hmac.new(self.secret, raw_packet, hashlib.md5).digest()
++        return (raw_packet[:offset] + digest +
++                raw_packet[offset + MESSAGE_AUTHENTICATOR_LENGTH:])
++
++    def VerifyReply(self, reply, rawreply=None, *args, **kwargs):
++        """
++        Verify the response of the RADIUS server.
++
++        In addition to the Response Authenticator, the Message-Authenticator
++        attribute is checked. Responses that fail this check are
++        discarded by the RADIUS client.
++
++        :param reply: The decoded response packet
++        :param rawreply: The response as received from the network
++        :return: True if the response is valid
++        :rtype: bool
++        """
++        # Additional arguments are not passed on: The check of the
++        # Message-Authenticator is completely done in this method.
++        if not pyrad.packet.AuthPacket.VerifyReply(self, reply, rawreply):
++            return False
++
++        if rawreply is None:
++            rawreply = getattr(reply, "raw_packet", None)
++
++        return verify_message_authenticator(rawreply, self.authenticator,
++                                            self.secret,
++                                            required=self.enforce_ma)
++
++
++class RADIUSClient(Client):
++    """
++    A RADIUS client that signs all Access-Requests with a Message-Authenticator
++    attribute and that verifies the Message-Authenticator attribute of the
++    responses.
++
++    If ``enforce_ma`` is True (which is the default), responses without a
++    Message-Authenticator attribute are discarded.
++    Responses with an invalid Message-Authenticator are always discarded.
++    """
++
++    enforce_ma = True
++
++    def __init__(self, *args, **kwargs):
++        enforce_ma = kwargs.pop("enforce_ma", True)
++        Client.__init__(self, *args, **kwargs)
++        self.enforce_ma = is_enforce_ma(enforce_ma)
++
++    def CreateAuthPacket(self, **args):
++        """
++        Create a new Access-Request packet, that takes care of the
++        Message-Authenticator.
++
++        :return: a new empty packet instance
++        :rtype: MessageAuthenticatorAuthPacket
++        """
++        pkt = MessageAuthenticatorAuthPacket(dict=self.dict,
++                                             secret=self.secret, **args)
++        pkt.enforce_ma = is_enforce_ma(self.enforce_ma)
++        return pkt
++
+ 
+ class RADIUSServer:
+     """
+@@ -77,6 +304,13 @@ class RADIUSServer:
+         * config.secret
+         * config.retries
+         * config.timeout
++        * config.enforce_ma
++
++        The request always contains a Message-Authenticator attribute.
++        If the response contains a Message-Authenticator attribute it is
++        verified. If ``config.enforce_ma`` is not explicitly disabled,
++        responses without a Message-Authenticator attribute are discarded
++        (mitigation of BlastRADIUS, CVE-2024-3596).
+ 
+         :param config: The RADIUS configuration
+         :type config: RADIUSServer Database Model
+@@ -99,10 +333,19 @@ class RADIUSServer:
+                   "with server: %r, port: %r, secret: %r" %
+                   (config.server, config.port, config.secret))
+ 
+-        srv = Client(server=config.server,
+-                     authport=config.port,
+-                     secret=to_bytes(decryptPassword(config.secret)),
+-                     dict=Dictionary(r_dict))
++        # The RADIUSClient adds a Message-Authenticator to the request and
++        # verifies the Message-Authenticator of the response. Responses that
++        # fail the verification are discarded, which results in a Timeout.
++        enforce_ma = is_enforce_ma(getattr(config, "enforce_ma", None))
++        if not enforce_ma:
++            log.warning("The Message-Authenticator is not enforced for the "
++                        "RADIUS server {0!s}. The communication is vulnerable "
++                        "to the BlastRADIUS attack!".format(config.server))
++        srv = RADIUSClient(server=config.server,
++                           authport=config.port,
++                           secret=to_bytes(decryptPassword(config.secret)),
++                           dict=Dictionary(r_dict),
++                           enforce_ma=enforce_ma)
+ 
+         # Set retries and timeout of the client
+         if config.timeout:
+@@ -192,14 +435,16 @@ def list_radiusservers(identifier=None, server=None):
+                                          "description": server.config.description,
+                                          "password": decrypted_password,
+                                          "timeout": server.config.timeout,
+-                                         "retries": server.config.retries}
++                                         "retries": server.config.retries,
++                                         "enforce_ma": is_enforce_ma(server.config.enforce_ma)}
+ 
+     return res
+ 
+ 
+ @log_with(log)
+ def add_radius(identifier, server=None, secret=None, port=1812, description="",
+-               dictionary='/etc/edumfa/dictionary', retries=3, timeout=5):
++               dictionary='/etc/edumfa/dictionary', retries=3, timeout=5,
++               enforce_ma=True):
+     """
+     This adds a RADIUS server to the RADIUSServer database table.
+ 
+@@ -219,6 +464,11 @@ def add_radius(identifier, server=None, secret=None, port=1812, description="",
+     :param description: Human readable description of the RADIUS server
+         definition
+     :param dictionary: The RADIUS dictionary
++    :param enforce_ma: Whether responses of the RADIUS server need to contain
++        a valid Message-Authenticator attribute. This is enabled by default
++        and should only be disabled, if the RADIUS server is not capable of
++        sending the Message-Authenticator.
++    :type enforce_ma: bool
+     :return: The Id of the database object
+     """
+     cryptedSecret = encryptPassword(secret)
+@@ -228,13 +478,15 @@ def add_radius(identifier, server=None, secret=None, port=1812, description="",
+     r = RADIUSServerDB(identifier=identifier, server=server, port=port,
+                        secret=cryptedSecret, description=description,
+                        dictionary=dictionary,
+-                       retries=retries, timeout=timeout).save()
++                       retries=retries, timeout=timeout,
++                       enforce_ma=is_enforce_ma(enforce_ma)).save()
+     return r
+ 
+ 
+ @log_with(log)
+ def test_radius(identifier, server, secret, user, password, port=1812, description="",
+-               dictionary='/etc/edumfa/dictionary', retries=3, timeout=5):
++               dictionary='/etc/edumfa/dictionary', retries=3, timeout=5,
++               enforce_ma=True):
+     """
+     This tests a RADIUS server configuration by sending an access request.
+ 
+@@ -251,6 +503,9 @@ def test_radius(identifier, server, secret, user, password, port=1812, descripti
+     :param description: Human readable description of the RADIUS server
+         definition
+     :param dictionary: The RADIUS dictionary
++    :param enforce_ma: Whether the response of the RADIUS server needs to
++        contain a valid Message-Authenticator attribute
++    :type enforce_ma: bool
+     :return: The result of the access request
+     """
+     cryptedSecret = encryptPassword(secret)
+@@ -260,7 +515,8 @@ def test_radius(identifier, server, secret, user, password, port=1812, descripti
+     s = RADIUSServerDB(identifier=identifier, server=server, port=port,
+                        secret=cryptedSecret, dictionary=dictionary,
+                        retries=retries, timeout=timeout,
+-                       description=description)
++                       description=description,
++                       enforce_ma=is_enforce_ma(enforce_ma))
+     return RADIUSServer.request(s, user, password)
+ 
+ 
+diff --git a/edumfa/lib/tokens/radiustoken.py b/edumfa/lib/tokens/radiustoken.py
+index 9276920..65e3b83 100644
+--- a/edumfa/lib/tokens/radiustoken.py
++++ b/edumfa/lib/tokens/radiustoken.py
+@@ -43,13 +43,13 @@ from edumfa.api.lib.utils import getParam, ParameterError
+ from edumfa.lib.log import log_with
+ from edumfa.lib.config import get_from_config
+ from edumfa.lib.decorators import check_token_locked
+-from edumfa.lib.radiusserver import get_radius
++from edumfa.lib.radiusserver import get_radius, RADIUSClient, is_enforce_ma
+ from edumfa.models import Challenge
+ from edumfa.lib.challenge import get_challenges
+ from edumfa.lib.policydecorators import challenge_response_allowed
+ 
+ import pyrad.packet
+-from pyrad.client import Client, Timeout
++from pyrad.client import Timeout
+ from pyrad.dictionary import Dictionary
+ from pyrad.packet import AccessChallenge, AccessAccept, AccessReject
+ from edumfa.lib import _
+@@ -451,6 +451,9 @@ class RadiusTokenClass(RemoteTokenClass):
+         system_radius_settings = self.get_tokeninfo("radius.system_settings")
+         radius_timeout = 5
+         radius_retries = 3
++        # The responses of the RADIUS server need to contain a valid
++        # Message-Authenticator attribute, unless this was explicitly
++        # disabled (BlastRADIUS, CVE-2024-3596).
+         if radius_identifier:
+             # New configuration
+             radius_server_object = get_radius(radius_identifier)
+@@ -461,16 +464,22 @@ class RadiusTokenClass(RemoteTokenClass):
+             radius_dictionary = radius_server_object.config.dictionary
+             radius_timeout = int(radius_server_object.config.timeout or 10)
+             radius_retries = int(radius_server_object.config.retries or 1)
++            radius_enforce_ma = is_enforce_ma(
++                getattr(radius_server_object.config, "enforce_ma", None))
+         elif system_radius_settings:
+             # system configuration
+             radius_server = get_from_config("radius.server")
+             radius_secret = get_from_config("radius.secret")
++            radius_enforce_ma = is_enforce_ma(
++                get_from_config("radius.enforce_ma", True))
+         else:
+             # individual token settings
+             radius_server = self.get_tokeninfo("radius.server")
+             # Read the secret
+             secret = self.token.get_otpkey()
+             radius_secret = binascii.unhexlify(secret.getKey())
++            radius_enforce_ma = is_enforce_ma(
++                get_from_config("radius.enforce_ma", True))
+ 
+         # here we also need to check for radius.user
+         log.debug("checking OTP len:{0!s} on radius server: "
+@@ -499,10 +508,19 @@ class RadiusTokenClass(RemoteTokenClass):
+                       "with server: %r, port: %r, secret: %r" %
+                       (r_server, r_authport, to_unicode(radius_secret)))
+ 
+-            srv = Client(server=r_server,
+-                         authport=r_authport,
+-                         secret=to_bytes(radius_secret),
+-                         dict=Dictionary(radius_dictionary))
++            # The RADIUSClient adds a Message-Authenticator to the request and
++            # verifies the Message-Authenticator of the response. Responses
++            # that fail the verification are discarded, which finally
++            # results in a Timeout.
++            if not radius_enforce_ma:
++                log.warning("The Message-Authenticator is not enforced for the "
++                            "RADIUS server {0!s}. The communication is vulnerable "
++                            "to the BlastRADIUS attack!".format(r_server))
++            srv = RADIUSClient(server=r_server,
++                               authport=r_authport,
++                               secret=to_bytes(radius_secret),
++                               dict=Dictionary(radius_dictionary),
++                               enforce_ma=radius_enforce_ma)
+ 
+             # Set retries and timeout of the client
+             srv.timeout = radius_timeout
+diff --git a/edumfa/models.py b/edumfa/models.py
+index 3a7e7ca..6b6be4d 100644
+--- a/edumfa/models.py
++++ b/edumfa/models.py
+@@ -2425,6 +2425,9 @@ class RADIUSServer(MethodsMixin, db.Model):
+     * a secret
+     * timeout in seconds (default 5)
+     * retries (default 3)
++    * enforce_ma - whether the Message-Authenticator attribute is required
++      in the responses of the RADIUS server (default True). An unset value
++      (NULL) is treated as True.
+ 
+     These RADIUS server definition can be used in RADIUS tokens or in a
+     radius passthru policy.
+@@ -2443,6 +2446,9 @@ class RADIUSServer(MethodsMixin, db.Model):
+     description = db.Column(db.Unicode(2000), default='')
+     timeout = db.Column(db.Integer, default=5)
+     retries = db.Column(db.Integer, default=3)
++    # Require a valid Message-Authenticator in the responses of the RADIUS
++    # server (BlastRADIUS, CVE-2024-3596)
++    enforce_ma = db.Column(db.Boolean, default=True)
+ 
+     def save(self):
+         """
+@@ -2471,6 +2477,8 @@ class RADIUSServer(MethodsMixin, db.Model):
+                 values["timeout"] = int(self.timeout)
+             if self.retries is not None:
+                 values["retries"] = int(self.retries)
++            if self.enforce_ma is not None:
++                values["enforce_ma"] = bool(self.enforce_ma)
+             RADIUSServer.query.filter(RADIUSServer.identifier ==
+                                       self.identifier).update(values)
+             ret = radius.id
+diff --git a/edumfa/static/components/config/controllers/radiusServerController.js b/edumfa/static/components/config/controllers/radiusServerController.js
+index e7a3e50..7f9ad4f 100644
+--- a/edumfa/static/components/config/controllers/radiusServerController.js
++++ b/edumfa/static/components/config/controllers/radiusServerController.js
+@@ -56,8 +56,9 @@ myApp.controller("radiusServerController", ["$scope", "$stateParams", "inform",
+         // We are editing an existing RADIUS Server
+         $scope.getRadiusServers($scope.identifier);
+     } else {
+-        // This is a new RADIUS Server or the list
+-        $scope.params = { };
++        // This is a new RADIUS Server or the list.
++        // The Message-Authenticator is enforced by default.
++        $scope.params = { enforce_ma: true };
+     }
+ 
+     $scope.delRadiusServer = function (identifier) {
+diff --git a/edumfa/static/components/config/views/config.radius.edit.html b/edumfa/static/components/config/views/config.radius.edit.html
+index f28e63b..254a817 100644
+--- a/edumfa/static/components/config/views/config.radius.edit.html
++++ b/edumfa/static/components/config/views/config.radius.edit.html
+@@ -63,6 +63,22 @@
+         </div>
+     </div>
+ 
++    <div class="form-group">
++        <label for="enforce_ma" class="col-sm-3 control-label" translate>
++            Enforce Message-Authenticator</label>
++
++        <div class="col-sm-9">
++            <input type="checkbox" name="enforce_ma" id="enforce_ma"
++                   ng-model="params.enforce_ma"
++                   ng-true-value="true" ng-false-value="false"/>
++            <p class="help-block" translate>Responses of the RADIUS server
++                need to contain a valid Message-Authenticator attribute.
++                Without this check the communication with the RADIUS server is
++                vulnerable to the BlastRADIUS attack. Only disable this,
++                if the RADIUS server is not able to send the
++                Message-Authenticator attribute.</p>
++        </div>
++    </div>
+ 
+     <div class="form-group">
+         <label for="secret" class="col-sm-3 control-label"
+diff --git a/migrations/versions/b3f1c2a9d7e4_.py b/migrations/versions/b3f1c2a9d7e4_.py
+new file mode 100644
+index 0000000..3d746f3
+--- /dev/null
++++ b/migrations/versions/b3f1c2a9d7e4_.py
+@@ -0,0 +1,32 @@
++"""Add column enforce_ma to the radiusserver table
++
++The column defines, if the responses of the RADIUS server need to contain
++a valid Message-Authenticator attribute (BlastRADIUS, CVE-2024-3596).
++Existing RADIUS server definitions get no value (NULL), which is treated
++as "enforce the Message-Authenticator".
++
++Revision ID: b3f1c2a9d7e4
++Revises: 0d011e94a8e8
++Create Date: 2024-07-09 10:00:00.000000
++
++"""
++
++# revision identifiers, used by Alembic.
++revision = 'b3f1c2a9d7e4'
++down_revision = '0d011e94a8e8'
++
++from alembic import op
++import sqlalchemy as sa
++
++
++def upgrade():
++    try:
++        op.add_column('radiusserver', sa.Column('enforce_ma', sa.Boolean(),
++                                                nullable=True))
++    except Exception as exx:
++        print("Could not add column 'enforce_ma' to table 'radiusserver'")
++        print(exx)
++
++
++def downgrade():
++    op.drop_column('radiusserver', 'enforce_ma')

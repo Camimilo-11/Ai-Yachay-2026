@@ -1,0 +1,35 @@
+diff --git a/src/picklescan/scanner.py b/src/picklescan/scanner.py
+index 7821c11..7d270a3 100644
+--- a/src/picklescan/scanner.py
++++ b/src/picklescan/scanner.py
+@@ -122,6 +122,20 @@ _unsafe_globals = {
+     "commands": "*",  # Python 2 precursor to subprocess
+     "functools": "partial",  # functools.partial(os.system, "echo pwned")
+     "httplib": "*",  # Includes http.client.HTTPSConnection()
++    # idlelib exposes several eval()/exec() wrappers, none of which have a legitimate use in a pickle
++    "idlelib": "*",
++    "idlelib.autocomplete": "*",  # AutoComplete.get_entity() / fetch_completions() call eval()
++    "idlelib.calltip": "*",  # Calltip.fetch_tip() / get_entity() call eval()
++    "idlelib.debugger": "*",  # Idb / Debugger run arbitrary code
++    "idlelib.debugger_r": "*",
++    "idlelib.debugobj": "*",  # ObjectTreeItem(..., setfunction).SetText(cmd) calls eval(cmd)
++    "idlelib.debugobj_r": "*",
++    "idlelib.pyshell": "*",  # ModifiedInterpreter.runcode() / runcommand() / execsource() / execfile()
++    "idlelib.rpc": "*",  # Unpickles data & calls arbitrary registered objects
++    "idlelib.run": "*",  # Executive.runcode() calls exec()
++    "idlelib.runscript": "*",
++    "idlelib.stackviewer": "*",  # VariablesTreeItem inherits from ObjectTreeItem
++    "idlelib.tree": "*",
+     "numpy.testing._private.utils": "*",  # runstring() in this module is a synonym for exec()
+     "nt": "*",  # Alias for 'os' on Windows. Includes os.system()
+     "posix": "*",  # Alias for 'os' on Linux. Includes os.system()
+@@ -315,6 +329,9 @@ def _build_scan_result_from_raw_globals(
+         g = Global(rg[0], rg[1], SafetyLevel.Dangerous)
+         safe_filter = _safe_globals.get(g.module)
+         unsafe_filter = _unsafe_globals.get(g.module)
++        if unsafe_filter is None and isinstance(g.module, str) and g.module.startswith("idlelib."):
++            # Any other idlelib submodule: IDLE internals have no place in a pickle
++            unsafe_filter = "*"
+         if "unknown" in g.module or "unknown" in g.name:
+             g.safety = SafetyLevel.Dangerous
+             _log.warning("%s: %s import '%s %s' FOUND", file_id, g.safety.value, g.module, g.name)

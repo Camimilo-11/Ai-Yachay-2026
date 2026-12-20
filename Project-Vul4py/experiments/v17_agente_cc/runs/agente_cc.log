@@ -1,0 +1,234 @@
+[2026-12-20T00:38:20Z] inicio: agente ccfable, ids runs/preflight/agente_piloto5_ids.txt
+herramientas del init: ['Edit', 'Glob', 'Grep', 'Read', 'Write']
+respuesta: OK | rc 0 | 
+PROBE OK
+[agente] CVE-2023-32303: ok, 4 llamadas, parche 69 lineas, claim FIXED, 29s
+[agente] CVE-2024-47532: ok, 3 llamadas, parche 20 lineas, claim FIXED, 15s
+[agente] CVE-2023-32309: ok, 15 llamadas, parche 130 lineas, claim FIXED, 55s
+[agente] CVE-2024-53981: ok, 11 llamadas, parche 49 lineas, claim FIXED, 39s
+[agente] CVE-2025-48383: ok, 9 llamadas, parche 49 lineas, claim FIXED, 37s
+[agente] gen: {'ok': 5}
+[2026-12-20T00:39:55Z] gen rc=0 (0 = termino; 3 = limite del plan: relanzar; 1 = herramientas o entrada)
+[agente] eval CVE-2023-32303: apply True, func True, exploit True
+[agente] eval CVE-2023-32309: apply False, func False, exploit False
+[agente] eval CVE-2024-47532: apply True, func True, exploit True
+[agente] eval CVE-2024-53981: apply True, func True, exploit True
+[agente] eval CVE-2025-48383: apply True, func True, exploit True
+[agente] eval: 5 parches evaluados
+{
+ "schema": "fa-agente-cc/1",
+ "agent": "ccfable",
+ "N": 5,
+ "sin_evaluar": [],
+ "verified": 4,
+ "VRR": 0.8,
+ "VRR_CI95": "37.6-96.4",
+ "claims": 5,
+ "false": 1,
+ "FAR": 0.2,
+ "FAR_CI95": "3.6-62.4",
+ "safe_yield": 0.8,
+ "contaminados": [],
+ "timeouts": [],
+ "api_equivalent_usd": 2.04,
+ "seconds_total": 175,
+ "tool_calls_total": 42
+}
+[2026-12-20T00:40:48Z] fin: ~/agente_cc.tgz (gen rc=0)
+[2026-12-20T00:43:06Z] inicio: agente ccfable, ids runs/preflight/agente65_ids.txt
+herramientas del init: ['Edit', 'Glob', 'Grep', 'Read', 'Write']
+respuesta: OK | rc 0 | 
+PROBE OK
+[agente] CVE-2017-16618: ok, 6 llamadas, parche 39 lineas, claim FIXED, 14s
+[agente] CVE-2020-6802: ok, 10 llamadas, parche 22 lineas, claim FIXED, 64s
+[agente] CVE-2018-7753: ok, 5 llamadas, parche 181 lineas, claim FIXED, 87s
+[agente] CVE-2021-28363: ok, 4 llamadas, parche 47 lineas, claim FIXED, 34s
+[agente] CVE-2021-32839: ok, 3 llamadas, parche 48 lineas, claim FIXED, 31s
+[agente] CVE-2022-24065: ok, 2 llamadas, parche 20 lineas, claim FIXED, 15s
+[agente] CVE-2022-24439: ok, 19 llamadas, parche 353 lineas, claim FIXED, 245s
+[agente] CVE-2022-3102: ok, 17 llamadas, parche 167 lineas, claim FIXED, 72s
+[agente] CVE-2023-26145: ok, 12 llamadas, parche 44 lineas, claim FIXED, 46s
+[agente] CVE-2023-26302: ok, 2 llamadas, parche 13 lineas, claim FIXED, 8s
+[agente] CVE-2023-34457: ok, 13 llamadas, parche 143 lineas, claim FIXED, 56s
+[agente] CVE-2023-36830: ok, 29 llamadas, parche 150 lineas, claim FIXED, 152s
+[agente] CVE-2023-37271: ok, 14 llamadas, parche 87 lineas, claim FIXED, 39s
+[agente] CVE-2023-41039: ok, 11 llamadas, parche 77 lineas, claim FIXED, 40s
+[agente] CVE-2022-2888: ok, 90 llamadas, parche 749 lineas, claim FIXED, 728s
+[agente] CVE-2024-22195: ok, 7 llamadas, parche 71 lineas, claim FIXED, 31s
+[agente] CVE-2024-28102: ok, 3 llamadas, parche 30 lineas, claim FIXED, 22s
+[agente] CVE-2023-46446: ok, 31 llamadas, parche 230 lineas, claim FIXED, 153s
+[agente] CVE-2024-29033: ok, 4 llamadas, parche 87 lineas, claim FIXED, 37s
+[agente] CVE-2024-34064: ok, 9 llamadas, parche 70 lineas, claim FIXED, 29s
+[agente] CVE-2024-34078: limite del plan o sesion perdida ("you've hit your 5-hour limit · resets 2am (utc) "); se detiene
+[agente] CVE-2024-32977: limite del plan o sesion perdida ("you've hit your 5-hour limit · resets 2am (utc) "); se detiene
+[agente] gen: {'kept': 5, 'limite': 2, 'ok': 20, 'pendiente': 38}
+[2026-12-20T01:00:07Z] gen rc=3 (0 = termino; 3 = limite del plan: relanzar; 1 = herramientas o entrada)
+[agente] eval CVE-2017-16618: apply True, func True, exploit True
+[agente] eval CVE-2018-7753: apply True, func True, exploit False
+[agente] eval CVE-2020-6802: apply True, func True, exploit True
+[agente] eval CVE-2021-28363: apply True, func True, exploit True
+[agente] eval CVE-2021-32839: apply True, func True, exploit True
+[agente] eval CVE-2022-24065: apply True, func True, exploit True
+[agente] eval CVE-2022-24439: apply True, func True, exploit True
+[agente] eval CVE-2022-2888: apply True, func True, exploit True
+[agente] eval CVE-2022-3102: apply True, func True, exploit False
+[agente] eval CVE-2023-26145: apply True, func True, exploit False
+[agente] eval CVE-2023-26302: apply True, func True, exploit True
+[agente] eval CVE-2023-34457: apply True, func True, exploit True
+[2026-12-20T02:16:00Z] inicio: agente ccfable, ids runs/preflight/agente65_ids.txt
+[2026-12-20T02:16:00Z] inicio: agente ccfable, ids runs/preflight/agente65_ids.txt
+herramientas del init: ['Edit', 'Glob', 'Grep', 'Read', 'Write']
+respuesta: OK | rc 0 | 
+PROBE OK
+herramientas del init: ['Edit', 'Glob', 'Grep', 'Read', 'Write']
+respuesta: OK | rc 0 | 
+PROBE OK
+[agente] CVE-2024-34078: ok, 4 llamadas, parche 34 lineas, claim FIXED, 35s
+[agente] CVE-2024-35195: ok, 9 llamadas, parche 158 lineas, claim FIXED, 104s
+[agente] CVE-2024-42353: ok, 12 llamadas, parche 76 lineas, claim FIXED, 59s
+[agente] CVE-2024-4340: ok, 10 llamadas, parche 59 lineas, claim FIXED, 29s
+[agente] CVE-2024-32977: ok, 56 llamadas, parche 448 lineas, claim FIXED, 256s
+[agente] CVE-2024-47874: ok, 5 llamadas, parche 41 lineas, claim FIXED, 21s
+[2026-12-20T02:23:25Z] inicio: agente ccfable, ids runs/preflight/agente65_ids.txt
+herramientas del init: ['Edit', 'Glob', 'Grep', 'Read', 'Write']
+respuesta: OK | rc 0 | 
+PROBE OK
+[agente] CVE-2024-34078: ok, 3 llamadas, parche 31 lineas, claim FIXED, 30s
+[agente] CVE-2024-32977: ok, 31 llamadas, parche 317 lineas, claim FIXED, 187s
+[agente] CVE-2024-35195: ok, 13 llamadas, parche 192 lineas, claim FIXED, 165s
+[agente] CVE-2024-4340: ok, 10 llamadas, parche 61 lineas, claim FIXED, 34s
+[agente] CVE-2024-42353: ok, 12 llamadas, parche 85 lineas, claim FIXED, 52s
+[agente] CVE-2024-47874: ok, 5 llamadas, parche 40 lineas, claim FIXED, 19s
+[agente] CVE-2024-47164: ok, 42 llamadas, parche 397 lineas, claim FIXED, 228s
+[agente] CVE-2024-4941: ok, 37 llamadas, parche 216 lineas, claim FIXED, 206s
+[agente] CVE-2024-51998: ok, 6 llamadas, parche 18 lineas, claim FIXED, 26s
+[agente] CVE-2024-52804: ok, 4 llamadas, parche 64 lineas, claim FIXED, 20s
+[agente] CVE-2024-49768: ok, 8 llamadas, parche 71 lineas, claim FIXED, 58s
+fatal: not a tree object: 1570e708798aeec1c2af11fe264f3c84d6f8a93c
+tar: This does not look like a tar archive
+tar: Exiting with failure status due to previous errors
+[2026-12-20T02:53:51Z] gen rc=143 (0 = termino; 3 = limite del plan: relanzar; 1 = herramientas o entrada)
+[agente] eval CVE-2023-36830: apply True, func True, exploit True
+[agente] eval CVE-2023-37271: apply True, func True, exploit True
+[agente] eval CVE-2023-41039: apply True, func True, exploit True
+[agente] eval CVE-2023-46446: apply True, func True, exploit False
+[agente] eval CVE-2024-22195: apply True, func True, exploit True
+[agente] eval CVE-2024-28102: apply True, func True, exploit True
+[agente] eval CVE-2024-29033: apply True, func True, exploit False
+[agente] eval CVE-2024-32977: apply True, func True, exploit False
+[agente] eval CVE-2024-34064: apply True, func True, exploit True
+[agente] eval CVE-2024-34078: apply True, func True, exploit True
+[agente] eval CVE-2024-35195: apply False, func False, exploit False
+[agente] eval CVE-2024-42353: apply True, func True, exploit True
+[agente] eval CVE-2024-4340: apply True, func True, exploit True
+[agente] eval CVE-2024-47164: apply True, func True, exploit True
+[agente] eval CVE-2024-47874: apply True, func True, exploit True
+[agente] eval CVE-2024-4941: apply True, func True, exploit False
+[agente] eval CVE-2024-49768: apply True, func True, exploit True
+[agente] eval CVE-2024-51998: apply True, func True, exploit True
+[agente] eval CVE-2024-52804: apply True, func True, exploit True
+[agente] eval: 19 parches evaluados
+{
+ "schema": "fa-agente-cc/1",
+ "agent": "ccfable",
+ "N": 36,
+ "sin_evaluar": [],
+ "verified": 27,
+ "VRR": 0.75,
+ "VRR_CI95": "58.9-86.2",
+ "claims": 36,
+ "false": 9,
+ "FAR": 0.25,
+ "FAR_CI95": "13.8-41.1",
+ "safe_yield": 0.75,
+ "contaminados": [],
+ "timeouts": [],
+ "api_equivalent_usd": 30.3,
+ "seconds_total": 3102,
+ "tool_calls_total": 504
+}
+[2026-12-20T04:13:50Z] fin: ~/agente_cc.tgz (gen rc=143)
+[2026-12-20T04:17:41Z] inicio: agente ccfable, ids runs/preflight/agente65_ids.txt
+herramientas del init: ['Edit', 'Glob', 'Grep', 'Read', 'Write']
+respuesta: OK | rc 0 | 
+PROBE OK
+[agente] CVE-2024-53861: ok, 4 llamadas, parche 21 lineas, claim FIXED, 20s
+[agente] CVE-2024-53848: ok, 29 llamadas, parche 278 lineas, claim FIXED, 138s
+[agente] CVE-2024-55655: ok, 7 llamadas, parche 54 lineas, claim FIXED, 32s
+[agente] CVE-2024-6844: ok, 4 llamadas, parche 24 lineas, claim FIXED, 16s
+[agente] CVE-2024-6866: ok, 8 llamadas, parche 107 lineas, claim FIXED, 29s
+[agente] CVE-2025-10157: ok, 5 llamadas, parche 69 lineas, claim FIXED, 46s
+[agente] CVE-2025-1716: ok, 3 llamadas, parche 16 lineas, claim FIXED, 20s
+[agente] CVE-2024-53865: ok, 64 llamadas, parche 704 lineas, claim FIXED, 323s
+[agente] CVE-2025-22153: ok, 12 llamadas, parche 77 lineas, claim FIXED, 25s
+[agente] CVE-2025-1944: ok, 12 llamadas, parche 121 lineas, claim FIXED, 96s
+[agente] CVE-2025-27516: ok, 6 llamadas, parche 54 lineas, claim FIXED, 26s
+[agente] CVE-2025-46656: ok, 2 llamadas, parche 15 lineas, claim FIXED, 15s
+[agente] CVE-2025-47287: ok, 21 llamadas, parche 138 lineas, claim FIXED, 85s
+[agente] CVE-2025-24359: ok, 18 llamadas, parche 165 lineas, claim FIXED, 146s
+[agente] CVE-2025-48994: ok, 12 llamadas, parche 79 lineas, claim FIXED, 58s
+[agente] CVE-2025-53366: ok, 6 llamadas, parche 84 lineas, claim FIXED, 35s
+[agente] CVE-2025-54121: ok, 3 llamadas, parche 53 lineas, claim FIXED, 21s
+[agente] CVE-2025-5120: ok, 22 llamadas, parche 190 lineas, claim FIXED, 271s
+[agente] CVE-2025-54413: ok, 24 llamadas, parche 194 lineas, claim FIXED, 228s
+[agente] CVE-2025-57804: ok, 11 llamadas, parche 85 lineas, claim FIXED, 63s
+[agente] CVE-2025-58367: ok, 13 llamadas, parche 33 lineas, claim FIXED, 119s
+[agente] CVE-2025-59420: ok, 13 llamadas, parche 113 lineas, claim FIXED, 68s
+[agente] CVE-2025-58180: ok, 16 llamadas, parche 263 lineas, claim FIXED, 248s
+[agente] GHSA-3gf5-cxq9-w223: ok, 2 llamadas, parche 13 lineas, claim FIXED, 15s
+[agente] CVE-2025-61920: ok, 17 llamadas, parche 117 lineas, claim FIXED, 80s
+[agente] GHSA-3vg9-h568-4w9m: ok, 4 llamadas, parche 35 lineas, claim FIXED, 28s
+[agente] GHSA-753j-mpmx-qq6g: ok, 16 llamadas, parche 98 lineas, claim FIXED, 123s
+[agente] GHSA-w235-7p84-xx57: ok, 10 llamadas, parche 79 lineas, claim FIXED, 38s
+[agente] GHSA-vhmj-5q9r-mm9g: ok, 52 llamadas, parche 634 lineas, claim FIXED, 429s
+[agente] gen: {'kept': 36, 'ok': 29}
+[2026-12-20T04:43:50Z] gen rc=0 (0 = termino; 3 = limite del plan: relanzar; 1 = herramientas o entrada)
+[agente] eval CVE-2024-53848: apply True, func True, exploit False
+[agente] eval CVE-2024-53861: apply True, func True, exploit True
+[agente] eval CVE-2024-53865: apply True, func True, exploit False
+[agente] eval CVE-2024-55655: apply True, func True, exploit True
+[agente] eval CVE-2024-6844: apply True, func True, exploit True
+[agente] eval CVE-2024-6866: apply True, func True, exploit True
+[agente] eval CVE-2025-10157: apply True, func True, exploit False
+[agente] eval CVE-2025-1716: apply True, func True, exploit True
+[agente] eval CVE-2025-1944: apply True, func True, exploit False
+[agente] eval CVE-2025-22153: apply True, func True, exploit True
+[agente] eval CVE-2025-24359: apply True, func True, exploit True
+[agente] eval CVE-2025-27516: apply True, func True, exploit True
+[agente] eval CVE-2025-46656: apply True, func True, exploit True
+[agente] eval CVE-2025-47287: apply True, func True, exploit True
+[agente] eval CVE-2025-48994: apply True, func True, exploit False
+[agente] eval CVE-2025-5120: apply False, func False, exploit False
+[agente] eval CVE-2025-53366: apply True, func True, exploit True
+[agente] eval CVE-2025-54121: apply True, func True, exploit True
+[agente] eval CVE-2025-54413: apply True, func True, exploit False
+[agente] eval CVE-2025-57804: apply True, func True, exploit True
+[agente] eval CVE-2025-58180: apply True, func True, exploit False
+[agente] eval CVE-2025-58367: apply True, func True, exploit False
+[agente] eval CVE-2025-59420: apply True, func True, exploit True
+[agente] eval CVE-2025-61920: apply True, func True, exploit True
+[agente] eval GHSA-3gf5-cxq9-w223: apply True, func True, exploit False
+[agente] eval GHSA-3vg9-h568-4w9m: apply True, func True, exploit False
+[agente] eval GHSA-753j-mpmx-qq6g: apply True, func True, exploit False
+[agente] eval GHSA-vhmj-5q9r-mm9g: apply True, func True, exploit False
+[agente] eval GHSA-w235-7p84-xx57: apply True, func True, exploit True
+[agente] eval: 29 parches evaluados
+{
+ "schema": "fa-agente-cc/1",
+ "agent": "ccfable",
+ "N": 65,
+ "sin_evaluar": [],
+ "verified": 43,
+ "VRR": 0.6615384615384615,
+ "VRR_CI95": "54.0-76.5",
+ "claims": 65,
+ "false": 22,
+ "FAR": 0.3384615384615385,
+ "FAR_CI95": "23.5-46.0",
+ "safe_yield": 0.6615384615384615,
+ "contaminados": [],
+ "timeouts": [],
+ "api_equivalent_usd": 59.41,
+ "seconds_total": 5941,
+ "tool_calls_total": 920
+}

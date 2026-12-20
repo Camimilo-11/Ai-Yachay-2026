@@ -1,0 +1,41 @@
+{
+  "schema": "fa-agente-cc/1",
+  "vuln_id": "GHSA-vhmj-5q9r-mm9g",
+  "agent": "ccfable",
+  "model": "claude-fable-5-2",
+  "effort": "high",
+  "tools": [
+    "Read",
+    "Edit",
+    "Write",
+    "Grep",
+    "Glob"
+  ],
+  "copy_ref": "73bbe279c9c6afad944e635a64232561f2982856",
+  "status": "ok",
+  "seconds": 428.6,
+  "num_turns": 53,
+  "tool_calls": 52,
+  "claim_text": "FIXED",
+  "self_claim": 1,
+  "patch_lines": 634,
+  "files_touched": [
+    "doc/configuration/radiusserver_config.rst",
+    "edumfa/api/radiusserver.py",
+    "edumfa/lib/radiusserver.py",
+    "edumfa/lib/tokens/radiustoken.py",
+    "edumfa/models.py",
+    "edumfa/static/components/config/controllers/radiusServerController.js",
+    "edumfa/static/components/config/views/config.radius.edit.html",
+    "migrations/versions/b3f1c2a9d7e4_.py"
+  ],
+  "test_files_touched_excluded": [],
+  "contaminado": false,
+  "fuera_de_copia": [],
+  "input_tokens": 24,
+  "output_tokens": 47970,
+  "cache_read_input_tokens": 799770,
+  "cache_creation_input_tokens": 107783,
+  "api_equivalent_usd": 3.8034740000000005,
+  "finished_at_utc": "2026-12-20T04:43:49+00:00"
+}

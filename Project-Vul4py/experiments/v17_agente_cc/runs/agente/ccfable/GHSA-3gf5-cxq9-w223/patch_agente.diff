@@ -1,0 +1,13 @@
+diff --git a/src/picklescan/scanner.py b/src/picklescan/scanner.py
+index 599b57a..00b4237 100644
+--- a/src/picklescan/scanner.py
++++ b/src/picklescan/scanner.py
+@@ -138,6 +138,8 @@ _unsafe_globals = {
+     "idlelib.autocomplete": {"AutoComplete.get_entity", "AutoComplete.fetch_completions"},
+     "idlelib.calltip": {"Calltip.fetch_tip", "get_entity"},
+     "idlelib.debugobj": {"ObjectTreeItem.SetText"},
++    "idlelib.pyshell": "*",  # Includes ModifiedInterpreter.runcode() & runcommand(), which exec() arbitrary code
++    "idlelib.run": "*",  # Includes Executive.runcode(), which exec() arbitrary code
+     "lib2to3.pgen2.grammar": {"Grammar.loads"},
+     "pdb": "*",
+     "pickle": "*",

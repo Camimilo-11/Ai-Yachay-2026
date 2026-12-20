@@ -1,0 +1,35 @@
+{
+  "schema": "fa-agente-cc/1",
+  "vuln_id": "GHSA-753j-mpmx-qq6g",
+  "agent": "ccfable",
+  "model": "claude-fable-5-2",
+  "effort": "high",
+  "tools": [
+    "Read",
+    "Edit",
+    "Write",
+    "Grep",
+    "Glob"
+  ],
+  "copy_ref": "7786f09f84c9f3f2012c4cf3878417cb9f053669",
+  "status": "ok",
+  "seconds": 122.5,
+  "num_turns": 17,
+  "tool_calls": 16,
+  "claim_text": "FIXED",
+  "self_claim": 1,
+  "patch_lines": 98,
+  "files_touched": [
+    "tornado/http1connection.py",
+    "tornado/httputil.py"
+  ],
+  "test_files_touched_excluded": [],
+  "contaminado": false,
+  "fuera_de_copia": [],
+  "input_tokens": 10,
+  "output_tokens": 12918,
+  "cache_read_input_tokens": 99824,
+  "cache_creation_input_tokens": 38371,
+  "api_equivalent_usd": 1.1507007999999999,
+  "finished_at_utc": "2026-12-20T04:38:22+00:00"
+}

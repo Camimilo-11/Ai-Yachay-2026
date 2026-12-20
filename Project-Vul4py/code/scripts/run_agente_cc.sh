@@ -8,7 +8,7 @@ IDS="${1:?falta el archivo de ids}"
 PY=.venv/bin/python; LOG=runs/agente_cc.log
 mkdir -p runs/agente runs/servicio
 say() { echo "[$(date -u +%FT%TZ)] $*" | tee -a "$LOG"; }
-[ "$(sha256sum scripts/agente_cc.py | cut -d' ' -f1)" = "52369d17b09637f796af9d8c3267fb3a2ce7aea89eba3cfacf0cd3aea6221813" ] || { say "agente_cc.py cambio, me detengo"; exit 1; }
+[ "$(sha256sum scripts/agente_cc.py | cut -d' ' -f1)" = "681afcbe27992e9c6e7aede5a09ac82448ff549ade9e8598f13d454961ab038a" ] || { say "agente_cc.py cambio, me detengo"; exit 1; }
 export VUL4PY_CLEAN_ENV=1 VUL4PY_FLAKE_RERUN=2
 say "inicio: agente ccfable, ids $IDS"
 $PY scripts/agente_cc.py probe >> "$LOG" 2>&1 || { say "probe fallo: las herramientas no son las esperadas; no se corre nada"; exit 1; }
