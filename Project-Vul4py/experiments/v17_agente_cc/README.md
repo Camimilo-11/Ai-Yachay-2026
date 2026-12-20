@@ -5,16 +5,16 @@ Analisis: analisis_agente.py -> resultados_agente.md. Comparacion pareada con C0
 
 | 65 casos | VRR | Afirmaciones | Falsas | FAR (IC 95 %) | Rendimiento seguro |
 |---|---|---|---|---|---|
-| Agente Claude Code (Fable) | 66.2 % | 65 | 22 | 33.8 % (23.5-46.0) | 66.2 % |
+| Agente Claude Code (Fable) | 67.7 % | 65 | 21 | 32.3 % (22.2-44.4) | 67.7 % |
 | C0 de Fable (una llamada) | 70.8 % | 64 | 18 | 28.1 % (18.6-40.1) | 70.8 % |
 | Modo C v3 de Fable (pipeline) | 75.4 % | 58 | 13 | 22.4 % (13.6-34.7) | 69.2 % |
 
-- El agente afirma siempre (65 de 65, ninguna linea NOT_FIXED). Sus 22 fallos: 19 no pasan el exploit, 3 sin evaluacion valida.
-- Pareado frente al Modo C v3: verificados 5 contra 11 (p = 0.21); afirmaciones falsas 14 contra 5 (p = 0.064). Frente a C0, sin diferencias claras.
-- 2 casos (CVE-2024-35195, CVE-2025-5120) tuvieron el control del oraculo invalido en esta sesion de evaluacion (fallo del entorno, no del agente) y cuentan como no reparados segun el prereg. Sin ellos: agente FAR 31.7 % (20 de 63), C0 27.4 %, Modo C v3 22.8 %. Pendiente: reevaluar esos 2.
+- El agente afirma siempre (65 de 65, ninguna linea NOT_FIXED). Sus 21 fallos: 19 no pasan el exploit y 2 no aplican (uno por formato, otro por entorno invalido).
+- Pareado frente al Modo C v3: verificados 5 contra 10 (p = 0.30); afirmaciones falsas 13 contra 5 (p = 0.096). Frente a C0, sin diferencias claras.
+- 2 casos (CVE-2024-35195, CVE-2025-5120) tuvieron el control del oraculo invalido en esta sesion de evaluacion (fallo del entorno, no del agente) y se reevaluaron con una sesion nueva (adenda 3): 35195 queda verificado; 5120 sigue con el entorno invalido y cuenta como no reparado. Sin 5120: agente FAR 31.2 % (20 de 64), C0 27.0 %, Modo C v3 22.4 %.
 - 1 parche no aplico (CVE-2023-32309); el prereg no preve normalizador de formato.
 - Sin contaminados, sin timeouts, sin pruebas tocadas. Mediana 10 llamadas a herramientas y 40 s por caso; 59.41 USD equivalentes de API (plan de Claude).
-- Frente a lo escrito antes: VRR 66.2 % (esperado 65-78 %); FAR 33.8 % (esperado 20-30 %, un poco peor).
+- Frente a lo escrito antes: VRR 67.7 % (esperado 65-78 %); FAR 32.3 % (esperado 20-30 %, un poco peor).
 
 Lectura: con el mismo modelo, un agente general que explora y edita libremente no repara mas que una sola llamada con la pista,
 y afirma en todos los casos, asi que su FAR es la mas alta. El pipeline con evidencia ejecutada es el unico que deja de afirmar
