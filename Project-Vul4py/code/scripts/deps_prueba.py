@@ -15,6 +15,15 @@ casos y sin mirar resultados de modelos:
   5. si el proyecto exige pytest 9 (minversion >= 9, o un pin de pytest >= 9 en los extras, grupos o archivos de
      requisitos que se instalan), todos sus comandos de instalacion corren sin la restriccion global pytest<9 y al
      final se instala pytest>=9 (adenda 2: en la version 1 solo se miraba minversion)
+Adenda 3 (v3), tres reglas generales mas, iguales para todos los casos:
+  6. version de Python: la mas baja de 3.11, 3.12, 3.13 y 3.14 que acepte el requires-python del proyecto (antes,
+     todos con 3.11); sin requires-python o si ninguna cumple, 3.11 como antes
+  7. los comandos de dependencias de prueba (todo lo que va despues de la instalacion base) no detienen el caso si
+     fallan: un paquete de desarrollo que no esta en PyPI o no compila ya no tumba la instalacion (si un grupo
+     falla junto se instala paquete por paquete; si los extras fallan se instala el paquete sin extras); la
+     instalacion base (pip install -e .) sigue siendo obligatoria
+  8. las pruebas funcionales corren con --continue-on-collection-errors: un archivo de prueba que no se puede
+     importar ya no aborta toda la sesion de pytest (las pruebas del exploit no cambian)
 Lee la version corregida del caso (fixed/). Escribe dataset/meta_overrides/<caso>.json con install_cmds y un _note
 con lo encontrado; no toca un override existente (los casos nuevos no tienen). Solo lee y escribe JSON.
 
@@ -137,6 +146,25 @@ def find(root: Path) -> dict:
             "pytest9": bool((mv and int(mv.group(1)) >= 9) or pin9)}
 
 
+PYS = ["3.11", "3.12", "3.13", "3.14"]
+
+
+def python_version(root: Path) -> str:
+    py = load_toml(root / "pyproject.toml") if (root / "pyproject.toml").exists() else {}
+    rp = (py.get("project") or {}).get("requires-python")
+    if not rp:
+        return "3.11"
+    try:
+        from packaging.specifiers import SpecifierSet
+        spec = SpecifierSet(rp)
+    except Exception:  # noqa: BLE001
+        return "3.11"
+    for v in PYS:
+        if spec.contains(v + ".0", prereleases=True):
+            return v
+    return "3.11"
+
+
 def q(s: str) -> str:
     return "'" + s.replace("'", "'\"'\"'") + "'"
 
@@ -145,12 +173,16 @@ def commands(d: dict) -> list:
     pre = "PIP_CONSTRAINT= " if d["pytest9"] else ""
     cmds = ["python -m pip install -U pip wheel",
             pre + "pip install -e " + (q(".[" + ",".join(d["extras"]) + "]") if d["extras"] else ".")]
-    cmds += [pre + "pip install -r " + q(r) for r in d["requirements"]]
+    opt = " || echo '[deps_prueba] dependencia opcional no instalada'"
+    if d["extras"]:  # si los extras no instalan, al menos la instalacion base
+        cmds[1] = cmds[1] + " || " + pre + "pip install -e ."
+    cmds += [pre + "pip install -r " + q(r) + opt for r in d["requirements"]]
     extra = d["group_pkgs"] + d["plugins"]
-    if extra:
-        cmds.append(pre + "pip install " + " ".join(q(x) for x in extra))
+    if extra:  # todos juntos; si fallan, uno por uno, para que un paquete roto no se lleve a los demas
+        one = "; ".join(pre + "pip install " + q(x) + opt for x in extra)
+        cmds.append(pre + "pip install " + " ".join(q(x) for x in extra) + " || { " + one + "; }")
     if d["pytest9"]:
-        cmds.append("PIP_CONSTRAINT= pip install 'pytest>=9'")
+        cmds.append("PIP_CONSTRAINT= pip install 'pytest>=9'" + opt)
     return cmds
 
 
@@ -174,7 +206,14 @@ def main() -> int:
         d = find(case / "fixed")
         note = ("[deps_prueba] dependencias de prueba declaradas por el proyecto: extras=%s grupos=%s requisitos=%s "
                 "plugins=%s pytest9=%s" % (d["extras"], d["group_pkgs"], d["requirements"], d["plugins"], d["pytest9"]))
-        body = {"_note": note, "set": {"install_cmds": commands(d)}}
+        pyv = python_version(case / "fixed")
+        meta = json.loads((case / "meta.json").read_text(encoding="utf-8"))
+        fcmd = meta.get("functional_test_cmd_base") or "pytest -q"
+        if "--continue-on-collection-errors" not in fcmd:
+            fcmd = fcmd + " --continue-on-collection-errors"
+        note += " python=%s" % pyv
+        body = {"_note": note, "set": {"install_cmds": commands(d), "python_version": pyv,
+                                       "functional_test_cmd_base": fcmd}}
         print(f"[deps] {case.name}: {note}")
         if not a.dry_run:
             out.write_text(json.dumps(body, indent=2) + "\n", encoding="utf-8")

@@ -96,3 +96,28 @@ GHSA-f858-585q-v7xp: extras=[] grupos=['ruff>=0.15.5', 'numpy>=2.2.6', 'pytest>=
 GHSA-v853-p72q-4cfw: extras=[] grupos=['ruff', 'tox', 'tox-uv', 'hypothesis', 'pytest', 'pytest-asyncio', 'pytest-cov', 'pytest-sugar', 'python-dotenv'] requisitos=[] plugins=[] pytest9=False
 escritos 45, con override previo 0
 ```
+
+## Adenda 2 (2026-12-20, TAREA_DEPS2_WSL.md)
+
+1. Se detuvo la construccion v1 (lanzada 18:45Z; iba por el primer scan, sin `scan_report*.tsv`):
+   `pkill -f build_environment.sh; pkill -f scan_wrapper.py; pkill -f "workspaces_nuevos2/.*/.venv/bin/python"` -> `pgrep -af "build_environment|scan_wrapper"` vacio.
+2. `cp REPO/code/scripts/deps_prueba.py ~/vul4py/scripts/`; sha256 `27ff07283a83cff5b0b962f0ff3e4b497ea87addf5b78089c31cd9f90271c81b`, **coincide** con la adenda 2.
+3. 45 overrides v1 movidos a `dataset/meta_overrides_deps_v1/`; quedan los 91 originales.
+4. `python scripts/deps_prueba.py --workspaces workspaces_nuevos2 --overrides dataset/meta_overrides` (`runs/deps_prueba_v2.log`): escritos 45, override previo 0.
+   - Los 8 casos de la adenda 2 salen con `pytest9=True`. En todos, cada comando de instalacion lleva `PIP_CONSTRAINT=` **salvo el primero**,
+     `python -m pip install -U pip wheel` (el script no lo prefija; no instala pytest, asi que no importa), y el ultimo es `PIP_CONSTRAINT= pip install 'pytest>=9'`.
+   - **Otros 5 casos** tambien salen con `pytest9=True`, porque fijan pytest 9 en extras o archivos de requisitos (v1 tambien los habria roto):
+     CVE-2026-111063 (requirements, pytest==9.0.3), CVE-2026-69148 (pytest==9.0.2), CVE-2026-68520 (pytest==9.1.1),
+     CVE-2026-114603 (pytest==9.0.3), CVE-2026-123369 (extra dev, pytest==9.1.1). En total 13 con pytest9=True; son los 13 overrides que cambian entre v1 y v2.
+5. Revision (solo lectura) de si se instala pytest despues de `install_cmds` con la restriccion:
+   - `vul4py.py:create_and_install` hace un arranque `python -m pip install -U pip setuptools wheel; python -m pip install -U pytest` **antes** de
+     `install_cmds` (con `PIP_CONSTRAINT` -> pytest 8.x); despues `install_cmds` lo sube a >=9. **No hay ninguna instalacion de pytest despues de `install_cmds`.**
+   - `scan_wrapper.py` no instala nada (solo `postinstall.snapshot` y libera venvs). `run_in_venv` hereda el entorno y no reimpone la restriccion.
+     En las rondas, el reescaneo repite la misma secuencia (`wipe_all_venvs` + `create_and_install`).
+   - Conclusion: no se espera que los 13 casos sigan fallando por la restriccion de pytest.
+6. Limpieza: no habia `scan_report*.tsv` (se creo `workspaces_nuevos2/_interrumpida_v1/` vacio); se borraron 6 `.venv` que quedaban;
+   `runs/build_nuevos2.log` -> `runs/build_nuevos2_v1_interrumpida.log`. Siguen `prepare_done` y los 45 clones. Los checkouts tocados por el scan
+   interrumpido se restauran solos: `_scan_one_cve` hace `wipe_all_venvs` y `_restore_target` (`git checkout HEAD -- .` + `git clean -fdx`) al empezar cada caso.
+7. Relanzada a las 19:53Z con el mismo comando (`runs/build_nuevos2.log`). Al minuto: paso apply_overrides y empezo el scan (12 workers).
+   **apply_overrides dio applied=13, no 37**: los `meta.json` ya tenian los install_cmds v1 y solo cambiaron los 13 con pytest9=True.
+   Se comprobo que los 45 `meta.json` tienen exactamente los install_cmds de los overrides v2. No se vigilo la construccion.
