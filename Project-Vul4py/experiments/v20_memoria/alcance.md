@@ -35,7 +35,7 @@ Ejemplos de Opus 5.5:
 
 - CVE-2018-7753 (2): `<a href="javas&#x09;cript:alert(1)">alert</a>`; `<a href="&#14;javascript:alert(1)">alert</a>`
 - CVE-2024-29033 (2): `authenticator = GoogleOAuthenticator(config=c)`; `c.GoogleOAuthenticator.allow_all = True`
-- CVE-2025-53366 (2): `tools/call`; `initialize`
+- CVE-2025-53366 (2): `initialize`; `tools/call`
 - CVE-2024-47874 (1): `multipart/form-data; boundary=`
 - GHSA-753j-mpmx-qq6g (1): `Transfer-Encoding: gzip, chunked`
 - CVE-2017-16618 (0): 

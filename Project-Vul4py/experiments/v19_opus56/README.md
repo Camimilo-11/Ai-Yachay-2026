@@ -12,6 +12,7 @@ Prereg: `prereg/decisiones_opus56.txt`. Corrida el 21-22 de diciembre de 2026 (U
 
 - Principal (65): Modo C con Opus 5.6 VRR 66.2 %, FAR 32.2 %. Lo escrito antes era VRR 68-80 % y FAR 18-32 %: ambos quedan apenas fuera, por el lado malo.
 - Pareado en los 95, Modo C: Fable verifica 13 que Opus 5.6 no, y Opus 5.6 verifica 3 que Fable no (p = 0.021). En los 65 solos, 9 contra 3 (p = 0.146).
+  12 de esos 13 casos tienen senal de memoria en Fable; en los 41 sin senal verifican 31 y 32 (`../v20_memoria/modelos.md`).
 - Frente a Opus 5.5 en los 65 no hay diferencia (6 contra 5).
 - El pipeline casi no mejora a Opus 5.6: quita 4 afirmaciones falsas de C0 y no agrega ninguna (p = 0.125). 21 de sus 27 falsas ya pasan las pruebas de ataque en la ronda 0, asi que el bucle no tiene nada que corregir: el limite son las pruebas generadas.
 - Con Fable, si a C0 tambien se le repara el formato del parche (el pipeline ya lo hace), el pipeline evita 5 afirmaciones falsas y agrega 1 (p = 0.219).

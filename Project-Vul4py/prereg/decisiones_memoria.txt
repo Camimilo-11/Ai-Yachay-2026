@@ -32,3 +32,9 @@ script=experiments/v20_memoria/alcance.py sha256 fc81fca43e65f7a0cd0d0c252fd4982
 resultado=pipeline contra agente (Fable, 65 casos): sin senal, 23 casos, FAR 2/21 contra 4/23 (falsas solo del agente 3, solo del pipeline 1, p = 0.625); con senal, 42 casos, 11/37 contra 17/42 (10 contra 4, p = 0.180). La direccion es la misma en los dos grupos; ninguna diferencia es significativa, tampoco en los 65 (p = 0.096)
 primer_paper=ya reporta el Modo C sin los casos memorizados (35 de los 65: 14 falsas de 35 en el Modo A, 5 de 29 en el Modo C)
 script=experiments/v20_memoria/sin_memoria.py sha256 163fb4b5b76f51b3c6318e494d95bb1957cb9c34491bc321215c27a850a4cb45
+
+# Adenda 4, escrita el 2026-12-22T04:13:49Z, analisis posterior: la ventaja de Fable sobre Opus 5.6. Antes de correr ningun modelo en los casos nuevos
+motivo=el autor pregunto si Fable es simplemente superior. En los 95, Modo C v3, Fable verifica 74 y Opus 5.6 64 (13 contra 3, p = 0.021)
+resultado=12 de los 13 casos que solo verifica Fable tienen senal de memoria en Fable. Sin senal en Fable (41 casos) verifican 31 y 32 (1 contra 2). Con filtros que no dependen de la respuesta: sin los 20 casos en que el juez exige un nombre no mostrado, 62 contra 55 (9 contra 2, p = 0.065); en los 48 cuyo fix no inventa nombres, 43 contra 40 (4 contra 1, p = 0.375)
+lectura=la ventaja se concentra donde hay senal de memoria, y esos casos tienen fixes mas largos (mediana 32 lineas contra 5): puede ser memoria o que Fable repare mejor los fixes grandes, y con estos datos no se separa. Los casos nuevos no lo resuelven, porque Opus 5.6 no se corre ahi (corte de octubre de 2026). No se afirma que un modelo sea superior; Fable se usa en los casos nuevos por su fecha de corte
+script=experiments/v20_memoria/modelos.py sha256 ab2f7db258cc5030accdd35d5e7ca19ec647a4faf49c19bfbb9ce5ff97b1fd37

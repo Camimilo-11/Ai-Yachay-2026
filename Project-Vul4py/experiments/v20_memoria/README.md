@@ -63,6 +63,8 @@ Senal fuerte: una huella estricta o 3 o mas lineas nuevas del fix copiadas tal c
   parches de Fable (46) y de Opus 5.5 (39).
 - Pipeline contra agente sin los casos con senal (`sin_memoria.py`, 23 de los 65): FAR 2/21 = 10 % contra 4/23 = 17 %; con senal (42): 11/37 = 30 %
   contra 17/42 = 40 %. Misma direccion en los dos grupos, sin diferencia significativa en ninguno.
+- Fable contra Opus 5.6 (`modelos.py`, `modelos.md`): en los 95 gana Fable, 74 contra 64 (p = 0.021), pero 12 de los 13 casos que solo repara el tienen senal de
+  memoria. En los 41 sin senal quedan 31 y 32. Los casos con senal tienen fixes mas largos, asi que no se separa memoria de habilidad.
 - Nada de esto prueba que los 95 esten limpios: recordar la idea y escribirla con otras palabras no deja huella.
 
 ## Relacion con el primer paper
