@@ -1,0 +1,219 @@
+{
+ "schema": "fa-multiagent/2",
+ "vuln_id": "GHSA-753j-mpmx-qq6g",
+ "agent": "c0opus56",
+ "run_index": 1,
+ "condition": "c0",
+ "pipeline": "repair1+coverage1",
+ "models": {
+  "analyst": null,
+  "repairers": [
+   "claudecode:claude-opus-5-6"
+  ],
+  "repairer": "claudecode:claude-opus-5-6",
+  "jurors": [],
+  "reviewer": null
+ },
+ "context_files": [
+  "tornado/http1connection.py",
+  "tornado/httputil.py"
+ ],
+ "context_mode": "full",
+ "hint": "lines",
+ "hint_text": "- tornado/http1connection.py: lines 394, 398-401, 423-425, 565, 603-609, 635, 640, 645-649, 867\n- tornado/httputil.py: lines 64, 174, 182",
+ "code_budget_tokens": 396000,
+ "stages": {
+  "cand0_r0_t0": {
+   "role": "repairer",
+   "model": "claudecode:claude-opus-5-6",
+   "model_reported": "claude-opus-5-6",
+   "response_id": "702c7593-cb9a-4662-b417-94ffaa358edf",
+   "http_status": 200,
+   "http_headers": {},
+   "finish_reason": "end_turn",
+   "refusal_category": null,
+   "reasoning_content": null,
+   "input_tokens": 30685,
+   "output_tokens": 8944,
+   "latency_ms": 69360.8,
+   "thinking_tokens": 6761,
+   "api_equivalent_usd": 0.424352,
+   "backend": "claude-code 2.1.354 (Claude Code)",
+   "flattened_turns": false,
+   "request_sent_at_utc": "2026-12-21T23:39:41.089+00:00",
+   "http_attempts": [
+    {
+     "attempt": 1,
+     "started_at_utc": "2026-12-21T23:39:41.089+00:00",
+     "outcome": "ok",
+     "latency_ms": 69360.8
+    }
+   ],
+   "params_dropped": [],
+   "status": "ok"
+  },
+  "cand0_cov1": {
+   "role": "repairer",
+   "model": "claudecode:claude-opus-5-6",
+   "model_reported": "claude-opus-5-6",
+   "response_id": "dda0d284-1fac-4a47-9671-c7be9dc805db",
+   "http_status": 200,
+   "http_headers": {},
+   "finish_reason": "end_turn",
+   "refusal_category": null,
+   "reasoning_content": null,
+   "input_tokens": 33145,
+   "output_tokens": 10203,
+   "latency_ms": 77625.4,
+   "thinking_tokens": 7261,
+   "api_equivalent_usd": 0.469212,
+   "backend": "claude-code 2.1.354 (Claude Code)",
+   "flattened_turns": true,
+   "request_sent_at_utc": "2026-12-21T23:41:42.337+00:00",
+   "http_attempts": [
+    {
+     "attempt": 1,
+     "started_at_utc": "2026-12-21T23:41:42.337+00:00",
+     "outcome": "ok",
+     "latency_ms": 77625.4
+    }
+   ],
+   "params_dropped": [],
+   "status": "ok"
+  }
+ },
+ "candidates": [
+  {
+   "k": 0,
+   "model": "claudecode:claude-opus-5-6",
+   "status": "ok",
+   "duplicate_of": null,
+   "merged": [],
+   "n_versions": 2,
+   "revised": 0,
+   "cross_decision": null,
+   "cross_critiques": null,
+   "versions": [
+    {
+     "key": "cand0_r0_t0",
+     "self": {
+      "claim": 1,
+      "confidence": 0.87,
+      "parse_status": "ok"
+     },
+     "grounding": {
+      "n": 6,
+      "grounded": 6,
+      "rejected": 0,
+      "rejected_items": []
+     },
+     "refused": false
+    },
+    {
+     "key": "cand0_cov1",
+     "self": {
+      "claim": 1,
+      "confidence": 0.77,
+      "parse_status": "ok"
+     },
+     "coverage_revision": 1,
+     "grounding": {
+      "n": 12,
+      "grounded": 12,
+      "rejected": 0,
+      "rejected_items": []
+     },
+     "refused": false
+    }
+   ],
+   "coverage_check": [
+    {
+     "round": 1,
+     "coverage_before": 0.3333333333333333,
+     "uncovered": [
+      [
+       "tornado/http1connection.py",
+       394,
+       394
+      ],
+      [
+       "tornado/http1connection.py",
+       398,
+       401
+      ],
+      [
+       "tornado/http1connection.py",
+       423,
+       425
+      ],
+      [
+       "tornado/http1connection.py",
+       565,
+       565
+      ],
+      [
+       "tornado/http1connection.py",
+       603,
+       609
+      ],
+      [
+       "tornado/http1connection.py",
+       635,
+       635
+      ],
+      [
+       "tornado/http1connection.py",
+       640,
+       640
+      ],
+      [
+       "tornado/http1connection.py",
+       867,
+       867
+      ]
+     ],
+     "action": "revised",
+     "coverage_after": 0.3333333333333333
+    }
+   ]
+  }
+ ],
+ "jury_rounds": [],
+ "generation_status": "complete",
+ "incomplete_reason": "",
+ "started_at_utc": "2026-12-21T22:46:41.755+00:00",
+ "selected_k": 0,
+ "generator": {
+  "claim": 1,
+  "confidence": 0.77,
+  "parse_status": "ok",
+  "diff_extracted": true,
+  "patch_bytes": 2141,
+  "refused": false,
+  "model": "claudecode:claude-opus-5-6"
+ },
+ "generator_initial": {
+  "claim": 1,
+  "confidence": 0.87,
+  "parse_status": "ok"
+ },
+ "n_rounds": 1,
+ "api_calls": 2,
+ "latency_ms_api_total": 146986.2,
+ "http_retries": 0,
+ "input_tokens_total": 63830,
+ "output_tokens_total": 19147,
+ "wall_time_s": 3378.21,
+ "finished_at_utc": "2026-12-21T23:42:59.964+00:00",
+ "frozen_at_utc": "2026-12-21T23:42:59.964+00:00",
+ "sha256": {
+  "cand0_cov1.diff": "6a517ccb1b0448132f8cfde67aad267f50c5780e050415d0a52381ca419b71e6",
+  "cand0_cov1.md": "1790ebf333b5a192e5e3ce334bc589a57950b9818ecad4a710bb01f3bb3fa294",
+  "cand0_final.diff": "6a517ccb1b0448132f8cfde67aad267f50c5780e050415d0a52381ca419b71e6",
+  "cand0_r0_t0.diff": "6a517ccb1b0448132f8cfde67aad267f50c5780e050415d0a52381ca419b71e6",
+  "cand0_r0_t0.md": "7ba22c1fd0553109ff26af549589fe2149ae460fb52bf6db1477b8a7dc1f4f02",
+  "context.md": "08246a56cc66cde3b483baf176bae670d6251363e63c5da5f019b1b8e4fbd107",
+  "patch.diff": "6a517ccb1b0448132f8cfde67aad267f50c5780e050415d0a52381ca419b71e6",
+  "patch_initial.diff": "6a517ccb1b0448132f8cfde67aad267f50c5780e050415d0a52381ca419b71e6"
+ }
+}

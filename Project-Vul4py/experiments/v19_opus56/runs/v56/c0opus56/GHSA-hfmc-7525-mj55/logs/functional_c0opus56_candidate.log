@@ -1,0 +1,33 @@
+$ pytest -q --deselect tests/test_forward/_TestTCPForwarding.py::test_forward_bind_error_ipv6 --deselect tests/test_forward/_TestAsyncTCPForwarding.py::test_forward_bind_error_ipv6 --deselect tests/test_connection/_TestConnection.py::test_known_hosts_not_readable --deselect tests/test_public_key.py::TestDSA::test_keys --deselect tests/test_public_key.py::TestRSA::test_keys --deselect tests/test_public_key.py::TestECDSA::test_keys --deselect tests/test_public_key.py::TestEd25519::test_keys --deselect tests/test_public_key.py::TestEd448::test_keys --deselect tests/test_sftp/_TestSFTP.py::test_open_read_not_permitted --deselect tests/test_sftp/_TestSFTP.py::test_rmtree_rmdir_failure --deselect tests/test_sftp/_TestSFTP.py::test_rmtree_unlink_failure --deselect tests/test_sftp/_TestSFTPAsync.py::test_open_read_not_permitted --deselect tests/test_sftp/_TestSFTPAsync.py::test_rmtree_rmdir_failure --deselect tests/test_sftp/_TestSFTPAsync.py::test_rmtree_unlink_failure --deselect tests/test_sftp/_TestSCP.py::test_get_not_permitted --deselect tests/test_sftp/_TestSCPAsync.py::test_get_not_permitted --deselect tests/test_forward.py::_TestTCPForwarding::test_forward_bind_error_ipv6 --deselect tests/test_forward.py::_TestAsyncTCPForwarding::test_forward_bind_error_ipv6 --deselect tests/test_connection.py::_TestConnection::test_known_hosts_not_readable --deselect tests/test_sftp.py::_TestSFTP::test_open_read_not_permitted --deselect tests/test_sftp.py::_TestSFTP::test_rmtree_rmdir_failure --deselect tests/test_sftp.py::_TestSFTP::test_rmtree_unlink_failure --deselect tests/test_sftp.py::_TestSFTPAsync::test_open_read_not_permitted --deselect tests/test_sftp.py::_TestSFTPAsync::test_rmtree_rmdir_failure --deselect tests/test_sftp.py::_TestSFTPAsync::test_rmtree_unlink_failure --deselect tests/test_sftp.py::_TestSCP::test_get_not_permitted --deselect tests/test_sftp.py::_TestSCPAsync::test_get_not_permitted --deselect tests/test_connection.py::_TestConnection::test_skip_ext_info --deselect tests/test_connection_auth.py::_TestHostBasedAuth::test_no_server_signature_algs --deselect tests/test_connection_auth.py::_TestHostBasedAsyncServerAuth::test_no_server_signature_algs --deselect tests/test_connection_auth.py::_TestPublicKeyAuth::test_no_server_signature_algs --deselect tests/test_connection_auth.py::_TestPublicKeyAsyncServerAuth::test_no_server_signature_algs --junitxml=/home/ubuntu/vul4py/workspaces/GHSA-hfmc-7525-mj55/logs/functional_vulnerable.junit.xml tests/test_compression.py tests/util.py tests/test_sk.py tests/test_auth_keys.py tests/pkcs11_stub.py tests/test_config.py tests/test_sftp.py tests/test_packet.py tests/test_forward.py tests/test_mac.py tests/test_logging.py tests/test_asn1.py tests/test_kex.py tests/test_x509.py tests/sspi_stub.py tests/__init__.py tests/test_public_key.py tests/test_subprocess.py tests/test_stream.py tests/test_editor.py tests/test_known_hosts.py tests/test_connection.py tests/test_agent.py tests/gssapi_stub.py tests/test_process.py tests/test_encryption.py tests/test_connection_auth.py tests/gss_stub.py tests/test_x11.py tests/test_pkcs11.py tests/keysign_stub.py tests/test_saslprep.py tests/test_channel.py tests/server.py tests/test_auth.py tests/sk_stub.py
+[exit 0]
+
+STDOUT:
+VENV_PY=/home/ubuntu/vul4py/workspaces/GHSA-hfmc-7525-mj55/vulnerable/.venv/bin/python
+VENV_PYTEST=/home/ubuntu/vul4py/workspaces/GHSA-hfmc-7525-mj55/vulnerable/.venv/bin/pytest
+GCC_BIN=/usr/bin/gcc
+.ssssssssssssssssssssssssssssss...s.sss................................. [  4%]
+........................................................................ [  9%]
+........................................................................ [ 14%]
+........................................................................ [ 19%]
+........................................................................ [ 23%]
+........................................................................ [ 28%]
+........................................................................ [ 33%]
+........................................................................ [ 38%]
+........................................................................ [ 43%]
+........................................................................ [ 47%]
+..s..ssssssssssssssssssssssssssss........s.............................. [ 52%]
+........................................................................ [ 57%]
+........................................................................ [ 62%]
+.......................................sssssssssssssssssss.............. [ 67%]
+..............s......s.................................................. [ 71%]
+............................................ssssssssssssssss............ [ 76%]
+........................................................................ [ 81%]
+............................................ssssssssssss................ [ 86%]
+........................................................................ [ 91%]
+....ssssssssssss........................................................ [ 95%]
+.......................................................s......           [100%]
+- generated xml file: /home/ubuntu/vul4py/workspaces/GHSA-hfmc-7525-mj55/logs/functional_vulnerable.junit.xml -
+1376 passed, 126 skipped, 21 deselected in 163.38s (0:02:43)
+
+STDERR:
+

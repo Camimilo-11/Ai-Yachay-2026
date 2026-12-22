@@ -1,0 +1,50 @@
+--- a/tornado/http1connection.py
++++ b/tornado/http1connection.py
+@@ -645,7 +645,15 @@
+ 
+         if content_length is not None:
+             return self._read_fixed_body(content_length, delegate)
+-        if headers.get("Transfer-Encoding", "").lower() == "chunked":
++        if "Transfer-Encoding" in headers:
++            # Be strict here: ignoring a transfer-encoding we don't understand
++            # would leave the body in the stream to be parsed as the next
++            # request, which permits request smuggling when a proxy interprets
++            # the header differently. Only a single "chunked" is supported.
++            if headers["Transfer-Encoding"].lower() != "chunked":
++                raise httputil.HTTPInputError(
++                    "Unsupported Transfer-Encoding %s" % headers["Transfer-Encoding"]
++                )
+             return self._read_chunked_body(delegate)
+         if self.is_client:
+             return self._read_body_until_close(delegate)
+--- a/tornado/httputil.py
++++ b/tornado/httputil.py
+@@ -62,6 +62,10 @@
+     from asyncio import Future  # noqa: F401
+     import unittest  # noqa: F401
+ 
++# The only characters HTTP allows as optional whitespace around header values.
++# To be used as an argument to str.strip() and related methods.
++HTTP_WHITESPACE = " \t"
++
+ 
+ @lru_cache(1000)
+ def _normalize_header(name: str) -> str:
+@@ -171,15 +175,15 @@
+             # continuation of a multi-line header
+             if self._last_key is None:
+                 raise HTTPInputError("first header line cannot start with whitespace")
+-            new_part = " " + line.lstrip()
++            new_part = " " + line.lstrip(HTTP_WHITESPACE)
+             self._as_list[self._last_key][-1] += new_part
+             self._dict[self._last_key] += new_part
+         else:
+             try:
+                 name, value = line.split(":", 1)
+             except ValueError:
+                 raise HTTPInputError("no colon in header line")
+-            self.add(name, value.strip())
++            self.add(name, value.strip(HTTP_WHITESPACE))
+ 
+     @classmethod
+     def parse(cls, headers: str) -> "HTTPHeaders":

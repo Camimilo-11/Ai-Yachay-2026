@@ -1,0 +1,271 @@
+{
+ "schema": "fa-multiagent/2",
+ "vuln_id": "GHSA-vhmj-5q9r-mm9g",
+ "agent": "c0opus56",
+ "run_index": 1,
+ "condition": "c0",
+ "pipeline": "repair1+coverage1",
+ "models": {
+  "analyst": null,
+  "repairers": [
+   "claudecode:claude-opus-5-6"
+  ],
+  "repairer": "claudecode:claude-opus-5-6",
+  "jurors": [],
+  "reviewer": null
+ },
+ "context_files": [
+  "edumfa/api/radiusserver.py",
+  "edumfa/lib/radiusserver.py",
+  "edumfa/models.py",
+  "edumfa/static/components/config/views/config.radius.edit.html"
+ ],
+ "context_mode": "full",
+ "hint": "lines",
+ "hint_text": "- edumfa/api/radiusserver.py: lines 68, 75, 127, 134\n- edumfa/lib/radiusserver.py: lines 79, 112-115, 120, 195, 202, 221, 231, 237, 253, 263, 293\n- edumfa/models.py: lines 2427, 2445, 2473\n- edumfa/static/components/config/views/config.radius.edit.html: lines 65, 128",
+ "code_budget_tokens": 396000,
+ "stages": {
+  "cand0_r0_t0": {
+   "role": "repairer",
+   "model": "claudecode:claude-opus-5-6",
+   "model_reported": "claude-opus-5-6",
+   "response_id": "efa072e4-af06-4577-b22a-06319cea9e97",
+   "http_status": 200,
+   "http_headers": {},
+   "finish_reason": "end_turn",
+   "refusal_category": null,
+   "reasoning_content": null,
+   "input_tokens": 53449,
+   "output_tokens": 13571,
+   "latency_ms": 103149.5,
+   "thinking_tokens": 10758,
+   "api_equivalent_usd": 0.699004,
+   "backend": "claude-code 2.1.354 (Claude Code)",
+   "flattened_turns": false,
+   "request_sent_at_utc": "2026-12-21T23:40:28.811+00:00",
+   "http_attempts": [
+    {
+     "attempt": 1,
+     "started_at_utc": "2026-12-21T23:40:28.811+00:00",
+     "outcome": "ok",
+     "latency_ms": 103149.5
+    }
+   ],
+   "params_dropped": [],
+   "status": "ok"
+  },
+  "cand0_cov1": {
+   "role": "repairer",
+   "model": "claudecode:claude-opus-5-6",
+   "model_reported": "claude-opus-5-6",
+   "response_id": "cea2c323-76d5-403b-9b7b-210ae73c3bab",
+   "http_status": 200,
+   "http_headers": {},
+   "finish_reason": "end_turn",
+   "refusal_category": null,
+   "reasoning_content": null,
+   "input_tokens": 56627,
+   "output_tokens": 11157,
+   "latency_ms": 82673.7,
+   "thinking_tokens": 7693,
+   "api_equivalent_usd": 0.676148,
+   "backend": "claude-code 2.1.354 (Claude Code)",
+   "flattened_turns": true,
+   "request_sent_at_utc": "2026-12-21T23:42:11.965+00:00",
+   "http_attempts": [
+    {
+     "attempt": 1,
+     "started_at_utc": "2026-12-21T23:42:11.965+00:00",
+     "outcome": "ok",
+     "latency_ms": 82673.7
+    }
+   ],
+   "params_dropped": [],
+   "status": "ok"
+  }
+ },
+ "candidates": [
+  {
+   "k": 0,
+   "model": "claudecode:claude-opus-5-6",
+   "status": "ok",
+   "duplicate_of": null,
+   "merged": [],
+   "n_versions": 2,
+   "revised": 0,
+   "cross_decision": null,
+   "cross_critiques": null,
+   "versions": [
+    {
+     "key": "cand0_r0_t0",
+     "self": {
+      "claim": 1,
+      "confidence": 0.66,
+      "parse_status": "ok"
+     },
+     "grounding": {
+      "n": 7,
+      "grounded": 7,
+      "rejected": 0,
+      "rejected_items": []
+     },
+     "refused": false
+    },
+    {
+     "key": "cand0_cov1",
+     "self": {
+      "claim": 1,
+      "confidence": 0.56,
+      "parse_status": "ok"
+     },
+     "coverage_revision": 1,
+     "grounding": {
+      "n": 15,
+      "grounded": 15,
+      "rejected": 0,
+      "rejected_items": []
+     },
+     "refused": false
+    }
+   ],
+   "coverage_check": [
+    {
+     "round": 1,
+     "coverage_before": 0.1,
+     "uncovered": [
+      [
+       "edumfa/api/radiusserver.py",
+       68,
+       68
+      ],
+      [
+       "edumfa/api/radiusserver.py",
+       75,
+       75
+      ],
+      [
+       "edumfa/api/radiusserver.py",
+       127,
+       127
+      ],
+      [
+       "edumfa/api/radiusserver.py",
+       134,
+       134
+      ],
+      [
+       "edumfa/lib/radiusserver.py",
+       79,
+       79
+      ],
+      [
+       "edumfa/lib/radiusserver.py",
+       195,
+       195
+      ],
+      [
+       "edumfa/lib/radiusserver.py",
+       202,
+       202
+      ],
+      [
+       "edumfa/lib/radiusserver.py",
+       221,
+       221
+      ],
+      [
+       "edumfa/lib/radiusserver.py",
+       231,
+       231
+      ],
+      [
+       "edumfa/lib/radiusserver.py",
+       237,
+       237
+      ],
+      [
+       "edumfa/lib/radiusserver.py",
+       253,
+       253
+      ],
+      [
+       "edumfa/lib/radiusserver.py",
+       263,
+       263
+      ],
+      [
+       "edumfa/lib/radiusserver.py",
+       293,
+       293
+      ],
+      [
+       "edumfa/models.py",
+       2427,
+       2427
+      ],
+      [
+       "edumfa/models.py",
+       2445,
+       2445
+      ],
+      [
+       "edumfa/models.py",
+       2473,
+       2473
+      ],
+      [
+       "edumfa/static/components/config/views/config.radius.edit.html",
+       65,
+       65
+      ],
+      [
+       "edumfa/static/components/config/views/config.radius.edit.html",
+       128,
+       128
+      ]
+     ],
+     "action": "revised",
+     "coverage_after": 0.1
+    }
+   ]
+  }
+ ],
+ "jury_rounds": [],
+ "generation_status": "complete",
+ "incomplete_reason": "",
+ "started_at_utc": "2026-12-21T22:46:41.768+00:00",
+ "selected_k": 0,
+ "generator": {
+  "claim": 1,
+  "confidence": 0.56,
+  "parse_status": "ok",
+  "diff_extracted": true,
+  "patch_bytes": 3284,
+  "refused": false,
+  "model": "claudecode:claude-opus-5-6"
+ },
+ "generator_initial": {
+  "claim": 1,
+  "confidence": 0.66,
+  "parse_status": "ok"
+ },
+ "n_rounds": 1,
+ "api_calls": 2,
+ "latency_ms_api_total": 185823.2,
+ "http_retries": 0,
+ "input_tokens_total": 110076,
+ "output_tokens_total": 24728,
+ "wall_time_s": 3412.87,
+ "finished_at_utc": "2026-12-21T23:43:34.642+00:00",
+ "frozen_at_utc": "2026-12-21T23:43:34.642+00:00",
+ "sha256": {
+  "cand0_cov1.diff": "258ceb62320bcb63af633976ea23f182db99fe31a2c418797091d64eb2e3762a",
+  "cand0_cov1.md": "ab0c8a851db13ef70d74e4bd9e47112b054fffa5de9eceb0b1a07639e8e0ca7c",
+  "cand0_final.diff": "258ceb62320bcb63af633976ea23f182db99fe31a2c418797091d64eb2e3762a",
+  "cand0_r0_t0.diff": "258ceb62320bcb63af633976ea23f182db99fe31a2c418797091d64eb2e3762a",
+  "cand0_r0_t0.md": "79ae7a10653cfd30e5990ab904620843eb708e67dd0dfa09e02e0f753aa5e799",
+  "context.md": "77f65bd234abd21615f2f59c0197a1f1e1a4ec68e904a195846c77ea692b0e8f",
+  "patch.diff": "258ceb62320bcb63af633976ea23f182db99fe31a2c418797091d64eb2e3762a",
+  "patch_initial.diff": "258ceb62320bcb63af633976ea23f182db99fe31a2c418797091d64eb2e3762a"
+ }
+}

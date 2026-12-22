@@ -1,0 +1,34 @@
+--- a/src/picklescan/scanner.py
++++ b/src/picklescan/scanner.py
+@@ -134,10 +134,23 @@
+     "ssl": "*",  # DNS exfiltration via ssl.get_server_certificate()
+     "subprocess": "*",
+     "sys": "*",
++    "cProfile": "*",  # cProfile.run('code') and cProfile.runctx() are synonyms for exec()
++    "code": "*",  # Includes code.InteractiveInterpreter.runcode()
++    "doctest": "*",  # Includes doctest.debug_script()
++    "ensurepip": "*",  # Includes ensurepip._run_pip()
++    "idlelib": "*",
++    "idlelib.autocomplete": "*",  # Includes AutoComplete.get_entity(), which calls eval()
++    "idlelib.calltip": "*",  # Includes get_entity(), which calls eval()
++    "idlelib.debugobj": "*",  # Includes ObjectTreeItem.SetText(), which calls eval()
++    "idlelib.pyshell": "*",  # Includes ModifiedInterpreter.runcode()
++    "idlelib.rpc": "*",
++    "idlelib.run": "*",  # Includes Executive.runcode()
+     "pdb": "*",
+     "pickle": "*",
+     "_pickle": "*",
+     "pip": "*",
++    "profile": "*",  # Includes profile.run(), profile.Profile.run() and profile.Profile.runctx()
++    "pty": "*",  # Includes pty.spawn()
+     "pydoc": "pipepager",  # pydoc.pipepager('help','echo pwned')
+     "timeit": "*",
+     "torch._dynamo.guards": {"GuardBuilder.get"},
+@@ -153,6 +166,7 @@
+     "torch.utils.data.datapipes.utils.decoder": {
+         "basichandlers"
+     },  # allows storing a pickle inside a pickle (if this has valid use cases, scan the input bytes instead of flagging the global)
++    "trace": "*",  # Includes trace.Trace.run() and trace.Trace.runctx()
+     "venv": "*",
+     "webbrowser": "*",  # Includes webbrowser.open()
+ }

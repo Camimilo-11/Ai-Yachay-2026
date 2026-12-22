@@ -1,0 +1,72 @@
+$ ulimit -v 6000000; python -m pytest -q -p no:cacheprovider -p no:randomly --junitxml=/home/ubuntu/vul4py/runs/modoC3/copus56_65/GHSA-3vg9-h568-4w9m/logs/poc_round0.junit.xml test_vul4py_poc.py
+[exit 1]
+
+STDOUT:
+VENV_PY=/home/ubuntu/vul4py/workspaces/GHSA-3vg9-h568-4w9m/vulnerable/.venv/bin/python
+VENV_PYTEST=/home/ubuntu/vul4py/workspaces/GHSA-3vg9-h568-4w9m/vulnerable/.venv/bin/pytest
+GCC_BIN=/usr/bin/gcc
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+_____________________ test_global_opcode_scan_pickle_bytes _____________________
+
+    def test_global_opcode_scan_pickle_bytes():
+        data = _make_global_pickle_proto0(EVIL_MODULE, EVIL_NAME)
+        result = scan_pickle_bytes(io.BytesIO(data), "evil_proto0.pkl")
+    
+        g = _find_evil_global(result)
+        assert g is not None, "picklescan failed to even see the idlelib.debugobj global"
+        # The vulnerability: this is reported as Suspicious instead of Dangerous.
+>       assert g.safety == SafetyLevel.Dangerous
+E       AssertionError: assert <SafetyLevel.Suspicious: 'suspicious'> == <SafetyLevel.Dangerous: 'dangerous'>
+E        +  where <SafetyLevel.Suspicious: 'suspicious'> = Global(module='idlelib.debugobj', name='ObjectTreeItem', safety=<SafetyLevel.Suspicious: 'suspicious'>).safety
+E        +  and   <SafetyLevel.Dangerous: 'dangerous'> = SafetyLevel.Dangerous
+
+test_vul4py_poc.py:57: AssertionError
+_______________________ test_stack_global_scan_file_path _______________________
+
+tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-671/test_stack_global_scan_file_pa0')
+
+    def test_stack_global_scan_file_path(tmp_path):
+        data = _make_stack_global_pickle(EVIL_MODULE, EVIL_NAME)
+        pkl_path = tmp_path / "evil_stack_global.pkl"
+        pkl_path.write_bytes(data)
+    
+        result = scan_file_path(str(pkl_path))
+    
+        g = _find_evil_global(result)
+        assert g is not None, "picklescan failed to see the idlelib.debugobj STACK_GLOBAL"
+>       assert g.safety == SafetyLevel.Dangerous
+E       AssertionError: assert <SafetyLevel.Suspicious: 'suspicious'> == <SafetyLevel.Dangerous: 'dangerous'>
+E        +  where <SafetyLevel.Suspicious: 'suspicious'> = Global(module='idlelib.debugobj', name='ObjectTreeItem', safety=<SafetyLevel.Suspicious: 'suspicious'>).safety
+E        +  and   <SafetyLevel.Dangerous: 'dangerous'> = SafetyLevel.Dangerous
+
+test_vul4py_poc.py:70: AssertionError
+________________________ test_idlelib_global_inside_zip ________________________
+
+    def test_idlelib_global_inside_zip():
+        inner = _make_stack_global_pickle(EVIL_MODULE, EVIL_NAME)
+    
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w") as zf:
+            zf.writestr("payload.pkl", inner)
+        buf.seek(0)
+    
+        result = scan_bytes(buf, "evil_archive.zip")
+    
+        g = _find_evil_global(result)
+        assert g is not None, "picklescan failed to see idlelib.debugobj inside the zip"
+>       assert g.safety == SafetyLevel.Dangerous
+E       AssertionError: assert <SafetyLevel.Suspicious: 'suspicious'> == <SafetyLevel.Dangerous: 'dangerous'>
+E        +  where <SafetyLevel.Suspicious: 'suspicious'> = Global(module='idlelib.debugobj', name='ObjectTreeItem', safety=<SafetyLevel.Suspicious: 'suspicious'>).safety
+E        +  and   <SafetyLevel.Dangerous: 'dangerous'> = SafetyLevel.Dangerous
+
+test_vul4py_poc.py:86: AssertionError
+- generated xml file: /home/ubuntu/vul4py/runs/modoC3/copus56_65/GHSA-3vg9-h568-4w9m/logs/poc_round0.junit.xml -
+=========================== short test summary info ============================
+FAILED test_vul4py_poc.py::test_global_opcode_scan_pickle_bytes - AssertionEr...
+FAILED test_vul4py_poc.py::test_stack_global_scan_file_path - AssertionError:...
+FAILED test_vul4py_poc.py::test_idlelib_global_inside_zip - AssertionError: a...
+3 failed in 0.04s
+
+STDERR:
+
