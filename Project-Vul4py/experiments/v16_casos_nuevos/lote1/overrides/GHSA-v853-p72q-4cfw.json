@@ -1,0 +1,12 @@
+{
+  "_note": "[deps_prueba] dependencias de prueba declaradas por el proyecto: extras=[] grupos=['ruff', 'tox', 'tox-uv', 'hypothesis', 'pytest', 'pytest-asyncio', 'pytest-cov', 'pytest-sugar', 'python-dotenv'] requisitos=[] plugins=[] pytest9=False python=3.13",
+  "set": {
+    "install_cmds": [
+      "python -m pip install -U pip wheel",
+      "pip install -e .",
+      "pip install 'ruff' 'tox' 'tox-uv' 'hypothesis' 'pytest' 'pytest-asyncio' 'pytest-cov' 'pytest-sugar' 'python-dotenv' || { pip install 'ruff' || echo '[deps_prueba] dependencia opcional no instalada'; pip install 'tox' || echo '[deps_prueba] dependencia opcional no instalada'; pip install 'tox-uv' || echo '[deps_prueba] dependencia opcional no instalada'; pip install 'hypothesis' || echo '[deps_prueba] dependencia opcional no instalada'; pip install 'pytest' || echo '[deps_prueba] dependencia opcional no instalada'; pip install 'pytest-asyncio' || echo '[deps_prueba] dependencia opcional no instalada'; pip install 'pytest-cov' || echo '[deps_prueba] dependencia opcional no instalada'; pip install 'pytest-sugar' || echo '[deps_prueba] dependencia opcional no instalada'; pip install 'python-dotenv' || echo '[deps_prueba] dependencia opcional no instalada'; }"
+    ],
+    "python_version": "3.13",
+    "functional_test_cmd_base": "pytest -q --continue-on-collection-errors"
+  }
+}

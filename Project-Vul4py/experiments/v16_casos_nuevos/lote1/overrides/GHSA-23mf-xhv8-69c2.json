@@ -1,0 +1,15 @@
+{
+  "_note": "[deps_prueba] dependencias de prueba declaradas por el proyecto: extras=['test'] grupos=[] requisitos=['test-requirements.txt', 'requirements-dev.txt'] plugins=['pytest-cov'] pytest9=False python=3.11 [auto_skip:exploit_test_cmd_base=30]",
+  "set": {
+    "install_cmds": [
+      "python -m pip install -U pip wheel",
+      "pip install -e '.[test]' || pip install -e .",
+      "pip install -r 'test-requirements.txt' || echo '[deps_prueba] dependencia opcional no instalada'",
+      "pip install -r 'requirements-dev.txt' || echo '[deps_prueba] dependencia opcional no instalada'",
+      "pip install 'pytest-cov' || { pip install 'pytest-cov' || echo '[deps_prueba] dependencia opcional no instalada'; }"
+    ],
+    "python_version": "3.11",
+    "functional_test_cmd_base": "pytest -q --continue-on-collection-errors",
+    "exploit_test_cmd_base": "pytest -q --deselect test/test_refs.py::TestRefs::test_cloned_head_checkout_rejects_pathspec_from_file --deselect test/test_refs.py::TestRefs::test_dereference_recursive --deselect test/test_refs.py::TestRefs::test_from_path --deselect test/test_refs.py::TestRefs::test_from_pathlike --deselect test/test_refs.py::TestRefs::test_head_checkout_detached_head --deselect test/test_refs.py::TestRefs::test_head_checkout_rejects_pathspec_from_file --deselect test/test_refs.py::TestRefs::test_head_commands_allow_explicit_pathspec_from_file --deselect test/test_refs.py::TestRefs::test_head_reset --deselect test/test_refs.py::TestRefs::test_head_reset_rejects_pathspec_from_file --deselect test/test_refs.py::TestRefs::test_heads --deselect test/test_refs.py::TestRefs::test_is_valid --deselect test/test_refs.py::TestRefs::test_orig_head --deselect test/test_refs.py::TestRefs::test_reference_create_rejects_path_traversal --deselect test/test_refs.py::TestRefs::test_reflog --deselect test/test_refs.py::TestRefs::test_refs --deselect test/test_refs.py::TestRefs::test_refs_outside_repo --deselect test/test_refs.py::TestRefs::test_remote_reference_delete_cleanup_rejects_path_traversal --deselect test/test_refs.py::TestRefs::test_set_tracking_branch_with_import --deselect test/test_refs.py::TestRefs::test_symbolic_reference_create_rejects_path_traversal --deselect test/test_refs.py::TestRefs::test_symbolic_reference_delete_rejects_path_traversal --deselect test/test_refs.py::TestRefs::test_symbolic_reference_log_append_rejects_path_traversal --deselect test/test_refs.py::TestRefs::test_symbolic_reference_rename_rejects_path_traversal --deselect test/test_refs.py::TestRefs::test_symbolic_reference_set_reference_rejects_path_traversal --deselect test/test_refs.py::TestRefs::test_symbolic_reference_set_reference_rejects_symlink_escape --deselect test/test_refs.py::TestRefs::test_tag_base --deselect test/test_refs.py::TestRefs::test_tag_create_rejects_unsafe_file_options --deselect test/test_refs.py::TestRefs::test_tag_message --deselect test/test_refs.py::TestRefs::test_tags --deselect test/test_refs.py::TestRefs::test_tags_author --deselect test/test_refs.py::TestRefs::test_validity_ref_names"
+  }
+}

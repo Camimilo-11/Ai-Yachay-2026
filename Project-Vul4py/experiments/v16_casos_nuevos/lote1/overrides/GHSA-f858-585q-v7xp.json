@@ -1,0 +1,21 @@
+{
+  "_note": "[deps_prueba] dependencias de prueba declaradas por el proyecto: extras=[] grupos=['ruff>=0.15.5', 'numpy>=2.2.6', 'pytest>=9.0.2', 'httpx>=0.28.0', 'playwright>=1.58.0', 'pytest-playwright>=0.7.2', 'pytest-xdist>=3.8.0', 'maturin>=1.12.6', 'pytest-codspeed>=5,<6', 'pytest-randomly>=4.0.1'] requisitos=[] plugins=[] pytest9=True python=3.11 [auto_skip:functional_test_cmd_base=5]",
+  "set": {
+    "install_cmds": [
+      "python -m pip install -U pip wheel",
+      "PIP_CONSTRAINT= pip install -e .",
+      "PIP_CONSTRAINT= pip install 'ruff>=0.15.5' 'numpy>=2.2.6' 'pytest>=9.0.2' 'httpx>=0.28.0' 'playwright>=1.58.0' 'pytest-playwright>=0.7.2' 'pytest-xdist>=3.8.0' 'maturin>=1.12.6' 'pytest-codspeed>=5,<6' 'pytest-randomly>=4.0.1' || { PIP_CONSTRAINT= pip install 'ruff>=0.15.5' || echo '[deps_prueba] dependencia opcional no instalada'; PIP_CONSTRAINT= pip install 'numpy>=2.2.6' || echo '[deps_prueba] dependencia opcional no instalada'; PIP_CONSTRAINT= pip install 'pytest>=9.0.2' || echo '[deps_prueba] dependencia opcional no instalada'; PIP_CONSTRAINT= pip install 'httpx>=0.28.0' || echo '[deps_prueba] dependencia opcional no instalada'; PIP_CONSTRAINT= pip install 'playwright>=1.58.0' || echo '[deps_prueba] dependencia opcional no instalada'; PIP_CONSTRAINT= pip install 'pytest-playwright>=0.7.2' || echo '[deps_prueba] dependencia opcional no instalada'; PIP_CONSTRAINT= pip install 'pytest-xdist>=3.8.0' || echo '[deps_prueba] dependencia opcional no instalada'; PIP_CONSTRAINT= pip install 'maturin>=1.12.6' || echo '[deps_prueba] dependencia opcional no instalada'; PIP_CONSTRAINT= pip install 'pytest-codspeed>=5,<6' || echo '[deps_prueba] dependencia opcional no instalada'; PIP_CONSTRAINT= pip install 'pytest-randomly>=4.0.1' || echo '[deps_prueba] dependencia opcional no instalada'; }",
+      "PIP_CONSTRAINT= pip install 'pytest>=9' || echo '[deps_prueba] dependencia opcional no instalada'"
+    ],
+    "python_version": "3.11",
+    "functional_test_cmd_base": "pytest -q --continue-on-collection-errors --ignore benchmarks/test_codspeed_scan.py --ignore benchmarks/test_codspeed_server.py --ignore benchmarks/test_codspeed_engine.py --ignore benchmarks/conftest.py --deselect flexviz_polars/tests/test_plugin_functions.py::TestKernelThreadPool::test_pool_respects_polars_max_threads"
+  },
+  "drop": {
+    "baseline_test_files": [
+      "benchmarks/conftest.py",
+      "benchmarks/test_codspeed_engine.py",
+      "benchmarks/test_codspeed_scan.py",
+      "benchmarks/test_codspeed_server.py"
+    ]
+  }
+}

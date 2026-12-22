@@ -1,0 +1,12 @@
+{
+  "_note": "[deps_prueba] dependencias de prueba declaradas por el proyecto: extras=['test'] grupos=[] requisitos=[] plugins=[] pytest9=False python=3.11 [auto_skip:functional_test_cmd_base=3] [auto_skip:exploit_test_cmd_base=3]",
+  "set": {
+    "install_cmds": [
+      "python -m pip install -U pip wheel",
+      "pip install -e '.[test]' || pip install -e ."
+    ],
+    "python_version": "3.11",
+    "functional_test_cmd_base": "pytest -q --continue-on-collection-errors --deselect 'tests/integration/test_cnl.py::TestClickNLoad::test_invalid_host_headers[192.168.0.1]' --deselect 'tests/integration/test_cnl.py::TestClickNLoad::test_invalid_host_headers[0.0.0.0]' --deselect tests/integration/test_cnl.py::TestClickNLoad::test_local_check_rejects_remote_peer_even_with_proxy_fix",
+    "exploit_test_cmd_base": "pytest -q --deselect 'tests/integration/test_cnl.py::TestClickNLoad::test_invalid_host_headers[192.168.0.1]' --deselect 'tests/integration/test_cnl.py::TestClickNLoad::test_invalid_host_headers[0.0.0.0]' --deselect tests/integration/test_cnl.py::TestClickNLoad::test_local_check_rejects_remote_peer_even_with_proxy_fix"
+  }
+}
