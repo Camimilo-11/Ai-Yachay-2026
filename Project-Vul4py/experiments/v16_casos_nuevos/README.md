@@ -8,3 +8,6 @@
 - cand.json / cand_ok.json: pasos intermedios (755 commits unicos antes de los filtros; los 491 candidatos en JSON).
 - fechas_fix_126_163.csv: fecha del commit del fix de los ordenes 126-163 (API de GitHub); 18 descartados, 20 elegibles.
 - nuevos_lote2.csv: los 47 elegibles que quedan del sorteo (ordenes 80-163; copia en code/dataset/). adv_nuevos/ tiene ahora los advisories de ambos lotes (92). Ver prereg, adenda 5.
+- Corrida (prereg, adenda 6), en la PC de escritorio: `code/scripts/preparar_nuevos.sh` une los dos lotes y `code/scripts/run_nuevos_v2.sh` corre todo y espera solo cuando el plan llega al limite. `run_nuevos.sh` no se usa.
+- lote1/ y lote2/: registros de las dos construcciones (control del oraculo, rondas y overrides), los escribe preparar_nuevos.sh.
+- analisis_nuevos.py: analisis escrito antes de tener resultados; lee nuevos.tgz descomprimido en esta carpeta y escribe resultados_nuevos.md.

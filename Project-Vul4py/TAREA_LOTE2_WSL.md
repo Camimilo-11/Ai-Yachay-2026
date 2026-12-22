@@ -1,3 +1,5 @@
+> **Los pasos 7 a 10 ya no se usan (2026-12-22).** Los casos nuevos se corren en la PC de escritorio con `preparar_nuevos.sh` y `run_nuevos_v2.sh` (prereg/decisiones_casos_nuevos.txt, adenda 6). No lances `run_nuevos.sh`.
+
 # Tarea para Claude Code: construir el lote 2 de casos nuevos (prereg/decisiones_casos_nuevos.txt, adenda 5)
 
 Solo cuando la construccion del lote 1 haya terminado (runs/build_nuevos3.log en el paso 6/6 y `pgrep -af build_environment` vacio).

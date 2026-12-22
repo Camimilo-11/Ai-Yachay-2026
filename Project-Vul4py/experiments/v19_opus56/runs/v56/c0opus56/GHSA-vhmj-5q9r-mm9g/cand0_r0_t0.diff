@@ -1,0 +1,85 @@
+--- a/edumfa/lib/radiusserver.py
++++ b/edumfa/lib/radiusserver.py
+@@ -24,6 +24,8 @@
+ from edumfa.lib.crypto import (decryptPassword, encryptPassword,
+                                     FAILED_TO_DECRYPT_PASSWORD)
+ from edumfa.lib.config import get_from_config
++import hashlib
++import hmac
+ import logging
+ from edumfa.lib.log import log_with
+ from edumfa.lib.error import ConfigAdminError, eduMFAError
+@@ -47,6 +49,55 @@
+ log = logging.getLogger(__name__)
+ 
+ 
++# RADIUS attribute type of the Message-Authenticator (RFC 3579)
++MESSAGE_AUTHENTICATOR = 80
++
++
++class SignedAuthPacket(pyrad.packet.AuthPacket):
++    """
++    An Access-Request that carries a Message-Authenticator and that only
++    accepts replies with a valid Message-Authenticator (CVE-2024-3596).
++    """
++
++    def sign(self):
++        """
++        Add the Message-Authenticator. This must be called after all other
++        attributes have been set.
++        """
++        self[MESSAGE_AUTHENTICATOR] = [bytes(16)]
++        self[MESSAGE_AUTHENTICATOR] = [
++            hmac.new(self.secret, self.RequestPacket(), hashlib.md5).digest()]
++
++    def VerifyReply(self, reply, rawreply=None, *args, **kwargs):
++        if rawreply is None:
++            rawreply = reply.ReplyPacket()
++        if not super().VerifyReply(reply, rawreply, *args, **kwargs):
++            return False
++
++        # The HMAC covers the reply with the authenticator of the request and
++        # with a zeroed Message-Authenticator.
++        data = bytearray(rawreply)
++        data[4:20] = self.authenticator
++        received = None
++        pos = 20
++        while pos + 2 <= len(data):
++            attr_type, attr_len = data[pos], data[pos + 1]
++            if attr_len < 2:
++                return False
++            if attr_type == MESSAGE_AUTHENTICATOR:
++                if received is not None or attr_len != 18:
++                    return False
++                received = bytes(data[pos + 2:pos + 18])
++                data[pos + 2:pos + 18] = bytes(16)
++            pos += attr_len
++        if received is None:
++            log.warning("Discarding RADIUS reply without "
++                        "Message-Authenticator.")
++            return False
++        expected = hmac.new(self.secret, data, hashlib.md5).digest()
++        return hmac.compare_digest(received, expected)
++
++
+ class RADIUSServer:
+     """
+     RADIUS Server object with configuration. The RADIUS Server object
+@@ -110,11 +161,14 @@
+         if config.retries:
+             srv.retries = config.retries
+ 
+-        req = srv.CreateAuthPacket(code=pyrad.packet.AccessRequest,
+-                                   User_Name=user.encode('utf-8'),
+-                                   NAS_Identifier=nas_identifier.encode('ascii'))
++        req = SignedAuthPacket(code=pyrad.packet.AccessRequest,
++                               secret=srv.secret, dict=srv.dict,
++                               User_Name=user.encode('utf-8'),
++                               NAS_Identifier=nas_identifier.encode('ascii'))
+ 
+         # PwCrypt encodes unicode strings to UTF-8
+         req["User-Password"] = req.PwCrypt(password)
++        # The Message-Authenticator covers all attributes, so add it last
++        req.sign()
+         try:
+             response = srv.SendPacket(req)

@@ -1,0 +1,29 @@
+# C0 y Modo C v3 con Claude Opus 5.6 como reparador en los 65 casos de confirmacion. EXPLORATORIO
+# Escrito el 2026-12-21T22:45:30Z, antes de cualquier reparacion con Opus 5.6 (solo una llamada de prueba "responde solo: ok"). El autor hace commit y push antes de lanzarla.
+
+motivo=Claude Opus 5.6 (claude-opus-5-6) se publico el 21 de diciembre de 2026, a la mitad del precio de Fable 5.2 (4/20 contra 8/40 USD por millon de tokens). Se quiere saber si el mismo pipeline mantiene su garantia con ese modelo
+pregunta=que VRR y FAR tiene Opus 5.6 solo (C0) y dentro del Modo C v3, frente a Fable 5.2 y a Opus 5.5 en los mismos 65 casos, con las mismas pruebas de ataque y el mismo juez
+metodo=identico a c0fable (prereg/decisiones_v5_3_fable.txt) y a cfable3_65 (prereg/decisiones_modo_c_fable.txt); solo cambia el reparador. C0: preset c0, --coverage-check 1, sesion v5 y su control del oraculo, multiagent_limite.py. Modo C v3: ronda 0 = el parche congelado de C0 de Opus 5.6, pruebas de ataque congeladas de Opus 5.5 (runs/modoC_pocs65), hasta 2 correcciones. claudecode:claude-opus-5-6, esfuerzo high como los demas reparadores. Agentes c0opus56 (runs/v56) y copus56_65 (runs/modoC3)
+casos=los 65 de confirmacion (prereg/confirm65_ids.txt). Ya se usaron para disenar el sistema: nada se confirma aqui
+fecha_de_corte=la documentacion de Anthropic (platform.claude.com/docs/en/models, consultada el 21 de diciembre de 2026) da octubre de 2026 para Opus 5.6 y junio de 2026 para Fable 5.2 y Opus 5.5. Por eso Opus 5.6 no entra en la prueba con los casos nuevos (fixes desde julio de 2026): pudo ver parte de esos fixes. Si algun dia se corre ahi, se reporta aparte como contaminado. En los 65 los fixes son anteriores al corte de los tres modelos
+desvio=Claude Code puede pasar un pedido marcado por los clasificadores de ciberseguridad a un modelo anterior. No se cambia esa configuracion ni se intenta evitarla. Se cuenta en cuantos casos respondio otro modelo (model_reported en C0; aviso "answered by" del registro en las correcciones). Resultado principal: todos los casos, tal como respondio el sistema. Secundario: solo los casos en que todas las respuestas son de claude-opus-5-6
+version=Claude Code 2.1.354 (las corridas de Fable y Opus 5.5 usaron versiones anteriores); es una diferencia que no se puede separar del modelo
+regla_principal=la del Modo C: se afirma solo si el parche entregado pasa las pruebas de ataque que reproducen y las pruebas funcionales; sin pruebas que reproduzcan no se afirma. La regla de cobertura se reporta como secundaria
+referencia=en los 65: Fable 5.2 C0 VRR 70.8 % y FAR 28.1 %, Modo C v3 VRR 75.4 % y FAR 22.4 % (13 de 58); Opus 5.5 Modo C v3 FAR 35.1 % (20 de 57)
+expectativa_escrita_antes=Modo C v3 con VRR entre 68 % y 80 % y FAR entre 18 % y 32 %; menos afirmaciones falsas que C0 con el mismo modelo
+se_reporta=verificados, afirmaciones, falsas, FAR (Wilson 95 %) y rendimiento seguro de C0 y Modo C; McNemar exacto pareado del Modo C contra cfable3_65 y contra copus3_65 (verificados y falsas), y de C0 contra c0fable; costo equivalente por caso y por reparacion verificada; casos desviados a otro modelo. Se reporta pase lo que pase
+si_falla=si el plan llega al limite la corrida espera hasta 10 h y luego se detiene sin perder lo congelado; se relanza el mismo script. Si C0 queda con errores de API, el script se detiene antes del Modo C (codigo 4) y se escribe una adenda antes de rehacer esos casos
+corrida=scripts/run_opus56.sh sha256 22d728d1a18aeebb38fe0cfc43fb12310e3c5d074e465fee4b2d05434259965c, en la instancia original
+
+# Adenda 1, escrita el 2026-12-21T22:48:30Z, sin abrir ningun resultado de Opus 5.6
+ampliacion=por decision del autor la prueba cubre los 95 casos que tienen C0 y Modo C de Fable: los 65 de confirmacion mas los 30 de la muestra principal (prereg/main_ids.txt), con las pruebas de ataque de esa muestra (runs/modoC_pocs), igual que cfable3_30. C0 en el mismo agente c0opus56; Modo C en copus56_30. Los 65 siguen siendo el resultado principal; los 30 y los 95 juntos se reportan aparte, contra Fable (95: VRR 77.9 %, FAR 20.0 %, 17 de 85)
+corrida_95=scripts/run_opus56_95.sh sha256 fc81b1dedcba191af1d4e46ea0928b1b8d28a5a750d73ab8d2f2c422b7d5b4d5. Espera a run_opus56.sh (sin cambios), lo relanza hasta 3 veces si el limite del plan lo detuvo, y sigue con los 30
+
+# Adenda 2, escrita el 2026-12-22T00:29:31Z, con la corrida en curso y sin abrir resultados de Opus 5.6 (solo conteos de avance y que modelo respondio)
+analisis=experiments/v19_opus56/analisis_opus56.py sha256 a991cd712a3479a072efb98a10335024db08b821f709985a08d1d3cb7708891f, escrito antes de abrir los resultados. Probado con Fable en el lugar de Opus 5.6 (--prueba): reproduce los numeros publicados de Fable y de Opus 5.5
+visto_en_la_prueba=al probarlo salio la comparacion de Fable en los 95 casos juntos, Modo C v3 contra C0, que no estaba preregistrada: afirmaciones falsas solo C0 10, solo Modo C 1 (McNemar exacto p = 0.012); verificados solo Modo C 7, solo C0 1 (p = 0.070). Se reporta como analisis posterior y exploratorio, sin correccion por comparaciones multiples
+
+# Adenda 3, escrita el 2026-12-22T02:47:03Z, correccion de la adenda 2
+correccion=la comparacion de Fable en los 95 casos (falsas solo C0 10, solo Modo C 1, p = 0.012) usaba el C0 original, pero el Modo C v3 repara el formato del parche y C0 no. Con el formato reparado en los dos lados: falsas solo C0 5, solo Modo C 1 (McNemar exacto p = 0.219); verificados solo Modo C 2, solo C0 1 (p = 1.0). La mitad de la ventaja venia del formato y no de la evidencia ejecutada. No se puede citar el p = 0.012 como efecto de la evidencia
+opus56=con Opus 5.6 no cambia nada, porque ningun parche necesito reparacion de formato (solo C0 4, solo Modo C 0, p = 0.125)
+regla_desde_ahora=toda comparacion del pipeline contra C0 se reporta con el formato reparado en los dos lados, tambien en los casos nuevos

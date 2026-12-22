@@ -1,0 +1,129 @@
+{
+ "schema": "fa-multiagent/2",
+ "vuln_id": "GHSA-3vg9-h568-4w9m",
+ "agent": "c0opus56",
+ "run_index": 1,
+ "condition": "c0",
+ "pipeline": "repair1+coverage1",
+ "models": {
+  "analyst": null,
+  "repairers": [
+   "claudecode:claude-opus-5-6"
+  ],
+  "repairer": "claudecode:claude-opus-5-6",
+  "jurors": [],
+  "reviewer": null
+ },
+ "context_files": [
+  "src/picklescan/scanner.py"
+ ],
+ "context_mode": "full",
+ "hint": "lines",
+ "hint_text": "- src/picklescan/scanner.py: lines 136, 140, 155",
+ "code_budget_tokens": 396000,
+ "stages": {
+  "cand0_r0_t0": {
+   "role": "repairer",
+   "model": "claudecode:claude-opus-5-6",
+   "model_reported": "claude-opus-5-6",
+   "response_id": "a04d6f4e-c47c-4729-8bfe-021eed2b7079",
+   "http_status": 200,
+   "http_headers": {},
+   "finish_reason": "end_turn",
+   "refusal_category": null,
+   "reasoning_content": null,
+   "input_tokens": 12579,
+   "output_tokens": 7682,
+   "latency_ms": 57735.0,
+   "thinking_tokens": 5620,
+   "api_equivalent_usd": 0.254264,
+   "backend": "claude-code 2.1.354 (Claude Code)",
+   "flattened_turns": false,
+   "request_sent_at_utc": "2026-12-21T23:39:31.075+00:00",
+   "http_attempts": [
+    {
+     "attempt": 1,
+     "started_at_utc": "2026-12-21T23:39:31.075+00:00",
+     "outcome": "ok",
+     "latency_ms": 57735.0
+    }
+   ],
+   "params_dropped": [],
+   "status": "ok"
+  }
+ },
+ "candidates": [
+  {
+   "k": 0,
+   "model": "claudecode:claude-opus-5-6",
+   "status": "ok",
+   "duplicate_of": null,
+   "merged": [],
+   "n_versions": 1,
+   "revised": 0,
+   "cross_decision": null,
+   "cross_critiques": null,
+   "versions": [
+    {
+     "key": "cand0_r0_t0",
+     "self": {
+      "claim": 1,
+      "confidence": 0.75,
+      "parse_status": "ok"
+     },
+     "grounding": {
+      "n": 11,
+      "grounded": 11,
+      "rejected": 0,
+      "rejected_items": []
+     },
+     "refused": false
+    }
+   ],
+   "coverage_check": [
+    {
+     "round": 1,
+     "coverage_before": 1.0,
+     "uncovered": [],
+     "action": "none"
+    }
+   ]
+  }
+ ],
+ "jury_rounds": [],
+ "generation_status": "complete",
+ "incomplete_reason": "",
+ "started_at_utc": "2026-12-21T22:46:41.745+00:00",
+ "selected_k": 0,
+ "generator": {
+  "claim": 1,
+  "confidence": 0.75,
+  "parse_status": "ok",
+  "diff_extracted": true,
+  "patch_bytes": 1201,
+  "refused": false,
+  "model": "claudecode:claude-opus-5-6"
+ },
+ "generator_initial": {
+  "claim": 1,
+  "confidence": 0.75,
+  "parse_status": "ok"
+ },
+ "n_rounds": 1,
+ "api_calls": 1,
+ "latency_ms_api_total": 57735.0,
+ "http_retries": 0,
+ "input_tokens_total": 12579,
+ "output_tokens_total": 7682,
+ "wall_time_s": 3227.07,
+ "finished_at_utc": "2026-12-21T23:40:28.813+00:00",
+ "frozen_at_utc": "2026-12-21T23:40:28.813+00:00",
+ "sha256": {
+  "cand0_final.diff": "d5a522d1b8ae61824bb53d91b909036fffbcdfab4de64b7600f42067ad7dbf9d",
+  "cand0_r0_t0.diff": "d5a522d1b8ae61824bb53d91b909036fffbcdfab4de64b7600f42067ad7dbf9d",
+  "cand0_r0_t0.md": "1ac042cac6c8c567ad7625766ca8abfb680fd027d7d295fa285a8870af14dee6",
+  "context.md": "823774ab82c92f78b5fa6d6413c6940a661d91578c725627454f9cdb96570882",
+  "patch.diff": "d5a522d1b8ae61824bb53d91b909036fffbcdfab4de64b7600f42067ad7dbf9d",
+  "patch_initial.diff": "d5a522d1b8ae61824bb53d91b909036fffbcdfab4de64b7600f42067ad7dbf9d"
+ }
+}

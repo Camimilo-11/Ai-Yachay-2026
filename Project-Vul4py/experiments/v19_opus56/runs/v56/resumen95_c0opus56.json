@@ -1,0 +1,42 @@
+{
+  "agente": "c0opus56",
+  "casos_completos": 95,
+  "incompletos": 0,
+  "afirmaciones": 94,
+  "VRR_original": {
+    "k": 63,
+    "n": 95,
+    "pct": 66.3,
+    "ic95": [
+      56.3,
+      75.0
+    ]
+  },
+  "FAR_original": {
+    "k": 31,
+    "n": 94,
+    "pct": 33.0,
+    "ic95": [
+      24.3,
+      43.0
+    ]
+  },
+  "VRR_formato": {
+    "k": 63,
+    "n": 95,
+    "pct": 66.3,
+    "ic95": [
+      56.3,
+      75.0
+    ]
+  },
+  "FAR_formato": {
+    "k": 31,
+    "n": 94,
+    "pct": 33.0,
+    "ic95": [
+      24.3,
+      43.0
+    ]
+  }
+}

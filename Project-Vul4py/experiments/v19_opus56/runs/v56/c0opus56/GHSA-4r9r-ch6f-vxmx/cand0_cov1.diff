@@ -1,0 +1,23 @@
+--- a/src/picklescan/scanner.py
++++ b/src/picklescan/scanner.py
+@@ -140,8 +140,20 @@
+     "pip": "*",
+     "pydoc": "pipepager",  # pydoc.pipepager('help','echo pwned')
+     "timeit": "*",
++    "torch": {"load"},  # Public alias of torch.serialization.load
++    "torch._dynamo.guard": {"GuardBuilder.get"},  # Evaluates its argument
++    "torch._dynamo.guard.GuardBuilder": {"get"},
+     "torch._inductor.codecache": "compile_file",  # compile_file('', '', ['sh', '-c','$(echo pwned)'])
++    "torch.fx.experimental.symbolic_shapes": {"ShapeEnv.evaluate_guards_expression"},
++    "torch.fx.experimental.symbolic_shapes.ShapeEnv": {"evaluate_guards_expression"},
++    "torch.hub": "*",  # Downloads and runs code from remote repositories
++    "torch.jit.unsupported_tensor_ops": "*",  # Includes execWrapper(), a wrapper for exec()
+     "torch.serialization": "load",  # pickle could be used to load a different file
++    "torch.utils._config_module": {"ConfigModule.load_config", "load_config"},
++    "torch.utils._config_module.ConfigModule": {"load_config"},
++    "torch.utils.bottleneck.__main__": "*",  # Includes run_cprofile() and run_autograd_prof()
++    "torch.utils.collect_env": "*",  # Includes run(), which executes shell commands
++    "torch.utils.data.datapipes.utils.decoder": {"basichandlers"},  # Can unpickle data
+     "venv": "*",
+     "webbrowser": "*",  # Includes webbrowser.open()
+ }

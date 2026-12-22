@@ -1,3 +1,5 @@
+> **Ya no se usa (2026-12-22).** Los casos nuevos se corren en la PC de escritorio con `preparar_nuevos.sh` y `run_nuevos_v2.sh` (prereg/decisiones_casos_nuevos.txt, adenda 6). No lances `run_nuevos.sh`.
+
 # Tarea para Claude Code: correr el pipeline y el agente en los casos nuevos (prereg/decisiones_casos_nuevos.txt, adenda 4)
 
 Solo cuando la construccion v3 haya terminado (runs/build_nuevos3.log en el paso 6/6 y sin procesos de build_environment).

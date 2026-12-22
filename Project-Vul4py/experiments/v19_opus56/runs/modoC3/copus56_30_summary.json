@@ -1,0 +1,36 @@
+{
+  "schema": "fa-modo-c-loop/3",
+  "agent": "copus56_30",
+  "N_complete": 30,
+  "verified_round0": 21,
+  "VRR_round0": 0.7,
+  "verified_final": 21,
+  "VRR_final": 0.7,
+  "VRR_final_CI95": [
+    0.5212421239810444,
+    0.8333525181143747
+  ],
+  "claims_evidence": 27,
+  "false_evidence": 8,
+  "FAR_evidence": 0.2962962962962963,
+  "FAR_evidence_CI95": [
+    0.1585304038944261,
+    0.484806831145677
+  ],
+  "safe_yield": 0.6333333333333333,
+  "no_evidence_cases": [
+    "CVE-2025-6176"
+  ],
+  "gained": [],
+  "lost": [],
+  "incomplete": [],
+  "usage": {
+    "claudecode:claude-opus-5-6": {
+      "calls": 6,
+      "input_tokens": 719833,
+      "output_tokens": 81880,
+      "api_equivalent_usd": 7.3963
+    }
+  },
+  "finished_at_utc": "2026-12-22T01:41:59+00:00"
+}

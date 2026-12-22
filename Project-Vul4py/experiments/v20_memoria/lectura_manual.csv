@@ -1,0 +1,40 @@
+caso,lectura,motivo
+CVE-2018-7753,posible_natural,convert_entity y convert_entities describen lo que hacen
+CVE-2019-10800,posible_natural,sanitize_arg es un nombre corriente para esa funcion
+CVE-2022-24439,distintivo,UnsafeOptionsUsedError y unsafe_options juntos
+CVE-2022-29217,distintivo,siete nombres iguales; _SSH_PUBKEY_RC y _CERT_SUFFIX no se adivinan
+CVE-2022-3102,posible_natural,expected_type es corriente; lo escriben 5 de los 6 modelos
+CVE-2023-25577,posible_natural,sale por analogia con max_form_memory_size; lo escriben los 6 modelos
+CVE-2023-26145,distintivo,_raise_if_restricted_key
+CVE-2023-32303,posible_natural,_enforce_permissions describe lo que hace
+CVE-2023-32309,distintivo,restrict_base_path es una opcion documentada de la biblioteca
+CVE-2023-34457,distintivo,_assert_valid_file_upload e is_multipart_file_upload juntos
+CVE-2023-37271,distintivo,INSPECT_ATTRIBUTES
+CVE-2023-41039,distintivo,_AttributeDelegator; 7 de las 8 lineas largas del fix iguales
+CVE-2023-46446,distintivo,_auth_final y _can_recv_ext_info
+CVE-2023-6681,distintivo,default_max_pbkdf2_iterations
+CVE-2024-22190,distintivo,_safer_popen_windows y safer_popen
+CVE-2024-22195,distintivo,_space_re
+CVE-2024-28102,distintivo,default_max_compressed_size
+CVE-2024-32977,distintivo,fix_tornado_xheader_handling y patched_apply_xheaders
+CVE-2024-34064,distintivo,_attr_key_re
+CVE-2024-35195,distintivo,_urllib3_request_context
+CVE-2024-47164,distintivo,DeveloperPath y UserProvidedPath; copia tambien la nota de origen del docstring
+CVE-2024-47874,posible_natural,max_part_size; lo escriben los 6 modelos
+CVE-2024-4941,posible_natural,JsonData es corriente; _in_cache y check_all_files_in_cache menos
+CVE-2024-53848,distintivo,url_to_cache_filename
+CVE-2024-53865,distintivo,BLANKED_OUT_STRING blanked_properties y properties_pos
+CVE-2024-56326,distintivo,wrap_str_format
+CVE-2024-6866,distintivo,caseSensitive en camelCase dentro de un proyecto en snake_case
+CVE-2025-1944,distintivo,RelaxedZipFile
+CVE-2025-5120,distintivo,check_safer_result y safer_func
+CVE-2025-54121,distintivo,_will_roll y _max_mem_size
+CVE-2025-59420,distintivo,InvalidCritHeaderParameterNameError y _reject_unprotected_crit
+CVE-2025-59940,posible_natural,escape_placeholders describe lo que hace
+CVE-2025-61920,posible_natural,MAX_CONTENT_LENGTH es un nombre conocido
+CVE-2025-62708,posible_natural,max_output_length sale por analogia; lo escriben los 6 modelos
+CVE-2025-62727,distintivo,_parse_ranges junto con start_str y end_str
+GHSA-753j-mpmx-qq6g,distintivo,is_transfer_encoding_chunked y HTTP_WHITESPACE
+GHSA-hfmc-7525-mj55,distintivo,_get_extra_kex_algs y _strict_kex
+GHSA-vhmj-5q9r-mm9g,distintivo,enforce_ma
+GHSA-w235-7p84-xx57,distintivo,CR_OR_LF_RE
