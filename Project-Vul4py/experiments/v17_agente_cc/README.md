@@ -19,3 +19,7 @@ Analisis: analisis_agente.py -> resultados_agente.md. Comparacion pareada con C0
 Lectura: con el mismo modelo, un agente general que explora y edita libremente no repara mas que una sola llamada con la pista,
 y afirma en todos los casos, asi que su FAR es la mas alta. El pipeline con evidencia ejecutada es el unico que deja de afirmar
 en algunos casos. Limite: el agente no ejecuta pruebas (OpenHands y SWE-agent si); con ejecucion podria acercarse al pipeline.
+
+**Correccion (2026-12-22):** el agente recibe el advisory y el repositorio completo; el reparador del pipeline solo los archivos afectados, la pista y la
+salida de las pruebas que fallan. No es una comparacion con la misma informacion (`prereg/decisiones_agente_cc.txt`). En los 24 casos nuevos el agente
+verifica 12 y el pipeline 7 de 23; pareado, 5 contra 1, p = 0.219 (`experiments/v16_casos_nuevos/resultados_nuevos.md`).

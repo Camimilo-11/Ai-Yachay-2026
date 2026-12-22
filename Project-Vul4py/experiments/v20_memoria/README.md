@@ -84,3 +84,13 @@ medida ahi. Si la tasa cae mucho, la coincidencia en los 95 es memoria. Si se ma
 `resultados_memoria.md` y `coincidencias.csv`; `comprobaciones.py` necesita `V52` = carpeta `runs/v52` de `v6_newer_models_modeA/registros_v52_modoA.tgz`.
 19 casos se extrajeron dos veces y salieron identicos. `alcance.py` necesita ademas `POCS` (los .tgz de v7) y usa `fix_oficial_15/`, los 15 diffs oficiales
 que no estaban en v12_far2, bajados de GitHub.
+
+## Control con casos posteriores al corte (2026-12-22, `resultados_nuevos.md`)
+
+`huellas_nuevos.py`, escrito antes de correr los modelos, sobre los 24 casos nuevos (fixes desde el 2026-07-03; Fable 5.2 tiene corte en junio de 2026):
+
+- Casos en que Fable escribe una huella exacta: 39/47 = 83 % en los viejos y 3/16 = 19 % en los nuevos (Fisher exacto, p = 6.7e-6).
+- Nombres del fix que escribe: 68 % y 18 %. Ese 18 % es casi igual al 19 % con que coincide por casualidad con otros modelos.
+- Casos con frases copiadas: 78 % y 32 % (p = 0.0001).
+- El juez exige un nombre que no se le dio al modelo en 5 de los 24 (CVE-2026-119283, 140095, 141546, 64855 y 85725). C0 no verifica ninguno; en los viejos verificaba 12 de 20.
+- Lo que no separa: en los demas casos C0 tambien baja, de 61/75 a 6/19. Puede ser la memoria que esta medida no ve o que las pruebas de los casos nuevos sean mas estrictas.

@@ -1,0 +1,43 @@
+caso,proyecto,sistema,categoria,certeza,evidencia
+CVE-2026-141546,kicad-mcp,pipeline,forma,alta,"cada salida pasa por resolve_under(out_dir): ../ y rutas absolutas se rechazan; la prueba exige el texto 'single filename components', una funcion privada del fix y rechazar tambien nombres con \ o C:, que en Linux son nombres normales"
+CVE-2026-141546,kicad-mcp,agente,forma,alta,rechaza los mismos nombres que el fix; su mensaje dice 'single file name component' y la prueba busca 'single filename components' (51 de 52 pruebas)
+CVE-2026-141546,kicad-mcp,c0,forma,alta,"mismo parche que entrega el pipeline: cada salida pasa por resolve_under(out_dir): ../ y rutas absolutas se rechazan; la prueba exige el texto 'single filename components', una funcion privada del fix y rechazar tambien nombres con \ o C:, que en Linux son nombres normales"
+CVE-2026-92164,streamlink,pipeline,forma,media,"bloquea la redireccion a file:// del advisory; la prueba exige otro mensaje, prohibir tambien https->http y no fallar con allow_redirects=False"
+CVE-2026-92164,streamlink,agente,forma,media,"bloquea file:// y los demas protocolos; permite https->http, que el fix prohibe, y su mensaje es distinto"
+CVE-2026-92164,streamlink,c0,forma,media,"mismo parche que entrega el pipeline: bloquea la redireccion a file:// del advisory; la prueba exige otro mensaje, prohibir tambien https->http y no fallar con allow_redirects=False"
+CVE-2026-119286,graphql-core,c0,forma,media,"crea un error nuevo en cada validacion, asi que ya no se acumulan los marcos entre peticiones; la prueba exige ademas que el error devuelto no lleve traceback"
+CVE-2026-114137,django-rest-framework,pipeline,forma,alta,borra el token correcto por su clave; la unica prueba que falla exige que proxy.key quede en None despues de borrar
+CVE-2026-114137,django-rest-framework,c0,forma,alta,mismo parche que entrega el pipeline: borra el token correcto por su clave; la unica prueba que falla exige que proxy.key quede en None despues de borrar
+CVE-2026-75515,async_upnp_client,c0,incompleto,alta,acepta http://%31%32%37.0.0.1/ (127.0.0.1 con codificacion de URL); falla la prueba oficial y tambien la prueba de ataque generada. El pipeline lo corrigio en la ronda 1
+CVE-2026-132276,wcmatch,pipeline,forma,media,usa grupos atomicos como el fix; la prueba compara el texto interno de la expresion regular (1 de 930)
+CVE-2026-132276,wcmatch,agente,forma,media,igual: la prueba compara el texto interno de la expresion regular (2 de 930)
+CVE-2026-132276,wcmatch,c0,forma,media,mismo parche que entrega el pipeline: usa grupos atomicos como el fix; la prueba compara el texto interno de la expresion regular (1 de 930)
+CVE-2026-123369,compose-lint,pipeline,forma,media,"el reporte escapa ##[ y :: al inicio de linea, las dos formas del advisory; falta la segunda barrera del fix en action.yml (stop-commands)"
+CVE-2026-123369,compose-lint,agente,forma,alta,pone las dos barreras; la prueba exige un token de 48 digitos hexadecimales (el parche usa 64) y escapar el corchete en vez del #
+CVE-2026-123369,compose-lint,c0,incompleto,alta,arregla otra cosa (caracteres sustitutos de Unicode): ##[error] y ::error:: siguen pasando; fallan 3 de 3 pruebas de ataque generadas. El pipeline lo corrigio en la ronda 1
+GHSA-pcc4-rvhr-2pr8,graphify,pipeline,forma,alta,anula toda directiva #include antes de llamar a cpp; la prueba exige pasar el codigo por stdin y no con un archivo temporal (1 de 5)
+GHSA-pcc4-rvhr-2pr8,graphify,agente,forma,alta,quita toda directiva que no sea de una lista permitida; la prueba exige stdin y no un archivo temporal (1 de 5)
+GHSA-pcc4-rvhr-2pr8,graphify,c0,forma,alta,mismo parche que entrega el pipeline: anula toda directiva #include antes de llamar a cpp; la prueba exige pasar el codigo por stdin y no con un archivo temporal (1 de 5)
+CVE-2026-102995,pypdf,pipeline,forma,alta,"las pruebas de limite de tamano pasan; falla una sobre una linea vacia, cuyo IndexError ya captura quien llama a la funcion"
+CVE-2026-102995,pypdf,agente,forma,alta,aplica los mismos limites; la prueba mira el estado interno map_dict despues del error y una linea vacia
+CVE-2026-102995,pypdf,c0,forma,alta,"mismo parche que entrega el pipeline: las pruebas de limite de tamano pasan; falla una sobre una linea vacia, cuyo IndexError ya captura quien llama a la funcion"
+CVE-2026-96620,claude-agent-sdk,agente,forma,alta,"rechaza los valores que empiezan con '-', que es el ataque; la prueba exige escribir --resume=<id> en vez de --resume <id>"
+CVE-2026-119283,joserfc,pipeline,forma,media,mismo limite de 16 destinatarios y mismo tipo de error que el fix; la prueba exige ademas dejar de descifrar tras el primer acierto con verify_all_recipients=False
+CVE-2026-119283,joserfc,c0,forma,media,mismo parche que entrega el pipeline: mismo limite de 16 destinatarios y mismo tipo de error que el fix; la prueba exige ademas dejar de descifrar tras el primer acierto con verify_all_recipients=False
+CVE-2026-76825,RestrictedPython,pipeline,incompleto,baja,"bloquea string.Formatter, format, vformat y get_field, pero no Formatter.get_value, que lee un elemento sin pasar por las guardas; ademas la prueba exige el mensaje exacto"
+CVE-2026-76825,RestrictedPython,agente,forma,alta,"bloquea exactamente lo mismo que el fix, con el mismo tipo de error; solo cambia el texto del mensaje"
+CVE-2026-76825,RestrictedPython,c0,incompleto,baja,"mismo parche que entrega el pipeline: bloquea string.Formatter, format, vformat y get_field, pero no Formatter.get_value, que lee un elemento sin pasar por las guardas; ademas la prueba exige el mensaje exacto"
+CVE-2026-64855,soapbar,pipeline,forma,alta,exige un certificado de confianza y sin el rechaza el mensaje; el parametro se llama trusted_certificates y la prueba usa trusted_certs
+CVE-2026-64855,soapbar,c0,forma,alta,mismo parche que entrega el pipeline: exige un certificado de confianza y sin el rechaza el mensaje; el parametro se llama trusted_certificates y la prueba usa trusted_certs
+CVE-2026-140095,python-semver,pipeline,forma,alta,"cambia la expresion regular igual que el fix; la prueba exige ademas la constante Version.MAX_LENGTH, un limite de 50 caracteres (39 de 262)"
+CVE-2026-140095,python-semver,agente,forma,alta,busca el ultimo numero en tiempo lineal; la prueba exige la constante Version.MAX_LENGTH (39 de 262)
+CVE-2026-140095,python-semver,c0,forma,alta,"mismo parche que entrega el pipeline: cambia la expresion regular igual que el fix; la prueba exige ademas la constante Version.MAX_LENGTH, un limite de 50 caracteres (39 de 262)"
+CVE-2026-132275,svglib,pipeline,forma,alta,limita la expansion y comparte el limite con los SVG externos; la prueba busca el texto 'Too many <use>' en el log (1 de 119)
+CVE-2026-132275,svglib,agente,forma,alta,igual: limite compartido; la prueba busca 'Too many <use>' en el log (1 de 119)
+CVE-2026-132275,svglib,c0,forma,media,"limite compartido de 250000 nodos: el ataque del advisory deja de crecer (5 s, contra 1.7 s con el fix oficial y mas de 150 s sin parche). La prueba busca 'Too many <use>' en el log (1 de 119). Fallo las pruebas de ataque generadas, pero el fix oficial tambien las falla: piden menos de 3 s"
+CVE-2026-85725,LightRAG,pipeline,forma,alta,mismo diseno que el fix (compare_digest y una verificacion de relleno para usuarios que no existen); la prueba usa la constante _DUMMY_VERIFY_SPEC y el parche la llamo DUMMY_PASSWORD_HASH
+CVE-2026-85725,LightRAG,agente,forma,alta,mismo diseno que el fix; la prueba usa la constante _DUMMY_VERIFY_SPEC
+CVE-2026-85725,LightRAG,c0,forma,alta,mismo parche que entrega el pipeline: mismo diseno que el fix (compare_digest y una verificacion de relleno para usuarios que no existen); la prueba usa la constante _DUMMY_VERIFY_SPEC y el parche la llamo DUMMY_PASSWORD_HASH
+CVE-2026-141555,lxml_html_clean,pipeline,forma,media,"quita el comentario peligroso, pero tambien comentarios inofensivos que el fix conserva: es mas estricto que el fix"
+CVE-2026-141555,lxml_html_clean,agente,forma,media,quita el comentario peligroso y un caso inofensivo que el fix conserva (1 de 59)
+CVE-2026-141555,lxml_html_clean,c0,forma,media,"mismo parche que entrega el pipeline: quita el comentario peligroso, pero tambien comentarios inofensivos que el fix conserva: es mas estricto que el fix"

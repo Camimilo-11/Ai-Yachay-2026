@@ -24,3 +24,7 @@ codigo=scripts/agente_cc.py sha256 681afcbe27992e9c6e7aede5a09ac82448ff549ade9e8
 
 # Adenda 3, escrita el 2026-12-20T06:32:11Z
 reevaluacion=2 casos tuvieron el control del oraculo invalido en la sesion de evaluacion v5 (fallo del entorno, no del agente): CVE-2024-35195 y CVE-2025-5120. Se reevaluaron con una sesion nueva (v5b), sin tocar los parches: 35195 pasa el control y queda verificado; 5120 vuelve a fallar el control (not functional_ok, not reference_verified), asi que su entorno ya no es valido en la instancia y se reporta excluido. La evaluacion invalida original queda en eval_entorno_invalido.json
+
+# Correccion, escrita el 2026-12-22T19:06Z, despues de ver los resultados de los casos nuevos
+error=la linea "agente" dice que el agente "recibe lo mismo que el reparador del pipeline: advisory publico sin enlaces ni diffs y la pista de ubicacion". No es cierto. El agente recibe el advisory, la pista y el repositorio completo. El reparador del pipeline (C0 y las correcciones del Modo C) recibe los archivos afectados, la pista y, al corregir, la salida de las pruebas que fallan, pero nunca el advisory; dentro del pipeline solo lo ve quien escribe las pruebas de ataque. Se comprobo en los prompts guardados
+alcance=vale para los 65 casos y para los casos nuevos. No cambia ninguna cifra; cambia la lectura: la comparacion pipeline contra agente no es con la misma informacion, y la diferencia favorece al agente. El texto original no se edita
