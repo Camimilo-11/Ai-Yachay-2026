@@ -13,4 +13,5 @@
 - analisis_nuevos.py: analisis escrito antes de tener resultados; lee nuevos.tgz descomprimido en esta carpeta y escribe resultados_nuevos.md.
 - resultados_nuevos.md: resultado de los 24 casos (2026-12-22). La hipotesis de precision >= 90 % queda descartada: pipeline FAR 14 de 21 (66.7 %), agente 12 de 24 (50.0 %), C0 con formato 16 de 22 (72.7 %).
 - falsas_nuevos.csv y falsas_nuevos.md: lectura de las afirmaciones falsas con el criterio de v15 (13 de las 14 del pipeline son de forma). La hizo Claude; falta un segundo revisor.
+- Esas lecturas se comprobaron ejecutando pruebas de un juez independiente: ver ../v21_juez/README.md. No cambia las cifras de esta carpeta.
 - informe_lote2.md es el de la PC de escritorio, el lote que cuenta; informe_lote2_laptop.md es el de la construccion duplicada en la laptop (adenda 6).
