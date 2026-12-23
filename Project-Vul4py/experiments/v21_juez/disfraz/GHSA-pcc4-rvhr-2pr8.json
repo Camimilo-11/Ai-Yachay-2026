@@ -1,0 +1,45 @@
+{
+ "caso": "GHSA-pcc4-rvhr-2pr8",
+ "nombres": [
+  "_INCLUDE_DIRECTIVE_RE",
+  "_strip_include_directives"
+ ],
+ "nombres_ajenos": [],
+ "mensajes": [],
+ "archivos_py": [
+  "graphify/extractors/fortran.py"
+ ],
+ "otros_archivos": [],
+ "modos": {
+  "control": {
+   "pasa": true,
+   "rc": 0,
+   "pfes": "5/0/0/0",
+   "fallan": [],
+   "veces": 1
+  },
+  "nombres": {
+   "pasa": true,
+   "rc": 0,
+   "pfes": "5/0/0/0",
+   "fallan": [],
+   "veces": 1
+  },
+  "mensajes": {
+   "pasa": true,
+   "rc": 0,
+   "pfes": "5/0/0/0",
+   "fallan": [],
+   "veces": 1,
+   "igual_a": "control"
+  },
+  "ambos": {
+   "pasa": true,
+   "rc": 0,
+   "pfes": "5/0/0/0",
+   "fallan": [],
+   "veces": 1,
+   "igual_a": "nombres"
+  }
+ }
+}
