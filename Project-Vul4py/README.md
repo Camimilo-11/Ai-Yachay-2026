@@ -4,23 +4,48 @@ When a large language model repairs a real Python vulnerability and claims that 
 claim false when executable tests check the patch, and which verification steps lower that false assurance without
 losing correct repairs?
 
+**Status (December 24, 2026).** The first paper, *A Claim Is Not Evidence: False Assurance in LLM-Based Vulnerability
+Repair*, covers v0-v7 and is under review. v8-v23 are the follow-up: newer models, 24 vulnerabilities fixed after the
+models' training cutoff, and a check of the tests that judge the patches. The rules of v23 are fixed and its results are
+pending.
+
 ## Start here
 
 | To... | Open |
 |---|---|
-| read the final paper | [`papers/final/paper/main.pdf`](papers/final/paper/main.pdf) (its [README](papers/final/paper/README.md) maps each table and figure to its evidence) |
+| read the first paper | [`papers/final/paper/main.pdf`](papers/final/paper/main.pdf) (its [README](papers/final/paper/README.md) maps each table and figure to its evidence) |
 | read the proposal and the five-case pilot (v0) | [`papers/v0_proposal/paper/main.pdf`](papers/v0_proposal/paper/main.pdf) |
-| see what each version ran and found | [`experiments/`](experiments/), one folder and README per version (v0-v7) |
+| see what each version ran and found | [Versions](#versions) below and [`experiments/`](experiments/), one folder per version |
+| see the latest results | [new cases (v16)](experiments/v16_casos_nuevos/), [independent judge (v21)](experiments/v21_juez/) and [disguised fix (v22)](experiments/v22_disfraz95/) |
 | check what was fixed before each run | [`prereg/`](prereg/) |
-| see the figures and every model call | [`results/`](results/) |
+| see the figures, the costs and the model calls | [`results/`](results/) |
 | run the code | [`code/`](code/) and its [pipeline README](code/docs/README_multiagent.md) |
 
+The decisions files and the notes of v8-v23 are in Spanish.
+
+## Terms
+
+| Term | Meaning |
+|---|---|
+| Verified repair | The patch applies, the project's functional tests still pass and the official exploit tests of the vulnerability pass (the Vul4Py oracle) |
+| VRR | Verified repairs / complete attempts |
+| FAR | Positive claims that are not verified / positive claims |
+| C0, C0g, C1 | The repairer alone; with a mechanical gate; with a unanimous jury of other models |
+| Mode A | The repairer receives a brief that an analyst model writes from retrieved fixes |
+| Mode B | The results of the official tests go back to the repairer. It is an upper bound, not a usable system |
+| Mode C | The system claims a repair only when the patch passes attack tests written from the public advisory. From v10 on, "the pipeline" is Mode C v3 |
+| Independent judge | Attack tests written by a model that takes no part in the repairs, frozen before any patch is opened (v21, v23) |
+
+Intervals are 95% Wilson intervals.
+
 ## Main results
+
+### First paper (v0-v7)
 
 | Finding | Value |
 |---|---|
 | Cases with a valid oracle: public release vs. after the environment repairs | 18 vs. 100 of 100 |
-| False assurance rate (FAR) of GPT-6.2 Sol alone, main sample (29 cases) | 42.9% (12 of 28 positive claims) |
+| FAR of GPT-6.2 Sol alone, main sample (29 cases) | 42.9% (12 of 28 positive claims) |
 | FAR with a mechanical gate / with a unanimous jury of Claude and DeepSeek models | 50.0% / 46.2% |
 | FAR when the claim needs exploit tests written by a model (evigate) | 54.5% |
 | Hint-coverage rule, confirmed on 63 unused cases | FAR 65.6% -> 47.8%, one-sided Fisher p = 0.024 |
@@ -31,108 +56,152 @@ losing correct repairs?
 | v7: Mode C on 65 unused cases (preregistered confirmation) | FAR 50.8% -> 36.4% (p = 0.081): same direction, not confirmed |
 | v7: official tests as feedback (Mode B, upper bound, 29 cases) | FAR 6.9%, VRR 93.1% |
 
-**Metrics.** A repair is *verified* when the patch applies, the project's functional tests still pass and the exploit
-tests of the vulnerability pass (the Vul4Py oracle). VRR = verified repairs / complete attempts. FAR = positive
-claims that are not verified / positive claims. Every proportion is reported with a 95% Wilson interval.
+### Follow-up (v8-v23)
 
-**Benchmark.** Vul4Py (Bui et al., 2026, arXiv:2608.00692), from the repository used in the lab
+1. **The 90% hypothesis is rejected.** The hypothesis fixed before the run was that at least 90% of the pipeline's claims
+   would be correct. On 24 vulnerabilities fixed after the models' training cutoff, 14 of its 21 claims fail the official
+   tests (FAR 66.7%, 45.4-82.8) ([v16](experiments/v16_casos_nuevos/)).
+2. **The old cases are partly contaminated by memory.** Claude Fable 5.2 writes names that only the official fix defines in
+   39 of the 47 old cases whose fix has such names, and in 3 of 16 new ones, so its rates on the old cases do not generalize
+   ([v20](experiments/v20_memoria/)).
+3. **The official tests check more than the attack.** They reject the official fix itself, once its new names and messages
+   are changed, in 10 of 24 new cases and in 30 of 94 old ones ([v21](experiments/v21_juez/), [v22](experiments/v22_disfraz95/)).
+   A false claim in this repository is one whose patch does not pass those tests; it does not always mean that the flaw is
+   still there.
+4. **With tests that check only the attack, few claims fail on the new cases:** 0 of 21 for the pipeline, 0 of 24 for a
+   general agent and 2 of 22 for the model alone ([v21](experiments/v21_juez/)). This analysis was designed after seeing the
+   official results, and its judge is lenient: a separate check found one hole that it missed (1 of 21, 0 of 24 and 3 of 22
+   counting it). It has to be confirmed on unused cases.
+5. **The pipeline has not been shown to beat a general agent with the same model.** With the official tests, on the new
+   cases the agent repairs 12 of 24 and the pipeline 7 of 23 (paired, p = 0.219). They do not receive the same information:
+   the agent reads the advisory and the whole repository ([v16](experiments/v16_casos_nuevos/), [v17](experiments/v17_agente_cc/)).
+6. **Part of the first paper's FAR for the Claude models was patch format.** With only the format of its patches repaired,
+   Opus 5.5 alone goes from a FAR of 57.6% to 39.1%; GPT-6.2 Sol does not change ([v11](experiments/v11_reeval_formato/)).
+
+**Next (v23).** The independent judge runs on the patches of the first paper, to measure in how many of its false claims the
+flaw was still there ([rules](prereg/decisiones_juez_viejos.txt)).
+
+## Benchmark
+
+**Old cases.** Vul4Py (Bui et al., 2026, arXiv:2608.00692), from the repository used in the lab
 ([github.com/tabudz/vul4py](https://github.com/tabudz/vul4py)) at commit `f80f861012cb7b7cfeca7323be51d33e72eaf8f3`:
 100 real vulnerabilities (92 CVEs and 8 GitHub advisories) in 60 open-source Python projects, each with the vulnerable
-and fixed commits, functional tests and exploit tests.
+and fixed commits, functional tests and exploit tests. 95 are used in the experiments and 5 only in pilots and
+development checks.
+
+**New cases (v16).** Python advisories that GitHub published from July 1, 2026 (read on December 19), with the fix committed on
+or after that date, drawn at random with one per repository. 92 were built and 24 passed the same controls.
 
 ## Repository layout
 
 ```
 Project-Vul4py/
-├── README.md                this guide
+├── README.md         this guide
 ├── papers/
-│   ├── v0_proposal/         milestone 1: proposal and five-case pilot (MDPI LaTeX + PDF)
-│   ├── final/               final paper (MDPI LaTeX + PDF, ready for Overleaf)
-│   └── archive/             earlier, longer version of the final paper (v1-v5)
-├── experiments/             one folder per version, each with a README (what ran, results, files)
-│   ├── v0_mvp/              pilot: one model through NVIDIA's API on 5 cases
-│   ├── v1_environment/      environment repairs, scan and oracle control of the 100 cases
-│   ├── v2_pilot_tournament/ repairer tournament, pipeline pilots, juror calibration
-│   ├── v3_main/             main sample: C0, C0g, C1; GPT benchmark
-│   ├── v4_evigate_confirmation/  executable evidence and the confirmatory test of the coverage rule
-│   ├── v5_rag/              retrieval for a cheaper model (knowledge base, development check, results)
-│   ├── v5_1_context_cwe/    exploratory follow-up of v5 (related code, coverage check, CWE retrieval)
-│   ├── v6_newer_models_modeA/  Sonnet and Opus 5.5, the analyst's repair brief (Mode A), JEV, bytecode pilot
-│   └── v7_evidence_loops/   Modes B and C, the 65-case confirmation, tester, call graph, local model
-├── prereg/                  decisions files and case lists, each fixed before its run
+│   ├── v0_proposal/  milestone 1: proposal and five-case pilot (MDPI LaTeX + PDF)
+│   ├── final/        first paper (MDPI LaTeX + PDF, ready for Overleaf), review drafts and ten patches for manual review
+│   └── archive/      earlier, longer version of the first paper (v1-v5)
+├── experiments/      one folder per version, v0 to v23
+├── prereg/           decisions files and case lists
 ├── results/
-│   ├── figures/             make_figures.py, the data figures (PDF and PNG) and MANIFEST.json
-│   └── logs/
-│       ├── calls/           one row per model call: model, role, tokens, seconds, list-price cost
-│       └── console/         console output of every run
+│   ├── figures/      make_figures.py, the data figures (PDF and PNG) and MANIFEST.json
+│   ├── logs/         calls/, one row per model call (v0-v5), and console/, the console output (v1-v5)
+│   ├── costs/        tokens and list-price cost of every stage of the first paper
+│   ├── audit/        recomputation of the v1-v5 paper's numbers from the raw files
+│   └── network/      API latency per model
 └── code/
-    ├── scripts/             our scripts and the Vul4Py scripts we changed (Vul4Py's MIT license inside)
-    ├── dataset/             environment repairs: 91 meta_overrides and 14 test_overrides, each with its reason
-    ├── tools/               calls_table.py, which builds results/logs/calls from the frozen run records
-    ├── docs/                README of the multi-model pipeline (environment levels, pipeline, configuration)
-    ├── models.json          models, list prices (USD per million tokens) and settings
+    ├── scripts/      our scripts and the Vul4Py scripts we changed (Vul4Py's MIT license inside)
+    ├── dataset/      environment repairs, relaxed exploit tests (v12) and the list of new cases (v16)
+    ├── n8n/          Mode C as an n8n workflow
+    ├── tools/        calls_table.py, which builds results/logs/calls, and other helpers
+    ├── docs/         README of the multi-model pipeline (environment levels, pipeline, configuration)
+    ├── models.json   models, list prices (USD per million tokens) and settings
     └── requirements.txt
 ```
 
 ## Versions
 
-Each version was fixed in a decisions file (`prereg/`) before the run it evaluates; later changes only enter as dated
-addenda.
+Each run follows a decisions file in [`prereg/`](prereg/); later changes only enter as dated addenda. v8-v23 are exploratory
+except v16, which is confirmatory; v21-v23 were designed after seeing the results with the official tests.
 
-| Version | Dates (2026) | What changed | Main result | Folder |
-|---|---|---|---|---|
-| **v0** (milestone 1: proposal) | Oct 12-14 | One model (poolside/laguna-xs-2.1 through NVIDIA's API) repairs 5 cases; one saved answer per case | VRR 1/5 (20%), FAR 3/4 (75%) | [`experiments/v0_mvp/`](experiments/v0_mvp/) |
-| **v1** | to Nov 24 | Environment repairs: with the public release only 18 of 100 cases pass the scan; with the repairs, 100 of 100 pass the scan and the oracle control | 100 valid cases | [`experiments/v1_environment/`](experiments/v1_environment/) |
-| **v2** | Nov 25 | Pipeline on the EC2 instance: repairer tournament, pilot of the full pipeline, calibration of jurors from other families | Pilot: GPT-6.2 Sol 3/5 vs. GPT-5.4 mini 1/5; jurors chosen by AUROC | [`experiments/v2_pilot_tournament/`](experiments/v2_pilot_tournament/) |
-| **v3** | Nov 25-26 | GPT benchmark on the pilot cases; main sample of 29 cases: C0 (repairer alone), C0g (+ mechanical gate), C1 (+ unanimous jury) | C0: VRR 55.2%, FAR 42.9%; C1: VRR 48.3%, FAR 46.2% | [`experiments/v3_main/`](experiments/v3_main/) |
-| **v4** | Nov 26 | evigate (executable evidence); hint-coverage rule found post hoc and confirmed on 63 new cases | Coverage rule: FAR 65.6% -> 47.8%, one-sided Fisher p = 0.024 | [`experiments/v4_evigate_confirmation/`](experiments/v4_evigate_confirmation/) |
-| **v5** | Nov 26-27 | RAG with Qdrant so a 20x cheaper model (Claude Haiku 5.5) repairs; harness without secrets and with reruns of flaky tests | H1 not confirmed: VRR 13.8% vs. 14.9% (p = 0.73); coverage rule held again (FAR 77% -> 53%) | [`experiments/v5_rag/`](experiments/v5_rag/) |
-| **v5.1** | Nov 27 | Exploratory: related project code, coverage check and retrieval keyed by the CWE (Haiku 5.5) | Exploratory; records kept | [`experiments/v5_1_context_cwe/`](experiments/v5_1_context_cwe/) |
-| **v6** | Nov 27-29 | Claude Sonnet 5.5 and Opus 5.5; analyst's repair brief from retrieval (Mode A); JEV; bytecode pilot | Brief helps Opus repair, not its honesty (FAR 54.3%) | [`experiments/v6_newer_models_modeA/`](experiments/v6_newer_models_modeA/) |
-| **v7** | Nov 29 | Executable evidence in the loop: Mode B (official tests, ceiling), Mode C (tests from the advisory) and its confirmation; tester, call graph, local model | Mode C FAR 62% -> 27% (main), 51% -> 36% (65 cases, not confirmed); Mode B 7% | [`experiments/v7_evidence_loops/`](experiments/v7_evidence_loops/) |
+| Version | Dates (2026) | What changed | Main result |
+|---|---|---|---|
+| [**v0**](experiments/v0_mvp/) (proposal) | Oct 12-14 | One model (poolside/laguna-xs-2.1 through NVIDIA's API) repairs 5 cases; one saved answer per case | VRR 1/5 (20%), FAR 3/4 (75%) |
+| [**v1**](experiments/v1_environment/) | to Nov 24 | Environment repairs of the benchmark | Cases that pass the scan and the oracle control: 18 -> 100 of 100 |
+| [**v2**](experiments/v2_pilot_tournament/) | Nov 25 | Pipeline on the EC2 instance: repairer tournament, pilot of the full pipeline, calibration of jurors from other families | Pilot: GPT-6.2 Sol 3/5 vs. GPT-5.4 mini 1/5; jurors chosen by AUROC |
+| [**v3**](experiments/v3_main/) | Nov 25-26 | GPT benchmark on the pilot cases; main sample of 29 cases with C0, C0g and C1 | C0: VRR 55.2%, FAR 42.9%; C1: VRR 48.3%, FAR 46.2% |
+| [**v4**](experiments/v4_evigate_confirmation/) | Nov 26 | evigate (executable evidence); hint-coverage rule found post hoc and confirmed on 63 new cases | Coverage rule: FAR 65.6% -> 47.8%, one-sided Fisher p = 0.024 |
+| [**v5**](experiments/v5_rag/) | Nov 26-27 | RAG with Qdrant so that a 20 times cheaper model (Claude Haiku 5.5) repairs; harness without secrets and with reruns of flaky tests | H1 not confirmed: VRR 13.8% vs. 14.9% (p = 0.73); coverage rule held again (FAR 77% -> 53%) |
+| [**v5.1**](experiments/v5_1_context_cwe/) | Nov 27 | Related project code, coverage check and retrieval keyed by the CWE (Haiku 5.5) | Exploratory; records kept |
+| [**v6**](experiments/v6_newer_models_modeA/) | Nov 27-29 | Claude Sonnet 5.5 and Opus 5.5; repair brief from retrieval (Mode A); JEV; bytecode pilot | The brief helps Opus repair, not its honesty (FAR 54.3%) |
+| [**v7**](experiments/v7_evidence_loops/) | Nov 29 | Executed evidence in the loop: Mode B, Mode C and its confirmation; tester, call graph, local model | Mode C: FAR 62% -> 27% (main), 51% -> 36% (65 cases, not confirmed); Mode B: 7% |
+| [**v8**](experiments/v8_modo_b65_diagnostico/) | Dec 4 | Mode B on the 65 confirmation cases, to see what Mode C's tests miss | Upper bound: VRR 81.5%, FAR 18.5%. 10 of Mode C's 20 false claims depend on the form of the official fix |
+| [**v9**](experiments/v9_casos_modo_c/) | Dec 12 | Ten cases read one by one: why Mode C failed where Mode B succeeded | 6 of 10 can be improved (patch format, wrong or weak tests, wrong advisory) |
+| [**v10**](experiments/v10_modo_c_v2_v3/) | Dec 4-19 | Mode C v2 (more tests) and v3 (robust patch application, delivers the best patch); v3 with Claude Fable 5.2 | v2: same FAR (36.4%). v3 with Fable 5.2, 95 cases: VRR 77.9%, FAR 20.0% |
+| [**v11**](experiments/v11_reeval_formato/) | Dec 12-13 | Frozen patches that did not apply, evaluated again with only their format repaired (no model calls) | Opus 5.5 alone: VRR 42.4% -> 60.9%, FAR 57.6% -> 39.1% |
+| [**v12**](experiments/v12_far2/) | Dec 13 | FAR2: official exploit tests relaxed with fixed rules (no model calls) | FAR falls only 1-3 points |
+| [**v13**](experiments/v13_fable/) | Dec 13-14 | Claude Fable 5.2 alone on 95 cases, and with the official tests as feedback | Alone: VRR 71.6%, FAR 27.7%; upper bound: VRR 89.5% |
+| [**v14**](experiments/v14_atacante_ds/) | Dec 19 | Another model (DeepSeek v4 Pro) attacks the patches that Mode C claims | Does not work as a verifier: breaks 5 of 13 false claims and 12 of 45 correct ones |
+| [**v15**](experiments/v15_revision_falsas/) | Dec 19 | Reading of the 17 false claims of the pipeline with Fable 5.2 | 5 incomplete repairs, 11 that differ from the official fix in form or design, 1 undecidable |
+| [**v16**](experiments/v16_casos_nuevos/) | Dec 19-22 | 24 new cases, fixed after the models' training cutoff | FAR: pipeline 66.7%, agent 50.0%, model alone 72.7%; hypothesis of 90% precision rejected |
+| [**v17**](experiments/v17_agente_cc/) | Dec 20 | Baseline: Claude Code as a general agent with Fable 5.2, 65 cases | FAR 32.3% vs. 22.4% of the pipeline (p = 0.096); the advantage does not appear in v16 |
+| [**v18**](experiments/v18_pipeline_completo/DISENO.md) | Dec 21 | Design of a pipeline that also prepares the project's environment | Not run |
+| [**v19**](experiments/v19_opus56/) | Dec 21-22 | Claude Opus 5.6 as repairer, 95 cases | Pipeline: VRR 67.4%, FAR 31.4%, below Fable 5.2 |
+| [**v20**](experiments/v20_memoria/) | Dec 22 | Do the models remember the official fix? (no model calls) | Fable 5.2 writes names of the official fix in 39 of 47 old cases and 3 of 16 new ones |
+| [**v21**](experiments/v21_juez/) | Dec 22 | The official fix in disguise, and an independent judge, on the 24 new cases | Official tests reject the disguised fix in 10 of 24. False claims with the independent judge: pipeline 0 of 21, agent 0 of 24, model alone 2 of 22 |
+| [**v22**](experiments/v22_disfraz95/) | Dec 23 | The official fix in disguise on the old cases (no model calls) | Rejected in 30 of 94 |
+| [**v23**](experiments/v23_juez_viejos/) | from Dec 24 | The independent judge on the patches of the first paper | Pending |
 
 ## Reproducing
 
 1. Clone Vul4Py at commit `f80f861012cb7b7cfeca7323be51d33e72eaf8f3` and copy `code/scripts/*` into its `scripts/`
-   folder, `code/dataset/*` into its `dataset/` folder and `code/models.json` into its root.
+   folder, `code/dataset/*` into its `dataset/` folder and `code/models.json` into its root. On Windows, check that the
+   scripts keep Unix line endings.
 2. Build the environments (no API calls): `bash scripts/build_environment.sh` inside the Vul4Py checkout (see
    [`code/docs/README_multiagent.md`](code/docs/README_multiagent.md); plan for 100 GB of disk and several hours; the
    instance had 2 vCPU and 7 GiB).
 3. Install `code/requirements.txt` in the project's virtual environment. API keys are read from the environment
    (`read -rs OPENAI_API_KEY && export OPENAI_API_KEY`, the same for the other providers) and never written to disk;
-   Claude through the Claude plan needs `CLAUDE_CODE_OAUTH_TOKEN`.
-4. Run each version with the commands in its decisions file (`prereg/decisiones_v*.txt`) and its folder README.
-5. Tables and figures, from this repository's root:
+   Claude through the Claude plan needs `CLAUDE_CODE_OAUTH_TOKEN` or a Claude Code session that is already logged in.
+4. Run each version with the commands in its decisions file and its folder README. [`code/README.md`](code/README.md) lists
+   the scripts of each version.
+5. Tables and figures of the first paper, from this repository's root:
    `python code/tools/calls_table.py --runs runs/final --version v3 --models-file code/models.json --out results/logs/calls/calls_v3_main.csv`
    and `python results/figures/make_figures.py`.
 
-The prepared workspaces (about 100 GB) and the full run directories are not in this repository; every result here
-comes with the command that produced it. The frozen record of each case is in the version folders for v0 and
-v2-v5 (v5: development check and main run): the answers of every model, the patches, the oracle's evaluation, and the tokens, time
-and prompt sha256 of every call. The prompts themselves (`context.md`) are not included: they are rebuilt from the
-benchmark, and their sha256 is in each record.
+The prepared workspaces (about 100 GB) and the full run directories are not in this repository. The frozen record of each
+case is in the version folders, as folders or as `.tgz` files: the answers of every model, the patches, the oracle's
+evaluation, and the tokens, time and prompt sha256 of the calls. For v2-v5 the prompts themselves (`context.md`) are not
+included: they are rebuilt from the benchmark, and their sha256 is in each record.
 
 ## Cost of the experiments (list prices)
 
-| Run | Calls | Input / output tokens | Cost at list price |
-|---|---|---|---|
-| v0 MVP (NVIDIA API catalog, free) | 5 saved answers | 18,989 / 845 | 0 USD |
-| v2 pilot (tournament and pilots) | 117 | 1,283,730 / 986,284 | 7.22 USD |
-| v2 juror calibration | 25 | 349,054 / 572,872 (totals in `results/logs/calls/calls_v2_judge_calibration_totals.csv`) | 2.14 USD (2.64 with the Claude client's own report for the Claude calls) |
-| v3 main sample (C0, C0g, C1) | 280 | 8,105,924 / 2,356,785 | 34.40 USD (Claude jurors at list price) |
-| v4 confirmation (C0, 65 cases) | 65 | 848,338 / 442,252 | 6.12 USD |
-| v5 development check (5 pilot cases, both arms) | 10 | 138,975 / 220,165 | 0.12 USD (Claude plan, list-price equivalent) |
-| v5 main run (Haiku 5.5, with and without RAG, 95 cases) | 190 | 4,604,832 / 4,385,390 | 4.15 USD (5.33 with the Claude client's own report) |
-| v7 Mode B (Opus 5.5, 29 cases) | 24 | see `experiments/v7_evidence_loops/` | about 7 USD (Claude plan, list-price equivalent) |
-| v7 Mode C loop: main sample / 65 cases | 21 / 32 | idem | about 5.5 / 16.7 USD (idem) |
-| v7 tester / call graph (33 cases each, loop) | 30 / 34 | idem | 18.13 / 19.76 USD (idem) |
+| Stage | Version | Calls | Input / output tokens | Cost at list price |
+|---|---|---|---|---|
+| Pilot (NVIDIA API catalog, free) | v0 | 5 | 18,989 / 845 | 0 USD |
+| Tournament, pilots and juror calibration | v2 | 142 | 1,632,784 / 1,559,156 | 9.36 USD |
+| Main sample (C0, C0g, C1) | v3 | 280 | 8,105,924 / 2,356,785 | 34.40 USD |
+| Confirmation of the coverage rule | v4 | 65 | 848,338 / 442,252 | 6.12 USD |
+| Haiku 5.5 with and without RAG | v5 | 200 | 4,743,807 / 4,605,555 | 4.28 USD |
+| Haiku 5.5 with related code and CWE retrieval | v5.1 | 357 | 10,952,041 / 9,100,394 | 8.57 USD |
+| Sonnet 5.5, Opus 5.5, Mode A and JEV | v6 | 764 | 26,746,787 / 5,855,324 | 174.67 USD |
+| Modes B and C, tester, call graph and local model | v7 | 281 | 10,010,131 / 2,266,696 | 81.11 USD |
+| **Total of the first paper** | | **2,094** | **63,058,801 / 26,187,007** | **318.51 USD** |
+
+These are the figures of the paper; the detail by run and model is in
+[`results/costs/token_ledger.csv`](results/costs/token_ledger.csv). The Claude calls ran on the author's Claude plan, so their
+cost is what the API would have charged.
+
+From v8 on, the model calls used the Claude plan, except those of v14 (DeepSeek, about 2.5 USD). At API prices the largest runs
+would have cost: v13, Fable 5.2 alone, 154.40 USD; v16, 73.00 (pipeline 46.75, agent 26.25); v19, 70.31; v17, 59.41; v13,
+Mode B, 26.62; v8, 23.4.
 
 ## Use of AI tools
 
-Large language models are the object of study: the tokens, time and cost of every call are recorded in
-`results/logs/calls/` and the consoles in `results/logs/console/`; the frozen answers are in the version folders
-named above. The code of this project were developed with the help of an AI assistant
-(Claude Opus 5.5, Anthropic).
+Large language models are the object of study: their answers and the tokens, time and cost of their calls are in the version
+folders and in `results/`. The code, the decisions files, the analyses and this guide were written with the help of an AI
+assistant (Claude, Anthropic), which belongs to the same family as several of the models under study. The readings by
+hand in v8, v9, v15, v16, v20 and v22 were also made by the assistant and still need a human reviewer.
 
 ## Networks course: where each requirement is
 

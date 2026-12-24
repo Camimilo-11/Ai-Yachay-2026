@@ -1,4 +1,7 @@
-# Results: figures and logs
+# Results: figures, costs, audit and logs
+
+These folders cover the first paper (v0-v7). The results of v8-v23 are in their version folders, in
+[`../experiments/`](../experiments/).
 
 ## `figures/`
 
@@ -31,8 +34,17 @@ of the paper (H1, the paired Newcombe intervals, the cost ratio with its own boo
 changes) and the case records released for v2-v5: every file against the sha256 in its record, every patch against `results.csv`, every
 verdict against the oracle's `eval.json`, and that no file holds an API key. Rerun with `python results/audit/audit_paper.py . results/audit` (needs numpy and scipy).
 
+## `costs/`
+
+`token_ledger.csv` has the calls, tokens and list-price cost of every stage, run and model of the first paper (2,094 calls, 318.51
+USD). `token_ledger.py` builds it from the call logs and the run records: `python3 results/costs/token_ledger.py`.
+
+## `network/`
+
+`api_latency_summary.csv`: number of calls and median, 90th percentile and maximum latency per model.
+
 ## `logs/`
 
-- `calls/`: one row per model call (model, role, tokens, seconds, status and list-price cost), one file per run; the
+- `calls/`: one row per model call of v0-v5 (model, role, tokens, seconds, status and list-price cost), one file per run; the
   juror calibration has totals per model. Built by `code/tools/calls_table.py` from the frozen run records.
-- `console/`: the console output of every run, as printed on the instance.
+- `console/`: the console output of the runs of v1-v5, as printed on the instance.

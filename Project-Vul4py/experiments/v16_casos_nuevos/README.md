@@ -14,4 +14,5 @@
 - resultados_nuevos.md: resultado de los 24 casos (2026-12-22). La hipotesis de precision >= 90 % queda descartada: pipeline FAR 14 de 21 (66.7 %), agente 12 de 24 (50.0 %), C0 con formato 16 de 22 (72.7 %).
 - falsas_nuevos.csv y falsas_nuevos.md: lectura de las afirmaciones falsas con el criterio de v15 (13 de las 14 del pipeline son de forma). La hizo Claude; falta un segundo revisor.
 - Esas lecturas se comprobaron ejecutando pruebas de un juez independiente: ver ../v21_juez/README.md. No cambia las cifras de esta carpeta.
+- tareas/: instrucciones que se dieron a Claude Code para cada construccion (TAREA_*.md); los informes las citan por su nombre.
 - informe_lote2.md es el de la PC de escritorio, el lote que cuenta; informe_lote2_laptop.md es el de la construccion duplicada en la laptop (adenda 6).

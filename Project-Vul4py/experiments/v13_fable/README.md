@@ -2,7 +2,8 @@
 
 Decisiones en `prereg/decisiones_v5_3_fable.txt` (con la adenda 1: 63 casos rehechos tras el error de limite del plan).
 Corrida: 13 de diciembre de 2026, 04:08-06:28 UTC (primera parte) y 12:53-16:07 UTC (reanudacion). `v53_fable_completo.tgz`
-tiene todo; `v53_fable.tgz` es la primera parte, incompleta, que se conserva como registro.
+tiene todo; `v53_fable.tgz` es la primera parte, incompleta, que se conserva como registro. `tabla_resultados_vul4py.png` es un resumen
+de v8, v10, v11 y v13 hecho el 14 de diciembre; la regla de cobertura que resalta no se confirmo despues (`../v10_modo_c_v2_v3/README_fable_30_95.md`).
 
 ## Resultado (95 casos completos, 94 reclamos)
 

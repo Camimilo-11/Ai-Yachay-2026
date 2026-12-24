@@ -1,6 +1,6 @@
 # v17: linea base, Claude Code como agente con Fable 5.2 (prereg/decisiones_agente_cc.txt, adendas 1 y 2)
 
-Datos: agente_cc.tgz -> runs/agente (65 casos; runs/agente/_apartados_doble = los 6 del doble lanzamiento, no usados).
+Datos: ../agente_cc.tgz -> runs/agente (65 casos; runs/agente/_apartados_doble = los 6 del doble lanzamiento, no usados).
 Analisis: analisis_agente.py -> resultados_agente.md. Comparacion pareada con C0 de Fable (v13) y Modo C v3 de Fable (v10, cf_65).
 
 | 65 casos | VRR | Afirmaciones | Falsas | FAR (IC 95 %) | Rendimiento seguro |
