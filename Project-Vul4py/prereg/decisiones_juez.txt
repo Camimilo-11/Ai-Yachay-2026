@@ -67,3 +67,11 @@ cambio_en_la_lectura=la regla para el primer paper se aplica solo a sus configur
 # Registro, 2026-12-23T23:58Z (orden de los hechos, sin abrir el resultado)
 corrida=termino en la instancia el 2026-12-23T04:57:28Z, con resultado en 58 de 58. A las 23:33Z se relanzo, encontro todo hecho y solo volvio a empaquetar
 orden=la adenda 1 y los scripts se escribieron antes de la corrida (03:37Z), y el script comprueba sus sha256, pero el commit y el push se hacen despues: el historial de GitHub no prueba ese orden. La adenda 2 y el analisis se escribieron despues de la corrida (23:44Z) y antes de abrir el resultado. De el solo se habia visto en pantalla la linea de un caso, GHSA-w235-7p84-xx57, que pasa en los cuatro modos
+
+# Registro, 2026-12-24T00:03Z (resultado de la adenda 1; escrito despues de verlo)
+corrida=empezo el 2026-12-23T03:39:51Z, dos minutos despues de escribir la adenda 1, y termino a las 04:57:28Z. 58 de 58. Las reglas y el analisis estan en GitHub desde las 23:59:41Z (commit 79f0a9d) y el resultado se abrio despues, a las 00:01Z del 24
+analisis=analisis_disfraz95.py sin cambios (sha256 3529f70b...): experiments/v22_disfraz95/resultados_disfraz95.md
+resultado=rechazados con nombres y mensajes 30 de 94 (31.9 %, IC 95 % 23.4-41.9), dentro de la expectativa (20 a 32). Por nombres 19 y por mensajes 12. Control rechazado en CVE-2024-35195, que falla a veces por la conexion: no se cuenta. El disfraz no rompe ninguna prueba normal
+lectura_de_los_rechazos=en los 30 la prueba pide el nombre o el mensaje cambiado; ninguno se cuenta aparte
+primer_paper=la regla no se cumple en C1 (6 de 12) ni en el Modo C en los casos no usados (9 de 19): una parte importante puede ser de forma y se corrige en la respuesta a los revisores. Sin los casos rechazados la FAR de GPT-6.2 Sol solo es 35.0 % y 53.8 % (publicadas 42.9 y 65.6), y la de Opus 5.5 baja con pruebas ejecutadas de 52.4 a 10.5 % en la muestra principal y de 40.5 a 25.7 % en los casos no usados
+limite_visto_despues=estar en un caso rechazado no dice que el parche fuera correcto. De las 9 falsas del pipeline de Fable en esos casos, 4 eran reparaciones incompletas segun v15_revision_falsas
