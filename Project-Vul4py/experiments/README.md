@@ -4,7 +4,7 @@ One folder per version of the study, in the order they were numbered. Each folde
 which files hold the evidence; the decisions fixed before each run are in [`../prereg/`](../prereg/). The notes of v8-v23 are in
 Spanish.
 
-## First paper
+## Final paper (v0-v7)
 
 | Folder | Dates (2026) | What it holds |
 |---|---|---|
@@ -18,7 +18,7 @@ Spanish.
 | [`v6_newer_models_modeA/`](v6_newer_models_modeA/) | Nov 27-29 | Claude Sonnet 5.5 and Opus 5.5, the repair brief written from retrieval (Mode A), JEV as a second judge and the bytecode pilot |
 | [`v7_evidence_loops/`](v7_evidence_loops/) | Nov 29 | Claims backed by executed tests: Mode B (upper bound), Mode C with its 65-case confirmation, the tester, the call graph and the local model pilot |
 
-## Follow-up
+## Follow-up (v8-v23)
 
 | Folder | Dates (2026) | What it holds |
 |---|---|---|
@@ -37,7 +37,7 @@ Spanish.
 | [`v20_memoria/`](v20_memoria/) | Dec 22 | Traces of the official fix in the answers of six models, and the control with the new cases |
 | [`v21_juez/`](v21_juez/) | Dec 22 | The official fix in disguise and the independent judge on the 24 new cases, with its frozen tests |
 | [`v22_disfraz95/`](v22_disfraz95/) | Dec 23 | The official fix in disguise on the 95 old cases |
-| [`v23_juez_viejos/`](v23_juez_viejos/) | from Dec 24 | The independent judge on the patches of the first paper: patches, rules and analysis fixed; results pending |
+| [`v23_juez_viejos/`](v23_juez_viejos/) | from Dec 24 | The independent judge on the patches of the final paper: patches, rules and analysis fixed; results pending |
 
 The records of v17, `agente_cc.tgz` and `agente_reeval.tgz`, stay at this level because two scripts fixed by hash read them from
 here: `v22_disfraz95/analisis_disfraz95.py` and `v23_juez_viejos/armar_parches.py`.

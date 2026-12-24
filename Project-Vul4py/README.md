@@ -4,7 +4,7 @@ When a large language model repairs a real Python vulnerability and claims that 
 claim false when executable tests check the patch, and which verification steps lower that false assurance without
 losing correct repairs?
 
-**Status (December 24, 2026).** The first paper, *A Claim Is Not Evidence: False Assurance in LLM-Based Vulnerability
+**Status (December 24, 2026).** The final paper, *A Claim Is Not Evidence: False Assurance in LLM-Based Vulnerability
 Repair*, covers v0-v7 and is under review. v8-v23 are the follow-up: newer models, 24 vulnerabilities fixed after the
 models' training cutoff, and a check of the tests that judge the patches. The rules of v23 are fixed and its results are
 pending.
@@ -13,7 +13,7 @@ pending.
 
 | To... | Open |
 |---|---|
-| read the first paper | [`papers/final/paper/main.pdf`](papers/final/paper/main.pdf) (its [README](papers/final/paper/README.md) maps each table and figure to its evidence) |
+| **read the final paper (v0-v7)** | [`papers/final/A_Claim_Is_Not_Evidence.pdf`](papers/final/A_Claim_Is_Not_Evidence.pdf). [`papers/final/`](papers/final/) has its LaTeX source, its two audits and the [evidence of each table and figure](papers/final/paper/README.md) |
 | read the proposal and the five-case pilot (v0) | [`papers/v0_proposal/paper/main.pdf`](papers/v0_proposal/paper/main.pdf) |
 | see what each version ran and found | [Versions](#versions) below and [`experiments/`](experiments/), one folder per version |
 | see the latest results | [new cases (v16)](experiments/v16_casos_nuevos/), [independent judge (v21)](experiments/v21_juez/) and [disguised fix (v22)](experiments/v22_disfraz95/) |
@@ -40,7 +40,7 @@ Intervals are 95% Wilson intervals.
 
 ## Main results
 
-### First paper (v0-v7)
+### Final paper (v0-v7)
 
 | Finding | Value |
 |---|---|
@@ -75,10 +75,10 @@ Intervals are 95% Wilson intervals.
 5. **The pipeline has not been shown to beat a general agent with the same model.** With the official tests, on the new
    cases the agent repairs 12 of 24 and the pipeline 7 of 23 (paired, p = 0.219). They do not receive the same information:
    the agent reads the advisory and the whole repository ([v16](experiments/v16_casos_nuevos/), [v17](experiments/v17_agente_cc/)).
-6. **Part of the first paper's FAR for the Claude models was patch format.** With only the format of its patches repaired,
+6. **Part of the final paper's FAR for the Claude models was patch format.** With only the format of its patches repaired,
    Opus 5.5 alone goes from a FAR of 57.6% to 39.1%; GPT-6.2 Sol does not change ([v11](experiments/v11_reeval_formato/)).
 
-**Next (v23).** The independent judge runs on the patches of the first paper, to measure in how many of its false claims the
+**Next (v23).** The independent judge runs on the patches of the final paper, to measure in how many of its false claims the
 flaw was still there ([rules](prereg/decisiones_juez_viejos.txt)).
 
 ## Benchmark
@@ -99,14 +99,14 @@ Project-Vul4py/
 ├── README.md         this guide
 ├── papers/
 │   ├── v0_proposal/  milestone 1: proposal and five-case pilot (MDPI LaTeX + PDF)
-│   ├── final/        first paper (MDPI LaTeX + PDF, ready for Overleaf), review drafts and ten patches for manual review
-│   └── archive/      earlier, longer version of the first paper (v1-v5)
+│   ├── final/        final paper (v0-v7): PDF, LaTeX source for Overleaf, two audits and ten patches for manual review
+│   └── archive/      earlier, longer version of the final paper (v1-v5)
 ├── experiments/      one folder per version, v0 to v23
 ├── prereg/           decisions files and case lists
 ├── results/
 │   ├── figures/      make_figures.py, the data figures (PDF and PNG) and MANIFEST.json
 │   ├── logs/         calls/, one row per model call (v0-v5), and console/, the console output (v1-v5)
-│   ├── costs/        tokens and list-price cost of every stage of the first paper
+│   ├── costs/        tokens and list-price cost of every stage of the final paper
 │   ├── audit/        recomputation of the v1-v5 paper's numbers from the raw files
 │   └── network/      API latency per model
 └── code/
@@ -150,7 +150,7 @@ except v16, which is confirmatory; v21-v23 were designed after seeing the result
 | [**v20**](experiments/v20_memoria/) | Dec 22 | Do the models remember the official fix? (no model calls) | Fable 5.2 writes names of the official fix in 39 of 47 old cases and 3 of 16 new ones |
 | [**v21**](experiments/v21_juez/) | Dec 22 | The official fix in disguise, and an independent judge, on the 24 new cases | Official tests reject the disguised fix in 10 of 24. False claims with the independent judge: pipeline 0 of 21, agent 0 of 24, model alone 2 of 22 |
 | [**v22**](experiments/v22_disfraz95/) | Dec 23 | The official fix in disguise on the old cases (no model calls) | Rejected in 30 of 94 |
-| [**v23**](experiments/v23_juez_viejos/) | from Dec 24 | The independent judge on the patches of the first paper | Pending |
+| [**v23**](experiments/v23_juez_viejos/) | from Dec 24 | The independent judge on the patches of the final paper | Pending |
 
 ## Reproducing
 
@@ -165,7 +165,7 @@ except v16, which is confirmatory; v21-v23 were designed after seeing the result
    Claude through the Claude plan needs `CLAUDE_CODE_OAUTH_TOKEN` or a Claude Code session that is already logged in.
 4. Run each version with the commands in its decisions file and its folder README. [`code/README.md`](code/README.md) lists
    the scripts of each version.
-5. Tables and figures of the first paper, from this repository's root:
+5. Tables and figures of the final paper, from this repository's root:
    `python code/tools/calls_table.py --runs runs/final --version v3 --models-file code/models.json --out results/logs/calls/calls_v3_main.csv`
    and `python results/figures/make_figures.py`.
 
@@ -186,7 +186,7 @@ included: they are rebuilt from the benchmark, and their sha256 is in each recor
 | Haiku 5.5 with related code and CWE retrieval | v5.1 | 357 | 10,952,041 / 9,100,394 | 8.57 USD |
 | Sonnet 5.5, Opus 5.5, Mode A and JEV | v6 | 764 | 26,746,787 / 5,855,324 | 174.67 USD |
 | Modes B and C, tester, call graph and local model | v7 | 281 | 10,010,131 / 2,266,696 | 81.11 USD |
-| **Total of the first paper** | | **2,094** | **63,058,801 / 26,187,007** | **318.51 USD** |
+| **Total of the final paper** | | **2,094** | **63,058,801 / 26,187,007** | **318.51 USD** |
 
 These are the figures of the paper; the detail by run and model is in
 [`results/costs/token_ledger.csv`](results/costs/token_ledger.csv). The Claude calls ran on the author's Claude plan, so their

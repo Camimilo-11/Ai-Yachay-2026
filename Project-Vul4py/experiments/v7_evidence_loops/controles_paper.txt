@@ -1,0 +1,7 @@
+Controls of Mode C on the 65 unused cases (exploratory)
+
+Mode C: 20 false of 55 claims, FAR 36.4%, safe yield 53.8%
+(i) Veto only, tests applied to the Mode A patch without revision rounds: 10 false of 37 claims, FAR 27.0%, safe yield 41.5%
+(ii) Mode A, the 55 claims with the highest stated confidence: 25 false of 55 claims, FAR 45.5%, safe yield 46.2%
+     8 cases tie at the cutoff (0.6); depending on which 2 enter, the false claims go from 24 to 26 of 55 (43.6-47.3%)
+(iii) Without the 30 cases whose brief repeats lines of the official fix: Mode A 14 false of 35 (40.0%), Mode C 5 of 29 (17.2%)

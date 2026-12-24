@@ -42,7 +42,7 @@ Many scripts are fixed by hash in the decisions files (`../prereg/`), so they ar
 | v19, Opus 5.6 | `run_opus56.sh`, `run_opus56_95.sh` |
 | v21, independent judge | `disfraz.py`, `juez.py`, `juez_util.py`, `run_juez.sh` |
 | v22, disguise on the old cases | `disfraz_viejos.py`, `run_disfraz95.sh` |
-| v23, judge on the first paper's patches | `juez_viejos.py`, `run_juez95.sh` |
+| v23, judge on the final paper's patches | `juez_viejos.py`, `run_juez95.sh` |
 | Networks course | `net_timing.sh` |
 
 The analysis scripts of v10-v23 are in their version folders in `../experiments/`.

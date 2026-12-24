@@ -13,6 +13,7 @@ The paper itself names no files or scripts; this README maps every table and fig
 | RQ4a (coverage rule, Figure 3) | `experiments/v4_evigate_confirmation/`, `prereg/decisiones_v4.txt` |
 | RQ4b (Mode B and loop audit) | `experiments/v7_evidence_loops/auditoria_loop_modoB.md`, `registros_modoB.tgz`, `prereg/decisiones_modo_a.txt` |
 | RQ4c (Mode C, main sample and 65-case confirmation) | `experiments/v7_evidence_loops/modoC_copus_summary.json`, `modoC65_copus_summary.json`, `modoC_confirmacion65.txt`, `registros_modoC*.tgz`, `prereg/decisiones_modo_c.txt` |
+| RQ4c, controls for claiming less and for the extra rounds (exploratory) | `experiments/v7_evidence_loops/controles_paper.py` and its output `controles_paper.txt` |
 | Independent tester (exploratory) | `experiments/v7_evidence_loops/modoCt_resultado.txt`, `modoCt_copus_summary.json`, `registros_modoCt.tgz` |
 | Call graph (exploratory) | `experiments/v7_evidence_loops/modoCg_resultado.txt`, `modoCg_copus_summary.json`, `registros_modoCg_local.tgz` |
 | Local model pilot | `experiments/v7_evidence_loops/local_resultado.txt`, `prereg/decisiones_local.txt` |

@@ -1,6 +1,6 @@
 # Results: figures, costs, audit and logs
 
-These folders cover the first paper (v0-v7). The results of v8-v23 are in their version folders, in
+These folders cover the final paper (v0-v7). The results of v8-v23 are in their version folders, in
 [`../experiments/`](../experiments/).
 
 ## `figures/`
@@ -25,7 +25,8 @@ verde voltio; the light colours are outlined in indigo so that they read on whit
 
 ## `audit/`
 
-An independent audit of the final paper (Nov 26, 2026): `audit_paper.py` recomputes, from the raw files and without
+An independent audit of the v1-v5 version of the paper (Nov 26, 2026), now in [`../papers/archive/`](../papers/archive/). The final paper
+has two later audits in [`../papers/final/`](../papers/final/). `audit_paper.py` recomputes, from the raw files and without
 the project's own code, every checked number of the paper's text and tables and every plotted value.
 `audit_checks_before_fixes.csv` is the first run (497 checks, 12 discrepancies, none of which changed a result), and
 `audit_checks.csv` the run after the corrections and the v5 results (610 checks: 609 pass and one open item, the
@@ -36,7 +37,7 @@ verdict against the oracle's `eval.json`, and that no file holds an API key. Rer
 
 ## `costs/`
 
-`token_ledger.csv` has the calls, tokens and list-price cost of every stage, run and model of the first paper (2,094 calls, 318.51
+`token_ledger.csv` has the calls, tokens and list-price cost of every stage, run and model of the final paper (2,094 calls, 318.51
 USD). `token_ledger.py` builds it from the call logs and the run records: `python3 results/costs/token_ledger.py`.
 
 ## `network/`
