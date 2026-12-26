@@ -13,7 +13,9 @@ resultados. Falta un segundo revisor.** No cambia ninguna cifra de `resultados_n
 | Agente | 24 | 12 | 12 (9 / 3) | 0 |
 | C0 con formato reparado | 22 | 16 | 13 (7 / 6) | 3 (2 / 1) |
 
-En los 95 casos viejos la misma lectura dio 11 de forma, 5 incompletas y 1 que no se puede decidir, de 17 (v15).
+En los 95 casos viejos la misma lectura dio 11 de forma, 5 incompletas y 1 que no se puede decidir, de 17 (v15). Corregido el 26 de diciembre: 13 de forma, 2 que
+cierran menos que el oficial, 1 incompleta y 1 que no se puede decidir (`../v15_revision_falsas/correccion.md`). Las lecturas de esta tabla si se contrastaron con
+lo ejecutado en la v21: coinciden 40 de 42.
 
 Ejemplos:
 

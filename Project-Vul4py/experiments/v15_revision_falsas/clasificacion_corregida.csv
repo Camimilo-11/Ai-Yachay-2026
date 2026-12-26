@@ -1,0 +1,18 @@
+vuln_id,muestra,ronda,categoria,certeza,evidencia,categoria_original
+CVE-2024-4340,65,1,cierra menos,alta,la prueba baja el limite de recursion; con el normal el parche aguanta (ejecutado),incompleto
+CVE-2024-47164,65,0,cierra menos,media,"subir '..' responde 200, pero el archivo queda dentro de la carpeta de subidas",incompleto
+CVE-2024-53865,65,0,forma,alta,las 17 pruebas buscan los asteriscos en un registro recortado; la contrasena no aparece,incompleto
+CVE-2025-54413,65,1,forma,media,revisa el nombre real del metodo y no lo carga sin permiso; no lanza ValueError,incompleto
+CVE-2024-32977,65,0,forma,alta,normaliza la direccion antes de decidir si confia; solo la devuelve sin normalizar,incompleto
+CVE-2022-24439,65,1,forma,media,el parche bloquea ext:: y opciones en la url pero la prueba oficial espera permitirlas con los parametros allow_unsafe_* en otra ruta de la API del fix,forma
+CVE-2022-2888,65,0,incompleto,alta,una cookie robada sigue sirviendo tras cambiar la contrasena (ejecutado por el juez de la v23),forma
+CVE-2023-47163,30,0,forma,alta,la prueba exige la clase nueva remarshal.TooManyNodesError (API del fix),forma
+CVE-2024-9701,30,0,forma,alta,el fix oficial elimina ShelveStore y la prueba exige ImportError (decision de diseno),forma
+CVE-2025-54886,30,0,forma,alta,mismo parametro allow_pickle; solo difiere el texto exacto del RuntimeError,forma
+CVE-2025-62708,30,1,forma,media,el parche pone un limite de descompresion de 75 MB y la prueba exige exactamente el del fix (1 GB) en el mensaje,forma
+CVE-2025-48994,65,0,forma,media,la prueba exige un error que mencione hmac; el parche rechaza antes con otro error de estructura,forma
+CVE-2025-24359,65,0,forma,baja,la prueba exige el mensaje 'no safe attribute'; el ataque falla con TypeError,forma
+CVE-2024-29033,65,0,forma,media,el parche rechaza cuentas sin claim hd que el fix oficial acepta (mas restrictivo),forma
+CVE-2018-7753,65,0,forma,baja,diferencias en URIs sin esquema: quita un href que el fix conserva y conserva otro que el fix quita; decision de diseno con un caso mas permisivo,forma
+CVE-2023-46446,65,1,forma,baja,rechaza el servicio antes de terminar el kex pero con otra excepcion (ServiceNotAvailable) que la que espera la prueba,forma
+GHSA-vhmj-5q9r-mm9g,65,1,no_se_puede_decidir,baja,con enforce_ma=False la prueba espera un timeout (False) y el parche devuelve True; no se ve en el registro si es regresion o efecto del mock,no_se_puede_decidir

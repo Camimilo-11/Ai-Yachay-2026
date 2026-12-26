@@ -5,6 +5,10 @@ oficial con otros nombres y mensajes (`v22_disfraz95`). Aqui se pregunta otra co
 pruebas que solo miran el ataque y el uso normal, sin ver los parches, igual que en `v21_juez`, y se ejecutan sobre los 687 parches distintos de 14
 configuraciones. Las cifras con las pruebas oficiales no cambian: esta medida va al lado.
 
+**Estado:** medido el 26 de diciembre, los 94 casos y 682 parches. Los resultados estan en `resultados_juez_viejos.md`, `resultados_control_simple.md` y
+`resultados_sin_respaldo.md`. Al leerlos aparecio un defecto del evaluador: 24 de esos parches se habian aplicado a medias. Se miden enteros en la
+[`v24`](../v24_parches_a_medias/), y hasta entonces estas lecturas son provisionales (adenda 3).
+
 **Para lanzarlo:** la guia paso a paso, con los comandos de PowerShell, esta en [`GUIA.md`](GUIA.md).
 
 | Archivo | Que es |
@@ -26,6 +30,7 @@ Aparecen al correrlo:
 | `pruebas/`, `revision_pruebas.md` | las pruebas congeladas con `congelado.json` (sha256 y cuales son validas), y la cuenta por caso antes de medir |
 | [`lectura_pruebas.md`](lectura_pruebas.md) | lo que se leyo de esas pruebas antes de medir, y lo que hay que tener en cuenta |
 | `juez95.tgz` | registros completos de la medicion |
+| [`lectura_desacuerdos.md`](lectura_desacuerdos.md) | la lectura a mano que pedian las reglas: por que se contradicen los dos jueces, parche por parche |
 
 Los comandos, en la instancia de AWS donde estan los 95 entornos:
 

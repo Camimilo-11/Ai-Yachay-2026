@@ -14,6 +14,8 @@ any model ran. The exceptions are:
 - `regla_afirmacion_advisory.txt` (v10) and the part of `decisiones_memoria.txt` about the old cases (v20) were committed after
   their results. Both analyze records that already existed.
 - Addendum 1 of `decisiones_juez.txt` (v22) was committed after the run, before its result was opened.
+- Addendum 2 of `decisiones_juez_viejos.txt` and the frozen tests (v23) were committed 10 seconds before the measurement started, and
+  the push reached GitHub about a minute after it. Nobody had seen a result.
 - Some addenda about a run in progress (v10, v13 and v17) were committed after the work they describe had started.
 
 Commit times come from the author's computer. The hashes quoted in the files identify the scripts and data as they were used: the
@@ -53,7 +55,8 @@ endings.
 | `decisiones_opus56.txt` | Exploratory: Claude Opus 5.6 as repairer, in C0 and Mode C v3, on the 95 cases | v19 |
 | `decisiones_memoria.txt` | Do the models remember the official fix? Definitions for the 95 old cases, and the control with the new ones (no model calls) | v20 |
 | `decisiones_juez.txt` | Post hoc: the official fix in disguise and the independent judge on the 24 new cases; addenda 1-2 repeat the disguise on the old cases | v21, v22 |
-| `decisiones_juez_viejos.txt` | Post hoc: the independent judge on the patches of the final paper (v0-v7); addendum 1 fixes how to read the control that uses no generated test, and addendum 2, written after reading the frozen tests, the count without the 11 cases that a fallback model wrote | v23 |
+| `decisiones_juez_viejos.txt` | Post hoc: the independent judge on the patches of the final paper (v0-v7); addendum 1 fixes how to read the control that uses no generated test, addendum 2, written after reading the frozen tests, the count without the 11 cases that a fallback model wrote, and addendum 3 records the timing and a defect found after measuring | v23 |
+| `decisiones_parches_a_medias.txt` | Post hoc: the evaluator had applied some patches only in part; the same patches measured whole (no model calls) | v24 |
 
 v9 and v15 are readings of existing records and have no decisions file.
 

@@ -17,7 +17,7 @@ Prereg: `prereg/decisiones_opus56.txt`. Corrida el 21-22 de diciembre de 2026 (U
 - El pipeline casi no mejora a Opus 5.6: quita 4 afirmaciones falsas de C0 y no agrega ninguna (p = 0.125). 21 de sus 27 falsas ya pasan las pruebas de ataque en la ronda 0, asi que el bucle no tiene nada que corregir: el limite son las pruebas generadas.
 - Con Fable, si a C0 tambien se le repara el formato del parche (el pipeline ya lo hace), el pipeline evita 5 afirmaciones falsas y agrega 1 (p = 0.219).
   Sin esa reparacion eran 10 contra 1 (p = 0.012, adenda 2, corregida en la 3): la mitad de la ventaja era formato.
-- 14 de las 17 falsas de Fable las repite Opus 5.6 (10 de forma, 3 incompletas, 1 indecidible segun v15).
+- 14 de las 17 falsas de Fable las repite Opus 5.6 (10 de forma, 3 incompletas, 1 indecidible segun v15; esas etiquetas se corrigieron el 26 de diciembre, `../v15_revision_falsas/correccion.md`).
 - Todas las respuestas fueron de claude-opus-5-6. Costo equivalente: 70.31 USD contra 185.51 de Fable (1.10 contra 2.51 por reparacion verificada).
 - CVE-2025-5120 tiene el entorno danado en la instancia (ya visto el 20 de diciembre). Sin ese caso la FAR de Opus 5.6 es 26/85 = 30.6 %.
 - El empaquetado aviso que falta runs/reeval/v56_c0opus56: no hubo ningun parche que reevaluar por formato.

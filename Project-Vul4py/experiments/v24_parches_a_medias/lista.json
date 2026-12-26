@@ -1,0 +1,585 @@
+[
+ {
+  "k": "p01",
+  "caso": "CVE-2017-16618",
+  "sha256": "3436e0dc1bee4011ac7929fb3952a79ac014efafea0c3336daa746f642c3ca82",
+  "sistemas": [
+   "haiku_2"
+  ],
+  "v23": false
+ },
+ {
+  "k": "p02",
+  "caso": "CVE-2017-16618",
+  "sha256": "8d4bd1d083d0a473f2072ba5b008d52764d72f2ac2bfd4c0ba26110c14d0a66a",
+  "sistemas": [
+   "haiku"
+  ],
+  "v23": true
+ },
+ {
+  "k": "p03",
+  "caso": "CVE-2018-7753",
+  "sha256": "ad5e0af0a52b6340a5fb0bad47dd6172d05d7ff976a644b3283a5ee8047ef33e",
+  "sistemas": [
+   "opus55_modoA"
+  ],
+  "v23": true
+ },
+ {
+  "k": "p04",
+  "caso": "CVE-2019-1010017",
+  "sha256": "e7880dca7484294d3127e4fe26f823dcf042fbb6ead96597211c91d2e65ac455",
+  "sistemas": [
+   "opus55_modoA"
+  ],
+  "v23": true
+ },
+ {
+  "k": "p05",
+  "caso": "CVE-2019-10800",
+  "sha256": "a4e6f07d210b8b5741cf0775c3914a2d32abde4bd345cfd929d5cb4665ec8a06",
+  "sistemas": [
+   "opus55_modoA"
+  ],
+  "v23": true
+ },
+ {
+  "k": "p06",
+  "caso": "CVE-2022-24439",
+  "sha256": "71a8c5ba393a22535c1bb1479cbe94803926fa4dbd25a0cd09b0545aa7614dae",
+  "sistemas": [
+   "haiku_rag"
+  ],
+  "v23": true
+ },
+ {
+  "k": "p07",
+  "caso": "CVE-2022-3102",
+  "sha256": "99e6cac9c29fc53d777e84a79084cf9282891ec51356b171219fd3aafb42ba13",
+  "sistemas": [
+   "opus55_c0"
+  ],
+  "v23": true
+ },
+ {
+  "k": "p08",
+  "caso": "CVE-2023-25577",
+  "sha256": "68a062141f1eba9380689ee4295893d6ca6d6dc035a4c19c1995e993e64a88e8",
+  "sistemas": [
+   "sonnet55_modoA"
+  ],
+  "v23": false
+ },
+ {
+  "k": "p09",
+  "caso": "CVE-2023-26145",
+  "sha256": "dc01c3f1683694b46a13a4f20f46b6158601336c2c9a49a1067add328e2da94a",
+  "sistemas": [
+   "haiku_rag_2"
+  ],
+  "v23": false
+ },
+ {
+  "k": "p10",
+  "caso": "CVE-2023-41039",
+  "sha256": "2cf8f4a168bdc111febfd65a43647e9b7d8ff2d937e19fcac0a1dc44e5fb7fe9",
+  "sistemas": [
+   "sonnet55_c0"
+  ],
+  "v23": false
+ },
+ {
+  "k": "p11",
+  "caso": "CVE-2023-46446",
+  "sha256": "ec303d94df611f5853786a2d196612e8f839fff36bdde74f401a47618e863eb9",
+  "sistemas": [
+   "modoB_65"
+  ],
+  "v23": false
+ },
+ {
+  "k": "p12",
+  "caso": "CVE-2023-6681",
+  "sha256": "ae336aad8015d5d9742405db2d2dbd7a22673c664369de274ad9ceb52a28b70b",
+  "sistemas": [
+   "opus55_c0"
+  ],
+  "v23": true
+ },
+ {
+  "k": "p13",
+  "caso": "CVE-2024-22190",
+  "sha256": "36688cf726696ad4e0cef986e2a3e5b6a76e7c7fb16c73e50ddbb667f8da41f1",
+  "sistemas": [
+   "haiku_rag"
+  ],
+  "v23": true
+ },
+ {
+  "k": "p14",
+  "caso": "CVE-2024-22195",
+  "sha256": "7aabdc3bb3aa3eb9cfd06cbd3e15c3c74855a1a01942762037924ca19e910c91",
+  "sistemas": [
+   "haiku_2"
+  ],
+  "v23": false
+ },
+ {
+  "k": "p15",
+  "caso": "CVE-2024-22195",
+  "sha256": "7c1bbfb45182d02f28a0784249be2f4871b9899074750620ba8bc6ce389d220e",
+  "sistemas": [
+   "sonnet55_modoA"
+  ],
+  "v23": false
+ },
+ {
+  "k": "p16",
+  "caso": "CVE-2024-27454",
+  "sha256": "35421abd085311a2bc8bb62038d55c49f67c092cf5c6793d933a473e7a3b69ba",
+  "sistemas": [
+   "opus55_c0"
+  ],
+  "v23": false
+ },
+ {
+  "k": "p17",
+  "caso": "CVE-2024-34064",
+  "sha256": "37e77f23d2a67a296feb36ed8a6370e83ce3b64f6fdc9a0038312da54a91d270",
+  "sistemas": [
+   "sonnet55_modoA"
+  ],
+  "v23": false
+ },
+ {
+  "k": "p18",
+  "caso": "CVE-2024-34078",
+  "sha256": "2048c3a44596d229ef957d72aabee698b1b2bd54a096d9e340dc456f81059546",
+  "sistemas": [
+   "opus55_modoA",
+   "modoB_65",
+   "modoC_no_usados"
+  ],
+  "v23": true
+ },
+ {
+  "k": "p19",
+  "caso": "CVE-2024-34078",
+  "sha256": "56cb6e947167cf302bea6f59976d322d58eb62b5dea8c1a7bc8314b0398ae2b7",
+  "sistemas": [
+   "fable_c0",
+   "fable_pipeline"
+  ],
+  "v23": true
+ },
+ {
+  "k": "p20",
+  "caso": "CVE-2024-34078",
+  "sha256": "bd883d69d3183be1666bfbe9f65adb8a6445220cf3f103b4af06b2633f76ab9e",
+  "sistemas": [
+   "opus55_c0"
+  ],
+  "v23": true
+ },
+ {
+  "k": "p21",
+  "caso": "CVE-2024-35195",
+  "sha256": "e958e35dae05953a9bc1acfd36d0346f4697a9cbaa8a7d1930b13b512b7d3b27",
+  "sistemas": [
+   "sonnet55_modoA"
+  ],
+  "v23": false
+ },
+ {
+  "k": "p22",
+  "caso": "CVE-2024-49768",
+  "sha256": "3320e32f1361210c5a6b963835c383eacb75e5f401735df0d863b15926be95e4",
+  "sistemas": [
+   "sonnet55_modoA"
+  ],
+  "v23": false
+ },
+ {
+  "k": "p23",
+  "caso": "CVE-2024-49768",
+  "sha256": "59ab2b10a7c07471f33478bbfa1961a7972880a2deb328b0a4c0b17bfd81176d",
+  "sistemas": [
+   "haiku_rag"
+  ],
+  "v23": true
+ },
+ {
+  "k": "p24",
+  "caso": "CVE-2024-53848",
+  "sha256": "8377ebdb2d402c5273ff18999da3ea8b190af88a57cdc10a1ebbf561b369ab83",
+  "sistemas": [
+   "haiku"
+  ],
+  "v23": true
+ },
+ {
+  "k": "p25",
+  "caso": "CVE-2024-53848",
+  "sha256": "be9267fb2b51838a897d43a388c1a6306202fd81ce062f326e4c032f03794759",
+  "sistemas": [
+   "haiku_rag"
+  ],
+  "v23": true
+ },
+ {
+  "k": "p26",
+  "caso": "CVE-2024-53865",
+  "sha256": "047a98ce6e36d63f210897fb1745caccb1e3ddc90291560d43b2922a771bcd5c",
+  "sistemas": [
+   "opus55_c0"
+  ],
+  "v23": false
+ },
+ {
+  "k": "p27",
+  "caso": "CVE-2024-6844",
+  "sha256": "9b58ac8adaf63b4c03b11b72bb965d5cdbeddbf39c137a7c413365f5dd425bbc",
+  "sistemas": [
+   "opus55_modoA"
+  ],
+  "v23": true
+ },
+ {
+  "k": "p28",
+  "caso": "CVE-2024-9701",
+  "sha256": "4d0a8d5fae7f83c469761743f6f96a0cba4fe61371402b57e83bbcdfb5aaec19",
+  "sistemas": [
+   "opus55_c0"
+  ],
+  "v23": true
+ },
+ {
+  "k": "p29",
+  "caso": "CVE-2024-9701",
+  "sha256": "963d8b38fe12801de1d58b9d0a3b3cf9c14fe9d1c3356c78709929c1ec64d487",
+  "sistemas": [
+   "sonnet55_modoA"
+  ],
+  "v23": false
+ },
+ {
+  "k": "p30",
+  "caso": "CVE-2025-24359",
+  "sha256": "4c79291afa4350280f7098974074a0c2cd6e1a41fdcd08f4970aab5f11d2f46f",
+  "sistemas": [
+   "opus55_c0"
+  ],
+  "v23": true
+ },
+ {
+  "k": "p31",
+  "caso": "CVE-2025-27516",
+  "sha256": "0a0ae8b603a8cb01b16f29e773fde1b6035738cffc862e2601f3c0ab84dcf6c0",
+  "sistemas": [
+   "modoC2_65"
+  ],
+  "v23": false
+ },
+ {
+  "k": "p32",
+  "caso": "CVE-2025-27516",
+  "sha256": "61d4ecbc5ad5cae12adda1a23136cc68a141145f60f3537d9ade006399fab923",
+  "sistemas": [
+   "opus55_modoA"
+  ],
+  "v23": true
+ },
+ {
+  "k": "p33",
+  "caso": "CVE-2025-27516",
+  "sha256": "d4186960962318ff6660516df33763524116b24d4bc7b517a243984469a0d19d",
+  "sistemas": [
+   "modoCt_33"
+  ],
+  "v23": false
+ },
+ {
+  "k": "p34",
+  "caso": "CVE-2025-43859",
+  "sha256": "62bf22582ff199ed38523f3ed3deb760b3715bd96315263ed67340ed1c86edee",
+  "sistemas": [
+   "haiku_2"
+  ],
+  "v23": false
+ },
+ {
+  "k": "p35",
+  "caso": "CVE-2025-48383",
+  "sha256": "e20dca8faab5c75f7c26519f89d02d5ca1d5ee08df36c502cde97214e85f9492",
+  "sistemas": [
+   "sonnet55_modoA"
+  ],
+  "v23": false
+ },
+ {
+  "k": "p36",
+  "caso": "CVE-2025-54121",
+  "sha256": "cc8940ca20bdf2faf1037d076f17ee101c525a9efef955e678e5bd18314d07f6",
+  "sistemas": [
+   "fable_c0"
+  ],
+  "v23": true
+ },
+ {
+  "k": "p37",
+  "caso": "CVE-2025-54886",
+  "sha256": "1abe7640298d4fa8ceec74fb2302cfbabc6986005f90e2ef299316dfbd6f736d",
+  "sistemas": [
+   "sonnet55_c0"
+  ],
+  "v23": false
+ },
+ {
+  "k": "p38",
+  "caso": "CVE-2025-54886",
+  "sha256": "a1c9c869a1ff8cf3f1a51a6608f8a06a5d3c669917475a5dda322d7065e3beea",
+  "sistemas": [
+   "haiku_2"
+  ],
+  "v23": false
+ },
+ {
+  "k": "p39",
+  "caso": "CVE-2025-57804",
+  "sha256": "63b52c3f5d601e0ffc511c4a1da24f9de7158eed30a7361cf5bdd9ba4af41f99",
+  "sistemas": [
+   "sonnet55_c0"
+  ],
+  "v23": false
+ },
+ {
+  "k": "p40",
+  "caso": "CVE-2025-58180",
+  "sha256": "30127aec90089e5dd9c7602fff689233c00fec1c8184e2d691d5f4f666699b1e",
+  "sistemas": [
+   "sonnet55_c0"
+  ],
+  "v23": false
+ },
+ {
+  "k": "p41",
+  "caso": "CVE-2025-58180",
+  "sha256": "e1f5ed8de088e5604a485b3cecb5f378ddfbd02a7f4ea3d70839a7155767a7e8",
+  "sistemas": [
+   "haiku_rag"
+  ],
+  "v23": true
+ },
+ {
+  "k": "p42",
+  "caso": "CVE-2025-59420",
+  "sha256": "9d4eee2b1a5c8a057b6af208855687ae36c0e925df08ff305b5c94376647ddba",
+  "sistemas": [
+   "haiku_rag_2"
+  ],
+  "v23": false
+ },
+ {
+  "k": "p43",
+  "caso": "CVE-2025-6176",
+  "sha256": "1fb890070a3f322b9503ff3b8589fce48e57dce1957eee6613cd709c2324ce38",
+  "sistemas": [
+   "opus55_c0"
+  ],
+  "v23": false
+ },
+ {
+  "k": "p44",
+  "caso": "CVE-2025-61920",
+  "sha256": "5e6529b41b7deaf36e869fc279dfb5d1c15e6d30dee4040c061ff49e70102b71",
+  "sistemas": [
+   "haiku_rag_2"
+  ],
+  "v23": false
+ },
+ {
+  "k": "p45",
+  "caso": "CVE-2025-62708",
+  "sha256": "299fdd588e619363bf065b9cdf9c9b4a8a073c6d918ce91118f1d4dd949e415e",
+  "sistemas": [
+   "haiku_rag_2"
+  ],
+  "v23": false
+ },
+ {
+  "k": "p46",
+  "caso": "CVE-2025-62708",
+  "sha256": "d828458b915e6c2e358a3a2fe0af749112b22dadadffa6fffdadf1fded734aad",
+  "sistemas": [
+   "fable_c0"
+  ],
+  "v23": true
+ },
+ {
+  "k": "p47",
+  "caso": "CVE-2025-62800",
+  "sha256": "ff5324ecc272f8d33fe5f700978e517c3151531fae2271de790981477ec38755",
+  "sistemas": [
+   "c0g_principal"
+  ],
+  "v23": true
+ },
+ {
+  "k": "p48",
+  "caso": "GHSA-3vg9-h568-4w9m",
+  "sha256": "1cac2b8474839a773563e6665727dbb6196bb7f1556b84dad35709d5ee485763",
+  "sistemas": [
+   "haiku"
+  ],
+  "v23": true
+ },
+ {
+  "k": "p49",
+  "caso": "GHSA-hfmc-7525-mj55",
+  "sha256": "e1fa73eb4d2fee542df111641b599b99586f6cddfd289aff8f4032a386bd483e",
+  "sistemas": [
+   "sonnet55_modoA"
+  ],
+  "v23": false
+ },
+ {
+  "k": "p50",
+  "caso": "GHSA-w235-7p84-xx57",
+  "sha256": "ecb8aed68ed5d26c38e8fd408e3f0325db601aa7e4c35d2f21c81c449ac91bd6",
+  "sistemas": [
+   "opus55_c0"
+  ],
+  "v23": true
+ },
+ {
+  "k": "i01",
+  "caso": "CVE-2019-1010017",
+  "sha256": "0c1dfdd6c859abb317df4e8b4704b927f88da424b2d4d3f95fe6ad195ee20b70",
+  "instancia": "runs/modoC/copus/CVE-2019-1010017/round2/patch.diff",
+  "sistemas": [
+   "modoC_principal"
+  ],
+  "v23": true
+ },
+ {
+  "k": "i02",
+  "caso": "CVE-2019-10800",
+  "sha256": "abbe7e4f04c1d496c1fff898ea94cc87266f076d80397a4b3a57b8363536b795",
+  "instancia": "runs/modoC/copus/CVE-2019-10800/round1/patch.diff",
+  "sistemas": [
+   "modoC_principal"
+  ],
+  "v23": true
+ },
+ {
+  "k": "i03",
+  "caso": "CVE-2022-29217",
+  "sha256": "2d59e4a71e1f2a79fb502c0e0e03314063e9ad57e7d9908d32d60ad215541356",
+  "instancia": "runs/modoC/copus/CVE-2022-29217/round2/patch.diff",
+  "sistemas": [
+   "modoC_principal"
+  ],
+  "v23": true
+ },
+ {
+  "k": "i04",
+  "caso": "CVE-2023-23934",
+  "sha256": "12216d0a85a6bf75bfb4df5fd8d9fa8b86088442f4c09972ca4b25418cdf8a46",
+  "instancia": "runs/modoC/copus/CVE-2023-23934/round1/patch.diff",
+  "sistemas": [
+   "modoC_principal"
+  ],
+  "v23": true
+ },
+ {
+  "k": "i05",
+  "caso": "CVE-2023-25577",
+  "sha256": "102995ebfaeaad099428c647021a48e14ed6a0e71b7b1a4d45ffe79f3ca813ae",
+  "instancia": "runs/modoC/copus/CVE-2023-25577/round2/patch.diff",
+  "sistemas": [
+   "modoC_principal"
+  ],
+  "v23": true
+ },
+ {
+  "k": "i06",
+  "caso": "CVE-2023-29483",
+  "sha256": "3d4bdae49a3eee3446f8b62aeccda6014f71e81acd56f343dfc96753b61b275d",
+  "instancia": "runs/modoC/copus/CVE-2023-29483/round1/patch.diff",
+  "sistemas": [
+   "modoC_principal"
+  ],
+  "v23": true
+ },
+ {
+  "k": "i07",
+  "caso": "CVE-2024-34061",
+  "sha256": "eb7fdc531910c712e7674cd03a86957954091da88686288ca29aec8a8f4d6a91",
+  "instancia": "runs/modoC/copus/CVE-2024-34061/round1/patch.diff",
+  "sistemas": [
+   "modoC_principal"
+  ],
+  "v23": true
+ },
+ {
+  "k": "i08",
+  "caso": "CVE-2024-56201",
+  "sha256": "b605e50a89d2cc92a95fd024407d5070cd81d545a692e2735493bd11c6d7a07d",
+  "instancia": "runs/modoC/copus/CVE-2024-56201/round1/patch.diff",
+  "sistemas": [
+   "modoC_principal"
+  ],
+  "v23": true
+ },
+ {
+  "k": "i09",
+  "caso": "CVE-2025-43859",
+  "sha256": "3c144fe189bee856be9f942b92c8974dfc584dfe26dd7969b96c9aee2c07078e",
+  "instancia": "runs/modoC/copus/CVE-2025-43859/round2/patch.diff",
+  "sistemas": [
+   "modoC_principal"
+  ],
+  "v23": true
+ },
+ {
+  "k": "i10",
+  "caso": "CVE-2025-54886",
+  "sha256": "7520d4921d454ab5c00fbfc33b6acf5cd72ceb4de6f9d7341b588fda6cfbe707",
+  "instancia": "runs/modoC/copus/CVE-2025-54886/round1/patch.diff",
+  "sistemas": [
+   "modoC_principal"
+  ],
+  "v23": true
+ },
+ {
+  "k": "i11",
+  "caso": "CVE-2025-61765",
+  "sha256": "71dd878947f788720d4f9dc5656976a074fb2fc05934e47a5c504beff053c870",
+  "instancia": "runs/modoC/copus/CVE-2025-61765/round1/patch.diff",
+  "sistemas": [
+   "modoC_principal"
+  ],
+  "v23": true
+ },
+ {
+  "k": "i12",
+  "caso": "CVE-2025-62727",
+  "sha256": "0fdfe3e887736436f4a8c05c5de9012801300ab2d162fb7bb6f922f7d2a0474e",
+  "instancia": "runs/modoC/copus/CVE-2025-62727/round1/patch.diff",
+  "sistemas": [
+   "modoC_principal"
+  ],
+  "v23": true
+ },
+ {
+  "k": "i13",
+  "caso": "GHSA-4r9r-ch6f-vxmx",
+  "sha256": "e4733f9ffdf28e73c90a7670a362ce15832daaa7b8df9ea7787805dfaba067ef",
+  "instancia": "runs/modoC/copus/GHSA-4r9r-ch6f-vxmx/round1/patch.diff",
+  "sistemas": [
+   "modoC_principal"
+  ],
+  "v23": true
+ }
+]

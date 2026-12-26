@@ -1,7 +1,7 @@
 # Experiments
 
 One folder per version of the study, in the order they were numbered. Each folder's README says what ran, the main result and
-which files hold the evidence; the decisions fixed before each run are in [`../prereg/`](../prereg/). The notes of v8-v23 are in
+which files hold the evidence; the decisions fixed before each run are in [`../prereg/`](../prereg/). The notes of v8-v24 are in
 Spanish.
 
 ## Final paper (v0-v7)
@@ -18,7 +18,7 @@ Spanish.
 | [`v6_newer_models_modeA/`](v6_newer_models_modeA/) | Nov 27-29 | Claude Sonnet 5.5 and Opus 5.5, the repair brief written from retrieval (Mode A), JEV as a second judge and the bytecode pilot |
 | [`v7_evidence_loops/`](v7_evidence_loops/) | Nov 29 | Claims backed by executed tests: Mode B (upper bound), Mode C with its 65-case confirmation, the tester, the call graph and the local model pilot |
 
-## Follow-up (v8-v23)
+## Follow-up (v8-v24)
 
 | Folder | Dates (2026) | What it holds |
 |---|---|---|
@@ -29,7 +29,7 @@ Spanish.
 | [`v12_far2/`](v12_far2/) | Dec 13 | FAR2: the official exploit tests relaxed with fixed rules, their control and the new evaluation |
 | [`v13_fable/`](v13_fable/) | Dec 13-14 | Fable 5.2 alone on the 95 cases, and with the official tests as feedback on those it failed |
 | [`v14_atacante_ds/`](v14_atacante_ds/) | Dec 19 | DeepSeek v4 Pro attacks the 58 patches that Mode C with Fable 5.2 claimed |
-| [`v15_revision_falsas/`](v15_revision_falsas/) | Dec 19 | Reading of the 17 false claims of Mode C with Fable 5.2 |
+| [`v15_revision_falsas/`](v15_revision_falsas/) | Dec 19 | Reading of the 17 false claims of Mode C with Fable 5.2, and its correction of Dec 26 |
 | [`v16_casos_nuevos/`](v16_casos_nuevos/) | Dec 19-22 | The new cases: draw, builds, run of the three systems and reading of the false claims. `tareas/` has the instructions given to Claude Code for the builds |
 | [`v17_agente_cc/`](v17_agente_cc/) | Dec 20 | Baseline: Claude Code as a general agent with Fable 5.2 on the 65 cases |
 | [`v18_pipeline_completo/`](v18_pipeline_completo/DISENO.md) | Dec 21 | Design of the pipeline that also prepares the project's environment; not run |
@@ -37,7 +37,8 @@ Spanish.
 | [`v20_memoria/`](v20_memoria/) | Dec 22 | Traces of the official fix in the answers of six models, and the control with the new cases |
 | [`v21_juez/`](v21_juez/) | Dec 22 | The official fix in disguise and the independent judge on the 24 new cases, with its frozen tests |
 | [`v22_disfraz95/`](v22_disfraz95/) | Dec 23 | The official fix in disguise on the 95 old cases |
-| [`v23_juez_viejos/`](v23_juez_viejos/) | from Dec 24 | The independent judge on the patches of the final paper: patches, rules, analysis and step-by-step guide ready; results pending |
+| [`v23_juez_viejos/`](v23_juez_viejos/) | from Dec 24 | The independent judge on the patches of the final paper: frozen tests, measurements and results, provisional until v24 |
+| [`v24_parches_a_medias/`](v24_parches_a_medias/) | from Dec 26 | Patches that the evaluator applied only in part (80 of the 1,355 model patches it counted as applied): scan, rules and analysis ready; the run with the whole patches is pending |
 
 The records of v17, `agente_cc.tgz` and `agente_reeval.tgz`, stay at this level because two scripts fixed by hash read them from
 here: `v22_disfraz95/analisis_disfraz95.py` and `v23_juez_viejos/armar_parches.py`.

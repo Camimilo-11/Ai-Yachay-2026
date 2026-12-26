@@ -5,9 +5,9 @@ claim false when executable tests check the patch, and which verification steps 
 losing correct repairs?
 
 **Status (December 26, 2026).** The final paper, *A Claim Is Not Evidence: False Assurance in LLM-Based Vulnerability
-Repair*, covers v0-v7 and is under review. v8-v23 are the follow-up: newer models, 24 vulnerabilities fixed after the
-models' training cutoff, and a check of the tests that judge the patches. The rules of v23 are fixed and its results are
-pending.
+Repair*, covers v0-v7 and is under review. v8-v24 are the follow-up: newer models, 24 vulnerabilities fixed after the
+models' training cutoff, and a check of the tests that judge the patches. v23 is measured; its readings are provisional
+until v24, which measures again 50 patches that the evaluator had applied only in part.
 
 ## Start here
 
@@ -23,7 +23,7 @@ pending.
 | see the figures, the costs and the model calls | [`results/`](results/) |
 | run the code | [`code/`](code/) and its [pipeline README](code/docs/README_multiagent.md) |
 
-The decisions files and the notes of v8-v23 are in Spanish.
+The decisions files and the notes of v8-v24 are in Spanish.
 
 ## Terms
 
@@ -61,7 +61,7 @@ points 6 and 7 below.
 | v7: Mode C on 65 unused cases (preregistered confirmation) | FAR 50.8% -> 36.4% (p = 0.081): same direction, not confirmed |
 | v7: official tests as feedback (Mode B, upper bound, 29 cases) | FAR 6.9%, VRR 93.1% |
 
-### Follow-up (v8-v23)
+### Follow-up (v8-v24)
 
 1. **The 90% hypothesis is rejected.** The hypothesis fixed before the run was that at least 90% of the pipeline's claims
    would be correct. On 24 vulnerabilities fixed after the models' training cutoff, 14 of its 21 claims fail the official
@@ -87,9 +87,11 @@ points 6 and 7 below.
    35.3% on the main sample and 34.7% on the 65 unused cases, against 26.9% and 36.4% for Mode C. The generated tests add a smaller
    part ([audit, H01](papers/final/auditoria/INFORME.md)). On the 24 new cases every claimed patch already passed that check.
 
-**Next (v23).** The independent judge runs on the patches of the final paper, to measure in how many of its false claims the
-flaw was still there, and how much of the fall comes from just running the patch ([rules](prereg/decisiones_juez_viejos.txt),
-[step-by-step guide](experiments/v23_juez_viejos/GUIA.md)).
+**Next (v23 and v24).** The independent judge already ran on the patches of the final paper ([v23](experiments/v23_juez_viejos/)).
+Reading its disagreements by hand showed a defect in the evaluator, which comes from the benchmark's own script: when a model
+miscounts the lines of its diff, only part of the patch may go in and it still counts as applied. It happened to 80 of the 1,355
+model patches counted as applied, almost all from the Claude models. v24 measures the 50 delivered ones whole
+([rules](prereg/decisiones_parches_a_medias.txt), [v24](experiments/v24_parches_a_medias/)), and then the results of both are read together.
 
 ## Benchmark
 
@@ -111,7 +113,7 @@ Project-Vul4py/
 │   ├── v0_proposal/  milestone 1: proposal and five-case pilot (MDPI LaTeX + PDF)
 │   ├── final/        final paper (v0-v7): PDF, LaTeX source for Overleaf, reviews, automatic audit, corrected version (revision/) and ten patches for manual review
 │   └── archive/      earlier, longer version of the final paper (v1-v5)
-├── experiments/      one folder per version, v0 to v23
+├── experiments/      one folder per version, v0 to v24
 ├── prereg/           decisions files and case lists
 ├── results/
 │   ├── figures/      make_figures.py, the data figures (PDF and PNG) and MANIFEST.json
@@ -131,8 +133,8 @@ Project-Vul4py/
 
 ## Versions
 
-Each run follows a decisions file in [`prereg/`](prereg/); later changes only enter as dated addenda. v8-v23 are exploratory
-except v16, which is confirmatory; v21-v23 were designed after seeing the results with the official tests.
+Each run follows a decisions file in [`prereg/`](prereg/); later changes only enter as dated addenda. v8-v24 are exploratory
+except v16, which is confirmatory; v21-v24 were designed after seeing the results with the official tests.
 
 | Version | Dates (2026) | What changed | Main result |
 |---|---|---|---|
@@ -152,7 +154,7 @@ except v16, which is confirmatory; v21-v23 were designed after seeing the result
 | [**v12**](experiments/v12_far2/) | Dec 13 | FAR2: official exploit tests relaxed with fixed rules (no model calls) | FAR falls only 1-3 points |
 | [**v13**](experiments/v13_fable/) | Dec 13-14 | Claude Fable 5.2 alone on 95 cases, and with the official tests as feedback | Alone: VRR 71.6%, FAR 27.7%; upper bound: VRR 89.5% |
 | [**v14**](experiments/v14_atacante_ds/) | Dec 19 | Another model (DeepSeek v4 Pro) attacks the patches that Mode C claims | Does not work as a verifier: breaks 5 of 13 false claims and 12 of 45 correct ones |
-| [**v15**](experiments/v15_revision_falsas/) | Dec 19 | Reading of the 17 false claims of the pipeline with Fable 5.2 | 5 incomplete repairs, 11 that differ from the official fix in form or design, 1 undecidable |
+| [**v15**](experiments/v15_revision_falsas/) | Dec 19 | Reading of the 17 false claims of the pipeline with Fable 5.2 | Corrected on Dec 26: 1 incomplete repair, 2 that close less than the official fix, 13 that differ from it in form or design, 1 undecidable ([why](experiments/v15_revision_falsas/correccion.md)) |
 | [**v16**](experiments/v16_casos_nuevos/) | Dec 19-22 | 24 new cases, fixed after the models' training cutoff | FAR: pipeline 66.7%, agent 50.0%, model alone 72.7%; hypothesis of 90% precision rejected |
 | [**v17**](experiments/v17_agente_cc/) | Dec 20 | Baseline: Claude Code as a general agent with Fable 5.2, 65 cases | FAR 32.3% vs. 22.4% of the pipeline (p = 0.096); the advantage does not appear in v16 |
 | [**v18**](experiments/v18_pipeline_completo/DISENO.md) | Dec 21 | Design of a pipeline that also prepares the project's environment | Not run |
@@ -160,7 +162,8 @@ except v16, which is confirmatory; v21-v23 were designed after seeing the result
 | [**v20**](experiments/v20_memoria/) | Dec 22 | Do the models remember the official fix? (no model calls) | Fable 5.2 writes names of the official fix in 39 of 47 old cases and 3 of 16 new ones |
 | [**v21**](experiments/v21_juez/) | Dec 22 | The official fix in disguise, and an independent judge, on the 24 new cases | Official tests reject the disguised fix in 10 of 24. False claims with the independent judge: pipeline 0 of 21, agent 0 of 24, model alone 2 of 22 |
 | [**v22**](experiments/v22_disfraz95/) | Dec 23 | The official fix in disguise on the old cases (no model calls) | Rejected in 30 of 94 |
-| [**v23**](experiments/v23_juez_viejos/) | from Dec 24 | The independent judge on the patches of the final paper | Pending |
+| [**v23**](experiments/v23_juez_viejos/) | from Dec 24 | The independent judge on the patches of the final paper | Measured; provisional until v24 |
+| [**v24**](experiments/v24_parches_a_medias/) | from Dec 26 | Patches that the evaluator applied only in part, measured whole (no model calls) | 80 of the 1,355 model patches counted as applied; the run is pending |
 
 ## Reproducing
 

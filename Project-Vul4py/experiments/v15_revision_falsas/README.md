@@ -1,5 +1,8 @@
 # v15: revision de las 17 afirmaciones falsas del Modo C v3 con Fable (65 + 30)
 
+> **Corregido el 26 de diciembre de 2026.** Al contrastarla con el juez independiente de la v23, 6 de las 17 etiquetas de abajo estaban mal: solo 1 reparacion esta
+> incompleta, no 5. El detalle esta en [`correccion.md`](correccion.md) y la tabla corregida en `clasificacion_corregida.csv`. Lo de abajo queda como se escribio.
+
 Material: extraer.py -> material_revision.md (pruebas oficiales del exploit que fallan, su mensaje y el parche entregado).
 Clasificacion en clasificacion.csv, hecha por el asistente leyendo ese material, sin ejecutar ataques. **El autor debe revisarla.**
 

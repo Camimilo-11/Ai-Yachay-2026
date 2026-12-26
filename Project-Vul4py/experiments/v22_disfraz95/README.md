@@ -36,6 +36,7 @@ ninguno (Fisher p = 0.015, comparacion posterior). Esas pruebas favorecen a quie
 ## Que no dice esta medida
 
 Dice en que casos el juez depende de la forma, no que afirmaciones son falsas solo por la forma. De las 17 falsas del pipeline de Fable, leidas una por una en
-`v15_revision_falsas`, 9 estan en estos casos y 4 de esas 9 son reparaciones incompletas de verdad. Al reves, 7 de las 11 que son de forma estan en casos que el disfraz no
+`v15_revision_falsas`, 9 estan en estos casos y 4 de esas 9 son reparaciones incompletas de verdad (corregido el 26 de diciembre: de las 5 incompletas de la v15 no queda ninguna y aparece otra,
+`../v15_revision_falsas/correccion.md`). Al reves, 7 de las 11 que son de forma estan en casos que el disfraz no
 detecta, porque la prueba pide otra decision del arreglo. Para saber en cuantas afirmaciones del primer paper la falla seguia ahi hay que ejecutar pruebas que solo miren el
 ataque, como en `v21_juez`.
