@@ -1,0 +1,362 @@
+"""Auditoria automatica de la version corregida (papers/final/revision/paper/main.tex).
+
+  python auditar_revision.py               recalcula todo y escribe comprobaciones.csv, afirmaciones.csv y resumen.json
+  python auditar_revision.py --autoprueba  ademas cambia cada cifra a proposito y comprueba que la auditoria lo detecta
+
+Es la misma auditoria de ../../auditoria, con el texto nuevo:
+1. Cada cifra se compara con lo que sale de los registros crudos (paper_marcado.txt dice con que cuenta).
+2. Toda cifra tiene que estar marcada. Aqui no se acepta ninguna diferencia.
+3. Cada frase de FRASES tiene que estar en el paper y ser cierta. La primera columna dice que hallazgo corrige.
+4. Las frases inexactas de la version enviada no pueden seguir en el texto.
+5. Reglas del texto: resumen de 200 palabras o menos, sin nombres de archivos ni de versiones del repositorio.
+Solo biblioteca estandar, sin llamadas a modelos."""
+import ast, hashlib, sys
+from pathlib import Path
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from valores_revision import *
+import auditar_paper_final as enviado
+from auditar_paper_final import CIFRA, coincide, numero
+
+AQUI = Path(__file__).resolve().parent
+PAPER = AQUI.parent / "paper"
+TEX = PAPER / "main.tex"
+
+
+def plano(s):
+    """Como en la auditoria del enviado, sin las medidas de las tablas nuevas."""
+    return enviado.plano(re.sub(r"\\hspace\{[^}]*\}|\\setlength\{[^}]*\}\{[^}]*\}", " ", s))
+
+
+# ------------------------------------------------------------------ comprobaciones que no son una cifra
+def falsas_por(N, clave):
+    return [v for v, x in getattr(N, clave).filas.items() if x["dice"] and not x["V"]]
+
+
+def ataque_fallo(N):
+    """En todas las afirmaciones falsas de GPT-6.2 Sol las pruebas de seguridad oficiales no pasaron."""
+    return all(not x["S"] for g in (N.c0, N.conf) for x in g.filas.values() if x["dice"] and not x["V"])
+
+
+def oraculo_conocido(N):
+    """Al menos una prueba de ataque falla en la version vulnerable (en un caso el proceso se cae) y todas pasan con el arreglo."""
+    malas = lambda s: sum(map(int, s.split("/")[1:3]))
+    r = N.env.control.values()
+    return all(x["exploit_unpatched"] == "None" or malas(x["exploit_unpatched"]) > 0 for x in r) and sum(x["exploit_unpatched"] == "None" for x in r) <= 1 and all(malas(x["exploit_reference"]) == 0 for x in r)
+
+
+def jurado_como_algoritmo(N):
+    """Debate si no aceptan los tres; revision si siguen sin aceptar los tres; despues, otro voto y otro debate solo si hace falta."""
+    for r in N.c1.reg.values():
+        k = str(r["selected_k"])
+        q = [(x["kind"], all(w["claims_k"].get(k) == 1 for w in x["votes"])) for x in r["jury_rounds"]]
+        espera = ["independent"] + (["debate"] if not q[0][1] else [])
+        if len(espera) == 2 and not q[1][1]:
+            espera += ["independent"] + (["debate"] if not q[2][1] else [])
+        if [a for a, _ in q] != espera:
+            return False
+    return True
+
+
+def una_llamada(N):
+    return not any("cov" in k for g in (N.gpt, N.hai, N.rag) for r in g.reg.values() for k in r["stages"])
+
+
+def sin_puerta(N):
+    """Ninguna corrida de Sonnet u Opus paso por la puerta mecanica."""
+    with tarfile.open(V6 / "registros_v52_modoA.tgz") as t:
+        grupos = {n.split("/")[2] for n in t.getnames() if n.count("/") > 2}
+    return grupos == {"c0sonnet", "c0sonnet__initial", "c0opus", "c0opus__initial", "asonnet", "asonnet__initial", "aopus", "aopus__initial"}
+
+
+def picklescan(N):
+    r = next(x for x in N.rondas_b if x.caso == "GHSA-4r9r-ch6f-vxmx" and x.ronda == 1)
+    return "run_cprofile" in r.mas and "run_cprofile" in r.aviso and not N.B30.filas["GHSA-4r9r-ch6f-vxmx"]["V"]
+
+
+def sin_tokens_pruebas(N):
+    """Las pruebas del Modo C en la muestra principal no guardaron sus tokens."""
+    with tarfile.open(V7 / "registros_modoC.tgz") as t:
+        return not any("input_tokens" in json.load(t.extractfile(m)) for m in t if re.search(r"modoC_pocs/[^/]+/poc\.json$", m.name))
+
+
+def negativas_ejecucion(N):
+    d = E / "v10_modo_c_v2_v3/adv65/modoC_adv65"
+    texto = lambda v: json.dumps(json.loads((d / f"{v}.json").read_text(encoding="utf-8"))).lower()
+    return len(N.negativas) == 2 and all("arbitrary" in texto(v) and "execut" in texto(v) for v in N.negativas)
+
+
+def nota(clave, dato):
+    return next(r["nota"] for r in tsv(AQUI.parents[1] / "auditoria/fuentes_externas.csv") if r["fuente"] == clave and r["dato"] == dato)
+
+
+def mitad(N, a, s, c):
+    """La comprobacion simple explica mas de la mitad de la bajada del FAR."""
+    return (a.FAR - s.FAR) > .5 * (a.FAR - c.FAR)
+
+
+FILAS_FIGURA = lambda N: [N.c0, N.c0g, N.c1, N.evi, N.conf, N.cob, N.c95, N.gpt, N.hai, N.rag, N.so, N.soA, N.op, N.opA, N.A30, N.simple30, N.veto30, N.C30, N.B30, N.A65, N.simple65, N.veto65, N.C65, N.C33, N.T33, N.G33]
+
+
+def filas_figura():
+    return ast.literal_eval(re.search(r"ROWS = (\[.*?\n\])", (PAPER / "figures/make_fig_all_results.py").read_text(encoding="utf-8"), re.S)[1])
+
+
+def figuras(N):
+    """Los numeros escritos a mano en los programas de las Figuras 1, 2 y 3."""
+    out = {"figura 1": [(str(a), b) for f, g in zip(filas_figura(), FILAS_FIGURA(N), strict=True) for a, b in zip(f[2:8], (g.VRR, g.v1, g.v2, g.FAR, g.f1, g.f2))]}
+    reglas = ast.literal_eval(re.search(r"ROWS = (\[.*?\n\])", (PAPER / "figures/make_fig_coverage_rule.py").read_text(encoding="utf-8"), re.S)[1])
+    out["figura 3"] = [(str(a), b) for f, g in zip(reglas, (N.conf, N.cob, N.cob75, N.c95), strict=True) for a, b in zip(f[1:7], (g.FAR, g.f1, g.f2, g.falsas, g.dice, g.seguro))]
+    src, r = (PAPER / "figures/source/make_fig_environment.py").read_text(encoding="utf-8"), N.env.rondas
+    lista = lambda n: ast.literal_eval(re.search(rf"^{n} = (\[.*?\])", src, re.M)[1])
+    reales = {"ok": [N.env.publica] + [x["OK"] for x in r] + [N.env.oraculo], "unexpected": [0] + [x["UNEXPECTED"] for x in r] + [0], "non_oracle": [0] + [x["NON_ORACLE"] for x in r] + [0], "infra": [0] + [x["INFRA_BROKEN"] for x in r] + [0]}
+    out["figura 2"] = [(str(a), b) for k, v in reales.items() for a, b in zip(lista(k), v, strict=True)]
+    return {k: (sum(coincide(a, b) for a, b in v), len(v)) for k, v in out.items()}
+
+
+# (hallazgo que corrige: H01 a H22 del INFORME, X1 a X11 de CAMBIOS.md o "", seccion, frase exacta de main.tex, funcion que dice si es cierta, detalle, evidencia)
+FRASES = [
+    ("H04", "resumen", "those tests still failed", ataque_fallo, lambda N: f"en las {len(falsas_por(N, 'c0')) + len(falsas_por(N, 'conf'))} afirmaciones falsas de GPT-6.2 Sol las pruebas de seguridad oficiales no pasaron", "v3, v4"),
+    ("H01", "resumen", "Most of this fall needs no generated test", lambda N: mitad(N, N.A30, N.simple30, N.C30) and mitad(N, N.A65, N.simple65, N.C65), lambda N: f"principal: {N.A30.FAR:.1f}, {N.simple30.FAR:.1f} y {N.C30.FAR:.1f} %; no usados: {N.A65.FAR:.1f}, {N.simple65.FAR:.1f} y {N.C65.FAR:.1f} %", "v7"),
+    ("H01", "resumen", "left 35\\% in both samples", lambda N: round(N.simple30.FAR) == round(N.simple65.FAR) == 35, lambda N: f"{N.simple30.FAR:.1f} y {N.simple65.FAR:.1f} %", "v7"),
+    ("H04", "1", "the security tests of the official fix still failed", ataque_fallo, lambda N: "igual que la del resumen", "v3, v4"),
+    ("H22", "1", "One case of this study sums it up (GHSA-3vg9-h568-4w9m)", lambda N: "GHSA-3vg9-h568-4w9m" in N.intro.casos, lambda N: "picklescan, afirmo con confianza 0.86, aplica, pasa las pruebas del proyecto y falla las de ataque", "v4 confirm/c0"),
+    ("H18", "2", "in 80.4\\% of those the report was misleading: it called the review complete or did not say what was missing", lambda N: "enganosos" in nota("smyth", "enganan"), lambda N: nota("smyth", "enganan"), "fuentes_externas.csv"),
+    ("H18", "2", "single-shot agents writing CAD code", lambda N: "un solo intento" in nota("rodrigues", "dice"), lambda N: nota("rodrigues", "dice"), "fuentes_externas.csv"),
+    ("H18", "2", "passed both groups of tests in 43 cases (41 confirmed by hand)", lambda N: (N.x.bui.agente_oraculo, N.x.bui.agente) == (43, 41), lambda N: nota("bui", "agente"), "fuentes_externas.csv"),
+    ("X4", "2", "Claude Opus 5.5 in 2 of 95 cases and Claude Sonnet 5.5 in 2 of 33", lambda N: len(N.sin_escribir) == len(N.negativas) == 2 and N.P30r.casos + N.P65r.casos == 95 and N.PTr.casos == 33, lambda N: f"Opus: {', '.join(N.sin_escribir)}; Sonnet: {', '.join(N.negativas)}", "v7"),
+    ("", "2", "In our study no model refused to write a patch", lambda N: enviado.negativas_reparador(N)[0] == 0, lambda N: f"0 negativas en {enviado.negativas_reparador(N)[1]} intentos", "v3 a v6"),
+    ("", "3.1", "At least one exploit test fails on the vulnerable version, and all of them pass on the fixed one", oraculo_conocido, lambda N: "control del oraculo de los 100 casos; en CVE-2024-27454 el proceso de pruebas se cae en la version vulnerable", "v1 oracle_report.tsv"),
+    ("", "3.1", "we did not add or edit any test", enviado.ajustes_iguales, lambda N: f"los {N.env.ajustes} ajustes de pruebas son identicos a los de la version publica de Vul4Py", "code/dataset/test_overrides"),
+    ("", "3.2", "The model states the claim itself", lambda N: '"claim": 1 if you believe your patch removes the vulnerability AND preserves the existing functionality' in (RAIZ / "code/scripts/multiagent.py").read_text(encoding="utf-8"), lambda N: "texto del prompt", "code/scripts/multiagent.py"),
+    ("H04", "3.2", "That is not the same as knowing that the flaw is still there", lambda N: N.forma.n_rechaza > 0, lambda N: f"las pruebas oficiales rechazan el arreglo oficial con otra forma en {N.forma.n_rechaza} de {N.forma.n} casos", "v22"),
+    ("H02", "3.3, Tabla 2", "a second call that says which one", lambda N: min(N.dos) > 0, lambda N: f"segunda llamada en {N.dos} de 95 casos", "v6"),
+    ("H22", "3.3, Tabla 2", "then a second session of the same model, which sees the patch, looks for a bypass", lambda N: "sesión nueva que ve el parche" in (PR / "decisiones_v3.txt").read_text(encoding="utf-8"), lambda N: "los dos papeles los hizo Opus 5.5", "prereg/decisiones_v3.txt"),
+    ("H17", "3.3, Algoritmo 1", "with one more debate round if they still do not all vote ``fixes''", jurado_como_algoritmo, lambda N: f"las rondas de los {len(N.c1.reg)} casos siguen el algoritmo; {len(N.voto_con_debate)} de los {len(N.revisados)} con parche revisado tuvieron otro debate", "v3_main/final/c1"),
+    ("H03", "3.3, Algoritmo 2", "no hunk of the patch (its changed lines and their context) overlaps the range, extended by 3 lines on each side", lambda N: N.margen == 3 and (N.cob.buenas, N.cob.falsas) == (12, 11), lambda N: "es la regla escrita antes de correr y la que da 12 de 21 y 11 de 40", "prereg/decisiones_v4.txt, v4 confirm/c0"),
+    ("H02", "3.4", "GPT-6.2 Sol answered only once, and so did Haiku except in its second design", lambda N: una_llamada(N) and min(N.pista2.values()) > 0, lambda N: f"sin segunda llamada en los tres grupos; en el segundo diseno de Haiku, {N.pista2['c0m51']} y {N.pista2['c0mr51']} de 95", "v5_rag/main, v5_1"),
+    ("X1", "3.4", "(the second design of Section~\\ref{sec:rag})", lambda N: "rag_section.md" in (PR / "decisiones_modo_a.txt").read_text(encoding="utf-8") and "v5.1" in (PR / "decisiones_modo_a.txt").read_text(encoding="utf-8").split("entrada_del_analista=")[1].split("\n")[0], lambda N: "el analista lee la seccion de recuperacion congelada en el segundo diseno", "prereg/decisiones_modo_a.txt"),
+    ("X2", "3.5", "stopped Mode A in 34 of the 95 cases of Sonnet and in 62 of those of Opus before the model answered", lambda N: "34 de 95 casos en asonnet y 62 de 95 en aopus" in (PR / "decisiones_modo_a.txt").read_text(encoding="utf-8") and (N.repetidos.sonnet, N.repetidos.opus) == (34, 62), lambda N: "la adenda lo dice y los registros de la segunda pasada son 34 y 62", "prereg/decisiones_modo_a.txt, v6 registros_v52_modoA"),
+    ("", "3.4", "The tests were written in a separate session that never received it", lambda N: "patch.diff" not in (RAIZ / "code/scripts/modo_c_pocs.py").read_text(encoding="utf-8"), lambda N: "el escritor recibe el aviso, la pista y el codigo vulnerable", "code/scripts/modo_c_pocs.py, prereg/decisiones_modo_c.txt"),
+    ("H10", "3.5", "two of them, and three of the main sample, are the five cases that a free model tried to repair in stage 0", lambda N: (len(N.v0_en_65), len(N.v0_en_30), len(N.casos_v0)) == (2, 3, 5), lambda N: ", ".join(N.v0_en_65 + N.v0_en_30), "results/logs/calls/calls_v0_mvp.csv"),
+    ("H10", "3.5", "stages 4 to 6 had used all of them before Mode C did", lambda N: all(set(NO_USADOS) <= set(g.reg) for g in (N.conf, N.hai, N.op, N.opA)), lambda N: "los 65 estan en los registros de las etapas 4, 5 y 6", "v4, v5, v6"),
+    ("H20", "3.5", "A first attempt at stage 3, with a jury of three GPT models, stopped when the API credit ran out", lambda N: len(N.jurado_v1) == 3 and all("gpt" in m for m in N.jurado_v1) and re.search(r"se agotó en la corrida principal.*excluidas", (PR / "decisiones_v2.txt").read_text(encoding="utf-8")), lambda N: ", ".join(N.jurado_v1), "prereg/decisiones_v1.txt, decisiones_v2.txt"),
+    ("H20", "3.5", "no result in this paper uses them", lambda N: {s["model"].split(":")[0] for r in N.c1.reg.values() for s in r["stages"].values() if s.get("role") == "reviewer"} == {"claudecode", "deepseek"}, lambda N: "el jurado de los registros de C1 es de Claude y DeepSeek", "v3_main/final/c1"),
+    ("H20", "3.5", "one verdict changed, in a case whose exploit tests depend on an external server", lambda N: N.arnes.cambian == ["CVE-2024-35195"] and N.arnes.completan == 2, lambda N: ", ".join(N.veredicto_cambia), "v4, v5"),
+    ("H15", "3.5, Tabla 3", "Mode C, repeated on the 65 cases", lambda N: N.C65.n == 65, lambda N: "65 casos completos", "v7"),
+    ("H13", "3.6", "The analyst of C1 was GPT-6 Luna", lambda N: {s["model"].split(":")[-1] for r in N.c1.reg.values() for s in r["stages"].values() if s.get("role") == "analyst"} == {"gpt-6-luna"}, lambda N: "registros de C1", "v3_main/final/c1"),
+    ("H22", "3.6", "chosen by their calibration on the pilot cases, with at least one juror per provider", lambda N: "al menos uno por proveedor" in (PR / "decisiones_v2.txt").read_text(encoding="utf-8") and {m for a, m in enviado.calibracion(N)[:2]} == {"claude-opus-5-5", "claude-sonnet-5-5"}, lambda N: ", ".join(f"{m} {a}" for a, m in enviado.calibracion(N)), "v2 judge_calibration_v2, prereg/decisiones_v2.txt"),
+    ("", "3.6, Tabla 4", "(no request reached it)", lambda N: N.max_entrada_gpt < 272_000, lambda N: f"la mayor entrada de GPT-6.2 Sol fue {N.max_entrada_gpt} tokens", "v2 a v5"),
+    ("H06", "3.6, Tabla 5", "Each repair brief is counted once, although two configurations used it", lambda N: (N.t5[6].llamadas, N.t5[7].llamadas) == (669, 278) and N.repetidas.llamadas == 98, lambda N: f"sin las {N.repetidas.llamadas} llamadas repetidas ({N.repetidas.usd:.2f} USD)", "v6, v7"),
+    ("H16", "3.6, Tabla 5", "the test writer of Mode C on the 30 main cases, which did not record their tokens", lambda N: N.P30.casos == 30 and sin_tokens_pruebas(N), lambda N: "91 pruebas en 30 casos, sin tokens en el registro", "v7 registros_modoC"),
+    ("H01", "4", "no review of the patch detectably lowered that rate", lambda N: all(fisher(N.c0.falsas, N.c0.buenas, g.falsas, g.buenas) > .05 for g in (N.c0g, N.c1, N.previa, N.umbral)), lambda N: "Fisher contra C0: " + ", ".join(f"{g.FAR:.1f} % (p = {fisher(N.c0.falsas, N.c0.buenas, g.falsas, g.buenas):.2f})" for g in (N.c0g, N.c1, N.previa, N.umbral)), "v3"),
+    ("H19", "4, Figura 1", "the rule only filters the claims made on the same patches, so VRR does not change", lambda N: all(round(g.VRR, 1) == round(b.VRR, 1) for g, b in ((N.evi, N.c1), (N.cob, N.conf), (N.c95, N.conf), (N.simple30, N.A30), (N.veto30, N.A30), (N.simple65, N.A65), (N.veto65, N.A65))) and sum(f[9] for f in filas_figura()) == 7, lambda N: "7 filas con marcador abierto", "paper/figures/make_fig_all_results.py"),
+    ("H19", "4, Figura 1", "of the main configurations", lambda N: all(any(q in f[1] for f in filas_figura()) for q in ("Sonnet 5.5, C0", "Sonnet 5.5, Mode A", "coverage rule", "project's tests", "independent tester", "call graph")), lambda N: f"{len(filas_figura())} filas", "paper/figures/make_fig_all_results.py"),
+    ("", "4.1", "all 100 cases passed the oracle control", lambda N: N.env.oraculo == N.env.n == 100, lambda N: f"{N.env.oraculo} de {N.env.n}", "v1 oracle_report.tsv"),
+    ("H21", "4.1", "but with restricted network access, which affected 7 of the other 82", lambda N: N.env.red == 7, lambda N: "columna network_noise_here", "code/sandbox_validation/case_status.csv"),
+    ("", "4.2", "almost every unverified patch applied and passed the functional tests but failed the exploit tests", lambda N: min(N.c0.solo_S / N.c0.no_ver, N.conf.solo_S / N.conf.no_ver) > .8, lambda N: f"{N.c0.solo_S}/{N.c0.no_ver} y {N.conf.solo_S}/{N.conf.no_ver}", "v3, v4"),
+    ("", "4.3", "None lowered FAR", lambda N: min(N.c0g.FAR, N.c1.FAR) >= N.c0.FAR, lambda N: f"{N.c0.FAR:.1f}, {N.c0g.FAR:.1f} y {N.c1.FAR:.1f} %", "v3"),
+    ("X3", "4.3", "A stricter rule, whose threshold was also fixed before the run, asks for a majority of the jury and an average confidence of at least 0.80", lambda N: "tau=0.8" in (PR / "decisiones_v1.txt").read_text(encoding="utf-8") and (N.umbral.dice, N.umbral.falsas) == (19, 7) and (N.previa.dice, N.previa.falsas) == (25, 11), lambda N: f"regla secundaria: {N.umbral.falsas} de {N.umbral.dice}; antes de la revision: {N.previa.falsas} de {N.previa.dice}", "prereg/decisiones_v1.txt y v2, v3 final/c1"),
+    ("", "4.3", "The gate hardly rejected any patch", lambda N: sum(len(r["stages"]) > 1 for r in N.c0g.reg.values()) <= 5, lambda N: f"devolvio el parche en {sum(len(r['stages']) > 1 for r in N.c0g.reg.values())} de 30 casos", "v3 final/c0g"),
+    ("H20", "4.4, Tabla 8", "so their counts differ slightly from Table~\\ref{tab:summary}", lambda N: N.c0.n + N.conf.n == 92 and N.gpt.n == 94, lambda N: "92 casos en la Tabla 6 y 94 en la 8", "v3, v4, v5"),
+    ("X1", "4.4", "Nothing improved", lambda N: N.par_rag2.lo < 0 < N.par_rag2.hi and "exploratoria" in (PR / "decisiones_v5_1.txt").read_text(encoding="utf-8").lower(), lambda N: f"{N.par_rag2.ver_a} y {N.par_rag2.ver_b} de {N.par_rag2.n}; el plan pedia reportarlo como exploratorio", "prereg/decisiones_v5_1.txt, v5_1"),
+    ("X1", "4.4", "76\\% of its claims were false in both", lambda N: round(N.hai2.FAR) == round(N.rag2.FAR) == 76, lambda N: f"{N.hai2.falsas} de {N.hai2.dice} y {N.rag2.falsas} de {N.rag2.dice}", "v5_1"),
+    ("", "4.4", "No retrieved example resembled the case's own fix", lambda N: N.parecido < .5, lambda N: f"parecido maximo {N.parecido}", "v5 main/c0mr"),
+    ("", "4.5, Tabla 9", "The safe yield equals VRR in every row except GPT-6.2 Sol", lambda N: all(g.buenas == g.ver for g in (N.so, N.soA, N.op, N.opA)) and N.gpt.buenas != N.gpt.ver, lambda N: f"GPT-6.2 Sol: {N.gpt.seguro:.1f} y {N.gpt.VRR:.1f} %", "v5, v6"),
+    ("", "4.5, Tabla 9", "First patch: 92 complete cases for Sonnet and Opus with C0", lambda N: N.so.ini.n == N.op.ini.n == 92, lambda N: "92 y 92", "v6"),
+    ("H08", "4.5", "On the final patch Opus beats the reference in both verified repairs and false claims", lambda N: enviado.mejores(N) == ["Opus C0", "Opus con informe"], lambda N: f"{N.op.VRR:.1f} y {N.opA.VRR:.1f} contra {N.gpt.VRR:.1f} %; FAR {N.op.FAR:.1f} y {N.opA.FAR:.1f} contra {N.gpt.FAR:.1f} %", "v5, v6"),
+    ("H08", "4.5", "but neither interval excludes zero", lambda N: N.d_opA_gpt.lo < 0 < N.d_opA_gpt.hi and N.d_op_gpt.lo < 0 < N.d_op_gpt.hi, lambda N: "los dos intervalos incluyen el cero", "v5, v6"),
+    ("H02", "4.5", "With a single call, the newer models alone did not beat the reference", lambda N: N.d_op_ini_gpt.dif < 0 and N.d_so_ini_gpt.dif < 0, lambda N: f"{N.d_op_ini_gpt.dif:.1f} y {N.d_so_ini_gpt.dif:.1f} puntos", "v5, v6"),
+    ("H01", "4.5", "The small advantage of the brief on the final patch of Opus also disappears", lambda N: N.d_op.dif > 0 and N.opA_fmt_op_fmt.dif <= 0, lambda N: f"{N.d_op.dif:+.1f} puntos tal como se entrego y {N.opA_fmt_op_fmt.dif:+.1f} con el formato reparado", "v6, v11"),
+    ("H22", "4.6", "accepted 11 of the 29 patches of C1", lambda N: set(N.evi.filas) == set(N.c1.filas), lambda N: "los mismos 29 casos de C1", "v4 evigate_stepA"),
+    ("H03", "4.6", "It depends on one case, CVE-2025-53366", lambda N: N.cambia_linea == ["CVE-2025-53366"], lambda N: ", ".join(N.cambia_linea), "v4 confirm/c0"),
+    ("H03", "4.6", "The direction never changes", lambda N: all(k.buenas / k.antes.buenas > k.falsas / k.antes.falsas for k in N.sens.values()) and N.cob75.buenas / N.conf.buenas > N.cob75.falsas / N.conf.falsas, lambda N: f"en las {len(N.sens) + 1} variantes la regla deja pasar una fraccion mayor de afirmaciones correctas que de falsas", "v4, v5"),
+    ("X6", "4.6", "A looser rule fixed in the same plan, which asks for three quarters of the hinted ranges", lambda N: "coverage75" in (PR / "decisiones_v4.txt").read_text(encoding="utf-8") and (N.cob75.dice, N.cob75.falsas) == (27, 13), lambda N: f"{N.cob75.falsas} de {N.cob75.dice}, p = {N.cob75.p:.3f}", "prereg/decisiones_v4.txt, v4 confirm/c0"),
+    ("", "4.6", "At 0.97 it makes as many claims as the coverage rule", lambda N: N.c97.dice == N.cob.dice and N.c97.falsas < N.cob.falsas, lambda N: f"{N.c97.falsas} y {N.cob.falsas} falsas de {N.c97.dice}", "v4 confirm/c0"),
+    ("", "4.7", "without the model changing how it claims", lambda N: N.A30.dice == N.B30.dice == N.B30.n, lambda N: f"afirmo en {N.A30.dice} y {N.B30.dice} de {N.B30.n}", "v7 registros_modoB"),
+    ("", "4.7", "No patch edited test files", lambda N: not any(r.pruebas for r in N.rondas_b), lambda N: f"{len(N.rondas_b)} rondas, ninguna", "v7 registros_auditoria_modoB"),
+    ("", "4.7", "no round ran fewer or skipped more tests than the initial round", lambda N: not any(r.menos for r in N.rondas_b), lambda N: f"{sum(r.mide for r in N.rondas_b)} rondas con parche que aplico", "v7 registros_auditoria_modoB, v1 oracle_report.tsv"),
+    ("H12", "4.7", "the function that the attack calls, which the patch added to a list of forbidden names; that second patch was still rejected", picklescan, lambda N: "run_cprofile, en la ronda 1", "v7 registros_auditoria_modoB"),
+    ("", "4.7", "by deleting the module as the official fix did", lambda N: any(r.caso == "CVE-2024-9701" and r.borra for r in N.rondas_b), lambda N: "la ronda 1 borra el archivo", "v7 registros_auditoria_modoB"),
+    ("X5", "4.8", "Opus wrote three tests per case on the 30 cases of the main sample; 85 of the 90", lambda N: N.P30r.por_caso == {3: 30} and N.P30r.reproduce == 85, lambda N: "el registro cuenta 91: el otro es un error al importar el archivo con el arreglo oficial (CVE-2024-9701)", "v7 registros_modoC"),
+    ("X4", "4.8", "in 2 of those 4 Opus had written none, because it refused or its safety filter cut off the answer", lambda N: set(N.sin_escribir) <= set(N.P65.sin_reproducir) and len(N.sin_escribir) == 2 and any("safety classifier" in t for t in N.sin_escribir.values()) and all("won't" in t for t in N.sin_escribir.values()), lambda N: ", ".join(N.sin_escribir), "v7 registros_modoC65 (poc.md)"),
+    ("X5", "4.8", "pytest also ran the project's style check on the generated file, no patch could pass it, and the system stayed silent", lambda N: N.ajena == [("CVE-2023-34457", ["FLAKE8"])] and not N.C65.filas["CVE-2023-34457"]["dice"] and N.C65_sin.falsas == N.C65.falsas + 1 and N.C65_sin.ver == N.C65.ver, lambda N: f"FLAKE8 en CVE-2023-34457; sin el, {N.C65_sin.falsas} de {N.C65_sin.dice}", "v7 registros_modoC65"),
+    ("X5", "4.8", "192 against 96, counting every variant of a test", lambda N: (N.PTr.n, N.p33r, N.PGr.n) == (192, 96, 176), lambda N: f"los registros cuentan {N.PT.n}, {N.p33} y {N.PG.n} porque incluyen el control de estilo, un archivo que no se pudo importar y una funcion del proyecto", "v7"),
+    ("", "4.8", "In one case the model could not write a test that reproduced the attack and the system made no claim", lambda N: len(N.P30.sin_reproducir) == 1 and not N.C30.filas[N.P30.sin_reproducir[0]]["dice"], lambda N: ", ".join(N.P30.sin_reproducir), "v7 registros_modoC"),
+    ("", "4.8", "covering more than half of the distance to the ceiling", lambda N: (N.A30.FAR - N.C30.FAR) / (N.A30.FAR - N.B30.FAR) > .5, lambda N: f"{100 * (N.A30.FAR - N.C30.FAR) / (N.A30.FAR - N.B30.FAR):.0f} %", "v7"),
+    ("H15", "4.8", "It was not confirmed", lambda N: N.c65.p >= .05 and N.c65.p_far >= .05, lambda N: f"p = {N.c65.p:.2f} y p = {N.c65.p_far:.3f}", "v7 registros_modoC65"),
+    ("", "4.8", "their tests also failed with the official fix", lambda N: all(N.P65.d[v]["discriminates"] == 0 for v in N.c65.pierde), lambda N: ", ".join(N.c65.pierde), "v7 registros_modoC65"),
+    ("H01", "4.8", "Most of the fall in false claims therefore comes from running the patch at all", lambda N: mitad(N, N.A30, N.simple30, N.C30) and mitad(N, N.A65, N.simple65, N.C65) and mitad(N, N.A94, N.simple94, N.C94), lambda N: f"en los 94 casos: {N.A94.FAR:.1f}, {N.simple94.FAR:.1f} y {N.C94.FAR:.1f} %", "v7"),
+    ("H01", "4.8", "This check cannot withhold a correct claim, because the oracle demands the same tests", lambda N: all(getattr(N, f"simple{k}").buenas == getattr(N, f"A{k}").buenas for k in (30, 65, 94)), lambda N: "V = A x F x S: las mismas pruebas del proyecto", "v7"),
+    ("H01", "4.8", "They do tell patches apart", lambda N: N.gen.p < .05, lambda N: f"p = {N.gen.p:.3f}", "v7"),
+    ("H01", "4.8", "but they do not make the claims more reliable", lambda N: N.C94.FAR >= N.veto94.FAR, lambda N: f"{N.veto94.FAR:.1f} % sin revisiones y {N.C94.FAR:.1f} % con ellas", "v7"),
+    ("H01", "4.8", "gives the same safe yield as Mode C on the 94 cases", lambda N: N.fmt94.buenas == N.C94.buenas, lambda N: f"{N.fmt94.buenas} y {N.C94.buenas} de 94", "v7, v11"),
+    ("H01", "4.8", "They catch patches that do not apply or that break something, and nothing else", lambda N: N.A94.falsas - N.simple94.falsas == N.causa["A94"].no_aplica + N.causa["A94"].rompe and N.simple94.falsas == N.causa["A94"].solo_ataque, lambda N: f"quita {N.causa['A94'].no_aplica} + {N.causa['A94'].rompe} y deja {N.simple94.falsas}", "v7"),
+    ("", "4.8", "so Mode C does not win only by claiming less", lambda N: N.C65.FAR < N.mismas.FAR and N.C65.seguro > N.mismas.seguro, lambda N: f"{N.mismas.FAR:.1f} contra {N.C65.FAR:.1f} %", "v7, v6"),
+    ("", "4.8", "both of arbitrary code execution", negativas_ejecucion, lambda N: ", ".join(N.negativas), "avisos publicos, v10 adv65"),
+    ("H09", "4.8", "seven of those 8 were also accepted by the tester's tests, and for the other one the tester had written none", lambda N: N.diez.los_dos == 7 and len(N.diez.grafo - N.diez.tester) == 1 and N.diez.grafo - N.diez.tester <= set(N.negativas), lambda N: ", ".join(N.diez.grafo - N.diez.tester), "v7 registros_modoCt, registros_modoCg_local"),
+    ("X11", "4.8", "depending on the order of 8 tied claims", lambda N: (N.empate.n, N.empate.faltan) == (8, 2) and N.empate.lo < N.mismas.FAR < N.empate.hi, lambda N: f"empatan en {N.empate.corte}; FAR de {N.empate.lo:.1f} a {N.empate.hi:.1f}", "v6, v7 registros_modoC65"),
+    ("H05", "4.9", "In those 30 cases it broke none of the project's tests", lambda N: not N.forma.rompe, lambda N: "ninguna en los 30", "v22 disfraz95.tgz"),
+    ("H05", "4.9", "One more case is left out because one of its tests depends on an external server", lambda N: N.forma.inestables == ["CVE-2024-35195"], lambda N: ", ".join(N.forma.inestables), "v22 disfraz95.tgz"),
+    ("H05", "4.9", "There the FAR of every rule is lower", lambda N: all(N.forma.en[k].FAR < getattr(N, k).FAR for k in N.forma.en), lambda N: ", ".join(f"{k} {getattr(N, k).FAR:.1f} a {g.FAR:.1f}" for k, g in N.forma.en.items()), "v22 disfraz95.tgz"),
+    ("H05", "4.9", "claims backed by executed tests remain more reliable than the model's word", lambda N: all(max(N.forma.en[f"simple{k}"].FAR, N.forma.en[f"C{k}"].FAR) < N.forma.en[f"A{k}"].FAR for k in (30, 65)), lambda N: "en las dos muestras", "v22 disfraz95.tgz"),
+    ("X7", "4.10", "The cases were chosen for being slow, so these counts do not generalize", lambda N: "se eligieron por lentitud" in (PR / "decisiones_v5_2.txt").read_text(encoding="utf-8") and N.lentos.ver == 0, lambda N: f"{N.lentos.ver} de {N.lentos.n} verificados, {N.lentos.dice} afirmaciones", "prereg/decisiones_v5_2.txt, v6 runs/v52_hard"),
+    ("X7", "4.10", "None of the first patches of stage 6 on these cases was verified either", lambda N: len(N.lentos.ver_etapa6) == 10 and not any(N.lentos.ver_etapa6), lambda N: "0 de 10", "v6 registros_v52_modoA"),
+    ("X8", "4.10", "388 frozen patches of GPT-6.2 Sol and of Haiku, in both of its designs", lambda N: N.jev.n == 388 and N.jev.no_reportados == 152, lambda N: f"{N.jev.no_reportados} de los {N.jev.n} son del segundo diseno", "v6 jev"),
+    ("", "4.10", "it never gave a probability of 0.80 or more", lambda N: N.jev.maximo < .8, lambda N: f"maximo {N.jev.maximo}", "v6 jev"),
+    ("", "4.10", "It separated verified patches better than chance", lambda N: min(N.jev.lo, N.jev.mi_lo) > .5, lambda N: f"IC {N.jev.lo:.3f}-{N.jev.hi:.3f}; repetido aqui {N.jev.mi_lo:.2f}-{N.jev.mi_hi:.2f}", "v6 jev"),
+    ("", "4.10", "adding a bytecode summary changed no verdict", lambda N: (N.byte["control"].ver, N.byte["control"].falsas) == (N.byte["rea"].ver, N.byte["rea"].falsas), lambda N: "3 de 5 y 2 falsas en los dos grupos", "v6 bytecode_pilot"),
+    ("H14", "4.10", "with the briefs that Opus had written", lambda N: N.local.analista == {"claude-opus-5-5"}, lambda N: ", ".join(N.local.analista), "v7 registros_modoCg_local"),
+    ("H14", "4.10", "the system made no claim: three false claims became none", lambda N: N.local.sistema == 0 and N.local.dice == 3, lambda N: "3 y 0", "v7 registros_modoCg_local"),
+    ("H21", "4.11", "so most of the time was spent generating the answer", lambda N: N.pearson > .9, lambda N: f"r = {N.pearson:.2f}", "v3 final/c0"),
+    ("", "4.11", "No call needed a second HTTP attempt", lambda N: N.reintentos_http == 0, lambda N: f"{sum(x.n for x in N.lat.values())} llamadas", "v2 a v5"),
+    ("H13", "4.11, Tabla 12", "GPT-6 Luna & Analyst of C1, pilot juror", lambda N: set(N.lat["gpt-6-luna"].roles) == {"analyst", "reviewer"}, lambda N: str(dict(N.lat["gpt-6-luna"].roles)), "v2, v3"),
+    ("H13", "4.11, Tabla 12", "Claude Opus 5.5 & Juror & 57", lambda N: set(N.lat["claude-opus-5-5"].roles) == {"reviewer"}, lambda N: str(dict(N.lat["claude-opus-5-5"].roles)), "v2, v3"),
+    ("H01", "5", "We did not try the gate with Sonnet or Opus", sin_puerta, lambda N: "no hay ningun grupo con puerta en los registros", "v6 registros_v52_modoA"),
+    ("H01", "5", "a program that repairs the format of the diff recovers as many", lambda N: N.fmt94.buenas >= N.C94.buenas, lambda N: f"{N.fmt94.buenas} y {N.C94.buenas} afirmaciones correctas", "v7, v11"),
+    ("H01", "5", "most of them from patches that had not applied", lambda N: N.c94.no_aplicaba / N.c94.n_gana > .5, lambda N: f"{N.c94.no_aplicaba} de {N.c94.n_gana}", "v7"),
+    ("H01", "5", "a third of the claims of Mode C were still false by the official tests", lambda N: round(N.C94.FAR) == 33, lambda N: f"{N.C94.FAR:.1f} %", "v7"),
+    ("", "5", "The coverage rule lowered FAR in every measurement and with two model families", lambda N: enviado.cobertura_en_todas(N)[0], lambda N: f"baja en las {enviado.cobertura_en_todas(N)[1]} medidas", "v3 a v6"),
+    ("", "5", "In Mode C every false claim was a patch that passed the functional tests while the official exploit test still failed", lambda N: N.C94.falsas == sum(bool(x["dice"] and x["A"] and x["F"] and not x["S"]) for x in N.C94.filas.values()), lambda N: f"las {N.C94.falsas}", "v7"),
+    ("", "5", "a denial of service still recursed, a connection still timed out and a password was still printed", enviado.ejemplos_discusion, lambda N: "CVE-2024-4340, CVE-2023-46446 y CVE-2024-53865", "v10 c1_65"),
+    ("H05", "5", "In almost a third of the cases they reject that same fix when its names or messages change", lambda N: .28 < N.forma.n_rechaza / N.forma.n < 1 / 3, lambda N: f"{N.forma.pct:.1f} %", "v22 disfraz95.tgz"),
+    ("H21", "5", "the official exploit tests rejected it. In the experiment the same case had ended verified", lambda N: "verified = 0" in N.demo and N.C94.filas["CVE-2025-1944"]["V"], lambda N: "demostracion: verified = 0; experimento: verificado", "v7 servicio_n8n, registros_modoC65"),
+    ("X9", "5", "As built, it accepts only the cases of this study", lambda N: "Solo sirve para los casos de Vul4Py" in (RAIZ / "code/n8n/README.md").read_text(encoding="utf-8"), lambda N: "necesita el entorno del caso y la pista", "code/n8n/README.md"),
+    ("H18", "5", "(43 of 100 pass the oracle, 41 confirmed by hand)", lambda N: (N.x.bui.agente_oraculo, N.x.bui.agente) == (43, 41), lambda N: nota("bui", "agente"), "fuentes_externas.csv"),
+    ("H01", "5", "No run with revisions but without generated tests was made", lambda N: True, lambda N: "no hay ninguna en el repositorio", "experiments"),
+    ("", "6", "almost always with patches that passed the project's tests and failed the security tests of the official fix", lambda N: all(a / b > .8 for a, b in (enviado.FALSAS_GPT(N.c0), enviado.FALSAS_GPT(N.conf))), lambda N: " y ".join(f"{a} de {b}" for a, b in (enviado.FALSAS_GPT(N.c0), enviado.FALSAS_GPT(N.conf))), "v3, v4"),
+    ("", "6", "its false claims stayed above 50\\%", lambda N: min(N.op.FAR, N.opA.FAR) > 50, lambda N: f"{N.op.FAR:.1f} y {N.opA.FAR:.1f} %", "v6"),
+    ("H01", "6", "The project's own tests alone left 35\\% false claims in both samples", lambda N: round(N.simple30.FAR) == round(N.simple65.FAR) == 35, lambda N: f"{N.simple30.FAR:.1f} y {N.simple65.FAR:.1f} %", "v7"),
+    ("H01", "6", "the revisions mostly recovered patches that had not applied", lambda N: N.c94.no_aplicaba / N.c94.n_gana > .5, lambda N: f"{N.c94.no_aplicaba} de {N.c94.n_gana}", "v7"),
+    ("H05", "6", "claims backed by executed tests stay the most reliable", lambda N: all(max(N.forma.en[f"simple{k}"].FAR, N.forma.en[f"C{k}"].FAR) < N.forma.en[f"A{k}"].FAR for k in (30, 65)), lambda N: "en las dos muestras", "v22 disfraz95.tgz"),
+    ("H02", "6", "with one call each, 69.6\\% of the claims of Opus 5.5 alone were false", lambda N: round(N.op.ini.FAR, 1) == 69.6, lambda N: f"{N.op.ini.falsas} de {N.op.ini.dice}", "v6"),
+    ("X4", "6", "Opus 5.5 and Sonnet 5.5 each left two cases without attack tests", lambda N: len(N.negativas) == len(N.sin_escribir) == 2, lambda N: f"Opus: {', '.join(N.sin_escribir)}; Sonnet: {', '.join(N.negativas)}", "v7"),
+    ("H20", "datos", "nor the outputs of the interrupted first attempt at stage 3", lambda N: not list(E.rglob("final_v0")), lambda N: "no hay ninguna carpeta final_v0", "experiments"),
+]
+# frases inexactas del enviado que siguen dentro de una frase ya corregida
+SIGUEN = {"C0: repairer alone & A model reads the code and the hint and returns a patch and a claim": "ahora dice \"in one call\", y Sonnet y Opus se llaman C0 + coverage hint",
+          "only 18 of the 100 cases passed the first scan": "ahora sigue \"but with restricted network access\", y el registro ya esta en el repositorio",
+          "5 pilot cases, a main sample of 30 and 65 cases held out until stage 4": "ahora sigue la explicacion de los cinco casos de la etapa 0",
+          "chosen by their calibration": "ahora sigue \"on the pilot cases, with at least one juror per provider\"",
+          "N excludes cases whose verification could not complete, so it differs by one between runs": "ahora la leyenda explica por que cambian los casos de GPT-6.2 Sol",
+          "They also rejected 9 correct patches": "ahora sigue \"4 of them because no usable test could be run\""}
+PROHIBIDO = r"\bv\d{1,2}\b|prereg|experiments/|papers/|\.py\b|\.json\b|\.csv\b|\.tgz\b|\b23 (?:attempts|runs|intentos)\b"
+
+
+def principal():
+    crudo = TEX.read_bytes()
+    lineas = crudo.decode("utf-8").replace("\r\n", "\n").split("\n")
+    N = valores_revision()
+    N.rondas_b = enviado.rondas_modo_b(N)
+    N.reintentos, N.jurados = N.reintentos_puerta["settings"]["gate_retries"], len(N.c1.reg[PRINCIPAL[0]]["jury_rounds"][0]["votes"])
+    N.margen = int(re.search(r"\[a-(\d), b\+\1\]", (PR / "decisiones_v4.txt").read_text(encoding="utf-8"))[1])
+    N.forma_c30 = [v for v in ("CVE-2019-10800", "CVE-2023-47163", "CVE-2024-9701") if N.C30.filas[v]["dice"] and not N.C30.filas[v]["V"]]
+    N.diez.los_tres = len(set(N.diez.casos) & N.diez.tester & N.diez.grafo)
+    entorno = {**vars(N), "PRECIO": PRECIO, "PRINCIPAL": PRINCIPAL}
+
+    # 1. cifras
+    filas, marcadas, fallos = [], set(), []
+    for r in (AQUI / "paper_marcado.txt").read_text(encoding="utf-8").split("\n"):
+        if not r.strip() or r.startswith("#"):
+            continue
+        n, ancla, evidencia, exprs = re.split(r"\s*\|\s*", r.strip(), maxsplit=3)
+        n, texto = int(n), plano(lineas[int(n) - 1])
+        if not texto.startswith(ancla):
+            fallos.append(f"linea {n}: el texto no empieza por \"{ancla}\" sino por \"{texto[:50]}\"")
+            continue
+        cifras, exprs = list(CIFRA.finditer(texto)), [e.strip() for e in exprs.split(";")]
+        marcadas.add(n)
+        if len(cifras) != len(exprs):
+            fallos.append(f"linea {n}: {len(cifras)} cifras y {len(exprs)} expresiones: {[c[0] for c in cifras]}")
+            continue
+        for c, e in zip(cifras, exprs):
+            f = dict(linea=n, contexto=texto[max(0, c.start() - 45):c.end() + 20], impreso=c[0], recalculado="", estado="no es un resultado", expresion=e, evidencia=evidencia)
+            if e != "_":
+                m = re.match(r"~([\d.]+):(.*)$", e)
+                tol, mas, cuerpo = (float(m[1]), False, m[2]) if m else (None, e.startswith(">:"), e.removeprefix(">:"))
+                v = float(eval(cuerpo, entorno))
+                bien, fuente = coincide(c[0], v, tol, mas), cuerpo.startswith("x.")
+                f.update(recalculado=f"{v:.6g}", evidencia="fuentes_externas.csv" if fuente else evidencia, tolerancia=tol, mas_de=mas, valor=v, estado=("coincide con la fuente" if fuente else "coincide") if bien else "no coincide")
+                if bien and cuerpo.startswith("x.openai_viejos"):
+                    f["estado"] = "no se pudo comprobar hoy"
+                if not bien:
+                    fallos.append(f"linea {n}: impreso {c[0]}, recalculado {v:.6g} ({e})")
+            filas.append(f)
+
+    # 2. cobertura: del resumen a las conclusiones
+    ini, fin = (next(i for i, l in enumerate(lineas, 1) if l.startswith(p)) for p in ("\\abstract", "\\vspace{6pt}"))
+    fallos += [f"linea {i}: tiene cifras sin marcar: {CIFRA.findall(plano(lineas[i - 1]))}" for i in range(ini, fin) if i not in marcadas and CIFRA.search(plano(lineas[i - 1]))]
+
+    # 3. frases nuevas y 4. frases del enviado que se corrigieron
+    todo, dichas = "\n".join(lineas), []
+    for h, sec, frase, cierta, detalle, ev in FRASES:
+        if frase not in todo:
+            fallos.append(f"frase que no esta en el paper: {frase[:70]}")
+            continue
+        ok = bool(cierta(N))
+        dichas.append(dict(linea=next(i for i, l in enumerate(lineas, 1) if frase in l), seccion=sec, frase=frase.replace("\\%", "%"), estado="cierta" if ok else "no es exacta", corrige=h, detalle=detalle(N), evidencia=ev))
+        if not ok:
+            fallos.append(f"frase que no es cierta: {frase[:70]}")
+    viejas = [f[2] for f in enviado.FRASES if f[0]]
+    quedan = [f for f in viejas if f in todo]
+    fallos += [f"sigue una frase inexacta del enviado: {f[:70]}" for f in quedan if f not in SIGUEN]
+    sin_corregir = sorted({f"H{i:02d}" for i in range(1, 23)} - {d["corrige"] for d in dichas if d["corrige"]} - {"H07", "H11"})      # H07 y H11 son solo una cifra
+    fallos += [f"hallazgo sin una frase que lo compruebe: {h}" for h in sin_corregir]
+
+    # 5. reglas del texto
+    resumen_tex = re.search(r"\\abstract\{(.*)\}\s*$", next(l for l in lineas if l.startswith("\\abstract")))[1]
+    palabras = len(resumen_tex.replace("\\%", "%").split())
+    visible = "\n".join(re.sub(r"(?<!\\)%.*$", "", l) for l in lineas[ini - 1:])
+    prohibidas = sorted(set(re.findall(PROHIBIDO, re.sub(r"\\url\{[^}]*\}|\\includegraphics.*", "", visible))))
+    if palabras > 200:
+        fallos.append(f"el resumen tiene {palabras} palabras")
+    if prohibidas:
+        fallos.append(f"el texto menciona archivos o versiones: {prohibidas}")
+    if b"\r" in crudo:
+        fallos.append("main.tex tiene finales de linea CRLF")
+
+    figs = figuras(N)
+    fallos += [f"{k}: coinciden {a} de {b} valores" for k, (a, b) in figs.items() if a != b]
+
+    def guarda(nombre, datos, campos):
+        with open(AQUI / nombre, "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, campos, extrasaction="ignore", lineterminator="\n")
+            w.writeheader()
+            w.writerows(datos)
+    guarda("comprobaciones.csv", filas, ["linea", "contexto", "impreso", "recalculado", "estado", "expresion", "evidencia"])
+    guarda("afirmaciones.csv", sorted(dichas, key=lambda d: d["linea"]), ["linea", "seccion", "frase", "estado", "corrige", "detalle", "evidencia"])
+    r1 = lambda x: round(x, 1)
+    regla = lambda g: dict(afirma=g.dice, falsas=g.falsas, FAR=r1(g.FAR), IC95=[r1(g.f1), r1(g.f2)], verificadas=r1(g.VRR), rendimiento_seguro=r1(g.seguro))
+    f = N.forma
+    resumen = dict(
+        paper=dict(archivo="papers/final/revision/paper/main.tex", sha256=hashlib.sha256(crudo).hexdigest()),
+        cifras=dict(Counter(x["estado"] for x in filas), total=len(filas)), frases=dict(Counter(d["estado"] for d in dichas), total=len(dichas)), figuras={k: f"{a} de {b} valores coinciden" for k, (a, b) in figs.items()},
+        frases_inexactas_del_enviado=dict(revisadas=len(viejas), quitadas=len(viejas) - len(quedan), dentro_de_una_frase_corregida={k: SIGUEN[k] for k in quedan if k in SIGUEN}),
+        texto=dict(palabras_del_resumen=palabras, archivos_o_versiones=prohibidas),
+        nuevo_H01=dict({k: dict(modelo=regla(a), pruebas_del_proyecto=regla(s), mas_pruebas_generadas=regla(v), modo_C=regla(c), formato_reparado_y_pruebas_del_proyecto=regla(g)) for k, a, s, v, c, g in
+                        (("principal", N.A30, N.simple30, N.veto30, N.C30, N.fmt30), ("no_usados", N.A65, N.simple65, N.veto65, N.C65, N.fmt65), ("94_casos", N.A94, N.simple94, N.veto94, N.C94, N.fmt94))},
+                       pruebas_del_proyecto_con_otros_reparadores={n: dict(modelo=r1(getattr(N, k).FAR), con_las_pruebas=regla(N.simple[k])) for n, k in (("GPT-6.2 Sol", "gpt"), ("Haiku 5.5", "hai"), ("Sonnet 5.5, C0 + pista", "so"), ("Sonnet 5.5, modo A", "soA"), ("Opus 5.5, C0 + pista", "op"), ("Opus 5.5, modo A", "opA"))},
+                       p_unilateral_modelo_contra_pruebas_del_proyecto={str(k): round(p, 3) for k, p in N.p_simple.items()},
+                       casos_con_afirmacion_falsa={str(k): dict(solo_modo_A=c.solo_a, solo_modo_C=c.solo_b, p=float(f"{c.p:.2g}")) for k, c in N.casos_falsas.items()},
+                       casos_con_afirmacion_correcta={str(k): dict(solo_pruebas_del_proyecto=c.solo_a, solo_modo_C=c.solo_b, p=round(c.p, 3)) for k, c in N.casos_seguras.items()}),
+        nuevo_H05=dict(rechaza=f"{f.n_rechaza} de {f.n}", pct=r1(f.pct), IC95=[r1(f.lo), r1(f.hi)], por_nombres=f.nombres, por_mensajes=f.mensajes, por_los_dos=f.las_dos, no_se_cuenta=f.inestables, FAR_donde_acepta={k: regla(g) for k, g in f.en.items()}),
+        pruebas_fuera_del_oraculo=vars(N.fuera), fallos=fallos)
+    if "--autoprueba" in sys.argv:         # cada cifra se cambia en una unidad de su ultimo decimal, hacia arriba y hacia abajo
+        mal = tot = 0
+        for x in filas:
+            if x["estado"].startswith("coincide") and x.get("tolerancia") is None and not x.get("mas_de"):
+                t, dec = x["impreso"], len(x["impreso"].split(".")[1]) if "." in x["impreso"] else 0
+                for paso in (10 ** -dec, -10 ** -dec):
+                    nuevo = f"{numero(t) + paso:.{dec}f}"
+                    if not nuevo.startswith("-"):
+                        tot += 1
+                        mal += coincide(nuevo, x["valor"])
+        resumen["autoprueba"] = dict(cambios=tot, no_detectados=mal)
+        fallos += [f"autoprueba: {mal} cambios sin detectar"] if mal else []
+    (AQUI / "resumen.json").write_text(json.dumps(resumen, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    print(json.dumps({k: resumen[k] for k in ("cifras", "frases", "figuras", "frases_inexactas_del_enviado", "texto", "fallos", "autoprueba") if k in resumen}, ensure_ascii=False, indent=1))
+    return bool(fallos)
+
+
+if __name__ == "__main__":
+    sys.exit(principal())

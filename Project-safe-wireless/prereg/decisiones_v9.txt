@@ -1,0 +1,9 @@
+# v9: jornada de réplicas. Diseño fijado el 2026-11-23 y auditado; NO se corrió
+estado=diseño fijado antes de capturar; sin datos
+diseno=Safe-Wireless-Compartido/sesiones/2026-11-23_claude_diseno_replicas_v2/DISENO_REPLICAS_v2.md, sha256 al 2026-12-26: 762659704b55315aec13e45d405d61129c3000556bed20fd28879eb5164cbcdf; guía de sesión v11 en la misma carpeta
+
+pregunta=la repetibilidad entre sesiones de la misma marca, y si el contraste de cada marca cambia al mover el receptor unos 6 cm (media longitud de onda a 2,462 GHz) más de lo que permite esa repetibilidad
+diseno_resumen=4 marcas x 2 posiciones del receptor x 2 réplicas = 16 sesiones en un día; bloques P0-P1-P1-P0 con filas de un cuadrado de Williams (semilla 20261123); protocolo P04 dentro de cada sesión
+paradas=hasta 2 intentos extra por lugar, 22 intentos y 8 horas en total; se detiene si el diagnóstico falla dos veces o el canal no es el registrado
+por_que_no_se_corrio=el ESP32 prestado se devolvió y no hay un espacio fijo para el montaje
+para_retomarlo=revisar la potencia: cuántas sesiones hacen falta para que el IC de v7 excluya 0; actualizar el diseño con lo aprendido y escribir decisiones_v10.txt antes de capturar

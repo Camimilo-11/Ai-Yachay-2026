@@ -1,0 +1,14 @@
+# v1: piloto de presencia con CSI de un ESP32. Archivo reconstruido el 2026-12-26 desde safe-wirreles/results/esp32 (30-oct-2026) y el manuscrito V7
+estado=ajustes del bosque fijados antes de evaluar; las dos líneas base (mayoría y logística) se añadieron después de ver el bosque: esa comparación es exploratoria
+
+pregunta=si 12 resúmenes de CSI distinguen sala vacía de persona presente (quieta o caminando)
+datos=3 rondas en una campaña, cada una con su propia referencia vacía; 183 ventanas de 2 s, 165 aceptadas (84 vacías, 81 con persona: 42 quieta, 39 caminando). Etiquetas confirmadas por Camilo, sin verificación externa
+hardware=ESP32-D0WD-V3 rev 3.1, ESP-IDF v6.1, ejemplo esp-csi csi_recv_router en el commit 8633d67152db2808f141cc1595970aa9cf406045 con un parche local documentado
+particiones=3 pliegues: entrena con 2 rondas y evalúa la tercera
+modelo=bosque aleatorio de 200 árboles, profundidad 5, hoja mínima 3, pesos balanceados, semilla 0, umbral 0,5
+lineas_base=mayoría del entrenamiento; regresión logística L2, C=1, pesos balanceados
+
+resultado=bosque: BA 69,64 %, sensibilidad 54/81, falsas alarmas 23/84; logística: BA 61,93 %, falsas alarmas 37/84; mayoría: 50 %
+lectura=la sensibilidad con persona quieta del bosque varió 0 %, 100 % y 85,7 % entre rondas: inestable
+limites=165 ventanas no son 165 personas; 3 rondas de un día; un cuarto; sin intervalos válidos con tres rondas
+privado=los CSV crudos tienen la MAC y quedan en safe-wireless-capturas. Público: el conjunto de 165 filas y 12 características

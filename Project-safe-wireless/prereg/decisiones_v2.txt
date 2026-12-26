@@ -1,0 +1,16 @@
+# v2: ablación del aprendizaje EM de DFLT y lecturas eliminadas. Resumen escrito el 2026-12-26; las reglas originales se fijaron el 2026-11-05
+estado=fijado antes de la comparación
+protocolo_ablacion=safe-wireless-seis-p1-y-dflt/outputs/DFLT_EM_4_variantes_sin_alteraciones_20261105/PROTOCOLO.json, sha256 74cdbc446f8781a67690d8db3d084afb24405bd1a0c2a7513b5e72635f40632f (huella guardada junto al protocolo)
+protocolo_lecturas_eliminadas=DFLT-OFFLINE-TRAJECTORIES-10PCT-20MASKS-80RUNS-20261105, fijado 2026-11-05T19:56:37-05:00; PROTOCOLO.json sha256 a7a6d8366bb6cf38bd786942c23f16a2fa7ee3f5bf50ac76cd7c948a4e77b714
+
+pregunta=qué parte del aprendizaje EM de DFLT (Kaltiokallio et al. 2021) reduce el error de posición: la señal del enlace (mu, phi), el ruido (sigma^2) o ambos
+datos=grabaciones públicas de DFLT en el commit de referencia: 20 nodos IEEE 802.15.4, área abierta y apartamento, 1, 4 y 16 canales, 3 trayectorias por configuración = 18 casos; una persona caminando por grabación
+variantes=fixed (parámetros calibrados), signal (aprende mu y phi), noise (aprende sigma^2), full (algoritmo original)
+pasadas=0 a 10; se puntúa siempre la pasada 10, sin elegir la mejor
+medida=RMSE de posición del filtro causal (cm), sobre filas con posición de referencia; las cifras agregadas pesan cada caso por su número de posiciones
+lecturas_eliminadas=10 % de las lecturas válidas al azar con máscara fija, 5 máscaras por trayectoria, en los 6 casos de 16 canales
+
+resultado=fixed 113,2; signal 62,6; noise 75,5; full 37,8 cm (1.079.740 posiciones). full < fixed en 18 de 18 casos; full es la mejor en 17 de 18 (en el otro, signal gana por 0,19 cm). Abierto 16 canales: 17,67 cm reproducidos frente a 17,79 cm del script de los autores
+resultado_lecturas=full es la mejor en 15 de 15 máscaras del apartamento y 10 de 15 del área abierta; en las trayectorias abiertas 1 y 3, dos de cinco máscaras terminan en 37,9-41,5 cm frente a 17,3-17,5 cm con todas las lecturas
+auditoria=las métricas de 156 corridas se recalcularon desde los errores por fila; las corridas sin eliminación son idénticas bit a bit a las históricas
+limites=retrospectivo: código, modelo y grabaciones son de los autores; este proyecto añade el envoltorio que restringe el paso M, las máscaras y el análisis. Aprender y puntuar en la misma grabación

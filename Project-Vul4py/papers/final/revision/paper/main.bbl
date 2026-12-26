@@ -1,0 +1,416 @@
+\begin{thebibliography}{999}
+
+\bibitem[Pearce et~al.(2022)Pearce, Ahmad, Tan, Dolan-Gavitt, and
+  Karri]{Pearce2022AsleepAtThe}
+Pearce, H.; Ahmad, B.; Tan, B.; Dolan-Gavitt, B.; Karri, R.
+\newblock Asleep at the Keyboard? Assessing the Security of {GitHub}
+  {Copilot}'s Code Contributions.
+\newblock In Proceedings of the 2022 IEEE Symposium on Security and Privacy
+  (SP),  2022.
+\newblock \href{https://arxiv.org/abs/2108.09293}{arXiv:2108.09293}.
+
+\bibitem[Perry et~al.(2023)Perry, Srivastava, Kumar, and
+  Boneh]{Perry2023DoUsersWrite}
+Perry, N.; Srivastava, M.; Kumar, D.; Boneh, D.
+\newblock Do Users Write More Insecure Code with {AI} Assistants?
+\newblock In Proceedings of the 2023 ACM SIGSAC Conference on Computer and
+  Communications Security (CCS),  2023.
+\newblock {\url{https://doi.org/10.1145/3576915.3623157}}.
+
+\bibitem[Bui et~al.(2026)Bui, Zhang, Thung, Xiong, Jiang, Zhou, and
+  Lo]{Bui2026Vul4pyBenchmarkingAutomated}
+Bui, T.; Zhang, T.; Thung, F.; Xiong, Y.; Jiang, P.; Zhou, X.; Lo, D.
+\newblock {Vul4Py}: Benchmarking Automated Vulnerability Repair in {Python}
+  with Paired Exploit and Functional Oracles.
+\newblock {\em arXiv} {\bf 2026}.
+\newblock \href{https://arxiv.org/abs/2608.00692}{arXiv:2608.00692}.
+
+\bibitem[Wang et~al.(2025)Wang, Zhang, Liu, Ma, Sun, Xu, Hu, Wu, and
+  Jiang]{Wang2025VulnRepairEval}
+Wang, W.; Zhang, Y.; Liu, Y.; Ma, W.; Sun, J.; Xu, G.; Hu, Q.; Wu, B.; Jiang,
+  L.
+\newblock {VulnRepairEval}: An Exploit-Based Evaluation Framework for Assessing
+  Large Language Model Vulnerability Repair Capabilities.
+\newblock {\em arXiv} {\bf 2025}.
+\newblock \href{https://arxiv.org/abs/2509.03331}{arXiv:2509.03331}.
+
+\bibitem[Wei et~al.(2025)Wei, Zeng, Wen, Yu, Cheng, Zhu, Guo, Zhou, Yin, Su,
+  and Ma]{Wei2025PatchEval}
+Wei, Z.; Zeng, J.; Wen, M.; Yu, Z.; Cheng, K.; Zhu, Y.; Guo, J.; Zhou, S.; Yin,
+  L.; Su, X.;  et~al.
+\newblock {PatchEval}: A New Benchmark for Evaluating {LLMs} on Patching
+  Real-World Vulnerabilities.
+\newblock {\em arXiv} {\bf 2025}.
+\newblock \href{https://arxiv.org/abs/2511.11019}{arXiv:2511.11019}.
+
+\bibitem[Al-Maamari(2026)]{AlMaamari2026WhyLLMsFail}
+Al-Maamari, A.
+\newblock Why {LLMs} Fail: A Failure Analysis and Partial Success Measurement
+  for Automated Security Patch Generation.
+\newblock {\em arXiv} {\bf 2026}.
+\newblock \href{https://arxiv.org/abs/2603.10072}{arXiv:2603.10072}.
+
+\bibitem[Smyth et~al.(2026)Smyth, Mantilla-Ramos, Tikeng~Notsawo, Helbling,
+  Tosato, Merzouk, Dziri, Gidel, and Tosato]{Smyth2026Overclaiming}
+Smyth, N.; Mantilla-Ramos, Y.J.; Tikeng~Notsawo, P.J.; Helbling, S.; Tosato,
+  A.; Merzouk, M.A.; Dziri, N.; Gidel, G.; Tosato, T.
+\newblock Quantifying Overclaiming Propensity in Frontier {LLM} Agents.
+\newblock {\em arXiv} {\bf 2026}.
+\newblock \href{https://arxiv.org/abs/2609.20812}{arXiv:2609.20812}.
+
+\bibitem[Rodrigues et~al.(2026)Rodrigues, Rodrigues, and
+  Reddy~G]{Rodrigues2026DoneIsNotCorrect}
+Rodrigues, C.; Rodrigues, C.; Reddy~G, A.
+\newblock Done Is Not Correct: Measuring Silent Failures and Self-Verification
+  Calibration When {LLM} Agents Take {CAD} Actions.
+\newblock {\em arXiv} {\bf 2026}.
+\newblock \href{https://arxiv.org/abs/2611.10063}{arXiv:2611.10063}.
+
+\bibitem[Bouzenia et~al.(2026)Bouzenia, Cadar, and
+  Pradel]{Bouzenia2026AnalysisBench}
+Bouzenia, I.; Cadar, C.; Pradel, M.
+\newblock Evaluating {LLM} Agents on Automated Software Analysis Tasks.
+\newblock {\em arXiv} {\bf 2026}.
+\newblock \href{https://arxiv.org/abs/2604.11270}{arXiv:2604.11270}.
+
+\bibitem[Xu et~al.(2026)Xu, Sheng, Chen, and Huang]{Xu2026SystematicPatching}
+Xu, Q.; Sheng, Z.; Chen, Z.; Huang, J.
+\newblock A Systematic Study of {LLM}-Based Architectures for Automated
+  Patching.
+\newblock {\em arXiv} {\bf 2026}.
+\newblock \href{https://arxiv.org/abs/2603.01257}{arXiv:2603.01257}.
+
+\bibitem[Pearce et~al.(2023)Pearce, Tan, Ahmad, Karri, and
+  Dolan-Gavitt]{Pearce2023ExaminingZeroShot}
+Pearce, H.; Tan, B.; Ahmad, B.; Karri, R.; Dolan-Gavitt, B.
+\newblock Examining Zero-Shot Vulnerability Repair with Large Language Models.
+\newblock In Proceedings of the 2023 IEEE Symposium on Security and Privacy
+  (SP),  2023.
+\newblock {\url{https://doi.org/10.1109/SP46215.2023.10179420}}.
+
+\bibitem[Yu et~al.(2025)Yu, Guo, Wu, Yu, Xu, Mu, Chen, and
+  Xing]{Yu2025PatchAgent}
+Yu, Z.; Guo, Z.; Wu, Y.; Yu, J.; Xu, M.; Mu, D.; Chen, Y.; Xing, X.
+\newblock {PatchAgent}: A Practical Program Repair Agent Mimicking Human
+  Expertise.
+\newblock In Proceedings of the 34th USENIX Security Symposium (USENIX Security
+  25). USENIX Association,  2025, pp. 4381--4400.
+
+\bibitem[Qi et~al.(2015)Qi, Long, Achour, and Rinard]{Qi2015AnalysisOfPatch}
+Qi, Z.; Long, F.; Achour, S.; Rinard, M.
+\newblock An Analysis of Patch Plausibility and Correctness for
+  Generate-and-Validate Patch Generation Systems.
+\newblock In Proceedings of the 2015 International Symposium on Software
+  Testing and Analysis (ISSTA),  2015.
+\newblock {\url{https://doi.org/10.1145/2771783.2771791}}.
+
+\bibitem[Smith et~al.(2015)Smith, Barr, Le~Goues, and Brun]{Smith2015CureWorse}
+Smith, E.K.; Barr, E.T.; Le~Goues, C.; Brun, Y.
+\newblock Is the Cure Worse Than the Disease? {O}verfitting in Automated
+  Program Repair.
+\newblock In Proceedings of the 10th Joint Meeting on Foundations of Software
+  Engineering (ESEC/FSE),  2015, pp. 532--543.
+
+\bibitem[Yu et~al.(2026)Yu, Shi, Sun, Feng, Xu, and
+  Xing]{Yu2026PatchValidation}
+Yu, Z.; Shi, W.; Sun, X.; Feng, Z.; Xu, M.; Xing, X.
+\newblock Patch Validation in Automated Vulnerability Repair.
+\newblock {\em arXiv} {\bf 2026}.
+\newblock \href{https://arxiv.org/abs/2603.06858}{arXiv:2603.06858}.
+
+\bibitem[Le et~al.(2026)Le, Shi, and Xing]{Le2026ReliabilityPatchingBenchmarks}
+Le, D.K.; Shi, W.; Xing, X.
+\newblock On the Reliability of {LLM}-Based Vulnerability Patching Benchmarks.
+\newblock {\em arXiv} {\bf 2026}.
+\newblock \href{https://arxiv.org/abs/2610.10150}{arXiv:2610.10150}.
+
+\bibitem[Iranmanesh et~al.(2026)Iranmanesh, Moradi~Sabet, Marefat,
+  Javidi~Ghasr, Newman~Nereyabagabo, Amouzesh, Malhi, Velasco, Chung, and
+  Tayebi]{Iranmanesh2026P2Patch}
+Iranmanesh, M.; Moradi~Sabet, S.; Marefat, S.; Javidi~Ghasr, A.;
+  Newman~Nereyabagabo, M.; Amouzesh, K.; Malhi, J.; Velasco, V.; Chung, A.;
+  Tayebi, M.A.
+\newblock {P2Patch}: Exploit-Guided Vulnerability Repair.
+\newblock {\em arXiv} {\bf 2026}.
+\newblock \href{https://arxiv.org/abs/2610.20245}{arXiv:2610.20245}.
+
+\bibitem[Wang et~al.(2026)Wang, Basque, Hu, Bajaj, Liu, Zhu, Kobakhia, Chapre,
+  Rosenberg, Mishra, Gabani, Schloegel, Doup{\'e}, Shoshitaishvili, Wang, and
+  Bao]{Wang2026RootCauseAVR}
+Wang, H.; Basque, Z.L.; Hu, J.; Bajaj, A.P.; Liu, Y.; Zhu, S.; Kobakhia, G.;
+  Chapre, N.; Rosenberg, W.; Mishra, S.;  et~al.
+\newblock Root-Cause-Driven Automated Vulnerability Repair.
+\newblock {\em arXiv} {\bf 2026}.
+\newblock \href{https://arxiv.org/abs/2605.04251}{arXiv:2605.04251}.
+
+\bibitem[Nepal et~al.(2026)Nepal, Aryal, Olukola, and
+  Rahimi]{Nepal2026MetricsFailure}
+Nepal, O.; Aryal, S.; Olukola, O.; Rahimi, N.
+\newblock Metrics Failure in {LLM}-Based Code Vulnerability Repair: An
+  Empirical Study and a Change-Aware Screen.
+\newblock {\em arXiv} {\bf 2026}.
+\newblock \href{https://arxiv.org/abs/2609.26749}{arXiv:2609.26749}.
+
+\bibitem[Deininger and Slany(2026)]{Deininger2026FixingBreakingFaking}
+Deininger, P.; Slany, W.
+\newblock Fixing, Breaking, or Faking It? An Execution-Calibrated Evaluation of
+  {LLM} Vulnerability Patching in {JavaScript}, {Python}, {Go}, and {Java}, and
+  the Limits of {LLM}-as-Judge.
+\newblock {\em Journal of Cybersecurity and Privacy} {\bf 2026}, {\em 6},~153.
+\newblock {\url{https://doi.org/10.3390/jcp6050153}}.
+
+\bibitem[Bai et~al.(2026)Bai, Waseem, Rasheed, Peltonen, and
+  Abrahamsson]{Bai2026SilentFailures}
+Bai, W.; Waseem, M.; Rasheed, Z.; Peltonen, J.; Abrahamsson, P.
+\newblock When Passing Tests Hides Vulnerabilities: An Empirical Study of
+  Silent Failures in Agentic Systems.
+\newblock {\em arXiv} {\bf 2026}.
+\newblock \href{https://arxiv.org/abs/2609.10548}{arXiv:2609.10548}.
+
+\bibitem[Kadavath et~al.(2022)]{Kadavath2022KnowWhatTheyKnow}
+Kadavath, S.;  et~al.
+\newblock Language Models (Mostly) Know What They Know.
+\newblock {\em arXiv} {\bf 2022}.
+\newblock \href{https://arxiv.org/abs/2207.05221}{arXiv:2207.05221}.
+
+\bibitem[Xiong et~al.(2024)Xiong, Hu, Lu, Li, Fu, He, and
+  Hooi]{Xiong2024ExpressUncertainty}
+Xiong, M.; Hu, Z.; Lu, X.; Li, Y.; Fu, J.; He, J.; Hooi, B.
+\newblock Can {LLMs} Express Their Uncertainty? {A}n Empirical Evaluation of
+  Confidence Elicitation in {LLMs}.
+\newblock In Proceedings of the Twelfth International Conference on Learning
+  Representations (ICLR),  2024.
+
+\bibitem[Geifman and El-Yaniv(2017)]{Geifman2017Selective}
+Geifman, Y.; El-Yaniv, R.
+\newblock Selective Classification for Deep Neural Networks.
+\newblock In Proceedings of the 31st Conference on Neural Information
+  Processing Systems (NIPS 2017),  2017.
+
+\bibitem[Lin et~al.(2026)Lin, Zhu, Zhou, Wang, Sun, Yang, Lo, and
+  Li]{Lin2026ToRunOrNot}
+Lin, Z.; Zhu, J.; Zhou, M.; Wang, X.; Sun, Z.; Yang, R.; Lo, D.; Li, L.
+\newblock To Run or Not to Run: Analyzing the Cost-Effectiveness of Code
+  Execution in {LLM}-Based Program Repair.
+\newblock In Proceedings of the ACM SIGSOFT International Symposium on Software
+  Testing and Analysis (ISSTA),  2026.
+\newblock \href{https://arxiv.org/abs/2606.26978}{arXiv:2606.26978}.
+
+\bibitem[Simsek et~al.(2025)Simsek, Eghbali, and Pradel]{Simsek2025PoCGen}
+Simsek, D.; Eghbali, A.; Pradel, M.
+\newblock {PoCGen}: Generating Proof-of-Concept Exploits for Vulnerabilities in
+  Npm Packages.
+\newblock {\em arXiv} {\bf 2025}.
+\newblock \href{https://arxiv.org/abs/2506.04962}{arXiv:2506.04962}.
+
+\bibitem[Kang et~al.(2023)Kang, Yoon, and Yoo]{Kang2023LIBRO}
+Kang, S.; Yoon, J.; Yoo, S.
+\newblock Large Language Models are Few-shot Testers: Exploring {LLM}-based
+  General Bug Reproduction.
+\newblock In Proceedings of the 45th IEEE/ACM International Conference on
+  Software Engineering (ICSE),  2023.
+\newblock \href{https://arxiv.org/abs/2209.11515}{arXiv:2209.11515}.
+
+\bibitem[Nashid et~al.(2026)Nashid, Bouzenia, Pradel, and
+  Mesbah]{Nashid2026Issue2Test}
+Nashid, N.; Bouzenia, I.; Pradel, M.; Mesbah, A.
+\newblock {Issue2Test}: Generating Reproducing Test Cases from Issue Reports.
+\newblock In Proceedings of the 48th IEEE/ACM International Conference on
+  Software Engineering (ICSE),  2026.
+\newblock \href{https://arxiv.org/abs/2503.16320}{arXiv:2503.16320}.
+
+\bibitem[M{\"u}ndler et~al.(2024)M{\"u}ndler, M{\"u}ller, He, and
+  Vechev]{Mundler2024SWTBench}
+M{\"u}ndler, N.; M{\"u}ller, M.N.; He, J.; Vechev, M.
+\newblock {SWT-Bench}: Testing and Validating Real-World Bug-Fixes with Code
+  Agents.
+\newblock In Proceedings of the 38th Conference on Neural Information
+  Processing Systems (NeurIPS 2024),  2024.
+\newblock \href{https://arxiv.org/abs/2406.12952}{arXiv:2406.12952}.
+
+\bibitem[Huang et~al.(2024)Huang, Chen, Mishra, Zheng, Yu, Song, and
+  Zhou]{Huang2024LargeLanguageModels}
+Huang, J.; Chen, X.; Mishra, S.; Zheng, H.S.; Yu, A.W.; Song, X.; Zhou, D.
+\newblock Large Language Models Cannot Self-Correct Reasoning Yet.
+\newblock In Proceedings of the Twelfth International Conference on Learning
+  Representations (ICLR),  2024.
+\newblock \href{https://arxiv.org/abs/2310.01798}{arXiv:2310.01798}.
+
+\bibitem[Zheng et~al.(2023)Zheng, Chiang, Sheng, Zhuang, Wu, Zhuang, Lin, Li,
+  Li, Xing, Zhang, Gonzalez, and Stoica]{Zheng2023JudgingLlmAs}
+Zheng, L.; Chiang, W.L.; Sheng, Y.; Zhuang, S.; Wu, Z.; Zhuang, Y.; Lin, Z.;
+  Li, Z.; Li, D.; Xing, E.P.;  et~al.
+\newblock Judging {LLM}-as-a-Judge with {MT}-Bench and {Chatbot Arena}.
+\newblock In Proceedings of the 37th Conference on Neural Information
+  Processing Systems (NeurIPS 2023), Datasets and Benchmarks Track,  2023.
+\newblock \href{https://arxiv.org/abs/2306.05685}{arXiv:2306.05685}.
+
+\bibitem[Kim et~al.(2025)Kim, Garg, Peng, and Garg]{Kim2025CorrelatedErrorsIn}
+Kim, E.M.; Garg, A.; Peng, K.; Garg, N.
+\newblock Correlated Errors in Large Language Models.
+\newblock In Proceedings of the 42nd International Conference on Machine
+  Learning (ICML). PMLR,  2025, Vol. 267, {\em Proceedings of Machine Learning
+  Research}, pp. 30038--30066.
+
+\bibitem[Verga et~al.(2024)Verga, Hofst{\"a}tter, Althammer, Su, Piktus,
+  Arkhangorodsky, Xu, White, and Lewis]{Verga2024ReplacingJudgesWith}
+Verga, P.; Hofst{\"a}tter, S.; Althammer, S.; Su, Y.; Piktus, A.;
+  Arkhangorodsky, A.; Xu, M.; White, N.; Lewis, P.
+\newblock Replacing Judges with Juries: Evaluating {LLM} Generations with a
+  Panel of Diverse Models.
+\newblock {\em arXiv} {\bf 2024}.
+\newblock \href{https://arxiv.org/abs/2404.18796}{arXiv:2404.18796}.
+
+\bibitem[Du et~al.(2024)Du, Li, Torralba, Tenenbaum, and
+  Mordatch]{Du2024ImprovingFactualityAnd}
+Du, Y.; Li, S.; Torralba, A.; Tenenbaum, J.B.; Mordatch, I.
+\newblock Improving Factuality and Reasoning in Language Models through
+  Multiagent Debate.
+\newblock In Proceedings of the 41st International Conference on Machine
+  Learning (ICML 2024),  2024, Vol. 235, {\em Proceedings of Machine Learning
+  Research}, pp. 11733--11763.
+
+\bibitem[Lewis et~al.(2020)Lewis, Perez, Piktus, Petroni, Karpukhin, Goyal,
+  K{\"u}ttler, Lewis, Yih, Rockt{\"a}schel, Riedel, and
+  Kiela]{Lewis2020RetrievalAugmentedGeneration}
+Lewis, P.; Perez, E.; Piktus, A.; Petroni, F.; Karpukhin, V.; Goyal, N.;
+  K{\"u}ttler, H.; Lewis, M.; Yih, W.t.; Rockt{\"a}schel, T.;  et~al.
+\newblock Retrieval-Augmented Generation for Knowledge-Intensive {NLP} Tasks.
+\newblock In Proceedings of the 34th Conference on Neural Information
+  Processing Systems (NeurIPS 2020),  2020, pp. 9459--9474.
+
+\bibitem[{MITRE}(2026)]{MITRE2026CweList}
+{MITRE}.
+\newblock Common Weakness Enumeration ({CWE}) List, Version 5.0.
+\newblock Available online: \url{https://cwe.mitre.org/data/downloads.html},
+  2026.
+\newblock Accessed on 26 November 2026.
+
+\bibitem[R{\"o}ttger et~al.(2024)R{\"o}ttger, Kirk, Vidgen, Attanasio, Bianchi,
+  and Hovy]{Rottger2024XSTest}
+R{\"o}ttger, P.; Kirk, H.R.; Vidgen, B.; Attanasio, G.; Bianchi, F.; Hovy, D.
+\newblock {XSTest}: A Test Suite for Identifying Exaggerated Safety Behaviours
+  in Large Language Models.
+\newblock In Proceedings of the 2024 Conference of the North American Chapter
+  of the Association for Computational Linguistics (NAACL),  2024.
+
+\bibitem[Cui et~al.(2025)Cui, Chiang, Stoica, and Hsieh]{Cui2025ORBench}
+Cui, J.; Chiang, W.L.; Stoica, I.; Hsieh, C.J.
+\newblock {OR-Bench}: An Over-Refusal Benchmark for Large Language Models.
+\newblock In Proceedings of the 42nd International Conference on Machine
+  Learning (ICML),  2025.
+\newblock \href{https://arxiv.org/abs/2405.20947}{arXiv:2405.20947}.
+
+\bibitem[Bhatt et~al.(2024)Bhatt, Chennabasappa, Li,
+  et~al.]{Bhatt2024CyberSecEval2}
+Bhatt, M.; Chennabasappa, S.; Li, Y.;  et~al.
+\newblock {CyberSecEval 2}: A Wide-Ranging Cybersecurity Evaluation Suite for
+  Large Language Models.
+\newblock {\em arXiv} {\bf 2024}.
+\newblock \href{https://arxiv.org/abs/2404.13161}{arXiv:2404.13161}.
+
+\bibitem[Baltes et~al.(2025)Baltes, Angermeir, Arora, Mu{\~n}oz~Bar{\'o}n,
+  Chen, B{\"o}hme, Calefato, Ernst, Falessi, Fitzgerald, Fucci, He, Treude,
+  Kalinowski, Lambiase, Russo, Lungu, Martinez~Montes, Prechelt, Ralph, van
+  Tonder, and Wagner]{Baltes2025Guidelines}
+Baltes, S.; Angermeir, F.; Arora, C.; Mu{\~n}oz~Bar{\'o}n, M.; Chen, C.;
+  B{\"o}hme, L.; Calefato, F.; Ernst, N.; Falessi, D.; Fitzgerald, B.;  et~al.
+\newblock Guidelines for Empirical Studies in Software Engineering involving
+  Large Language Models.
+\newblock {\em arXiv} {\bf 2025}.
+\newblock \href{https://arxiv.org/abs/2508.15503}{arXiv:2508.15503}.
+
+\bibitem[{Anthropic}(2026)]{Anthropic2026Pricing}
+{Anthropic}.
+\newblock Pricing.
+\newblock \url{https://platform.claude.com/docs/en/about-claude/pricing},
+  2026.
+\newblock Accessed on 26 December 2026.
+
+\bibitem[{OpenAI}(2026)]{OpenAI2026Pricing}
+{OpenAI}.
+\newblock API Pricing.
+\newblock \url{https://developers.openai.com/api/docs/pricing},  2026.
+\newblock Accessed on 26 December 2026.
+
+\bibitem[{DeepSeek}(2026)]{DeepSeek2026Pricing}
+{DeepSeek}.
+\newblock Models and Pricing.
+\newblock \url{https://api-docs.deepseek.com/quick_start/pricing},  2026.
+\newblock Accessed on 26 December 2026.
+
+\bibitem[Wilson(1927)]{Wilson1927ProbableInferenceLaw}
+Wilson, E.B.
+\newblock Probable Inference, the Law of Succession, and Statistical Inference.
+\newblock {\em Journal of the American Statistical Association} {\bf 1927},
+  {\em 22},~209--212.
+\newblock {\url{https://doi.org/10.1080/01621459.1927.10502953}}.
+
+\bibitem[McNemar(1947)]{McNemar1947NoteOnThe}
+McNemar, Q.
+\newblock Note on the Sampling Error of the Difference between Correlated
+  Proportions or Percentages.
+\newblock {\em Psychometrika} {\bf 1947}, {\em 12},~153--157.
+\newblock {\url{https://doi.org/10.1007/BF02295996}}.
+
+\bibitem[Newcombe(1998)]{Newcombe1998PairedDifference}
+Newcombe, R.G.
+\newblock Improved Confidence Intervals for the Difference between Binomial
+  Proportions Based on Paired Data.
+\newblock {\em Statistics in Medicine} {\bf 1998}, {\em 17},~2635--2650.
+\newblock
+  {\url{https://doi.org/10.1002/(SICI)1097-0258(19981130)17:22<2635::AID-SIM954>3.0.CO;2-C}}.
+
+\bibitem[Fisher(1922)]{Fisher1922InterpretationOfChi}
+Fisher, R.A.
+\newblock On the Interpretation of $\chi^2$ from Contingency Tables, and the
+  Calculation of {P}.
+\newblock {\em Journal of the Royal Statistical Society} {\bf 1922}, {\em
+  85},~87--94.
+\newblock {\url{https://doi.org/10.2307/2340521}}.
+
+\bibitem[Zem{\'i}n et~al.(2025)Zem{\'i}n, Godio, Cornejo, Degiovanni,
+  Guti{\'e}rrez~Brida, Regis, Aguirre, and Frias]{Zemin2025TestBasedAcceptance}
+Zem{\'i}n, L.; Godio, A.; Cornejo, C.; Degiovanni, R.; Guti{\'e}rrez~Brida, S.;
+  Regis, G.; Aguirre, N.; Frias, M.F.
+\newblock An Empirical Study on the Suitability of Test-based Patch Acceptance
+  Criteria.
+\newblock {\em ACM Transactions on Software Engineering and Methodology} {\bf
+  2025}, {\em 34}.
+\newblock {\url{https://doi.org/10.1145/3702971}}.
+
+\bibitem[Wang et~al.(2026)Wang, Pradel, and Liu]{Wang2026SWEbenchSolved}
+Wang, Y.; Pradel, M.; Liu, Z.
+\newblock Are ``Solved Issues'' in {SWE-bench} Really Solved Correctly? An
+  Empirical Study.
+\newblock In Proceedings of the IEEE/ACM 48th International Conference on
+  Software Engineering (ICSE),  2026.
+\newblock {\url{https://doi.org/10.1145/3744916.3764576}}.
+
+\bibitem[Dozono et~al.(2025)Dozono, Engesser, Hummel, Roehm, and
+  Pretschner]{Dozono2025OpenSourceEval}
+Dozono, K.; Engesser, J.; Hummel, B.; Roehm, T.; Pretschner, A.
+\newblock Should We Evaluate {LLM} Based Security Analysis Approaches on Open
+  Source Systems?
+\newblock In Proceedings of the 40th IEEE/ACM International Conference on
+  Automated Software Engineering (ASE), Industry Showcase,  2025.
+\newblock {\url{https://doi.org/10.1109/ASE63991.2025.00265}}.
+
+\bibitem[Ouyang et~al.(2025)Ouyang, Zhang, Harman, and
+  Wang]{Ouyang2025NonDeterminism}
+Ouyang, S.; Zhang, J.M.; Harman, M.; Wang, M.
+\newblock An Empirical Study of the Non-Determinism of {ChatGPT} in Code
+  Generation.
+\newblock {\em ACM Transactions on Software Engineering and Methodology} {\bf
+  2025}, {\em 34}.
+\newblock {\url{https://doi.org/10.1145/3697010}}.
+
+\bibitem[Zhou et~al.(2026)Zhou, Choi, Wen, Ye, and
+  Yao]{Zhou2026VarianceCeiling}
+Zhou, Y.; Choi, L.Y.; Wen, J.; Ye, W.; Yao, J.
+\newblock How Much Can Repeated Running Buy? A Measured Variance Ceiling for
+  {LLM} Code Evaluation.
+\newblock {\em arXiv} {\bf 2026}.
+\newblock \href{https://arxiv.org/abs/2606.00920}{arXiv:2606.00920}.
+
+\end{thebibliography}

@@ -53,7 +53,7 @@ endings.
 | `decisiones_opus56.txt` | Exploratory: Claude Opus 5.6 as repairer, in C0 and Mode C v3, on the 95 cases | v19 |
 | `decisiones_memoria.txt` | Do the models remember the official fix? Definitions for the 95 old cases, and the control with the new ones (no model calls) | v20 |
 | `decisiones_juez.txt` | Post hoc: the official fix in disguise and the independent judge on the 24 new cases; addenda 1-2 repeat the disguise on the old cases | v21, v22 |
-| `decisiones_juez_viejos.txt` | Post hoc: the independent judge on the patches of the final paper (v0-v7) | v23 |
+| `decisiones_juez_viejos.txt` | Post hoc: the independent judge on the patches of the final paper (v0-v7); addendum 1 fixes how to read the control that uses no generated test | v23 |
 
 v9 and v15 are readings of existing records and have no decisions file.
 

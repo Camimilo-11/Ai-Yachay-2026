@@ -13,6 +13,7 @@ unpatched, and the upstream fix passes both). See `results/figures/fig_environme
 
 | File | Content |
 |---|---|
+| `../../code/sandbox_validation/case_status.csv` | the first scan with the public release, before the instance: column `rounds`, step `r0` (18 OK, 50 unexpected results, 31 broken installs, 1 without oracle signal). It ran in a sandbox with restricted network access, which affected 7 of the 82 cases that did not pass |
 | `scan_report_round0.tsv` ... `round5.tsv`, `scan_report.tsv` | scan of every case per build round (status OK, UNEXPECTED, INFRA_BROKEN) |
 | `oracle_report.tsv` | oracle control of every case (unpatched and upstream-fix test counts) |
 | `oracle_validation_mvp_cases.csv` | the first oracle validation, on the five v0 cases |

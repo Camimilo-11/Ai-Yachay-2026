@@ -1,0 +1,11 @@
+# v3: trayectoria reservada en DFLT. Resumen escrito el 2026-12-26; las reglas originales se congelaron el 2026-11-06
+estado=fijado antes del ajuste; retrospectivo y exploratorio porque las seis trayectorias de 16 canales ya se habían mirado
+protocolo=DFLT-RETROSPECTIVE-LOTO-FROZEN-PARAMETERS-20261106. Copia en Safe-Wireless-Compartido/fuentes/T/T05_PROTOCOLO_TRANSFERENCIA_CONGELADO.md, sha256 de esa copia al 2026-12-26: 1be3fa97f50484ad736ff5dc3339cdf7727fc6fa1cdda132e1108eb2e273e4c2
+
+pregunta=si los parámetros aprendidos con dos trayectorias reducen el error en la tercera, con los parámetros congelados
+datos=open_ch16.mat y apt_ch16.mat, 3 trayectorias cada uno: 6 pliegues
+regla=aprender exactamente 10 pasadas en las dos trayectorias de desarrollo, congelar el modelo (huella verificada antes y después de evaluar) y puntuar la tercera. Ni las posiciones de referencia ni las filas de prueba entran al aprendizaje
+criterio_descriptivo=full - fixed < 0 en al menos 5 de 6 pliegues, mediana pareada negativa, cobertura de full no menor que la de fixed y seis pliegues completos
+
+resultado=fixed 87,1; signal 42,5; noise 44,4; full 30,2 cm (366.080 posiciones). full < fixed en 6 de 6 pliegues, mediana 54,5 cm; full < signal en 5 de 6 (en el sexto, 0,93 cm peor). Se cumplieron los dos criterios descriptivos
+limites=mismo entorno y misma persona que en el aprendizaje; no es generalización a otras salas, personas ni equipos

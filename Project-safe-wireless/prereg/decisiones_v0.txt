@@ -1,0 +1,13 @@
+# v0: simulación RTI con ruido EM. Archivo reconstruido el 2026-12-26 desde report/manuscrito_v3 y resultados_preliminares/
+estado=diseño escrito antes en la propuesta (manuscrito V1); sin protocolo con huella; una sola semilla
+
+pregunta=si un modelo de ruido de dos gaussianas ajustado por EM mejora la localización por RTI en una sala simulada
+datos=sintéticos. Sala 6,4 x 6,4 m; 6 nodos (15 enlaces, 36 celdas, 30 consultas) y 12 nodos (66 enlaces, 100 celdas, 120 consultas). Ruido: mezcla con los valores publicados por Wilson y Patwari (2010)
+particiones=referencia, calibración, validación del ruido, huellas, desarrollo y prueba, con flujos aleatorios separados. Desarrollo elige alfa y K; prueba solo puntúa
+metodos=RTI Tikhonov; RTI con factor de Fisher del EM; Tikhonov con la regularización equivalente (control); K-NN ponderado; centro constante
+medida=error medio de localización y RMSE (m), cobertura
+semilla=7
+
+resultado=6 nodos: error medio 3,653 (Tikhonov), 3,530 (Fisher y su control), 2,529 (K-NN), 2,357 m (centro). 12 nodos: 2,333 / 2,433 / 2,433 / 2,408 / 2,483 m
+lectura=la mezcla de EM predice el ruido reservado apenas mejor que una gaussiana (log-densidad -2,101 frente a -2,145, una sola partición) y no mejora la ubicación. Fisher y su control coinciden por construcción
+limites=una semilla; posiciones de prueba dentro de la rejilla conocida; un objetivo quieto; nada medido

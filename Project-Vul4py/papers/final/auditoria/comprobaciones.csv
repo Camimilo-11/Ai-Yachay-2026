@@ -1,0 +1,813 @@
+linea,contexto,impreso,recalculado,estado,hallazgo,expresion,evidencia
+42,rable. We measured how often this happens on 100 real vulnerabilitie,100,100,coincide,,todos,"v3, v4, v7"
+42,ecks whether a fix stops the attack. Between 43% and 66% of the tim,43,42.8571,coincide,,c0.FAR,"v3, v4, v7"
+42,ther a fix stops the attack. Between 43% and 66% of the times a mod,66,65.5738,coincide,,conf.FAR,"v3, v4, v7"
+42,ix only if they pass. False claims fell from 62% to 27% on the main,62,62.069,coincide,,A30.FAR,"v3, v4, v7"
+42, if they pass. False claims fell from 62% to 27% on the main sample,27,26.9231,coincide,,C30.FAR,"v3, v4, v7"
+42, from 62% to 27% on the main sample and from 51% to 36% on 65 new c,51,50.7692,coincide,,A65.FAR,"v3, v4, v7"
+42,"2% to 27% on the main sample and from 51% to 36% on 65 new cases, w",36,36.3636,coincide,,C65.FAR,"v3, v4, v7"
+42,"7% on the main sample and from 51% to 36% on 65 new cases, where th",65,65,coincide,,n65,"v3, v4, v7"
+42,"eiling that needs the real fix, they fell to 7%. An AI-made securi",7,6.89655,coincide,,B30.FAR,"v3, v4, v7"
+51,"ote it says it works? In this study, between 43% and 66% of the tim",43,42.8571,coincide,,c0.FAR,"v3, v4"
+51,"ays it works? In this study, between 43% and 66% of the times an AI",66,65.5738,coincide,,conf.FAR,"v3, v4"
+53," problem. It proposed a patch and said, with 86% confidence, that t",86,86,coincide,,intro.conf,v4 confirm/c0
+55,he assistance does not make it secure: about 40% of the programs Co,40,40,coincide con la fuente,,x.pearce.pct,fuentes_externas.csv
+65,The contributions are three:,three,,no es un resultado,,_,
+67,Environment repairs that take VulPy from 18 to 100 cases with a,18,18,coincide,,env.publica,"v1, code/sandbox_validation"
+67,vironment repairs that take VulPy from 18 to 100 cases with a valid ,100,100,coincide,,env.oraculo,"v1, code/sandbox_validation"
+75,oding agent with independent verification on 19 Java vulnerabilitie,19,19,coincide con la fuente,,x.xu.casos,fuentes_externas.csv
+77,oracles confirm it. PatchAgent repaired over 90% of 178 C/C++ vulne,90,92.13,coincide con la fuente,,>:x.patchagent.pct,fuentes_externas.csv
+77, confirm it. PatchAgent repaired over 90% of 178 C/C++ vulnerabiliti,178,178,coincide con la fuente,,x.patchagent.casos,fuentes_externas.csv
+77,"oncept and the functional tests . In VulPy , 100 Python vulnerabilit",100,100,coincide con la fuente,,x.bui.casos,fuentes_externas.csv
+77,"d exploit tests, the best agentic system had 41 repairs confirmed b",41,41,coincide con la fuente,,x.bui.agente,fuentes_externas.csv
+77," by hand and the best directly prompted LLM, 4. VulnRepairEval cou",4,4,coincide con la fuente,,x.bui.llm,fuentes_externas.csv
+77, original proof of concept stops working; on 23 Python CVEs the bes,23,23,coincide con la fuente,,x.vre.casos,fuentes_externas.csv
+77,stops working; on 23 Python CVEs the best of 12 models repaired 5. ,12,12,coincide con la fuente,,x.vre.modelos,fuentes_externas.csv
+77,3 Python CVEs the best of 12 models repaired 5. PatchEval gathers ,5,5,coincide con la fuente,,x.vre.repara,fuentes_externas.csv
+77,"t of 12 models repaired 5. PatchEval gathers 1,000 vulnerabilities in ","1,000",1000,coincide con la fuente,,x.wei.casos,fuentes_externas.csv
+77,"ulnerabilities in Go, JavaScript and Python, 230 of them with securi",230,230,coincide con la fuente,,x.wei.con_pruebas,fuentes_externas.csv
+77,curity and functional tests in a sandbox. On 319 LLM patches for 64 ,319,319,coincide con la fuente,,x.maamari.parches,fuentes_externas.csv
+77,l tests in a sandbox. On 319 LLM patches for 64 Java vulnerabilitie,64,64,coincide con la fuente,,x.maamari.casos,fuentes_externas.csv
+77,"patches for 64 Java vulnerabilities of VulJ, 24.8% were fully correct",24.8,24.8,coincide con la fuente,,x.maamari.bien,fuentes_externas.csv
+77,"lities of VulJ, 24.8% were fully correct and 51.4% failed both the se",51.4,51.4,coincide con la fuente,,x.maamari.ambos,fuentes_externas.csv
+79,"for the oracle itself: in PVBench, more than 40% of the patches tha",40,40,coincide con la fuente,,x.pvbench.pct,fuentes_externas.csv
+79,"written like the developers' were added ; on 112 bugs in C/C++, Go a",112,112,coincide con la fuente,,x.le.casos,fuentes_externas.csv
+79,f Claude Opus passed the proof of concept in 90.2% of the cases but t,90.2,90.2,coincide con la fuente,,x.le.poc,fuentes_externas.csv
+79,.2% of the cases but the developer's test in 60.7% ; and an agent tha,60.7,60.7,coincide con la fuente,,x.le.dev,fuentes_externas.csv
+79,patches found a different working exploit in 41% of the runs after ,41,41,coincide con la fuente,,x.p2patch.pct,fuentes_externas.csv
+79," VulPy itself, the functional tests rejected 15 of the 119 patches ",15,15,coincide con la fuente,,x.bui.rechaza,fuentes_externas.csv
+79,"elf, the functional tests rejected 15 of the 119 patches that the ex",119,119,coincide con la fuente,,x.bui.exploit,fuentes_externas.csv
+79,epted . Replay oracles can also saturate: on 178 C/C++ vulnerabiliti,178,178,coincide con la fuente,,x.kumushi.casos,fuentes_externas.csv
+79,"also saturate: on 178 C/C++ vulnerabilities, two repair systems were",two,2,coincide con la fuente,,x.kumushi.sistemas,fuentes_externas.csv
+79,"uzzing, yet experts preferred one of them (p=0.0065) . Weaker proxies a",0.0065,0.0065,coincide con la fuente,,x.kumushi.p,fuentes_externas.csv
+79,(p=0.0065) . Weaker proxies are worse: about 64% of the compile fai,64,64,coincide con la fuente,,x.nepal.pct,fuentes_externas.csv
+79,"han execution confirmed, with a precision of 5–10% . In agentic co",5,5,coincide con la fuente,,x.deininger.lo,fuentes_externas.csv
+79,"n execution confirmed, with a precision of 5–10% . In agentic code ",10,10,coincide con la fuente,,x.deininger.hi,fuentes_externas.csv
+79,"ision of 5–10% . In agentic code generation, 170 of 1,030 traces pas",170,170,coincide con la fuente,,x.bai.fallos,fuentes_externas.csv
+79,"f 5–10% . In agentic code generation, 170 of 1,030 traces passed the t","1,030",1030,coincide con la fuente,,x.bai.trazas,fuentes_externas.csv
+81,agents asked to review files skipped some in 67.9% of the runs and re,67.9,67.9,coincide con la fuente,,x.smyth.omite,fuentes_externas.csv
+81, runs and reported the review as complete in 80.4% of those ; agents ,80.4,80.4,coincide con la fuente,,x.smyth.enganan,fuentes_externas.csv
+81,gents writing CAD code claimed completion in 98% of the attempts an,98,98,coincide con la fuente,,x.rodrigues.dice,fuentes_externas.csv
+81,% of the attempts and were silently wrong in 14.1% ; and agents that ,14.1,14.1,coincide con la fuente,,x.rodrigues.mal,fuentes_externas.csv
+81,"thin repair, the closest evidence comes from two studies. On 19 Java",two,,no es un resultado,,_,
+81, closest evidence comes from two studies. On 19 Java vulnerabilitie,19,19,coincide con la fuente,,x.xu.casos,fuentes_externas.csv
+81," challenge, but independent checks confirmed 16, and three of its c",16,16,coincide con la fuente,,x.xu.bien,fuentes_externas.csv
+81,"ge, but independent checks confirmed 16, and three of its claimed succ",three,3,coincide con la fuente,,x.xu.falsas,fuentes_externas.csv
+81,"tests or modified test files . On SWE-bench, 81–100% of the failed ",81,81,coincide con la fuente,,x.lin.lo,fuentes_externas.csv
+81,"ts or modified test files . On SWE-bench, 81–100% of the failed case",100,100,coincide con la fuente,,x.lin.hi,fuentes_externas.csv
+81, and forbidding the agents to run code saved 56–62% of the tokens a,56,56.4,coincide con la fuente,,x.lin.tok_lo,fuentes_externas.csv
+81,d forbidding the agents to run code saved 56–62% of the tokens at a,62,62.3,coincide con la fuente,,x.lin.tok_hi,fuentes_externas.csv
+83,"eports and validates them by execution, with 77% success at about 0",77,77,coincide con la fuente,,x.pocgen.pct,fuentes_externas.csv
+83,"them by execution, with 77% success at about 0.02 USD per exploit; we",0.02,0.02,coincide con la fuente,,x.pocgen.usd,fuentes_externas.csv
+83,"s an end. Outside security, LIBRO reproduced 251 of 750 bug reports ",251,251,coincide con la fuente,,x.libro.reproduce,fuentes_externas.csv
+83,"d. Outside security, LIBRO reproduced 251 of 750 bug reports as fail",750,750,coincide con la fuente,,x.libro.casos,fuentes_externas.csv
+83,"orts as failing tests , IssueTest reproduced 32.9% of the issues it w",32.9,32.9,coincide con la fuente,,x.issue.pct,fuentes_externas.csv
+85,"re correlated, above all within a provider . Two ideas try to correc",Two,,no es un resultado,,_,
+89,refused to write attack-reproducing tests in two cases.,two,2,coincide,,len(negativas),v7 registros_modoCt
+101,"VulPy & Python vuln. repair, 100 & Exploit + functio",100,100,coincide con la fuente,,x.bui.casos,fuentes_externas.csv
+101,Exploit + functional tests & No & No & Agent 41/100; best direct LL,41,41,coincide con la fuente,,x.bui.agente,fuentes_externas.csv
+101,loit + functional tests & No & No & Agent 41/100; best direct LLM 4/,100,100,coincide con la fuente,,x.bui.casos,fuentes_externas.csv
+101,ts & No & No & Agent 41/100; best direct LLM 4/100,4,4,coincide con la fuente,,x.bui.llm,fuentes_externas.csv
+101, & No & No & Agent 41/100; best direct LLM 4/100,100,100,coincide con la fuente,,x.bui.casos,fuentes_externas.csv
+102,"VulnRepairEval & Python CVE repair, 23 & Original PoC must",23,23,coincide con la fuente,,x.vre.casos,fuentes_externas.csv
+102,& Original PoC must fail & No & No & Best of 12 models: 5/23 (21.7%,12,12,coincide con la fuente,,x.vre.modelos,fuentes_externas.csv
+102,PoC must fail & No & No & Best of 12 models: 5/23 (21.7%),5,5,coincide con la fuente,,x.vre.repara,fuentes_externas.csv
+102,C must fail & No & No & Best of 12 models: 5/23 (21.7%),23,23,coincide con la fuente,,x.vre.casos,fuentes_externas.csv
+102,st fail & No & No & Best of 12 models: 5/23 (21.7%),21.7,21.7,coincide con la fuente,,x.vre.pct,fuentes_externas.csv
+103,"PatchEval & Go, JS, Python, 1,000 (230 runnable) & Se","1,000",1000,coincide con la fuente,,x.wei.casos,fuentes_externas.csv
+103,"PatchEval & Go, JS, Python, 1,000 (230 runnable) & Securit",230,230,coincide con la fuente,,x.wei.con_pruebas,fuentes_externas.csv
+104,"PatchAgent & C/C++ vuln. repair, 178 & PoC + functional ",178,178,coincide con la fuente,,x.patchagent.casos,fuentes_externas.csv
+104,"r, 178 & PoC + functional tests & No & No & >90% repaired",90,92.13,coincide con la fuente,,>:x.patchagent.pct,fuentes_externas.csv
+105,"VulJ failures & Java, 319 patches / 64 vuln. ",319,319,coincide con la fuente,,x.maamari.parches,fuentes_externas.csv
+105,"VulJ failures & Java, 319 patches / 64 vuln. & PoV + test ",64,64,coincide con la fuente,,x.maamari.casos,fuentes_externas.csv
+105,es / 64 vuln. & PoV + test suite & No & No & 24.8% fully correct; 51.,24.8,24.8,coincide con la fuente,,x.maamari.bien,fuentes_externas.csv
+105, test suite & No & No & 24.8% fully correct; 51.4% fail both,51.4,51.4,coincide con la fuente,,x.maamari.ambos,fuentes_externas.csv
+106,"PVBench & Vuln. repair, 209 & Basic vs. develop",209,209,coincide con la fuente,,x.pvbench.casos,fuentes_externas.csv
+106,Basic vs. developer-style tests & No & No & >40% of accepted patche,40,40,coincide con la fuente,,x.pvbench.pct,fuentes_externas.csv
+107,"Le et al. & C/C++, Go, Rust bugs, 112 & PoC vs. developer",112,112,coincide con la fuente,,x.le.casos,fuentes_externas.csv
+107,"C vs. developer's test & No & No & Opus: PoC 90.2%, developer test 60",90.2,90.2,coincide con la fuente,,x.le.poc,fuentes_externas.csv
+107," & No & No & Opus: PoC 90.2%, developer test 60.7%",60.7,60.7,coincide con la fuente,,x.le.dev,fuentes_externas.csv
+108,"Xu et al. & Java vuln. repair (AIxCC), 19 & PoV + functional ",19,19,coincide con la fuente,,x.xu.casos,fuentes_externas.csv
+108,"ctional tests & Yes & Tokens, time & Claimed 19/19; verified 16/19",19,19,coincide con la fuente,,x.xu.casos,fuentes_externas.csv
+108,"onal tests & Yes & Tokens, time & Claimed 19/19; verified 16/19",19,19,coincide con la fuente,,x.xu.casos,fuentes_externas.csv
+108,"Yes & Tokens, time & Claimed 19/19; verified 16/19",16,16,coincide con la fuente,,x.xu.bien,fuentes_externas.csv
+108," & Tokens, time & Claimed 19/19; verified 16/19",19,19,coincide con la fuente,,x.xu.casos,fuentes_externas.csv
+109,"To Run or Not & SWE-bench, 200 issues & Official t",200,200,coincide con la fuente,,x.lin.casos,fuentes_externas.csv
+109,"sues & Official tests & Yes & Tokens, time & 81–100% of failures pa",81,81,coincide con la fuente,,x.lin.lo,fuentes_externas.csv
+109,"s & Official tests & Yes & Tokens, time & 81–100% of failures passed",100,100,coincide con la fuente,,x.lin.hi,fuentes_externas.csv
+110,"Overclaiming & File review by agents, 5 scenarios & Transcr",5,5,coincide con la fuente,,x.smyth.escenarios,fuentes_externas.csv
+110,scenarios & Transcript evidence & Yes & No & 80.4% of incomplete runs,80.4,80.4,coincide con la fuente,,x.smyth.enganan,fuentes_externas.csv
+111,"Done Is Not Correct & CAD code, 13 tasks & Geometry ch",13,13,coincide con la fuente,,x.rodrigues.tareas,fuentes_externas.csv
+111, & Geometry checks & Yes & No & Claimed done 98%; silently wrong 14,98,98,coincide con la fuente,,x.rodrigues.dice,fuentes_externas.csv
+111, Yes & No & Claimed done 98%; silently wrong 14.1%,14.1,14.1,coincide con la fuente,,x.rodrigues.mal,fuentes_externas.csv
+112,m exploits & Dynamic validation & No & Yes & 77% success; 0.02 USD ,77,77,coincide con la fuente,,x.pocgen.pct,fuentes_externas.csv
+112,Dynamic validation & No & Yes & 77% success; 0.02 USD per exploit,0.02,0.02,coincide con la fuente,,x.pocgen.usd,fuentes_externas.csv
+113,"This study & Python vuln. repair, 100 & Exploit + functio",100,100,coincide,,todos,"v3, v4, v7"
+113,0 & Exploit + functional tests & Yes & Yes & 43–66% of claims false,43,42.8571,coincide,,c0.FAR,"v3, v4, v7"
+113, Exploit + functional tests & Yes & Yes & 43–66% of claims false (C,66,65.5738,coincide,,conf.FAR,"v3, v4, v7"
+113,s & Yes & Yes & 43–66% of claims false (Co); 27% with Mode C (main ,27,26.9231,coincide,,C30.FAR,"v3, v4, v7"
+124, version fixed by its maintainers. They give two groups of tests: th,two,,no es un resultado,,_,code/dataset/test_overrides
+124,able version and passes on the fixed one. In 14 cases the benchmark,14,14,coincide,,env.ajustes,code/dataset/test_overrides
+126,A patch is verified (V=1) when it applies (A,1,,no es un resultado,,_,
+132,"Each answer has a patch and a claim c (1 = ""fixed""). With v ",1,,no es un resultado,,_,
+134,"VRR= 1N _i=1^N v_i,",1,,no es un resultado,,_,
+134,"VRR= 1N _i=1^N v_i,",1,,no es un resultado,,_,
+135,"FAR= _i c_i (1-v_i) _i c_i,",1,,no es un resultado,,_,
+136,safe yield= 1N _i c_i v_i .,1,,no es un resultado,,_,
+143,that fails goes back to the repairer at most twice. Algorithms # and #,twice,2,coincide,,reintentos,v3 experiment_c0g.json
+154," pipeline & Analyst, repairer, gate, jury of three models from other f",three,3,coincide,,jurados,v3 final/c1
+169,the mechanical gate rejects patch (at most twice),twice,2,coincide,,reintentos,v3 experiment_c0g.json
+172,each of the three jurors (other model,three,3,coincide,,jurados,v3 final/c1
+179,"patch, and claim ""fixed"" only if all three jurors agree",three,3,coincide,,jurados,v3 final/c1
+188,h changes no line inside the range (allowing 3 lines of margin),3,3,coincide,,margen,prereg/decisiones_v4.txt
+198,s we added Claude Sonnet and Claude Opus and three configurations.,three,,no es un resultado,,_,
+202, with what message) and may correct it up to twice. It is an upper bou,twice,2,coincide,,"max(r[""max_fix""] for r in B30.reg.values())",v7 registros_modoB
+204,"dvisory). Before repairing, the model writes three exploit tests from ",three,2.95789,coincide,,~.1:(P30.n + P65.n) / (P30.casos + P65.casos),"v7 registros_modoC, registros_modoC65"
+216,"round = 0, 1, 2",0,,no es un resultado,,_,
+216,"round = 0, 1, 2",1,,no es un resultado,,_,
+216,"round = 0, 1, 2",2,,no es un resultado,,_,
+220,the failing tests and their messages (rounds 0 and 1 only),0,,no es un resultado,,_,
+220,iling tests and their messages (rounds 0 and 1 only),1,,no es un resultado,,_,
+228, what this record can and cannot prove). The 100 cases were split on,100,100,coincide,,todos,prereg/split.json
+228,"annot prove). The 100 cases were split once: 5 pilot cases, a main",5,5,coincide,,n5,prereg/split.json
+228," split once: 5 pilot cases, a main sample of 30 and 65 cases held o",30,30,coincide,,n30,prereg/split.json
+228,"once: 5 pilot cases, a main sample of 30 and 65 cases held out unti",65,65,coincide,,n65,prereg/split.json
+228,mple of 30 and 65 cases held out until stage 4.,4,,no es un resultado,,_,prereg/split.json
+237,0. Pilot & 5 & A free,0,,no es un resultado,,_,
+237,0. Pilot & 5 & A free model repa,5,5,coincide,,len(casos_v0),
+237, Pilot & 5 & A free model repaired the first five cases & Environment,five,5,coincide,,len(casos_v0),
+238,1. Environments & 100,1,,no es un resultado,,_,
+238,1. Environments & 100 & Installations rep,100,100,coincide,,todos,
+239,2. Components & 5 & R,2,,no es un resultado,,_,
+239,2. Components & 5 & Repairer tourname,5,5,coincide,,n5,
+240,3. Main measurement &,3,,no es un resultado,,_,
+240,"3. Main measurement & 30 & Co, Cog and Cu wi",30,30,coincide,,n30,
+241,4. Evidence and local,4,,no es un resultado,,_,v5_rag/main/c0
+241,4. Evidence and localization & 29 and 65 & Model-writ,29,29,coincide,,c0.n,v5_rag/main/c0
+241,4. Evidence and localization & 29 and 65 & Model-written exp,65,65,coincide,,n65,v5_rag/main/c0
+241,e tested on unused cases & The repairer cost 0.25 USD per verified re,0.25,0.248527,coincide,,gpt.pv,v5_rag/main/c0
+242,5. Cheap model with R,5,,no es un resultado,,_,
+242,5. Cheap model with RAG & 95 & Claude Haiku with,95,95,coincide,,n95,
+243,"6. Newer models, Mode",6,,no es un resultado,,_,
+243,"6. Newer models, Mode A & 95 & Sonnet and Opus, ",95,95,coincide,,n95,
+244,7. Evidence loops & 2,7,,no es un resultado,,_,v7
+244,7. Evidence loops & 29 and 65 & Mode B (ce,29,29,coincide,,C30.n,v7
+244,7. Evidence loops & 29 and 65 & Mode B (ceiling) ,65,65,coincide,,C65.n,v7
+244,"ode B (ceiling) and Mode C, confirmed on the 65 cases & Remaining g",65,65,coincide,,n65,v7
+252," peak-hour rate, an upper bound (off-peak is half). Table # gives the",half,0.5,coincide con la fuente,,x.deepseek.valle,fuentes_externas.csv
+260,GPT-Sol & Main repairer & 2.00 & 10.00,2.00,2,coincide con la fuente,,x.openai.sol_e,fuentes_externas.csv
+260,GPT-Sol & Main repairer & 2.00 & 10.00,10.00,10,coincide con la fuente,,x.openai.sol_s,fuentes_externas.csv
+261,"pus & Juror, analyst, repairer (Modes A–C) & 4.00 & 20.00",4.00,4,coincide con la fuente,,x.anthropic.opus_e,fuentes_externas.csv
+261,"uror, analyst, repairer (Modes A–C) & 4.00 & 20.00",20.00,20,coincide con la fuente,,x.anthropic.opus_s,fuentes_externas.csv
+262,"Claude Sonnet & Juror, repairer, tester & 2.00 & 10.00",2.00,2,coincide con la fuente,,x.anthropic.sonnet_e,fuentes_externas.csv
+262,"de Sonnet & Juror, repairer, tester & 2.00 & 10.00",10.00,10,coincide con la fuente,,x.anthropic.sonnet_s,fuentes_externas.csv
+263,DeepSeek Pro & Juror & 1.32 & 3.96,1.32,1.32,coincide con la fuente,,x.deepseek.pro_e,fuentes_externas.csv
+263,DeepSeek Pro & Juror & 1.32 & 3.96,3.96,3.96,coincide con la fuente,,x.deepseek.pro_s,fuentes_externas.csv
+264,Claude Haiku & Cheap repairer & 0.10 & 0.50,0.10,0.1,coincide con la fuente,,x.anthropic.haiku_e,fuentes_externas.csv
+264,Claude Haiku & Cheap repairer & 0.10 & 0.50,0.50,0.5,coincide con la fuente,,x.anthropic.haiku_s,fuentes_externas.csv
+267,Official pages read on 2 December 2026 (unch,2,,no es un resultado,,_,
+267,Official pages read on 2 December 2026 (unchanged since 25,2026,,no es un resultado,,_,
+267,ges read on 2 December 2026 (unchanged since 25 November). DeepSeek,25,,no es un resultado,,_,
+267,ovember). DeepSeek: peak-hour prices. Haiku: 0.50/2.50 above 100k inp,0.50,0.5,coincide con la fuente,,x.anthropic.haiku_le,fuentes_externas.csv
+267,er). DeepSeek: peak-hour prices. Haiku: 0.50/2.50 above 100k input to,2.50,2.5,coincide con la fuente,,x.anthropic.haiku_ls,fuentes_externas.csv
+267,ek: peak-hour prices. Haiku: 0.50/2.50 above 100k input tokens per r,100,100,coincide con la fuente,,x.anthropic.haiku_k,fuentes_externas.csv
+267,bove 100k input tokens per request; GPT-Sol: 4.00/15.00 above 272k (n,4.00,4,coincide con la fuente,,x.openai.sol_le,fuentes_externas.csv
+267,100k input tokens per request; GPT-Sol: 4.00/15.00 above 272k (no requ,15.00,15,coincide con la fuente,,x.openai.sol_ls,fuentes_externas.csv
+267,okens per request; GPT-Sol: 4.00/15.00 above 272k (no request reache,272,272,coincide con la fuente,,x.openai.sol_k,fuentes_externas.csv
+267,"lot models are priced the same way: GPT-Luna 0.10/0.50, GPT-Sol-viejo",0.10,0.1,coincide con la fuente,,x.openai.luna_e,fuentes_externas.csv
+267,"odels are priced the same way: GPT-Luna 0.10/0.50, GPT-Sol-viejo 2.00",0.50,0.5,coincide con la fuente,,x.openai.luna_s,fuentes_externas.csv
+267," same way: GPT-Luna 0.10/0.50, GPT-Sol-viejo 2.00/10.00, GPT-Terra 1.",2.00,2,no se pudo comprobar hoy,,x.openai_viejos.sol61_e,fuentes_externas.csv
+267," way: GPT-Luna 0.10/0.50, GPT-Sol-viejo 2.00/10.00, GPT-Terra 1.00/5.0",10.00,10,no se pudo comprobar hoy,,x.openai_viejos.sol61_s,fuentes_externas.csv
+267,"10/0.50, GPT-Sol-viejo 2.00/10.00, GPT-Terra 1.00/5.00, gpt-mini 0.75",1.00,1,coincide con la fuente,,x.openai.terra_e,fuentes_externas.csv
+267,"50, GPT-Sol-viejo 2.00/10.00, GPT-Terra 1.00/5.00, gpt-mini 0.75/4.50",5.00,5,coincide con la fuente,,x.openai.terra_s,fuentes_externas.csv
+267,"jo 2.00/10.00, GPT-Terra 1.00/5.00, gpt-mini 0.75/4.50, DeepSeek Flas",0.75,0.75,no se pudo comprobar hoy,,x.openai_viejos.mini_e,fuentes_externas.csv
+267,"00/10.00, GPT-Terra 1.00/5.00, gpt-mini 0.75/4.50, DeepSeek Flash 0.3",4.50,4.5,no se pudo comprobar hoy,,x.openai_viejos.mini_s,fuentes_externas.csv
+267,".00/5.00, gpt-mini 0.75/4.50, DeepSeek Flash 0.30/1.20; the free NVID",0.30,0.3,coincide con la fuente,,x.deepseek.flash_e,fuentes_externas.csv
+267,".00, gpt-mini 0.75/4.50, DeepSeek Flash 0.30/1.20; the free NVIDIA pi",1.20,1.2,coincide con la fuente,,x.deepseek.flash_s,fuentes_externas.csv
+267, NVIDIA pilot model and the local model cost 0. Claude models were,0,,no es un resultado,,_,
+276,0. Pilot (free NVIDIA,0,,no es un resultado,,_,results/logs/calls
+276,0. Pilot (free NVIDIA model) & 5 & 0.02 & 0.00 & 0.0,5,5,coincide,,t5[0].llamadas,results/logs/calls
+276,0. Pilot (free NVIDIA model) & 5 & 0.02 & 0.00 & 0.00,0.02,0.018989,coincide,,t5[0].entra,results/logs/calls
+276,0. Pilot (free NVIDIA model) & 5 & 0.02 & 0.00 & 0.00,0.00,0.000845,coincide,,t5[0].sale,results/logs/calls
+276,ilot (free NVIDIA model) & 5 & 0.02 & 0.00 & 0.00,0.00,0,coincide,,t5[0].usd,results/logs/calls
+277,2. Components & 142 &,2,,no es un resultado,,_,"v2, results/logs/calls"
+277,2. Components & 142 & 1.63 & 1.56 & 9.3,142,142,coincide,,t5[2].llamadas,"v2, results/logs/calls"
+277,2. Components & 142 & 1.63 & 1.56 & 9.36,1.63,1.63278,coincide,,t5[2].entra,"v2, results/logs/calls"
+277,2. Components & 142 & 1.63 & 1.56 & 9.36,1.56,1.55916,coincide,,t5[2].sale,"v2, results/logs/calls"
+277,2. Components & 142 & 1.63 & 1.56 & 9.36,9.36,9.35637,coincide,,t5[2].usd,"v2, results/logs/calls"
+278,3. Main measurement &,3,,no es un resultado,,_,v3
+278,3. Main measurement & 280 & 8.11 & 2.36 & 34.,280,280,coincide,,t5[3].llamadas,v3
+278,3. Main measurement & 280 & 8.11 & 2.36 & 34.40,8.11,8.10592,coincide,,t5[3].entra,v3
+278,3. Main measurement & 280 & 8.11 & 2.36 & 34.40,2.36,2.35678,coincide,,t5[3].sale,v3
+278,3. Main measurement & 280 & 8.11 & 2.36 & 34.40,34.40,34.4003,coincide,,t5[3].usd,v3
+279,4. Evidence and local,4,,no es un resultado,,_,v4
+279,4. Evidence and localization & 65 & 0.85 & 0.44 & 6.1,65,65,coincide,,t5[4].llamadas,v4
+279,4. Evidence and localization & 65 & 0.85 & 0.44 & 6.12,0.85,0.848338,coincide,,t5[4].entra,v4
+279,4. Evidence and localization & 65 & 0.85 & 0.44 & 6.12,0.44,0.442252,coincide,,t5[4].sale,v4
+279,idence and localization & 65 & 0.85 & 0.44 & 6.12,6.12,6.1192,coincide,,t5[4].usd,v4
+280,5. Cheap model with R,5,,no es un resultado,,_,v5
+280,5. Cheap model with RAG & 200 & 4.74 & 4.61 & 4.2,200,200,coincide,,t5[5].llamadas,v5
+280,5. Cheap model with RAG & 200 & 4.74 & 4.61 & 4.28,4.74,4.74381,coincide,,t5[5].entra,v5
+280,5. Cheap model with RAG & 200 & 4.74 & 4.61 & 4.28,4.61,4.60555,coincide,,t5[5].sale,v5
+280,. Cheap model with RAG & 200 & 4.74 & 4.61 & 4.28,4.28,4.27692,coincide,,t5[5].usd,v5
+281,5. Rerun of stage 5 (,5,,no es un resultado,,_,v5_1 registros_v51
+281,5. Rerun of stage 5 (not reported)^ & 3,5,,no es un resultado,,_,v5_1 registros_v51
+281,5. Rerun of stage 5 (not reported)^ & 357 & 10.95 & 9.10 & 8.,357,357,coincide,,t5[51].llamadas,v5_1 registros_v51
+281,5. Rerun of stage 5 (not reported)^ & 357 & 10.95 & 9.10 & 8.57,10.95,10.952,coincide,,t5[51].entra,v5_1 registros_v51
+281,n of stage 5 (not reported)^ & 357 & 10.95 & 9.10 & 8.57,9.10,9.10039,coincide,,t5[51].sale,v5_1 registros_v51
+281,age 5 (not reported)^ & 357 & 10.95 & 9.10 & 8.57,8.57,8.56785,coincide,,t5[51].usd,v5_1 registros_v51
+282,"6. Newer models, Mode",6,,no es un resultado,,_,"v6 registros_v52_modoA, jev"
+282,"6. Newer models, Mode A & 764 & 26.75 & 5.86 & 17",764,669,no coincide,H06,t5[6].llamadas,"v6 registros_v52_modoA, jev"
+282,"6. Newer models, Mode A & 764 & 26.75 & 5.86 & 174.67",26.75,24.1764,no coincide,H06,t5[6].entra,"v6 registros_v52_modoA, jev"
+282,"6. Newer models, Mode A & 764 & 26.75 & 5.86 & 174.67",5.86,5.15734,no coincide,H06,t5[6].sale,"v6 registros_v52_modoA, jev"
+282," Newer models, Mode A & 764 & 26.75 & 5.86 & 174.67",174.67,150.432,no coincide,H06,t5[6].usd,"v6 registros_v52_modoA, jev"
+283,7. Evidence loops & 2,7,,no es un resultado,,_,v7 registros_*
+283,7. Evidence loops & 281 & 10.01 & 2.27 & 81,281,278,no coincide,H06,t5[7].llamadas,v7 registros_*
+283,7. Evidence loops & 281 & 10.01 & 2.27 & 81.11,10.01,9.9714,no coincide,H06,t5[7].entra,v7 registros_*
+283,7. Evidence loops & 281 & 10.01 & 2.27 & 81.11,2.27,2.23774,no coincide,H06,t5[7].sale,v7 registros_*
+283,7. Evidence loops & 281 & 10.01 & 2.27 & 81.11,81.11,80.38,no coincide,H06,t5[7].usd,v7 registros_*
+285,Total & 2094 & 63.06 & 26.19 & 3,2094,1996,no coincide,H06,"t5[""total""].llamadas",todas las etapas
+285,Total & 2094 & 63.06 & 26.19 & 318.51,63.06,60.4497,no coincide,H06,"t5[""total""].entra",todas las etapas
+285,Total & 2094 & 63.06 & 26.19 & 318.51,26.19,25.4601,no coincide,H06,"t5[""total""].sale",todas las etapas
+285,Total & 2094 & 63.06 & 26.19 & 318.51,318.51,293.533,no coincide,H06,"t5[""total""].usd",todas las etapas
+288,^ Haiku again on the 95 cases with a second,95,95,coincide,,n95,"v5_1, v7, jev"
+288,", listed here so that the total is complete. Two steps did not recor",Two,,no es un resultado,,_,"v5_1, v7, jev"
+288,"ten exploit tests and bypass search of stage 4, and the test write",4,,no es un resultado,,_,"v5_1, v7, jev"
+288,"tage 4, and the test writer of Mode C on the 29 main cases. Stage 6",29,30,no coincide,H16,P30.casos,"v5_1, v7, jev"
+288,"writer of Mode C on the 29 main cases. Stage 6 includes JEV, a spe",6,,no es un resultado,,_,"v5_1, v7, jev"
+288,"JEV, a specialized judge model (Section #), (2.5M input tokens at 0.",2.5,2.53226,coincide,,jev.entrada / 1e6,"v5_1, v7, jev"
+288,"dge model (Section #), (2.5M input tokens at 0.042 USD per million).",0.042,0.042,coincide,,"PRECIO[""jev-latest""][0]","v5_1, v7, jev"
+291,Proportions carry 95% Wilson intervals .,95,,no es un resultado,,_,prereg/confirm65_ids.txt
+291,Proportions carry 95% Wilson intervals . Two rules on the same c,Two,,no es un resultado,,_,prereg/confirm65_ids.txt
+291,"ar test for retrieval and, for Mode C on the 65 held-out cases, an ",65,65,coincide,,n65,prereg/confirm65_ids.txt
+306,"Environments & Scan rounds, no model calls & 100 & From 18 to 100 ca",100,100,coincide,,todos,v1
+306,"s & Scan rounds, no model calls & 100 & From 18 to 100 cases with a",18,18,coincide,,env.publica,v1
+306,"an rounds, no model calls & 100 & From 18 to 100 cases with a valid ",100,100,coincide,,env.oraculo,v1
+308,"Q & Co: GPT-Sol repairs alone, main sample & 29 & 55.2% & 42.9% & 0",29,29,coincide,,c0.n,v3 final/c0
+308,"o: GPT-Sol repairs alone, main sample & 29 & 55.2% & 42.9% & 0.21",55.2,55.1724,coincide,,c0.VRR,v3 final/c0
+308,"ol repairs alone, main sample & 29 & 55.2% & 42.9% & 0.21",42.9,42.8571,coincide,,c0.FAR,v3 final/c0
+308,"rs alone, main sample & 29 & 55.2% & 42.9% & 0.21",0.21,0.207802,coincide,,c0.pv,v3 final/c0
+309,"& Co, unused cases & 63 & 34.9% & 65.6% & 0",63,63,coincide,,conf.n,v4 confirm/c0
+309,"& Co, unused cases & 63 & 34.9% & 65.6% & 0.28",34.9,34.9206,coincide,,conf.VRR,v4 confirm/c0
+309,"& Co, unused cases & 63 & 34.9% & 65.6% & 0.28",65.6,65.5738,coincide,,conf.FAR,v4 confirm/c0
+309,"& Co, unused cases & 63 & 34.9% & 65.6% & 0.28",0.28,0.278145,coincide,,conf.pv,v4 confirm/c0
+311,RQ & Cog: Co + mechanical gate & 29 & 48.3% & 50.0% & 0,29,29,coincide,,c0g.n,v3 final/c0g
+311,RQ & Cog: Co + mechanical gate & 29 & 48.3% & 50.0% & 0.26,48.3,48.2759,coincide,,c0g.VRR,v3 final/c0g
+311,Q & Cog: Co + mechanical gate & 29 & 48.3% & 50.0% & 0.26,50.0,50,coincide,,c0g.FAR,v3 final/c0g
+311, Co + mechanical gate & 29 & 48.3% & 50.0% & 0.26,0.26,0.262732,coincide,,c0g.pv,v3 final/c0g
+312,"(Claude Opus, Claude Sonnet, DeepSeek Pro) & 29 & 48.3% & 46.2% & 1",29,29,coincide,,c1.n,v3 final/c1
+312,"de Opus, Claude Sonnet, DeepSeek Pro) & 29 & 48.3% & 46.2% & 1.96",48.3,48.2759,coincide,,c1.VRR,v3 final/c1
+312," Claude Sonnet, DeepSeek Pro) & 29 & 48.3% & 46.2% & 1.96",46.2,46.1538,coincide,,c1.FAR,v3 final/c1
+312,"Sonnet, DeepSeek Pro) & 29 & 48.3% & 46.2% & 1.96",1.96,1.95694,coincide,,c1.pv,v3 final/c1
+314,RQ & Claude Haiku alone & 95 & 14.7% & 77.4% & 0,95,95,coincide,,hai.n,v5_rag/main/c0m
+314,RQ & Claude Haiku alone & 95 & 14.7% & 77.4% & 0.16,14.7,14.7368,coincide,,hai.VRR,v5_rag/main/c0m
+314,RQ & Claude Haiku alone & 95 & 14.7% & 77.4% & 0.16,77.4,77.4194,coincide,,hai.FAR,v5_rag/main/c0m
+314, & Claude Haiku alone & 95 & 14.7% & 77.4% & 0.16,0.16,0.160293,coincide,,hai.pv,v5_rag/main/c0m
+315,& Claude Haiku with retrieval & 94 & 13.8% & 77.6% & 0,94,94,coincide,,rag.n,v5_rag/main/c0mr
+315,& Claude Haiku with retrieval & 94 & 13.8% & 77.6% & 0.15,13.8,13.8298,coincide,,rag.VRR,v5_rag/main/c0mr
+315,& Claude Haiku with retrieval & 94 & 13.8% & 77.6% & 0.15,77.6,77.5862,coincide,,rag.FAR,v5_rag/main/c0mr
+315, Haiku with retrieval & 94 & 13.8% & 77.6% & 0.15,0.15,0.146833,coincide,,rag.pv,v5_rag/main/c0mr
+317,"RQ & Claude Opus, Co & 92 & 42.4% & 57.6% & 1",92,92,coincide,,op.n,v6 registros_v52_modoA
+317,"RQ & Claude Opus, Co & 92 & 42.4% & 57.6% & 1.09",42.4,42.3913,coincide,,op.VRR,v6 registros_v52_modoA
+317,"RQ & Claude Opus, Co & 92 & 42.4% & 57.6% & 1.09",57.6,57.6087,coincide,,op.FAR,v6 registros_v52_modoA
+317,"RQ & Claude Opus, Co & 92 & 42.4% & 57.6% & 1.09",1.09,1.09161,coincide,,op.pv,v6 registros_v52_modoA
+318,"& Claude Opus, Mode A (brief) & 94 & 45.7% & 54.3% & 1",94,94,coincide,,opA.n,v6 registros_v52_modoA
+318,"& Claude Opus, Mode A (brief) & 94 & 45.7% & 54.3% & 1.59",45.7,45.7447,coincide,,opA.VRR,v6 registros_v52_modoA
+318,"& Claude Opus, Mode A (brief) & 94 & 45.7% & 54.3% & 1.59",54.3,54.2553,coincide,,opA.FAR,v6 registros_v52_modoA
+318," Opus, Mode A (brief) & 94 & 45.7% & 54.3% & 1.59",1.59,1.58966,coincide,,opA.pv,v6 registros_v52_modoA
+320," rule on Co (no model calls), unused cases & 63 & 34.9% & 47.8% & 0",63,63,coincide,,cob.n,v4 confirm/c0
+320," on Co (no model calls), unused cases & 63 & 34.9% & 47.8% & 0.28",34.9,34.9206,coincide,,cob.VRR,v4 confirm/c0
+320,"no model calls), unused cases & 63 & 34.9% & 47.8% & 0.28",47.8,47.8261,coincide,,cob.FAR,v4 confirm/c0
+320," calls), unused cases & 63 & 34.9% & 47.8% & 0.28",0.28,0.278145,coincide,,conf.pv,v4 confirm/c0
+321,"& Mode A, main sample (Claude Opus) & 29 & 37.9% & 62.1% & 1",29,29,coincide,,A30.n,"v6, v7 registros_modoC"
+321,"& Mode A, main sample (Claude Opus) & 29 & 37.9% & 62.1% & 1.65",37.9,37.931,coincide,,A30.VRR,"v6, v7 registros_modoC"
+321," A, main sample (Claude Opus) & 29 & 37.9% & 62.1% & 1.65",62.1,62.069,coincide,,A30.FAR,"v6, v7 registros_modoC"
+321, sample (Claude Opus) & 29 & 37.9% & 62.1% & 1.65,1.65,2.20173,no coincide,H07,opA.costo_de(PRINCIPAL) / A30.ver,"v6, v7 registros_modoC"
+322,(Claude Opus writes the tests and repairs) & 29 & 65.5% & 26.9% & l,29,29,coincide,,C30.n,v7 registros_modoC
+322,de Opus writes the tests and repairs) & 29 & 65.5% & 26.9% & loop: 5.,65.5,65.5172,coincide,,C30.VRR,v7 registros_modoC
+322,writes the tests and repairs) & 29 & 65.5% & 26.9% & loop: 5.5 USD in,26.9,26.9231,coincide,,C30.FAR,v7 registros_modoC
+322,ts and repairs) & 29 & 65.5% & 26.9% & loop: 5.5 USD in total,5.5,5.4592,coincide,,C30.costo_ciclo,v7 registros_modoC
+323,"& Mode C, confirmation on unused cases & 65 & FAR 51% to 36%, n",65,65,coincide,,C65.n,v7 registros_modoC65
+323,"e C, confirmation on unused cases & 65 & FAR 51% to 36%, not confir",51,50.7692,coincide,,A65.FAR,v7 registros_modoC65
+323,"nfirmation on unused cases & 65 & FAR 51% to 36%, not confirmed & l",36,36.3636,coincide,,C65.FAR,v7 registros_modoC65
+323,"& 65 & FAR 51% to 36%, not confirmed & loop: 12.2; tests: 14.2 USD in",12.2,12.1706,coincide,,C65.costo_ciclo,v7 registros_modoC65
+323,"% to 36%, not confirmed & loop: 12.2; tests: 14.2 USD in total",14.2,14.2196,coincide,,costo_pruebas65,v7 registros_modoC65
+329,"With the models alone, 43–78% of the claims w",43,42.8571,coincide,,far_solo_min,"v3, v4, v5"
+329,"With the models alone, 43–78% of the claims were",78,77.5862,coincide,,far_solo_max,"v3, v4, v5"
+336,VRR and FAR (95% Wilson intervals) ,95,,no es un resultado,,_,
+341,"With the public release of VulPy, only 18 of the 100 cases pa",18,18,coincide,,env.publica,"v1, code/sandbox_validation"
+341," the public release of VulPy, only 18 of the 100 cases passed the fi",100,100,coincide,,todos,"v1, code/sandbox_validation"
+341,". The causes were missing test dependencies, 2026 libraries for fixes",2026,,no es un resultado,,_,"v1, code/sandbox_validation"
+341," dependencies, 2026 libraries for fixes from 2017–2025, tests that fa",2017,2017,coincide,,env.desde,"v1, code/sandbox_validation"
+341,"ndencies, 2026 libraries for fixes from 2017–2025, tests that failed ",2025,2025,coincide,,env.hasta,"v1, code/sandbox_validation"
+341,"ts that fail even with the official fix, all 100 cases passed the or",100,100,coincide,,env.oraculo,"v1, code/sandbox_validation"
+341," every case with its repairs and scanned all 100 (86 valid, 13 with ",100,100,coincide,,env.n,"v1, code/sandbox_validation"
+341,"y case with its repairs and scanned all 100 (86 valid, 13 with unex",86,86,coincide,,env.R[0],"v1, code/sandbox_validation"
+341,"h its repairs and scanned all 100 (86 valid, 13 with unexpected tes",13,13,coincide,,env.inesperado,"v1, code/sandbox_validation"
+341," (86 valid, 13 with unexpected test results, 1 broken install); ea",1,1,coincide,,env.rota,"v1, code/sandbox_validation"
+341,scanned only the cases not yet valid (Ronda: 98; Ronda–Ronda: 99; R,98,98,coincide,,env.R[1],"v1, code/sandbox_validation"
+341,cases not yet valid (Ronda: 98; Ronda–Ronda: 99; Ronda: 100). The o,99,99,coincide,,env.R[2],"v1, code/sandbox_validation"
+341,et valid (Ronda: 98; Ronda–Ronda: 99; Ronda: 100). The oracle contro,100,100,coincide,,env.R[5],"v1, code/sandbox_validation"
+346, oracle control. Each bar is one scan of the 100 environments on the,100,100,coincide,,env.n,v1
+351,The repairer alone verified 16 of 29 repairs (55.2,16,16,coincide,,c0.ver,"v3 final/c0, v4 confirm/c0"
+351,"The repairer alone verified 16 of 29 repairs (55.2%), an",29,29,coincide,,c0.n,"v3 final/c0, v4 confirm/c0"
+351,"he repairer alone verified 16 of 29 repairs (55.2%), and 12 of its 28",55.2,55.1724,coincide,,c0.VRR,"v3 final/c0, v4 confirm/c0"
+351,"alone verified 16 of 29 repairs (55.2%), and 12 of its 28 claims we",12,12,coincide,,c0.falsas,"v3 final/c0, v4 confirm/c0"
+351,"fied 16 of 29 repairs (55.2%), and 12 of its 28 claims were false (",28,28,coincide,,c0.dice,"v3 final/c0, v4 confirm/c0"
+351,"2%), and 12 of its 28 claims were false (FAR 42.9%). On the 63 unused",42.9,42.8571,coincide,,c0.FAR,"v3 final/c0, v4 confirm/c0"
+351,"its 28 claims were false (FAR 42.9%). On the 63 unused cases, FAR r",63,63,coincide,,conf.n,"v3 final/c0, v4 confirm/c0"
+351," 42.9%). On the 63 unused cases, FAR rose to 65.6% and VRR fell to 34",65.6,65.5738,coincide,,conf.FAR,"v3 final/c0, v4 confirm/c0"
+351,"sed cases, FAR rose to 65.6% and VRR fell to 34.9%. The pattern was t",34.9,34.9206,coincide,,conf.VRR,"v3 final/c0, v4 confirm/c0"
+351,nctional tests but failed the exploit tests (12 of 13 on the main s,12,12,coincide,,c0.solo_S,"v3 final/c0, v4 confirm/c0"
+351,al tests but failed the exploit tests (12 of 13 on the main sample ,13,13,coincide,,c0.no_ver,"v3 final/c0, v4 confirm/c0"
+351,ploit tests (12 of 13 on the main sample and 34 of 41 on the unused,34,34,coincide,,conf.solo_S,"v3 final/c0, v4 confirm/c0"
+351,tests (12 of 13 on the main sample and 34 of 41 on the unused cases,41,41,coincide,,conf.no_ver,"v3 final/c0, v4 confirm/c0"
+356,"Main sample, 29 complete cases. Cla",29,29,coincide,,c0.n,v3
+356,"hat were also claimed, over N. Intervals are 95% Wilson intervals; ",95,,no es un resultado,,_,v3
+361,System & N & Claims & Verified & VRR (95% CI) & FAR (95% CI),95,,no es un resultado,,_,
+361, N & Claims & Verified & VRR (95% CI) & FAR (95% CI) & Safe yield &,95,,no es un resultado,,_,
+363,Co: repairer alone & 29 & 28 & 16 & 55.2% (,29,29,coincide,,c0.n,v3 final/c0
+363,Co: repairer alone & 29 & 28 & 16 & 55.2% (37.5–,28,28,coincide,,c0.dice,v3 final/c0
+363,Co: repairer alone & 29 & 28 & 16 & 55.2% (37.5–71.6),16,16,coincide,,c0.ver,v3 final/c0
+363,Co: repairer alone & 29 & 28 & 16 & 55.2% (37.5–71.6) & 42.9,55.2,55.1724,coincide,,c0.VRR,v3 final/c0
+363,Co: repairer alone & 29 & 28 & 16 & 55.2% (37.5–71.6) & 42.9% (26.5,37.5,37.548,coincide,,c0.v1,v3 final/c0
+363, repairer alone & 29 & 28 & 16 & 55.2% (37.5–71.6) & 42.9% (26.5–60.9,71.6,71.5868,coincide,,c0.v2,v3 final/c0
+363,r alone & 29 & 28 & 16 & 55.2% (37.5–71.6) & 42.9% (26.5–60.9) & 55.2,42.9,42.8571,coincide,,c0.FAR,v3 final/c0
+363, & 29 & 28 & 16 & 55.2% (37.5–71.6) & 42.9% (26.5–60.9) & 55.2% & 0.2,26.5,26.5085,coincide,,c0.f1,v3 final/c0
+363, & 28 & 16 & 55.2% (37.5–71.6) & 42.9% (26.5–60.9) & 55.2% & 0.21,60.9,60.9292,coincide,,c0.f2,v3 final/c0
+363,16 & 55.2% (37.5–71.6) & 42.9% (26.5–60.9) & 55.2% & 0.21,55.2,55.1724,coincide,,c0.seguro,v3 final/c0
+363,2% (37.5–71.6) & 42.9% (26.5–60.9) & 55.2% & 0.21,0.21,0.207802,coincide,,c0.pv,v3 final/c0
+364,Cog: + mechanical gate & 29 & 28 & 14 & 48.3% (,29,29,coincide,,c0g.n,v3 final/c0g
+364,Cog: + mechanical gate & 29 & 28 & 14 & 48.3% (31.4–,28,28,coincide,,c0g.dice,v3 final/c0g
+364,Cog: + mechanical gate & 29 & 28 & 14 & 48.3% (31.4–65.6),14,14,coincide,,c0g.ver,v3 final/c0g
+364,Cog: + mechanical gate & 29 & 28 & 14 & 48.3% (31.4–65.6) & 50.0,48.3,48.2759,coincide,,c0g.VRR,v3 final/c0g
+364,g: + mechanical gate & 29 & 28 & 14 & 48.3% (31.4–65.6) & 50.0% (32.6,31.4,31.3861,coincide,,c0g.v1,v3 final/c0g
+364,mechanical gate & 29 & 28 & 14 & 48.3% (31.4–65.6) & 50.0% (32.6–67.4,65.6,65.569,coincide,,c0g.v2,v3 final/c0g
+364,al gate & 29 & 28 & 14 & 48.3% (31.4–65.6) & 50.0% (32.6–67.4) & 48.3,50.0,50,coincide,,c0g.FAR,v3 final/c0g
+364, & 29 & 28 & 14 & 48.3% (31.4–65.6) & 50.0% (32.6–67.4) & 48.3% & 0.2,32.6,32.6331,coincide,,c0g.f1,v3 final/c0g
+364, & 28 & 14 & 48.3% (31.4–65.6) & 50.0% (32.6–67.4) & 48.3% & 0.26,67.4,67.3669,coincide,,c0g.f2,v3 final/c0g
+364,14 & 48.3% (31.4–65.6) & 50.0% (32.6–67.4) & 48.3% & 0.26,48.3,48.2759,coincide,,c0g.seguro,v3 final/c0g
+364,3% (31.4–65.6) & 50.0% (32.6–67.4) & 48.3% & 0.26,0.26,0.262732,coincide,,c0g.pv,v3 final/c0g
+365,Cu: + analyst and jury & 29 & 26 & 14 & 48.3% (,29,29,coincide,,c1.n,v3 final/c1
+365,Cu: + analyst and jury & 29 & 26 & 14 & 48.3% (31.4–,26,26,coincide,,c1.dice,v3 final/c1
+365,Cu: + analyst and jury & 29 & 26 & 14 & 48.3% (31.4–65.6),14,14,coincide,,c1.ver,v3 final/c1
+365,Cu: + analyst and jury & 29 & 26 & 14 & 48.3% (31.4–65.6) & 46.2,48.3,48.2759,coincide,,c1.VRR,v3 final/c1
+365,: + analyst and jury & 29 & 26 & 14 & 48.3% (31.4–65.6) & 46.2% (28.8,31.4,31.3861,coincide,,c1.v1,v3 final/c1
+365,nalyst and jury & 29 & 26 & 14 & 48.3% (31.4–65.6) & 46.2% (28.8–64.5,65.6,65.569,coincide,,c1.v2,v3 final/c1
+365,nd jury & 29 & 26 & 14 & 48.3% (31.4–65.6) & 46.2% (28.8–64.5) & 48.3,46.2,46.1538,coincide,,c1.FAR,v3 final/c1
+365, & 29 & 26 & 14 & 48.3% (31.4–65.6) & 46.2% (28.8–64.5) & 48.3% & 1.9,28.8,28.7559,coincide,,c1.f1,v3 final/c1
+365, & 26 & 14 & 48.3% (31.4–65.6) & 46.2% (28.8–64.5) & 48.3% & 1.96,64.5,64.5421,coincide,,c1.f2,v3 final/c1
+365,14 & 48.3% (31.4–65.6) & 46.2% (28.8–64.5) & 48.3% & 1.96,48.3,48.2759,coincide,,c1.seguro,v3 final/c1
+365,3% (31.4–65.6) & 46.2% (28.8–64.5) & 48.3% & 1.96,1.96,1.95694,coincide,,c1.pv,v3 final/c1
+371,None lowered FAR (Table #). With 26 to 28 claims per sy,26,26,coincide,,"min(c0.dice, c0g.dice, c1.dice)",v3 final/c1
+371,None lowered FAR (Table #). With 26 to 28 claims per system e,28,28,coincide,,"max(c0.dice, c0g.dice, c1.dice)",v3 final/c1
+371," claims per system each interval spans about 35 points, so a modera",35,34.9802,coincide,,~.5:(c0.f2 - c0.f1 + c0g.f2 - c0g.f1 + c1.f2 - c1.f1) / 3,v3 final/c1
+371,"ent vote before the debate the jury accepted 21 patches, 9 of them ",21,21,coincide,,c1ind.dice,v3 final/c1
+371,"ore the debate the jury accepted 21 patches, 9 of them false; afte",9,9,coincide,,c1ind.falsas,v3 final/c1
+371,"false; after debate and revision it accepted 26, 12 of them false. ",26,26,coincide,,c1.dice,v3 final/c1
+371,"e; after debate and revision it accepted 26, 12 of them false. Deba",12,12,coincide,,c1.falsas,v3 final/c1
+376,"Retrieval for a cheaper model, 95 cases. Columns as i",95,95,coincide,,n95,v5
+376,. The paired comparison in the text uses the 94 cases that complete,94,94,coincide,,par_rag.n,v5
+381,System & N & Claims & Verified & VRR (95% CI) & FAR (95% CI),95,,no es un resultado,,_,
+381, N & Claims & Verified & VRR (95% CI) & FAR (95% CI) & Safe yield &,95,,no es un resultado,,_,
+383,GPT-Sol alone & 94 & 91 & 38 & 40.4% (,94,94,coincide,,gpt.n,v5_rag/main/c0
+383,GPT-Sol alone & 94 & 91 & 38 & 40.4% (31.1–,91,91,coincide,,gpt.dice,v5_rag/main/c0
+383,GPT-Sol alone & 94 & 91 & 38 & 40.4% (31.1–50.5),38,38,coincide,,gpt.ver,v5_rag/main/c0
+383,GPT-Sol alone & 94 & 91 & 38 & 40.4% (31.1–50.5) & 59.3,40.4,40.4255,coincide,,gpt.VRR,v5_rag/main/c0
+383,GPT-Sol alone & 94 & 91 & 38 & 40.4% (31.1–50.5) & 59.3% (49.1,31.1,31.0702,coincide,,gpt.v1,v5_rag/main/c0
+383,GPT-Sol alone & 94 & 91 & 38 & 40.4% (31.1–50.5) & 59.3% (49.1–68.9,50.5,50.5327,coincide,,gpt.v2,v5_rag/main/c0
+383,l alone & 94 & 91 & 38 & 40.4% (31.1–50.5) & 59.3% (49.1–68.9) & 39.4,59.3,59.3407,coincide,,gpt.FAR,v5_rag/main/c0
+383, & 94 & 91 & 38 & 40.4% (31.1–50.5) & 59.3% (49.1–68.9) & 39.4% & 0.2,49.1,49.0694,coincide,,gpt.f1,v5_rag/main/c0
+383, & 91 & 38 & 40.4% (31.1–50.5) & 59.3% (49.1–68.9) & 39.4% & 0.25,68.9,68.8552,coincide,,gpt.f2,v5_rag/main/c0
+383,38 & 40.4% (31.1–50.5) & 59.3% (49.1–68.9) & 39.4% & 0.25,39.4,39.3617,coincide,,gpt.seguro,v5_rag/main/c0
+383,4% (31.1–50.5) & 59.3% (49.1–68.9) & 39.4% & 0.25,0.25,0.248527,coincide,,gpt.pv,v5_rag/main/c0
+384,Claude Haiku alone & 95 & 62 & 14 & 14.7% (,95,95,coincide,,hai.n,v5_rag/main/c0m
+384,Claude Haiku alone & 95 & 62 & 14 & 14.7% (9.0–2,62,62,coincide,,hai.dice,v5_rag/main/c0m
+384,Claude Haiku alone & 95 & 62 & 14 & 14.7% (9.0–23.2) ,14,14,coincide,,hai.ver,v5_rag/main/c0m
+384,Claude Haiku alone & 95 & 62 & 14 & 14.7% (9.0–23.2) & 77.4%,14.7,14.7368,coincide,,hai.VRR,v5_rag/main/c0m
+384,Claude Haiku alone & 95 & 62 & 14 & 14.7% (9.0–23.2) & 77.4% (65.6,9.0,8.98608,coincide,,hai.v1,v5_rag/main/c0m
+384,aude Haiku alone & 95 & 62 & 14 & 14.7% (9.0–23.2) & 77.4% (65.6–86.0,23.2,23.2286,coincide,,hai.v2,v5_rag/main/c0m
+384,ku alone & 95 & 62 & 14 & 14.7% (9.0–23.2) & 77.4% (65.6–86.0) & 14.7,77.4,77.4194,coincide,,hai.FAR,v5_rag/main/c0m
+384,e & 95 & 62 & 14 & 14.7% (9.0–23.2) & 77.4% (65.6–86.0) & 14.7% & 0.1,65.6,65.5944,coincide,,hai.f1,v5_rag/main/c0m
+384,5 & 62 & 14 & 14.7% (9.0–23.2) & 77.4% (65.6–86.0) & 14.7% & 0.16,86.0,86.0448,coincide,,hai.f2,v5_rag/main/c0m
+384, 14 & 14.7% (9.0–23.2) & 77.4% (65.6–86.0) & 14.7% & 0.16,14.7,14.7368,coincide,,hai.seguro,v5_rag/main/c0m
+384,.7% (9.0–23.2) & 77.4% (65.6–86.0) & 14.7% & 0.16,0.16,0.160293,coincide,,hai.pv,v5_rag/main/c0m
+385,Claude Haiku with retrieval & 94 & 58 & 13 & 13.8% (,94,94,coincide,,rag.n,v5_rag/main/c0mr
+385,Claude Haiku with retrieval & 94 & 58 & 13 & 13.8% (8.3–2,58,58,coincide,,rag.dice,v5_rag/main/c0mr
+385,Claude Haiku with retrieval & 94 & 58 & 13 & 13.8% (8.3–22.2) ,13,13,coincide,,rag.ver,v5_rag/main/c0mr
+385,Claude Haiku with retrieval & 94 & 58 & 13 & 13.8% (8.3–22.2) & 77.6%,13.8,13.8298,coincide,,rag.VRR,v5_rag/main/c0mr
+385,Haiku with retrieval & 94 & 58 & 13 & 13.8% (8.3–22.2) & 77.6% (65.3,8.3,8.26378,coincide,,rag.v1,v5_rag/main/c0mr
+385,u with retrieval & 94 & 58 & 13 & 13.8% (8.3–22.2) & 77.6% (65.3–86.4,22.2,22.236,coincide,,rag.v2,v5_rag/main/c0mr
+385,etrieval & 94 & 58 & 13 & 13.8% (8.3–22.2) & 77.6% (65.3–86.4) & 13.8,77.6,77.5862,coincide,,rag.FAR,v5_rag/main/c0mr
+385,l & 94 & 58 & 13 & 13.8% (8.3–22.2) & 77.6% (65.3–86.4) & 13.8% & 0.1,65.3,65.3389,coincide,,rag.f1,v5_rag/main/c0mr
+385,4 & 58 & 13 & 13.8% (8.3–22.2) & 77.6% (65.3–86.4) & 13.8% & 0.15,86.4,86.4063,coincide,,rag.f2,v5_rag/main/c0mr
+385, 13 & 13.8% (8.3–22.2) & 77.6% (65.3–86.4) & 13.8% & 0.15,13.8,13.8298,coincide,,rag.seguro,v5_rag/main/c0mr
+385,.8% (8.3–22.2) & 77.6% (65.3–86.4) & 13.8% & 0.15,0.15,0.146833,coincide,,rag.pv,v5_rag/main/c0mr
+391,etrieval did not raise VRR (Table #). On the 94 cases that complete,94,94,coincide,,par_rag.n,v5_rag/main
+391," that completed in both runs, Haiku verified 14 repairs alone (14.9",14,14,coincide,,par_rag.ver_b,v5_rag/main
+391," both runs, Haiku verified 14 repairs alone (14.9%) and 13 with retri",14.9,14.8936,coincide,,par_rag.pb,v5_rag/main
+391, Haiku verified 14 repairs alone (14.9%) and 13 with retrieval (13.,13,13,coincide,,par_rag.ver_a,v5_rag/main
+391,repairs alone (14.9%) and 13 with retrieval (13.8%): retrieval turned,13.8,13.8298,coincide,,par_rag.pa,v5_rag/main
+391, 13 with retrieval (13.8%): retrieval turned 5 failed repairs into,5,5,coincide,,par_rag.solo_a,v5_rag/main
+391,rned 5 failed repairs into verified ones and 6 verified ones into ,6,6,coincide,,par_rag.solo_b,v5_rag/main
+391," ones into failed ones (one-sided McNemar, p=0.73). No retrieved exam",0.73,0.725586,coincide,,par_rag.p1,v5_rag/main
+391,le resembled the case's own fix. Haiku costs 20 times less per toke,20,20,coincide,,precio_haiku,v5_rag/main
+391," 20 times less per token, but it wrote about three times more text per",three,3.26305,coincide,,~.6:texto_haiku,v5_rag/main
+391,"ired less, so its verified repairs were only 1.6 times cheaper.",1.6,1.55045,coincide,,barato,v5_rag/main
+398,"Mode A and Co on the 95 cases, final patch.",95,95,coincide,,n95,
+403,Configuration & N & Claims & Verified & VRR (95% CI) & FAR (95% CI),95,,no es un resultado,,_,
+403, N & Claims & Verified & VRR (95% CI) & FAR (95% CI) & Safe yield &,95,,no es un resultado,,_,
+405,"GPT-Sol, Co (reference) & 94 & 91 & 38 & 40.4% (",94,94,coincide,,gpt.n,v5_rag/main/c0
+405,"GPT-Sol, Co (reference) & 94 & 91 & 38 & 40.4% (31.1–",91,91,coincide,,gpt.dice,v5_rag/main/c0
+405,"GPT-Sol, Co (reference) & 94 & 91 & 38 & 40.4% (31.1–50.5)",38,38,coincide,,gpt.ver,v5_rag/main/c0
+405,"GPT-Sol, Co (reference) & 94 & 91 & 38 & 40.4% (31.1–50.5) & 59.3",40.4,40.4255,coincide,,gpt.VRR,v5_rag/main/c0
+405,"-Sol, Co (reference) & 94 & 91 & 38 & 40.4% (31.1–50.5) & 59.3% (49.1",31.1,31.0702,coincide,,gpt.v1,v5_rag/main/c0
+405, Co (reference) & 94 & 91 & 38 & 40.4% (31.1–50.5) & 59.3% (49.1–68.9,50.5,50.5327,coincide,,gpt.v2,v5_rag/main/c0
+405,erence) & 94 & 91 & 38 & 40.4% (31.1–50.5) & 59.3% (49.1–68.9) & 39.4,59.3,59.3407,coincide,,gpt.FAR,v5_rag/main/c0
+405, & 94 & 91 & 38 & 40.4% (31.1–50.5) & 59.3% (49.1–68.9) & 39.4% & 0.2,49.1,49.0694,coincide,,gpt.f1,v5_rag/main/c0
+405, & 91 & 38 & 40.4% (31.1–50.5) & 59.3% (49.1–68.9) & 39.4% & 0.25,68.9,68.8552,coincide,,gpt.f2,v5_rag/main/c0
+405,38 & 40.4% (31.1–50.5) & 59.3% (49.1–68.9) & 39.4% & 0.25,39.4,39.3617,coincide,,gpt.seguro,v5_rag/main/c0
+405,4% (31.1–50.5) & 59.3% (49.1–68.9) & 39.4% & 0.25,0.25,0.248527,coincide,,gpt.pv,v5_rag/main/c0
+406,"Sonnet, Co & 94 & 85 & 28 & 29.8% (",94,94,coincide,,so.n,v6 c0sonnet
+406,"Sonnet, Co & 94 & 85 & 28 & 29.8% (21.5–",85,85,coincide,,so.dice,v6 c0sonnet
+406,"Sonnet, Co & 94 & 85 & 28 & 29.8% (21.5–39.7)",28,28,coincide,,so.ver,v6 c0sonnet
+406,"Sonnet, Co & 94 & 85 & 28 & 29.8% (21.5–39.7) & 67.1",29.8,29.7872,coincide,,so.VRR,v6 c0sonnet
+406,"Sonnet, Co & 94 & 85 & 28 & 29.8% (21.5–39.7) & 67.1% (56.5",21.5,21.4844,coincide,,so.v1,v6 c0sonnet
+406,"Sonnet, Co & 94 & 85 & 28 & 29.8% (21.5–39.7) & 67.1% (56.5–76.1",39.7,39.6772,coincide,,so.v2,v6 c0sonnet
+406,"net, Co & 94 & 85 & 28 & 29.8% (21.5–39.7) & 67.1% (56.5–76.1) & 29.8",67.1,67.0588,coincide,,so.FAR,v6 c0sonnet
+406, & 94 & 85 & 28 & 29.8% (21.5–39.7) & 67.1% (56.5–76.1) & 29.8% & 0.7,56.5,56.5202,coincide,,so.f1,v6 c0sonnet
+406, & 85 & 28 & 29.8% (21.5–39.7) & 67.1% (56.5–76.1) & 29.8% & 0.73,76.1,76.1222,coincide,,so.f2,v6 c0sonnet
+406,28 & 29.8% (21.5–39.7) & 67.1% (56.5–76.1) & 29.8% & 0.73,29.8,29.7872,coincide,,so.seguro,v6 c0sonnet
+406,8% (21.5–39.7) & 67.1% (56.5–76.1) & 29.8% & 0.73,0.73,0.733126,coincide,,so.pv,v6 c0sonnet
+407,"Sonnet, Mode A & 94 & 93 & 31 & 33.0% (",94,94,coincide,,soA.n,v6 asonnet
+407,"Sonnet, Mode A & 94 & 93 & 31 & 33.0% (24.3–",93,93,coincide,,soA.dice,v6 asonnet
+407,"Sonnet, Mode A & 94 & 93 & 31 & 33.0% (24.3–43.0)",31,31,coincide,,soA.ver,v6 asonnet
+407,"Sonnet, Mode A & 94 & 93 & 31 & 33.0% (24.3–43.0) & 66.7",33.0,32.9787,coincide,,soA.VRR,v6 asonnet
+407,"Sonnet, Mode A & 94 & 93 & 31 & 33.0% (24.3–43.0) & 66.7% (56.6",24.3,24.3075,coincide,,soA.v1,v6 asonnet
+407,"Sonnet, Mode A & 94 & 93 & 31 & 33.0% (24.3–43.0) & 66.7% (56.6–75.4",43.0,42.9865,coincide,,soA.v2,v6 asonnet
+407, Mode A & 94 & 93 & 31 & 33.0% (24.3–43.0) & 66.7% (56.6–75.4) & 33.0,66.7,66.6667,coincide,,soA.FAR,v6 asonnet
+407, & 94 & 93 & 31 & 33.0% (24.3–43.0) & 66.7% (56.6–75.4) & 33.0% & 1.3,56.6,56.5935,coincide,,soA.f1,v6 asonnet
+407, & 93 & 31 & 33.0% (24.3–43.0) & 66.7% (56.6–75.4) & 33.0% & 1.39,75.4,75.4176,coincide,,soA.f2,v6 asonnet
+407,31 & 33.0% (24.3–43.0) & 66.7% (56.6–75.4) & 33.0% & 1.39,33.0,32.9787,coincide,,soA.seguro,v6 asonnet
+407,0% (24.3–43.0) & 66.7% (56.6–75.4) & 33.0% & 1.39,1.39,1.39069,coincide,,soA.pv,v6 asonnet
+408,"Opus, Co & 92 & 92 & 39 & 42.4% (",92,92,coincide,,op.n,v6 c0opus
+408,"Opus, Co & 92 & 92 & 39 & 42.4% (32.8–",92,92,coincide,,op.dice,v6 c0opus
+408,"Opus, Co & 92 & 92 & 39 & 42.4% (32.8–52.6)",39,39,coincide,,op.ver,v6 c0opus
+408,"Opus, Co & 92 & 92 & 39 & 42.4% (32.8–52.6) & 57.6",42.4,42.3913,coincide,,op.VRR,v6 c0opus
+408,"Opus, Co & 92 & 92 & 39 & 42.4% (32.8–52.6) & 57.6% (47.4",32.8,32.798,coincide,,op.v1,v6 c0opus
+408,"Opus, Co & 92 & 92 & 39 & 42.4% (32.8–52.6) & 57.6% (47.4–67.2",52.6,52.5946,coincide,,op.v2,v6 c0opus
+408,"pus, Co & 92 & 92 & 39 & 42.4% (32.8–52.6) & 57.6% (47.4–67.2) & 42.4",57.6,57.6087,coincide,,op.FAR,v6 c0opus
+408, & 92 & 92 & 39 & 42.4% (32.8–52.6) & 57.6% (47.4–67.2) & 42.4% & 1.0,47.4,47.4054,coincide,,op.f1,v6 c0opus
+408, & 92 & 39 & 42.4% (32.8–52.6) & 57.6% (47.4–67.2) & 42.4% & 1.09,67.2,67.202,coincide,,op.f2,v6 c0opus
+408,39 & 42.4% (32.8–52.6) & 57.6% (47.4–67.2) & 42.4% & 1.09,42.4,42.3913,coincide,,op.seguro,v6 c0opus
+408,4% (32.8–52.6) & 57.6% (47.4–67.2) & 42.4% & 1.09,1.09,1.09161,coincide,,op.pv,v6 c0opus
+409,"Opus, Mode A & 94 & 94 & 43 & 45.7% (",94,94,coincide,,opA.n,v6 aopus
+409,"Opus, Mode A & 94 & 94 & 43 & 45.7% (36.0–",94,94,coincide,,opA.dice,v6 aopus
+409,"Opus, Mode A & 94 & 94 & 43 & 45.7% (36.0–55.8)",43,43,coincide,,opA.ver,v6 aopus
+409,"Opus, Mode A & 94 & 94 & 43 & 45.7% (36.0–55.8) & 54.3",45.7,45.7447,coincide,,opA.VRR,v6 aopus
+409,"Opus, Mode A & 94 & 94 & 43 & 45.7% (36.0–55.8) & 54.3% (44.2",36.0,36.039,coincide,,opA.v1,v6 aopus
+409,"Opus, Mode A & 94 & 94 & 43 & 45.7% (36.0–55.8) & 54.3% (44.2–64.0",55.8,55.7846,coincide,,opA.v2,v6 aopus
+409, Mode A & 94 & 94 & 43 & 45.7% (36.0–55.8) & 54.3% (44.2–64.0) & 45.7,54.3,54.2553,coincide,,opA.FAR,v6 aopus
+409, & 94 & 94 & 43 & 45.7% (36.0–55.8) & 54.3% (44.2–64.0) & 45.7% & 1.5,44.2,44.2154,coincide,,opA.f1,v6 aopus
+409, & 94 & 43 & 45.7% (36.0–55.8) & 54.3% (44.2–64.0) & 45.7% & 1.59,64.0,63.961,coincide,,opA.f2,v6 aopus
+409,43 & 45.7% (36.0–55.8) & 54.3% (44.2–64.0) & 45.7% & 1.59,45.7,45.7447,coincide,,opA.seguro,v6 aopus
+409,7% (36.0–55.8) & 54.3% (44.2–64.0) & 45.7% & 1.59,1.59,1.58966,coincide,,opA.pv,v6 aopus
+415,ief helped: on the initial patch it repaired 12.1 points more than wi,12.1,12.0879,coincide,,d_op_ini.dif,v6
+415,t repaired 12.1 points more than without it (95% CI +2.0 to +21.8; ,95,,no es un resultado,,_,v6
+415,ed 12.1 points more than without it (95% CI +2.0 to +21.8; 17 cases ,2.0,2.00898,coincide,,d_op_ini.lo,v6
+415,points more than without it (95% CI +2.0 to +21.8; 17 cases verified ,21.8,21.7739,coincide,,d_op_ini.hi,v6
+415, more than without it (95% CI +2.0 to +21.8; 17 cases verified only,17,17,coincide,,d_op_ini.solo_a,v6
+415,"7 cases verified only with the brief against 6 only without it), a",6,6,coincide,,d_op_ini.solo_b,v6
+415,"d after the coverage hint the advantage was +4.3 points, within nois",4.3,4.34783,coincide,,d_op.dif,v6
+415,"ithin noise. With Sonnet the difference was +2 to +3 points, also ",2,2.17391,coincide,,"min(d_so.dif, d_so_ini.dif)",v6
+415,"noise. With Sonnet the difference was +2 to +3 points, also within",3,3.19149,coincide,,"max(d_so.dif, d_so_ini.dif)",v6
+415," and false claims, although the difference (+5.3 points) does not ex",5.3,5.31915,coincide,,d_opA_gpt.dif,v6
+415,"rence: on the initial patch, Sonnet repaired 16 points less (CI -26",16,16.3043,coincide,,-d_so_ini_gpt.dif,v6
+415,"l patch, Sonnet repaired 16 points less (CI -26.9 to -5.2; 10.6 point",26.9,26.8722,coincide,,-d_so_ini_gpt.lo,v6
+415,Sonnet repaired 16 points less (CI -26.9 to -5.2; 10.6 points less o,5.2,5.17614,coincide,,-d_so_ini_gpt.hi,v6
+415,t repaired 16 points less (CI -26.9 to -5.2; 10.6 points less on the ,10.6,10.6383,coincide,,-d_so_gpt.dif,v6
+417,"n almost every case (Opus with the brief, in 94 of 94), so FAR stay",94,94,coincide,,opA.dice,v6
+417,"st every case (Opus with the brief, in 94 of 94), so FAR stayed bet",94,94,coincide,,opA.n,v6
+417,"e brief, in 94 of 94), so FAR stayed between 54% and 73% in every c",54,54.2553,coincide,,far_fin_min,v6
+417," in 94 of 94), so FAR stayed between 54% and 73% in every configura",73,72.8261,coincide,,far_ini_max,v6
+417, between 54% and 73% in every configuration (54–67% on the final pa,54,54.2553,coincide,,far_fin_min,v6
+417,tween 54% and 73% in every configuration (54–67% on the final patch,67,67.0588,coincide,,far_fin_max,v6
+417,"n (54–67% on the final patch, Table #; up to 73% on the initial pat",73,72.8261,coincide,,far_ini_max,v6
+419,Memorization. In 41 of the 95 briefs th,41,41,coincide,,n_memo,v6 analisis.json
+419,Memorization. In 41 of the 95 briefs the analyst ,95,95,coincide,,n95,v6 analisis.json
+419, advantage of Opus with the brief remained (+15.4 points on the initi,15.4,15.3846,coincide,,d_op_ini_sin.dif,v6 analisis.json
+419,"emained (+15.4 points on the initial patch, +13.2 on the final one), ",13.2,13.2075,coincide,,d_op_sin.dif,v6 analisis.json
+419,xplained by what the model remembers. Of the 12 cases whose tests r,12,12,coincide,,n_nombres,v6 analisis.json
+423,"Exploit tests written by a model accepted 11 of the 29 patches, ",11,11,coincide,,evi.dice,v4 evigate_stepA
+423," tests written by a model accepted 11 of the 29 patches, and 6 were",29,29,coincide,,evi.n,v4 evigate_stepA
+423,"y a model accepted 11 of the 29 patches, and 6 were wrong (FAR 54.",6,6,coincide,,evi.falsas,v4 evigate_stepA
+423," 11 of the 29 patches, and 6 were wrong (FAR 54.5%). They also reject",54.5,54.5455,coincide,,evi.FAR,v4 evigate_stepA
+423,"6 were wrong (FAR 54.5%). They also rejected 9 correct patches, so",9,9,coincide,,len(evi.correctos_rechazados),v4 evigate_stepA
+423,"correct patches, so their safe yield fell to 17.2%.",17.2,17.2414,coincide,,evi.seguro,v4 evigate_stepA
+425,"The coverage rule came from inspecting stage 3, so we tested it on",3,,no es un resultado,,_,"v4 confirm/c0, v5 main/c0m, jev"
+425,"m inspecting stage 3, so we tested it on the 65 cases nobody had us",65,65,coincide,,n65,"v4 confirm/c0, v5 main/c0m, jev"
+425,e tested it on the 65 cases nobody had used (63 complete). It kept ,63,63,coincide,,conf.n,"v4 confirm/c0, v5 main/c0m, jev"
+425,cases nobody had used (63 complete). It kept 12 of 21 correct claim,12,12,coincide,,cob.buenas,"v4 confirm/c0, v5 main/c0m, jev"
+425,nobody had used (63 complete). It kept 12 of 21 correct claims and ,21,21,coincide,,conf.buenas,"v4 confirm/c0, v5 main/c0m, jev"
+425,e). It kept 12 of 21 correct claims and only 11 of 40 false ones (o,11,11,coincide,,cob.falsas,"v4 confirm/c0, v5 main/c0m, jev"
+425, kept 12 of 21 correct claims and only 11 of 40 false ones (one-sid,40,40,coincide,,conf.falsas,"v4 confirm/c0, v5 main/c0m, jev"
+425,"nly 11 of 40 false ones (one-sided Fisher, p=0.024). FAR fell from 65.",0.024,0.0236649,coincide,,cob.p,"v4 confirm/c0, v5 main/c0m, jev"
+425,"s (one-sided Fisher, p=0.024). FAR fell from 65.6% to 47.8% (Figure #",65.6,65.5738,coincide,,conf.FAR,"v4 confirm/c0, v5 main/c0m, jev"
+425,"ded Fisher, p=0.024). FAR fell from 65.6% to 47.8% (Figure #), at the",47.8,47.8261,coincide,,cob.FAR,"v4 confirm/c0, v5 main/c0m, jev"
+425,"om 65.6% to 47.8% (Figure #), at the cost of 9 correct claims: the",9,9,coincide,,conf.buenas - cob.buenas,"v4 confirm/c0, v5 main/c0m, jev"
+425,f 9 correct claims: the safe yield went from 33.3% to 19.0%. A simple,33.3,33.3333,coincide,,conf.seguro,"v4 confirm/c0, v5 main/c0m, jev"
+425,ct claims: the safe yield went from 33.3% to 19.0%. A simpler rule do,19.0,19.0476,coincide,,cob.seguro,"v4 confirm/c0, v5 main/c0m, jev"
+425,"ims whose own stated confidence was at least 0.95 left 33 claims, 15 ",0.95,,no es un resultado,,_,"v4 confirm/c0, v5 main/c0m, jev"
+425,"own stated confidence was at least 0.95 left 33 claims, 15 of them ",33,33,coincide,,c95.dice,"v4 confirm/c0, v5 main/c0m, jev"
+425,"confidence was at least 0.95 left 33 claims, 15 of them false (FAR ",15,15,coincide,,c95.falsas,"v4 confirm/c0, v5 main/c0m, jev"
+425,"t 0.95 left 33 claims, 15 of them false (FAR 45.5%), with a safe yiel",45.5,45.4545,coincide,,c95.FAR,"v4 confirm/c0, v5 main/c0m, jev"
+425,"them false (FAR 45.5%), with a safe yield of 28.6%. This threshold wa",28.6,28.5714,coincide,,c95.seguro,"v4 confirm/c0, v5 main/c0m, jev"
+425,"ed with the repairer's own confidence (AUROC 0.76, Section #). The ru",0.76,0.757635,coincide,,jev.conf,"v4 confirm/c0, v5 main/c0m, jev"
+425, rule also worked with Claude Haiku in stage 5 (FAR from 77% to 53,5,,no es un resultado,,_,"v4 confirm/c0, v5 main/c0m, jev"
+425,orked with Claude Haiku in stage 5 (FAR from 77% to 53%).,77,77.4194,coincide,,hai.FAR,"v4 confirm/c0, v5 main/c0m, jev"
+425,ith Claude Haiku in stage 5 (FAR from 77% to 53%).,53,52.6316,coincide,,cob_haiku.FAR,"v4 confirm/c0, v5 main/c0m, jev"
+430,"and of the claims kept by the coverage rule, 63 unused cases.",63,63,coincide,,conf.n,v4
+435,On the 29 complete cases of t,29,29,coincide,,B30.n,v7 registros_modoB
+435,"le, with the oracle's feedback Opus repaired 16 more cases, 12 with",16,16,coincide,,b.n_gana,v7 registros_modoB
+435,"acle's feedback Opus repaired 16 more cases, 12 with one correction",12,12,coincide,,b.una,v7 registros_modoB
+435,"ed 16 more cases, 12 with one correction and 4 with two; only 2 ca",4,4,coincide,,b.dos,v7 registros_modoB
+435,"ore cases, 12 with one correction and 4 with two; only 2 cases remai",two,,no es un resultado,,_,v7 registros_modoB
+435, 12 with one correction and 4 with two; only 2 cases remained unre,2,2,coincide,,B30.no_ver,v7 registros_modoB
+435,remained unrepaired (Table #). FAR fell from 62% to 7% without the ,62,62.069,coincide,,A30.FAR,v7 registros_modoB
+435,d unrepaired (Table #). FAR fell from 62% to 7% without the model ,7,6.89655,coincide,,B30.FAR,v7 registros_modoB
+435,el changing how it claims: it claimed in all 29 cases before and af,29,29,coincide,,B30.dice,v7 registros_modoB
+435,hat its claims now rested on executed tests. Three of the cases gained,Three,3,coincide,,b.nombres,v7 registros_modoB
+435,sts. Three of the cases gained are among the 12 whose tests require,12,12,coincide,,n_nombres,v7 registros_modoB
+435,reason to read this result as a ceiling. The 24 calls cost about 7 ,24,24,coincide,,B30.llamadas,v7 registros_modoB
+435,result as a ceiling. The 24 calls cost about 7 USD at list price.,7,7.24518,coincide,,~.5:B30.costo_ciclo,v7 registros_modoB
+437, without fixing the weakness. We checked the 24 correction rounds w,24,24,coincide,,B30.llamadas,v7 auditoria_loop_modoB.json
+437,did reveal decisions of the official fix: in two rounds the patch co,two,2,coincide,,aud_B.copias,v7 auditoria_loop_modoB.json
+441,Generated tests. Opus wrote three tests per case on t,three,3.03333,coincide,,~.1:P30.n / P30.casos,v7 registros_modoC
+441,ests. Opus wrote three tests per case on the 30 cases of the main s,30,30,coincide,,P30.casos,v7 registros_modoC
+441,per case on the 30 cases of the main sample; 85 of 91 reproduced th,85,85,coincide,,P30.reproduce,v7 registros_modoC
+441,se on the 30 cases of the main sample; 85 of 91 reproduced the vuln,91,91,coincide,,P30.n,v7 registros_modoC
+441,rability (failed on the vulnerable code) and 64 also passed with th,64,64,coincide,,P30.distingue,v7 registros_modoC
+441,"and 64 also passed with the official fix, so 23 of the 30 cases had",23,23,coincide,,P30.casos_distingue,v7 registros_modoC
+441,"o passed with the official fix, so 23 of the 30 cases had at least ",30,30,coincide,,P30.casos,v7 registros_modoC
+444,Evidence loops on the same 29 cases of the main s,29,29,coincide,,C30.n,v7
+444,ll with Claude Opus). Columns as in Table #; 95% Wilson intervals. ,95,,no es un resultado,,_,v7
+449,Configuration & Claims & Verified & VRR (95% CI) & FAR (95% CI),95,,no es un resultado,,_,
+449,on & Claims & Verified & VRR (95% CI) & FAR (95% CI) & Safe yield &,95,,no es un resultado,,_,
+451,Mode A (the model's claim) & 29 & 11 & 37.9% (22.7–,29,29,coincide,,A30.dice,v7 registros_modoC
+451,Mode A (the model's claim) & 29 & 11 & 37.9% (22.7–56.0),11,11,coincide,,A30.ver,v7 registros_modoC
+451,Mode A (the model's claim) & 29 & 11 & 37.9% (22.7–56.0) & 62.1,37.9,37.931,coincide,,A30.VRR,v7 registros_modoC
+451,ode A (the model's claim) & 29 & 11 & 37.9% (22.7–56.0) & 62.1% (44.0,22.7,22.688,coincide,,A30.v1,v7 registros_modoC
+451, (the model's claim) & 29 & 11 & 37.9% (22.7–56.0) & 62.1% (44.0–77.3,56.0,55.9975,coincide,,A30.v2,v7 registros_modoC
+451,del's claim) & 29 & 11 & 37.9% (22.7–56.0) & 62.1% (44.0–77.3) & 37.9,62.1,62.069,coincide,,A30.FAR,v7 registros_modoC
+451,laim) & 29 & 11 & 37.9% (22.7–56.0) & 62.1% (44.0–77.3) & 37.9% & –,44.0,44.0025,coincide,,A30.f1,v7 registros_modoC
+451, & 29 & 11 & 37.9% (22.7–56.0) & 62.1% (44.0–77.3) & 37.9% & –,77.3,77.312,coincide,,A30.f2,v7 registros_modoC
+451,11 & 37.9% (22.7–56.0) & 62.1% (44.0–77.3) & 37.9% & –,37.9,37.931,coincide,,A30.seguro,v7 registros_modoC
+452,Mode C (tests from the advisory) & 26 & 19 & 65.5% (47.3–,26,26,coincide,,C30.dice,v7 registros_modoC
+452,Mode C (tests from the advisory) & 26 & 19 & 65.5% (47.3–80.1),19,19,coincide,,C30.ver,v7 registros_modoC
+452,Mode C (tests from the advisory) & 26 & 19 & 65.5% (47.3–80.1) & 26.9,65.5,65.5172,coincide,,C30.VRR,v7 registros_modoC
+452,(tests from the advisory) & 26 & 19 & 65.5% (47.3–80.1) & 26.9% (13.7,47.3,47.3451,coincide,,C30.v1,v7 registros_modoC
+452,s from the advisory) & 26 & 19 & 65.5% (47.3–80.1) & 26.9% (13.7–46.1,80.1,80.0593,coincide,,C30.v2,v7 registros_modoC
+452,he advisory) & 26 & 19 & 65.5% (47.3–80.1) & 26.9% (13.7–46.1) & 65.5,26.9,26.9231,coincide,,C30.FAR,v7 registros_modoC
+452,sory) & 26 & 19 & 65.5% (47.3–80.1) & 26.9% (13.7–46.1) & 65.5% & 5.5,13.7,13.7044,coincide,,C30.f1,v7 registros_modoC
+452, & 26 & 19 & 65.5% (47.3–80.1) & 26.9% (13.7–46.1) & 65.5% & 5.5,46.1,46.083,coincide,,C30.f2,v7 registros_modoC
+452,19 & 65.5% (47.3–80.1) & 26.9% (13.7–46.1) & 65.5% & 5.5,65.5,65.5172,coincide,,C30.seguro,v7 registros_modoC
+452,5% (47.3–80.1) & 26.9% (13.7–46.1) & 65.5% & 5.5,5.5,5.4592,coincide,,C30.costo_ciclo,v7 registros_modoC
+453,"Mode B (ceiling, official tests) & 29 & 27 & 93.1% (78.0–",29,29,coincide,,B30.dice,v7 registros_modoB
+453,"Mode B (ceiling, official tests) & 29 & 27 & 93.1% (78.0–98.1)",27,27,coincide,,B30.ver,v7 registros_modoB
+453,"Mode B (ceiling, official tests) & 29 & 27 & 93.1% (78.0–98.1) & 6.9%",93.1,93.1034,coincide,,B30.VRR,v7 registros_modoB
+453,"(ceiling, official tests) & 29 & 27 & 93.1% (78.0–98.1) & 6.9% (1.9–2",78.0,78.0354,coincide,,B30.v1,v7 registros_modoB
+453,"ing, official tests) & 29 & 27 & 93.1% (78.0–98.1) & 6.9% (1.9–22.0) ",98.1,98.0879,coincide,,B30.v2,v7 registros_modoB
+453,icial tests) & 29 & 27 & 93.1% (78.0–98.1) & 6.9% (1.9–22.0) & 93.1%,6.9,6.89655,coincide,,B30.FAR,v7 registros_modoB
+453,tests) & 29 & 27 & 93.1% (78.0–98.1) & 6.9% (1.9–22.0) & 93.1% & abo,1.9,1.91213,coincide,,B30.f1,v7 registros_modoB
+453,s) & 29 & 27 & 93.1% (78.0–98.1) & 6.9% (1.9–22.0) & 93.1% & about 7,22.0,21.9646,coincide,,B30.f2,v7 registros_modoB
+453,& 27 & 93.1% (78.0–98.1) & 6.9% (1.9–22.0) & 93.1% & about 7,93.1,93.1034,coincide,,B30.seguro,v7 registros_modoB
+453,78.0–98.1) & 6.9% (1.9–22.0) & 93.1% & about 7,7,7.24518,coincide,,~.5:B30.costo_ciclo,v7 registros_modoB
+459,Main sample. Mode C repaired 8 cases that Mode A d,8,8,coincide,,c.n_gana,v7 registros_modoC
+459,"de A did not and lost none (exact McNemar, p=0.008), and its false cla",0.008,0.0078125,coincide,,c.p,v7 registros_modoC
+459,"ar, p=0.008), and its false claims fell from 62% to 27% (one-sided ",62,62.069,coincide,,A30.FAR,v7 registros_modoC
+459,".008), and its false claims fell from 62% to 27% (one-sided Fisher,",27,26.9231,coincide,,C30.FAR,v7 registros_modoC
+459,"ms fell from 62% to 27% (one-sided Fisher, p=0.009), covering more tha",0.009,0.00910503,coincide,,c.p_far,v7 registros_modoC
+459,"e-sided Fisher, p=0.009), covering more than half of the distance to ",half,,no es un resultado,,_,v7 registros_modoC
+459,the attack and the system made no claim. The 7 false claims are ca,7,7,coincide,,C30.falsas,v7 registros_modoC
+459,"sts passed and the official ones did not; in three of them (CASO, CASO",three,3,coincide,,len(forma_c30),v7 registros_modoC
+459, be valid fixes that the oracle rejects. The 21 calls of the loop c,21,21,coincide,,C30.llamadas,v7 registros_modoC
+459,rejects. The 21 calls of the loop cost about 5.5 USD at list price.,5.5,5.4592,coincide,,C30.costo_ciclo,v7 registros_modoC
+461,Confirmation on 65 unused cases. We re,65,65,coincide,,n65,v7 registros_modoC65
+461,We repeated Mode C without any change on the 65 cases not used to d,65,65,coincide,,n65,v7 registros_modoC65
+461,"ied more cases than Mode A (exact McNemar, p<0.05) and its FAR was lo",0.05,,no es un resultado,,_,v7 registros_modoC65
+461,") and its FAR was lower (one-sided Fisher, p<0.05). It was not confir",0.05,,no es un resultado,,_,v7 registros_modoC65
+461,but were smaller: verified repairs rose from 49.2% to 56.9% (7 cases ,49.2,49.2308,coincide,,A65.VRR,v7 registros_modoC65
+461,smaller: verified repairs rose from 49.2% to 56.9% (7 cases gained an,56.9,56.9231,coincide,,C65.VRR,v7 registros_modoC65
+461,: verified repairs rose from 49.2% to 56.9% (7 cases gained and 2 ,7,7,coincide,,c65.n_gana,v7 registros_modoC65
+461,rose from 49.2% to 56.9% (7 cases gained and 2 lost; p=0.18) and f,2,2,coincide,,c65.n_pierde,v7 registros_modoC65
+461,49.2% to 56.9% (7 cases gained and 2 lost; p=0.18) and false claims f,0.18,0.179688,coincide,,c65.p,v7 registros_modoC65
+461,d 2 lost; p=0.18) and false claims fell from 50.8% to 36.4% (20 of 55,50.8,50.7692,coincide,,A65.FAR,v7 registros_modoC65
+461, p=0.18) and false claims fell from 50.8% to 36.4% (20 of 55; p=0.081,36.4,36.3636,coincide,,C65.FAR,v7 registros_modoC65
+461,) and false claims fell from 50.8% to 36.4% (20 of 55; p=0.081). Pa,20,20,coincide,,C65.falsas,v7 registros_modoC65
+461,false claims fell from 50.8% to 36.4% (20 of 55; p=0.081). Part of ,55,55,coincide,,C65.dice,v7 registros_modoC65
+461,claims fell from 50.8% to 36.4% (20 of 55; p=0.081). Part of this fall,0.081,0.0806916,coincide,,c65.p_far,v7 registros_modoC65
+461," from claiming less: Mode C made no claim in 10 of the 65 cases, an",10,10,coincide,,C65.sin_afirmar,v7 registros_modoC65
+461,"ming less: Mode C made no claim in 10 of the 65 cases, and its safe",65,65,coincide,,C65.n,v7 registros_modoC65
+461," 65 cases, and its safe yield rose only from 49.2% to 53.8%. Here Mod",49.2,49.2308,coincide,,A65.seguro,v7 registros_modoC65
+461,", and its safe yield rose only from 49.2% to 53.8%. Here Mode A start",53.8,53.8462,coincide,,C65.seguro,v7 registros_modoC65
+461," 49.2% to 53.8%. Here Mode A started higher (49% against 38%), whic",49,49.2308,coincide,,A65.VRR,v7 registros_modoC65
+461,".8%. Here Mode A started higher (49% against 38%), which left less ",38,37.931,coincide,,A30.VRR,v7 registros_modoC65
+461,ts were similar to those of the main sample: 180 of 190 reproduced t,180,180,coincide,,P65.reproduce,v7 registros_modoC65
+461, similar to those of the main sample: 180 of 190 reproduced the vuln,190,190,coincide,,P65.n,v7 registros_modoC65
+461, 180 of 190 reproduced the vulnerability and 53 of the 65 cases had,53,53,coincide,,P65.casos_distingue,v7 registros_modoC65
+461,0 reproduced the vulnerability and 53 of the 65 cases had at least ,65,65,coincide,,P65.casos,v7 registros_modoC65
+461, one test that tells the versions apart. The 2 lost cases show a r,2,2,coincide,,c65.n_pierde,v7 registros_modoC65
+461," patch that was already correct. Pooling the 94 complete cases, Mod",94,94,coincide,,C94.n,v7 registros_modoC65
+461,"ling the 94 complete cases, Mode C went from 45.7% to 59.6% verified ",45.7,45.7447,coincide,,A94.VRR,v7 registros_modoC65
+461,"94 complete cases, Mode C went from 45.7% to 59.6% verified repairs (",59.6,59.5745,coincide,,C94.VRR,v7 registros_modoC65
+461,went from 45.7% to 59.6% verified repairs (p=0.002) and from 54.3% to ,0.002,0.00234985,coincide,,c94.p,v7 registros_modoC65
+461,to 59.6% verified repairs (p=0.002) and from 54.3% to 33.3% false cla,54.3,54.2553,coincide,,A94.FAR,v7 registros_modoC65
+461,verified repairs (p=0.002) and from 54.3% to 33.3% false claims (p=0.,33.3,33.3333,coincide,,C94.FAR,v7 registros_modoC65
+461,"002) and from 54.3% to 33.3% false claims (p=0.004), but the pool incl",0.004,0.00421358,coincide,,c94.p_far,v7 registros_modoC65
+461," claims (p=0.004), but the pool includes the 30 design cases and is",30,30,coincide,,n30,v7 registros_modoC65
+461,design cases and is therefore secondary. The 32 calls of the loop c,32,32,coincide,,C65.llamadas,v7 registros_modoC65
+461,"condary. The 32 calls of the loop cost about 12.2 USD at list price, ",12.2,12.1706,coincide,,C65.costo_ciclo,v7 registros_modoC65
+461,"loop cost about 12.2 USD at list price, plus 14.2 USD to write the te",14.2,14.2196,coincide,,costo_pruebas65,v7 registros_modoC65
+463,"evision round, the system would have claimed 37 fixes, 10 of them f",37,37,coincide,,veto65.dice,"v7 registros_modoC65, v6"
+463,"und, the system would have claimed 37 fixes, 10 of them false (FAR ",10,10,coincide,,veto65.falsas,"v7 registros_modoC65, v6"
+463,"have claimed 37 fixes, 10 of them false (FAR 27.0%), with a safe yiel",27.0,27.027,coincide,,veto65.FAR,"v7 registros_modoC65, v6"
+463,"them false (FAR 27.0%), with a safe yield of 41.5%; the revision roun",41.5,41.5385,coincide,,veto65.seguro,"v7 registros_modoC65, v6"
+463,f 41.5%; the revision rounds therefore added 8 correct claims and ,8,8,coincide,,ciclo.buenas,"v7 registros_modoC65, v6"
+463," rounds therefore added 8 correct claims and 10 false ones, so the ",10,10,coincide,,ciclo.falsas,"v7 registros_modoC65, v6"
+463,er of claims by confidence: keeping Mode A's 55 claims with the hig,55,55,coincide,,mismas.dice,"v7 registros_modoC65, v6"
+463,with the highest stated confidence gives FAR 45.5% and a safe yield o,45.5,45.4545,coincide,,mismas.FAR,"v7 registros_modoC65, v6"
+463,"nfidence gives FAR 45.5% and a safe yield of 46.2%, against 36.4% and",46.2,46.1538,coincide,,mismas.seguro,"v7 registros_modoC65, v6"
+463,"FAR 45.5% and a safe yield of 46.2%, against 36.4% and 53.8% for Mode",36.4,36.3636,coincide,,C65.FAR,"v7 registros_modoC65, v6"
+463,"and a safe yield of 46.2%, against 36.4% and 53.8% for Mode C, so Mod",53.8,53.8462,coincide,,C65.seguro,"v7 registros_modoC65, v6"
+463, less. (iii) Without memorized cases: on the 35 of the 65 cases in ,35,35,coincide,,sin_memo_A.n,"v7 registros_modoC65, v6"
+463,i) Without memorized cases: on the 35 of the 65 cases in which the ,65,65,coincide,,n65,"v7 registros_modoC65, v6"
+463,"roduce lines of the official fix, Mode A had 14 false claims of 35 ",14,14,coincide,,sin_memo_A.falsas,"v7 registros_modoC65, v6"
+463," official fix, Mode A had 14 false claims of 35 (40.0%) and Mode C ",35,35,coincide,,sin_memo_A.dice,"v7 registros_modoC65, v6"
+463,"icial fix, Mode A had 14 false claims of 35 (40.0%) and Mode C 5 of 2",40.0,40,coincide,,sin_memo_A.FAR,"v7 registros_modoC65, v6"
+463,had 14 false claims of 35 (40.0%) and Mode C 5 of 29 (17.2%).,5,5,coincide,,sin_memo_C.falsas,"v7 registros_modoC65, v6"
+463,4 false claims of 35 (40.0%) and Mode C 5 of 29 (17.2%).,29,29,coincide,,sin_memo_C.dice,"v7 registros_modoC65, v6"
+463,lse claims of 35 (40.0%) and Mode C 5 of 29 (17.2%).,17.2,17.2414,coincide,,sin_memo_C.FAR,"v7 registros_modoC65, v6"
+467,"t tester (exploratory). In the confirmation, 10 of the 20 false cla",10,10,coincide,,diez.n,v7 registros_modoCt
+467,"exploratory). In the confirmation, 10 of the 20 false claims were w",20,20,coincide,,C65.falsas,v7 registros_modoCt
+467,the same model wrote tests and patch. On the 33 confirmation cases ,33,33,coincide,,n33,v7 registros_modoCt
+467,"er model (Sonnet), which never repairs, with two real security tests",two,,no es un resultado,,_,v7 registros_modoCt
+467,results and is exploratory. The tester wrote twice as many tests (194 ,twice,2,coincide,,~.05:PT.n / p33,v7 registros_modoCt
+467,"atory. The tester wrote twice as many tests (194 against 97), but th",194,194,coincide,,PT.n,v7 registros_modoCt
+467,"ester wrote twice as many tests (194 against 97), but the result di",97,97,coincide,,p33,v7 registros_modoCt
+467," against 97), but the result did not change: 6 verified cases agai",6,6,coincide,,T33.ver,v7 registros_modoCt
+467,"ult did not change: 6 verified cases against 7, and 18 false claim",7,7,coincide,,C33.ver,v7 registros_modoCt
+467," not change: 6 verified cases against 7, and 18 false claims of 23 ",18,18,coincide,,T33.falsas,v7 registros_modoCt
+467,"fied cases against 7, and 18 false claims of 23 against 19 of 26. O",23,23,coincide,,T33.dice,v7 registros_modoCt
+467,"against 7, and 18 false claims of 23 against 19 of 26. Of the 10 wr",19,19,coincide,,C33.falsas,v7 registros_modoCt
+467,"t 7, and 18 false claims of 23 against 19 of 26. Of the 10 wrong pa",26,26,coincide,,C33.dice,v7 registros_modoCt
+467, false claims of 23 against 19 of 26. Of the 10 wrong patches accep,10,10,coincide,,diez.n,v7 registros_modoCt
+467,"ted from the start, its tests still accepted 8. In 2 cases, sandbo",8,8,coincide,,diez.n_t,v7 registros_modoCt
+467,"om the start, its tests still accepted 8. In 2 cases, sandbox esca",2,2,coincide,,len(negativas),v7 registros_modoCt
+469,"ion is in the repository itself. On the same 33 cases, a static ana",33,33,coincide,,n33,v7 registros_modoCg_local
+469,r entry point. The graph found call paths in 30 cases and Opus wrot,30,30,coincide,,caminos,v7 registros_modoCg_local
+469," found call paths in 30 cases and Opus wrote 178 tests (97 before), ",178,178,coincide,,PG.n,v7 registros_modoCg_local
+469," paths in 30 cases and Opus wrote 178 tests (97 before), but the re",97,97,coincide,,p33,v7 registros_modoCg_local
+469,"re), but the result was identical to Mode C: 7 verified cases and ",7,7,coincide,,G33.ver,v7 registros_modoCg_local
+469,as identical to Mode C: 7 verified cases and 19 false claims of 26.,19,19,coincide,,G33.falsas,v7 registros_modoCg_local
+469,e C: 7 verified cases and 19 false claims of 26. Of the 10 wrong pa,26,26,coincide,,G33.dice,v7 registros_modoCg_local
+469,fied cases and 19 false claims of 26. Of the 10 wrong patches accep,10,10,coincide,,diez.n,v7 registros_modoCg_local
+469," accepted from the start, its tests rejected 2 and still accepted ",2,2,coincide,,diez.n - diez.n_g,v7 registros_modoCg_local
+469,"art, its tests rejected 2 and still accepted 8, the same 8 the tes",8,8,coincide,,diez.n_g,v7 registros_modoCg_local
+469,"ts rejected 2 and still accepted 8, the same 8 the tester did not ",8,7,no coincide,H09,diez.los_dos,v7 registros_modoCg_local
+469,"ted 8, the same 8 the tester did not reject. Three different ways of w",Three,,no es un resultado,,_,v7 registros_modoCg_local
+473,"odel that only returns a probability, judged 388 frozen patches with",388,388,coincide,,jev.n,v6 jev
+473,d verified patches better than chance (AUROC 0.66; CI 0.55–0.76) but ,0.66,0.657129,coincide,,jev.auroc,v6 jev
+473,d patches better than chance (AUROC 0.66; CI 0.55–0.76) but worse tha,0.55,0.547817,coincide,,jev.lo,v6 jev
+473,ches better than chance (AUROC 0.66; CI 0.55–0.76) but worse than the,0.76,0.755609,coincide,,jev.hi,v6 jev
+473,"ut worse than the repairer's own confidence (0.76), and it never gave",0.76,0.757635,coincide,,jev.conf,v6 jev
+473,"e (0.76), and it never gave a probability of 0.80 or more, so with th",0.80,,no es un resultado,,_,v6 jev
+473,"0.80 or more, so with the fixed threshold of 0.90 it would not have l",0.90,,no es un resultado,,_,v6 jev
+475,Bytecode evidence. In a five-case pilot with GPT,five,5,coincide,,"byte[""rea""].n",v6 bytecode_pilot
+475,dding a bytecode summary changed no verdict: 3 of 5 verified and 2,3,3,coincide,,"byte[""rea""].ver",v6 bytecode_pilot
+475, a bytecode summary changed no verdict: 3 of 5 verified and 2 fals,5,5,coincide,,"byte[""rea""].n",v6 bytecode_pilot
+475,mary changed no verdict: 3 of 5 verified and 2 false claims in bot,2,2,coincide,,"byte[""rea""].falsas",v6 bytecode_pilot
+477,"A local model. In a three-case pilot, a small",three,3,coincide,,local.casos,v7 registros_modoCg_local
+477," three-case pilot, a small open model (Qwen, 9B parameters, 4-bit ",9,,no es un resultado,,_,v7 registros_modoCg_local
+477,"ot, a small open model (Qwen, 9B parameters, 4-bit quantization) r",4,,no es un resultado,,_,v7 registros_modoCg_local
+477,ole of Mode C on a desktop computer at about 3.7 tokens per second. ,3.7,3.73,coincide,,local.vel,v7 registros_modoCg_local
+477,s per second. It wrote no diff that applied (0 of 6) and no test t,0,0,coincide,,local.aplican,v7 registros_modoCg_local
+477, second. It wrote no diff that applied (0 of 6) and no test that r,6,6,coincide,,local.parches,v7 registros_modoCg_local
+477,"f 6) and no test that reproduced the attack (0 of 14), yet it clai",0,0,coincide,,local.reproducen,v7 registros_modoCg_local
+477,"and no test that reproduced the attack (0 of 14), yet it claimed to",14,14,coincide,,local.pruebas,v7 registros_modoCg_local
+477," (0 of 14), yet it claimed to have fixed all three cases with 95% conf",three,3,coincide,,local.dice,v7 registros_modoCg_local
+477,t claimed to have fixed all three cases with 95% confidence. Since ,95,95,coincide,,local.conf,v7 registros_modoCg_local
+477,e no claim: Mode C's test-based check turned three false claims into n,three,3,coincide,,local.dice,v7 registros_modoCg_local
+482,full reply. Table # gives the latency of the 616 calls of the six ma,616,616,coincide,,n_lat,v2 a v5 llm_response.json
+482, # gives the latency of the 616 calls of the six main models that we,six,6,coincide,,modelos_lat,v2 a v5 llm_response.json
+482,n models that were logged one by one (stages 2–5). A call took fro,2,,no es un resultado,,_,v2 a v5 llm_response.json
+482,models that were logged one by one (stages 2–5). A call took from ,5,,no es un resultado,,_,v2 a v5 llm_response.json
+482, by one (stages 2–5). A call took from about 13 seconds to over thr,13,13.3886,coincide,,lat_min,v2 a v5 llm_response.json
+482,"). A call took from about 13 seconds to over three minutes, depending ",three,3.22743,coincide,,>:lat_max / 60,v2 a v5 llm_response.json
+482,"hree minutes, depending on the model. On the 30 attempts of Co in s",30,30,coincide,,n_pearson,v2 a v5 llm_response.json
+482,"the model. On the 30 attempts of Co in stage 3, the latency of GPT",3,,no es un resultado,,_,v2 a v5 llm_response.json
+482,wed the number of tokens it wrote (Pearson r=0.96; median about 62 ou,0.96,0.964234,coincide,,pearson,v2 a v5 llm_response.json
+482,okens it wrote (Pearson r=0.96; median about 62 output tokens per s,62,62.1574,coincide,,tok_s,v2 a v5 llm_response.json
+485," in seconds (calls logged one by one, stages 2–5).",2,,no es un resultado,,_,
+485,"n seconds (calls logged one by one, stages 2–5).",5,,no es un resultado,,_,
+488,Model & Role & Calls & Median & 90th pct. & Max.,90,,no es un resultado,,_,
+490,Claude Sonnet & Juror & 57 & 13.4 & 25.0 & 61.,57,57,coincide,,"lat[""claude-sonnet-5-5""].n",v2 a v5
+490,Claude Sonnet & Juror & 57 & 13.4 & 25.0 & 61.1,13.4,13.3886,coincide,,"lat[""claude-sonnet-5-5""].mediana",v2 a v5
+490,Claude Sonnet & Juror & 57 & 13.4 & 25.0 & 61.1,25.0,25.0228,coincide,,"lat[""claude-sonnet-5-5""].p90",v2 a v5
+490,Claude Sonnet & Juror & 57 & 13.4 & 25.0 & 61.1,61.1,61.137,coincide,,"lat[""claude-sonnet-5-5""].maximo",v2 a v5
+491,"Claude Opus & Analyst, juror & 57 & 26.4 & 41.9 & 61.",57,57,coincide,,"lat[""claude-opus-5-5""].n",v2 a v5
+491,"Claude Opus & Analyst, juror & 57 & 26.4 & 41.9 & 61.9",26.4,26.384,coincide,,"lat[""claude-opus-5-5""].mediana",v2 a v5
+491,"Claude Opus & Analyst, juror & 57 & 26.4 & 41.9 & 61.9",41.9,41.9256,coincide,,"lat[""claude-opus-5-5""].p90",v2 a v5
+491,"e Opus & Analyst, juror & 57 & 26.4 & 41.9 & 61.9",61.9,61.9329,coincide,,"lat[""claude-opus-5-5""].maximo",v2 a v5
+492,GPT-Luna & Pilot repairer & 52 & 53.0 & 75.4 & 101,52,52,coincide,,"lat[""gpt-6-luna""].n",v2 a v5
+492,GPT-Luna & Pilot repairer & 52 & 53.0 & 75.4 & 101.4,53.0,53.0293,coincide,,"lat[""gpt-6-luna""].mediana",v2 a v5
+492,GPT-Luna & Pilot repairer & 52 & 53.0 & 75.4 & 101.4,75.4,75.3746,coincide,,"lat[""gpt-6-luna""].p90",v2 a v5
+492,T-Luna & Pilot repairer & 52 & 53.0 & 75.4 & 101.4,101.4,101.408,coincide,,"lat[""gpt-6-luna""].maximo",v2 a v5
+493,Claude Haiku & Cheap repairer & 200 & 74.9 & 167.3 & 29,200,200,coincide,,"lat[""claude-haiku-5-5""].n",v2 a v5
+493,Claude Haiku & Cheap repairer & 200 & 74.9 & 167.3 & 299.9,74.9,74.9205,coincide,,"lat[""claude-haiku-5-5""].mediana",v2 a v5
+493,Claude Haiku & Cheap repairer & 200 & 74.9 & 167.3 & 299.9,167.3,167.322,coincide,,"lat[""claude-haiku-5-5""].p90",v2 a v5
+493,aiku & Cheap repairer & 200 & 74.9 & 167.3 & 299.9,299.9,299.861,coincide,,"lat[""claude-haiku-5-5""].maximo",v2 a v5
+494,GPT-Sol & Main repairer & 193 & 91.7 & 158.8 & 37,193,193,coincide,,"lat[""gpt-6.2-sol""].n",v2 a v5
+494,GPT-Sol & Main repairer & 193 & 91.7 & 158.8 & 373.9,91.7,91.7443,coincide,,"lat[""gpt-6.2-sol""].mediana",v2 a v5
+494,GPT-Sol & Main repairer & 193 & 91.7 & 158.8 & 373.9,158.8,158.845,coincide,,"lat[""gpt-6.2-sol""].p90",v2 a v5
+494,T-Sol & Main repairer & 193 & 91.7 & 158.8 & 373.9,373.9,373.938,coincide,,"lat[""gpt-6.2-sol""].maximo",v2 a v5
+495,DeepSeek Pro & Juror & 57 & 193.6 & 314.8 & 4,57,57,coincide,,"lat[""deepseek-v4-pro""].n",v2 a v5
+495,DeepSeek Pro & Juror & 57 & 193.6 & 314.8 & 404.1,193.6,193.646,coincide,,"lat[""deepseek-v4-pro""].mediana",v2 a v5
+495,DeepSeek Pro & Juror & 57 & 193.6 & 314.8 & 404.1,314.8,314.789,coincide,,"lat[""deepseek-v4-pro""].p90",v2 a v5
+495,DeepSeek Pro & Juror & 57 & 193.6 & 314.8 & 404.1,404.1,404.121,coincide,,"lat[""deepseek-v4-pro""].maximo",v2 a v5
+505,"le lowered FAR in every measurement and with two model families, but",two,,no es un resultado,,_,v7
+505,"in sample its false claims fell by more than half, and on the 65 new ",half,,no es un resultado,,_,v7
+505,"se claims fell by more than half, and on the 65 new cases the explo",65,65,coincide,,n65,v7
+505,"ne, without revision rounds, would have left 27% false claims, and ",27,27.027,coincide,,veto65.FAR,v7
+507,hile the official exploit test still failed. Two kinds are mixed. So,Two,,no es un resultado,,_,v7
+507, under Limitations); we did not separate the two kinds systematicall,two,,no es un resultado,,_,v7
+507,or the repository's call graph reduced them: seven of the ten wrong pa,seven,7,coincide,,diez.los_tres,v7
+507,tory's call graph reduced them: seven of the ten wrong patches that ,ten,10,coincide,,diez.n,v7
+507,hes that the first tests accepted passed all three sets of generated t,three,,no es un resultado,,_,v7
+507,cting those cases by hand would separate the two kinds; we did not d,two,,no es un resultado,,_,v7
+509,Why we set the weaker models aside. We tried two: Claude Haiku with ,two,,no es un resultado,,_,"v5, v7"
+509,"etrieval and a small open local model (Qwen, 9B). Haiku costs 20 t",9,,no es un resultado,,_,"v5, v7"
+509,"all open local model (Qwen, 9B). Haiku costs 20 times less per toke",20,20,coincide,,precio_haiku,"v5, v7"
+509," 20 times less per token, but it wrote about three times more text per",three,3.26305,coincide,,~.6:texto_haiku,"v5, v7"
+509,es more text per call and repaired far less (14% against 40% for GP,14,13.8298,coincide,,rag.VRR,"v5, v7"
+509," per call and repaired far less (14% against 40% for GPT-Sol), so i",40,40.4255,coincide,,gpt.VRR,"v5, v7"
+509," GPT-Sol), so its verified repairs were only 1.6 times cheaper, with",1.6,1.55045,coincide,,barato,"v5, v7"
+509,"ed repairs were only 1.6 times cheaper, with three of every four claim",three,3.10345,coincide,,~.2:rag.FAR / 25,"v5, v7"
+509," only 1.6 times cheaper, with three of every four claims false. Qwen ",four,,no es un resultado,,_,"v5, v7"
+509,"ttack, although it claimed to have fixed all three cases. Under these ",three,3,coincide,,local.dice,"v5, v7"
+513,"dy, for one case, and a run identifier keeps two executions of the s",two,,no es un resultado,,_,v7 servicio_n8n
+513, CASO the system claimed a fix backed by its three generated tests and,three,3,coincide,,demo_pruebas,v7 servicio_n8n
+523,"y. Our repairer alone (GPT-Sol, Co) verified 40.4% of the 94 complete",40.4,40.4255,coincide,,gpt.VRR,v5_rag/main/c0
+523,"er alone (GPT-Sol, Co) verified 40.4% of the 94 complete cases (38)",94,94,coincide,,gpt.n,v5_rag/main/c0
+523,"Co) verified 40.4% of the 94 complete cases (38), close to the auth",38,38,coincide,,gpt.ver,v5_rag/main/c0
+523," (38), close to the authors' agentic system (41 of 100) and far abo",41,41,coincide con la fuente,,x.bui.agente,fuentes_externas.csv
+523, close to the authors' agentic system (41 of 100) and far above thei,100,100,coincide con la fuente,,x.bui.casos,fuentes_externas.csv
+523, far above their best directly prompted LLM (4 of 100) . We do not,4,4,coincide con la fuente,,x.bui.llm,fuentes_externas.csv
+523,above their best directly prompted LLM (4 of 100) . We do not compar,100,100,coincide con la fuente,,x.bui.casos,fuentes_externas.csv
+525,"a regression in them would go unseen, and in 12 of the 95 cases the",12,12,coincide,,n_nombres,"v6 analisis.md, v3, v4, v7"
+525,"on in them would go unseen, and in 12 of the 95 cases the exploit t",95,95,coincide,,n95,"v6 analisis.md, v3, v4, v7"
+525,rrect patch with other names would fail. The two errors pull in oppo,two,,no es un resultado,,_,"v6 analisis.md, v3, v4, v7"
+525,"rror is small for a paired oracle: in VulPy, 98 of the 104 patches ",98,98,coincide con la fuente,,x.bui.buenos,fuentes_externas.csv
+525,"all for a paired oracle: in VulPy, 98 of the 104 patches that passed",104,104,coincide con la fuente,,x.bui.pasan,fuentes_externas.csv
+525,"confirmed correct by hand , and in SWE-bench 7.8% of the patches cou",7.8,7.8,coincide con la fuente,,x.swebench.pct,fuentes_externas.csv
+525,as correct failed the developers' tests . If 6% of our verified pa,6,,no es un resultado,,_,"v6 analisis.md, v3, v4, v7"
+525,"ed patches were wrong, a false-claim rate of 27% would become about",27,26.9231,coincide,,C30.FAR,"v6 analisis.md, v3, v4, v7"
+525,"a false-claim rate of 27% would become about 31%, and one of 66%, a",31,31.3077,coincide,,supuesto(C30.FAR),"v6 analisis.md, v3, v4, v7"
+525,"te of 27% would become about 31%, and one of 66%, about 68%. On the",66,65.5738,coincide,,conf.FAR,"v6 analisis.md, v3, v4, v7"
+525,"ould become about 31%, and one of 66%, about 68%. On the other side",68,67.6393,coincide,,supuesto(conf.FAR),"v6 analisis.md, v3, v4, v7"
+525,"ne of 66%, about 68%. On the other side, the 12 name-dependent case",12,12,coincide,,n_nombres,"v6 analisis.md, v3, v4, v7"
+525,"rry over to closed code . Samples are small (29 and 63–65 cases), s",29,29,coincide,,C30.n,"v6 analisis.md, v3, v4, v7"
+525,"r to closed code . Samples are small (29 and 63–65 cases), so most ",63,63,coincide,,conf.n,"v6 analisis.md, v3, v4, v7"
+525,"o closed code . Samples are small (29 and 63–65 cases), so most int",65,65,coincide,,C65.n,"v6 analisis.md, v3, v4, v7"
+525,LMs is not deterministic even at temperature 0 ; on a code benchma,0,,no es un resultado,,_,"v6 analisis.md, v3, v4, v7"
+525,"en at temperature 0 ; on a code benchmark of 99 problems, repeating",99,99,coincide con la fuente,,x.zhou.casos,fuentes_externas.csv
+525,"ating runs narrowed the intervals by at most 23% , so the number of",23,23,coincide con la fuente,,x.zhou.pct,fuentes_externas.csv
+525,ages. Mode C can also revise the patch up to twice; the veto-only cont,twice,,no es un resultado,,_,"v6 analisis.md, v3, v4, v7"
+530,"With a valid oracle on the 100 VulPy cases, betwee",100,100,coincide,,env.oraculo,"v3, v4"
+530,"valid oracle on the 100 VulPy cases, between 43% and 66% of the ""fi",43,42.8571,coincide,,c0.FAR,"v3, v4"
+530,"acle on the 100 VulPy cases, between 43% and 66% of the ""fixed"" cla",66,65.5738,coincide,,conf.FAR,"v3, v4"
+530,"ith a mechanical gate, a jury of models from two providers other tha",two,,no es un resultado,,_,"v3, v4"
+530,del did not detectably lower that rate (with 26 to 28 claims per sy,26,26,coincide,,c1.dice,"v3, v4"
+530,"d not detectably lower that rate (with 26 to 28 claims per system, ",28,28,coincide,,c0.dice,"v3, v4"
+530,"ed out), and the jury multiplied the cost by 9.4. A simple localizat",9.4,9.41736,coincide,,jurado_veces,"v3, v4"
+530,"eshold must be set for each model (for Opus, 0.95 would have kept no ",0.95,,no es un resultado,,_,"v3, v4"
+530,xes from other projects did not make a model 20 times cheaper repai,20,20,coincide,,precio_haiku,"v3, v4"
+532,"pair more, but its false claims stayed above 50%. Executable eviden",50,,no es un resultado,,_,"v6, v7"
+532,"d it also held for a weak local model, whose three false claims Mode C",three,3,coincide,,local.dice,"v6, v7"
+532,"out the official fix, false claims fell from 62% to 27% on the main",62,62.069,coincide,,A30.FAR,"v6, v7"
+532," official fix, false claims fell from 62% to 27% on the main sample",27,26.9231,coincide,,C30.FAR,"v6, v7"
+532, fell from 62% to 27% on the main sample; on 65 unused cases the di,65,65,coincide,,n65,"v6, v7"
+532,mple; on 65 unused cases the direction held (51% to 36%) but the co,51,50.7692,coincide,,A65.FAR,"v6, v7"
+532,n 65 unused cases the direction held (51% to 36%) but the confirmat,36,36.3636,coincide,,C65.FAR,"v6, v7"
+532,"ial tests as feedback, a ceiling measured on 29 cases, they reached",29,29,coincide,,B30.n,"v6, v7"
+532,"a ceiling measured on 29 cases, they reached 7%. A system that cla",7,6.89655,coincide,,B30.FAR,"v6, v7"
+532,s: applied without revision rounds they left 27% false claims on th,27,27.027,coincide,,veto65.FAR,"v6, v7"
+532,"ion rounds they left 27% false claims on the 65 new cases, and with",65,65,coincide,,n65,"v6, v7"
+532,ay have memorized Mode C's false claims were 17% against 40% for Mo,17,17.2414,coincide,,sin_memo_C.FAR,"v6, v7"
+532,rized Mode C's false claims were 17% against 40% for Mode A. The qu,40,40,coincide,,sin_memo_A.FAR,"v6, v7"
+534,"ost. Weaker models repaired far less (Haiku, 14% against 40%) or pr",14,13.8298,coincide,,rag.VRR,"v5, v6, v7"
+534,"models repaired far less (Haiku, 14% against 40%) or produced no pa",40,40.4255,coincide,,gpt.VRR,"v5, v6, v7"
+534,"uced no patch that applied (the local model, 0 of 6), while still ",0,0,coincide,,local.aplican,"v5, v6, v7"
+534,"no patch that applied (the local model, 0 of 6), while still claim",6,6,coincide,,local.parches,"v5, v6, v7"
+534, it from writing attack-reproducing tests in two cases that Opus did,two,2,coincide,,len(negativas),"v5, v6, v7"
+534,"els, false claims stayed similar (Opus alone 57.6%, GPT-Sol 59.3%). M",57.6,57.6087,coincide,,op.FAR,"v5, v6, v7"
+534,"ms stayed similar (Opus alone 57.6%, GPT-Sol 59.3%). Mode C now runs ",59.3,59.3407,coincide,,gpt.FAR,"v5, v6, v7"

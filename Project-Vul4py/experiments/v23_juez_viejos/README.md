@@ -5,17 +5,35 @@ oficial con otros nombres y mensajes (`v22_disfraz95`). Aqui se pregunta otra co
 pruebas que solo miran el ataque y el uso normal, sin ver los parches, igual que en `v21_juez`, y se ejecutan sobre los 687 parches distintos de 14
 configuraciones. Las cifras con las pruebas oficiales no cambian: esta medida va al lado.
 
+**Para lanzarlo:** la guia paso a paso, con los comandos de PowerShell, esta en [`GUIA.md`](GUIA.md).
+
 | Archivo | Que es |
 |---|---|
-| `armar_parches.py`, `parches95.json` | que afirmo cada sistema, que dijo el juez oficial y que parche entrego; sale de los registros del repositorio |
+| `GUIA.md` | que hacer, en que orden, cuanto tarda cada parte y que hacer si algo sale distinto |
 | `juez95_entrada.tgz` | lo que se copia a la instancia: scripts, parches, advisories y listas |
-| `pruebas/` | las pruebas congeladas y `congelado.json` (sha256 y cuales son validas) |
-| `juez95.tgz` | registros completos de la medicion |
+| `../../code/scripts/revisar_juez95.py` | revision previa en la instancia; solo lee y dice en una linea si se puede lanzar |
+| `armar_parches.py`, `parches95.json` | que afirmo cada sistema, que dijo el juez oficial y que parche entrego; sale de los registros del repositorio |
+| `revisar_pruebas.py` | se corre al descargar `juez95_pruebas.tgz`: comprueba que es lo congelado, cuenta pruebas validas por caso, senala que leer y da el sha256 para medir |
 | `analisis_juez_viejos.py` | analisis escrito antes de escribir ninguna prueba; genera `resultados_juez_viejos.md` |
+| `analisis_control_simple.py` | adenda 1: afirmar solo si el parche aplica y pasa las pruebas del proyecto, contra el Modo C; genera `resultados_control_simple.md`. `--probar` lo comprueba con resultados inventados |
 
-Como se corre, en la instancia de AWS donde estan los 95 entornos:
+Aparecen al correrlo:
 
+| Archivo | Que es |
+|---|---|
+| `juez95_pruebas.tgz` | lo que deja la primera corrida: pruebas, advisories y registro |
+| `pruebas/`, `revision_pruebas.md` | las pruebas congeladas con `congelado.json` (sha256 y cuales son validas), y la revision antes de medir |
+| `juez95.tgz` | registros completos de la medicion |
+
+Los comandos, en la instancia de AWS donde estan los 95 entornos:
+
+    python3 revisar_juez95.py                          # antes de lanzar y despues de cualquier corte
     tar xzf juez95_entrada.tgz -C ~/vul4py
-    bash scripts/run_juez95.sh pruebas                 # despues: subir las pruebas a GitHub
-    bash scripts/run_juez95.sh medir <sha256>          # el de congelado.json en GitHub
+    bash scripts/run_juez95.sh pruebas                 # despues: revisar_pruebas.py y subir las pruebas a GitHub
+    bash scripts/run_juez95.sh medir <sha256>          # el que da revisar_pruebas.py
     bash scripts/run_juez95.sh avance                  # como va
+
+Y en el repositorio, con `juez95.tgz` en esta carpeta:
+
+    python analisis_juez_viejos.py
+    python analisis_control_simple.py

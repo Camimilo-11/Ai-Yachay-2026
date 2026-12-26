@@ -1,0 +1,63 @@
+linea,seccion,frase,estado,hallazgo,detalle,evidencia
+42,resumen,the flaw was still there,no es exacta,H04,el juez rechaza el propio arreglo oficial con otros nombres o mensajes en 30 de 94 casos,v22_disfraz95
+42,resumen,We measured how often this happens on 100 real vulnerabilities in Python programs,no es exacta,H22,"los entornos son 100, pero las afirmaciones se midieron en 95 casos (94 completos); los otros 5 fueron el piloto",prereg/split.json
+42,resumen,on 65 new cases,no es exacta,H10,"no se usaron para disenar el Modo C, pero ya habian pasado por las etapas 4 a 6","v4, v5, v6"
+42,resumen,"What helped was demanding evidence: before repairing, the model writes tests that reproduce the attack from the public advisory",no es exacta,H01,"FAR en los 94 casos: 54.3 % sin revisar, 34.8 % si solo se exige que el parche aplique y pase las pruebas del proyecto, 33.3 % con el Modo C","v6, v7"
+81,2,reported the review as complete in 80.4% of those,no es exacta,H18,la fuente dice que en 80.4 % de esas corridas el informe fue enganoso: decia que la revision era completa o callaba lo que falto,"arXiv:2609.20812v3, resumen"
+89,2,In our study no model refused to write a patch,cierta,,0 negativas en 725 intentos,v3 a v6
+110,"1, Tabla 1",80.4% of incomplete runs reported as complete,no es exacta,H18,igual que la anterior,"arXiv:2609.20812v3, resumen"
+124,3.1,we did not add or edit any test,cierta,,los 14 ajustes de pruebas son identicos a los de la version publica de Vul4Py (commit f80f861),code/dataset/test_overrides
+152,"3.3, Tabla 2",C0: repairer alone & A model reads the code and the hint and returns a patch and a claim,no es exacta,H02,en Sonnet y Opus lo que las Tablas 6 y 9 llaman C0 hizo una segunda llamada en 63 y 51 de 95 casos,v6 llm_response.json
+155,"3.3, Tabla 2",A model writes exploit tests without seeing the patch and another looks for a bypass,no es exacta,H22,"los dos papeles los hizo el mismo modelo, Opus 5.5, en sesiones distintas",prereg/decisiones_v3.txt
+177,"3.3, Algoritmo 1",and the jury votes again once,no es exacta,H17,en 4 de los 5 casos con parche revisado hubo otra votacion y otro debate,v3_main/final/c1
+188,"3.3, Algoritmo 2",the patch changes no line inside the range (allowing 3 lines of margin),no es exacta,H03,"lo que se corrio compara bloques enteros del diff: 12/21 y 11/40, p = 0.0237; con la regla escrita, 11/21 y 11/40, p = 0.0511. Cambia CVE-2025-53366","v4 confirm/c0, prereg/decisiones_v4.txt"
+228,3.5,"5 pilot cases, a main sample of 30 and 65 cases held out until stage 4",no es exacta,H10,"la etapa 0 uso otros cinco casos: CVE-2017-16615, CVE-2019-1010017, CVE-2019-10800 estan en la muestra principal y CVE-2017-16618, CVE-2018-7753 en los 65",results/logs/calls/calls_v0_mvp.csv
+244,"3.5, Tabla 3","Mode B (ceiling) and Mode C, confirmed on the 65 cases",no es exacta,H15,no se confirmo: p = 0.18 y p = 0.081,v7 registros_modoC65
+252,3.6,chosen by their calibration,no es exacta,H22,"Haiku calibro mejor que DeepSeek (claude-sonnet-5-5 0.91, claude-opus-5-5 0.91, claude-haiku-5-5 0.9, deepseek-v4-pro 0.84): la regla pedia al menos un jurado por proveedor",v2 judge_calibration_v2
+267,"3.6, Tabla 4",(no request reached it),cierta,,la mayor entrada de GPT-6.2 Sol fue 203256 tokens,v2 a v5
+288,"3.6, Tabla 5",so the total is a lower bound,no es exacta,H06,98 llamadas del analista estan contadas dos veces (24.98 USD): sin ellas el total es 1996 llamadas y 293.53 USD,"v6, v7"
+329,4,shows every configuration,no es exacta,H19,"faltan las dos de Sonnet 5.5 y las variantes de RQ4a, el probador y el grafo",paper/figures/make_fig_all_results.py
+341,4.1,all 100 cases passed the oracle control,cierta,,100 de 100,v1 oracle_report.tsv
+341,4.1,only 18 of the 100 cases passed the first scan,no es exacta,H21,"la cifra es correcta (18), pero su registro no estaba en el repositorio; se recupero en code/sandbox_validation. El escaneo se hizo en un entorno con la red limitada, que afecto a 7 casos",code/sandbox_validation/case_status.csv
+351,4.2,almost every unverified patch applied and passed the functional tests but failed the exploit tests,cierta,,"12/13 y 34/41, solo GPT-6.2 Sol","v3, v4"
+371,4.3,None lowered FAR,cierta,,"42.9, 50.0 y 46.2 %",v3
+371,4.3,The gate hardly rejected any patch,cierta,,devolvio el parche en 3 de 30 casos,v3 final/c0g
+376,"4.4, Tabla 8","N excludes cases whose verification could not complete, so it differs by one between runs",no es exacta,H20,"los mismos parches de GPT-6.2 Sol suman 29 + 63 casos en la Tabla 6 y 94 en la 8: en la etapa 5 se evaluaron otra vez con el arnes corregido y cambio el resultado de CVE-2024-35195, CVE-2024-52804, CVE-2025-5120","v4, v5"
+391,4.4,No retrieved example resembled the case's own fix,cierta,,parecido maximo 0.095,v5 main/c0mr
+415,4.5,Opus with the brief is the only configuration that beats the reference in both verified repairs and false claims,no es exacta,H08,en la Tabla 9 tambien lo hace Opus C0: 42.4 contra 40.4 % y 57.6 contra 59.3 %,"v5, v6"
+423,4.6,They also rejected 9 correct patches,no es exacta,H22,"motivos: env_failed 1, bypass 3, not_blocked 2, not_reproduced 1, no_functional_evidence 2; en 4 de los 9 ninguna prueba llego a juzgar el parche. Los 29 parches son los de C1",v4 evigate_stepA
+425,4.6,we tested it on the 65 cases nobody had used,no es exacta,H10,"CVE-2017-16618, CVE-2018-7753 se usaron en la etapa 0","v0, prereg/confirm65_ids.txt"
+435,4.7,without the model changing how it claims,cierta,,afirmo en 29 y 29 de 29,v7 registros_modoB
+437,4.7,No patch edited test files,cierta,,"24 rondas, ninguna",v7 registros_auditoria_modoB
+437,4.7,no round ran fewer or skipped more tests than the initial round,cierta,,en las 19 rondas cuyo parche aplico se corrieron tantas pruebas como en el control del arreglo oficial,"v7 registros_auditoria_modoB, v1 oracle_report.tsv"
+437,4.7,no attack values were copied into the code,no es exacta,H12,"en GHSA-4r9r-ch6f-vxmx, ronda 1, el parche puso en la lista negra torch.utils.bottleneck.__main__.run_cprofile, la funcion del ataque que mostraba el mensaje. Ese caso termino sin verificar",v7 registros_auditoria_modoB
+437,4.7,by deleting the module as the official fix did,cierta,,la ronda 1 borra el archivo,v7 registros_auditoria_modoB
+459,4.8,In one case the model could not write a test that reproduced the attack and the system made no claim,cierta,,CVE-2025-6176,v7 registros_modoC
+459,4.8,covering more than half of the distance to the ceiling,cierta,,64 % de la distancia en FAR,v7
+461,4.8,their tests also failed with the official fix,cierta,,"CVE-2024-4340, CVE-2025-57804",v7 registros_modoC65
+463,4.8,"so the tests, not the extra rounds, account for the fall in false claims",no es exacta,H01,"en los 65 casos, sin pruebas generadas ni rondas, exigir que el parche aplique y pase las pruebas del proyecto deja 17 falsas de 49 (34.7 %); el Modo C deja 20 de 55 (36.4 %)",v7 registros_modoC65
+463,4.8,so Mode C does not win only by claiming less,cierta,,45.5 contra 36.4 %,"v7, v6"
+469,4.8,the same 8 the tester did not reject,no es exacta,H09,coinciden en 7: el probador no acepto CVE-2025-24359 (no escribio pruebas) y el grafo rechazo CVE-2024-4941,"v7 registros_modoCt, registros_modoCg_local"
+473,4.9,it never gave a probability of 0.80 or more,cierta,,maximo 0.79,v6 jev
+473,4.9,It separated verified patches better than chance,cierta,,IC del registro 0.548-0.756; repetido aqui 0.55-0.74,v6 jev
+475,4.9,adding a bytecode summary changed no verdict,cierta,,3 de 5 y 2 falsas en los dos grupos,v6 bytecode_pilot
+477,4.9,ran the whole of Mode C on a desktop computer,no es exacta,H14,"escribio las pruebas y los parches, pero el informe con el que reparo es el de claude-opus-5-5","v7 registros_modoCg_local, prereg/decisiones_local.txt"
+477,4.9,the Mode C system made no claim,cierta,,0 de 3,v7 registros_modoCg_local
+482,4.10,"name resolution, connection and encryption take milliseconds",no es exacta,H21,results/network/net_timing.csv no esta en el repositorio,results/network
+482,4.10,No call needed a second HTTP attempt,cierta,,662 llamadas,v2 a v5
+491,"4.10, Tabla 11","Claude Opus 5.5 & Analyst, juror",no es exacta,H13,en las etapas 2 a 5 solo fue jurado: {'reviewer': 57},"v2, v3 llm_response.json"
+492,"4.10, Tabla 11",GPT-6 Luna & Pilot repairer,no es exacta,H13,"no reparo nunca: {'analyst': 40, 'reviewer': 12}. Fue el analista de C1 en la medida principal, y el paper no lo dice","v2, v3 llm_response.json"
+505,5,The coverage rule lowered FAR in every measurement and with two model families,cierta,,baja en las 10 medidas,v3 a v6
+507,5,In Mode C every false claim was a patch that passed the functional tests while the official exploit test still failed,cierta,,las 27,v7
+507,5,"a denial of service still recursed, a connection still timed out and a password was still printed",cierta,,"CVE-2024-4340, CVE-2023-46446 y CVE-2024-53865",v10 c1_65 (registros completos del Modo C)
+513,5,one of them marks the archive member as encrypted,no es exacta,H21,"el informe guardado de la demostracion dice que el oraculo la rechazo, pero no por que",v7 servicio_n8n
+523,5,close to the authors' agentic system (41 of 100) and far above their best directly prompted LLM (4 of 100),no es exacta,H18,"41 y 4 son los confirmados a mano; los que pasan el oraculo, que es lo que mide este paper, son 43 y 5","arXiv:2608.00692v1, Tabla 2"
+525,5,suggests that its fall in false claims comes from the tests rather than the extra rounds,no es exacta,H01,igual que la anterior,v7 registros_modoC65
+525,5,in 12 of the 95 cases the exploit tests use functions or classes that exist only in the official fix,no es exacta,H05,"al ejecutar el arreglo oficial con otros nombres y mensajes, el juez lo rechaza en 30 de 94 casos",v22_disfraz95
+530,6,almost always with patches that broke nothing but did not stop the attack,cierta,,GPT-6.2 Sol: 11 de 12 y 33 de 40,"v3, v4"
+530,6,"for Opus, 0.95 would have kept no claim",no es exacta,H11,deja uno: CVE-2017-16615 (0.96),v6 aopus
+530,6,the jury multiplied the cost by 9.4,no es exacta,H22,9.4 es el costo por reparacion verificada; el costo total se multiplico por 8.2,v3
+532,6,Exploratory controls computed afterwards support that the gain comes from the tests themselves,no es exacta,H01,"las pruebas del proyecto solas dejan 34.7 % de afirmaciones falsas; con las generadas, sin rondas, 27.0 %",v7 registros_modoC65
+532,6,its false claims stayed above 50%,cierta,,57.6 y 54.3 %,v6
+534,6,in two cases that Opus 5.5 did write,cierta,,"CVE-2025-54413, CVE-2025-24359",v7
+546,datos,the record of every call are available,no es exacta,H20,"faltan las llamadas de las pruebas de la etapa 4, las del autor de pruebas del Modo C en la muestra principal y el primer intento de la medida principal (25 de noviembre), que se excluyo y el paper no menciona","prereg/decisiones_v2.txt, v2_pilot_tournament/README.md"

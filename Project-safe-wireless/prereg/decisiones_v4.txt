@@ -1,0 +1,11 @@
+# v4: prolongación a 40 pasadas. Resumen escrito el 2026-12-26; el protocolo original se fijó el 2026-11-15 antes de ejecutar
+estado=fijado antes de ejecutar, incluida la lectura de cada resultado posible
+protocolo=Safe-Wireless-Compartido/sesiones/2026-11-15_1200_claude_protocolo_pruebas_matlab/PROTOCOLO.md, sha256 1b01eb7b5b19261da5aa29527ddbbfb5e8d2930cfa58e58fa601db391c1e1df7 (registrado en SHA256SUMS_protocolo_pruebas_matlab.txt)
+
+pregunta=si las corridas que se quedaron altas con 10 % de lecturas eliminadas (v2) bajan si se dejan más pasadas
+corridas=12: aprendizaje completo en las trayectorias abiertas 1 y 3 con lecturas eliminadas, y sus dos controles, de la pasada 0 a la 40
+nivel=1,5 veces el error en la pasada 10 con todas las lecturas (convención descriptiva fijada antes)
+
+resultado=0 de 4 corridas altas bajan del nivel: en la pasada 40 están en 36,9-41,5 cm, 2,1-2,4 veces el control prolongado; ninguna corrida cruza el nivel después de la pasada 10
+auditoria=las pasadas 0 a 10 de las 12 corridas son idénticas bit a bit a las archivadas; 80 de 80 corridas de repetibilidad idénticas en el mismo equipo y MATLAB
+abierto=la causa de las mesetas no se determinó

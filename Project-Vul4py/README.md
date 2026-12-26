@@ -4,7 +4,7 @@ When a large language model repairs a real Python vulnerability and claims that 
 claim false when executable tests check the patch, and which verification steps lower that false assurance without
 losing correct repairs?
 
-**Status (December 24, 2026).** The final paper, *A Claim Is Not Evidence: False Assurance in LLM-Based Vulnerability
+**Status (December 26, 2026).** The final paper, *A Claim Is Not Evidence: False Assurance in LLM-Based Vulnerability
 Repair*, covers v0-v7 and is under review. v8-v23 are the follow-up: newer models, 24 vulnerabilities fixed after the
 models' training cutoff, and a check of the tests that judge the patches. The rules of v23 are fixed and its results are
 pending.
@@ -13,7 +13,9 @@ pending.
 
 | To... | Open |
 |---|---|
-| **read the final paper (v0-v7)** | [`papers/final/A_Claim_Is_Not_Evidence.pdf`](papers/final/A_Claim_Is_Not_Evidence.pdf). [`papers/final/`](papers/final/) has its LaTeX source, its two audits and the [evidence of each table and figure](papers/final/paper/README.md) |
+| **read the final paper (v0-v7)** | [`papers/final/A_Claim_Is_Not_Evidence.pdf`](papers/final/A_Claim_Is_Not_Evidence.pdf). [`papers/final/`](papers/final/) has its LaTeX source, its reviews and the [evidence of each table and figure](papers/final/paper/README.md) |
+| see what an audit of the final paper found | [`papers/final/auditoria/INFORME.md`](papers/final/auditoria/INFORME.md) (December 26, in Spanish): every number recomputed from the raw records, and the corrections for the revision |
+| see the corrected version, not submitted yet | [`papers/final/revision/`](papers/final/revision/): the paper with every correction applied, the list of changes and a draft answer to the reviewers |
 | read the proposal and the five-case pilot (v0) | [`papers/v0_proposal/paper/main.pdf`](papers/v0_proposal/paper/main.pdf) |
 | see what each version ran and found | [Versions](#versions) below and [`experiments/`](experiments/), one folder per version |
 | see the latest results | [new cases (v16)](experiments/v16_casos_nuevos/), [independent judge (v21)](experiments/v21_juez/) and [disguised fix (v22)](experiments/v22_disfraz95/) |
@@ -41,6 +43,9 @@ Intervals are 95% Wilson intervals.
 ## Main results
 
 ### Final paper (v0-v7)
+
+These are the figures of the paper. The [audit](papers/final/auditoria/INFORME.md) reproduces them; its findings on how to read them are in
+points 6 and 7 below.
 
 | Finding | Value |
 |---|---|
@@ -77,9 +82,14 @@ Intervals are 95% Wilson intervals.
    the agent reads the advisory and the whole repository ([v16](experiments/v16_casos_nuevos/), [v17](experiments/v17_agente_cc/)).
 6. **Part of the final paper's FAR for the Claude models was patch format.** With only the format of its patches repaired,
    Opus 5.5 alone goes from a FAR of 57.6% to 39.1%; GPT-6.2 Sol does not change ([v11](experiments/v11_reeval_formato/)).
+7. **Most of the fall in false claims that the final paper credits to Mode C does not need its generated tests.** Claiming only
+   when the first patch of Opus 5.5 applies and passes the project's own tests, with no other model call, already gives a FAR of
+   35.3% on the main sample and 34.7% on the 65 unused cases, against 26.9% and 36.4% for Mode C. The generated tests add a smaller
+   part ([audit, H01](papers/final/auditoria/INFORME.md)). On the 24 new cases every claimed patch already passed that check.
 
 **Next (v23).** The independent judge runs on the patches of the final paper, to measure in how many of its false claims the
-flaw was still there ([rules](prereg/decisiones_juez_viejos.txt)).
+flaw was still there, and how much of the fall comes from just running the patch ([rules](prereg/decisiones_juez_viejos.txt),
+[step-by-step guide](experiments/v23_juez_viejos/GUIA.md)).
 
 ## Benchmark
 
@@ -99,7 +109,7 @@ Project-Vul4py/
 ├── README.md         this guide
 ├── papers/
 │   ├── v0_proposal/  milestone 1: proposal and five-case pilot (MDPI LaTeX + PDF)
-│   ├── final/        final paper (v0-v7): PDF, LaTeX source for Overleaf, two audits and ten patches for manual review
+│   ├── final/        final paper (v0-v7): PDF, LaTeX source for Overleaf, reviews, automatic audit, corrected version (revision/) and ten patches for manual review
 │   └── archive/      earlier, longer version of the final paper (v1-v5)
 ├── experiments/      one folder per version, v0 to v23
 ├── prereg/           decisions files and case lists
@@ -189,7 +199,8 @@ included: they are rebuilt from the benchmark, and their sha256 is in each recor
 | **Total of the final paper** | | **2,094** | **63,058,801 / 26,187,007** | **318.51 USD** |
 
 These are the figures of the paper; the detail by run and model is in
-[`results/costs/token_ledger.csv`](results/costs/token_ledger.csv). The Claude calls ran on the author's Claude plan, so their
+[`results/costs/token_ledger.csv`](results/costs/token_ledger.csv). The audit found 98 analyst calls counted twice in v6 and v7:
+without them the total is 1,996 calls and 293.53 USD ([H06](papers/final/auditoria/INFORME.md)). The Claude calls ran on the author's Claude plan, so their
 cost is what the API would have charged.
 
 From v8 on, the model calls used the Claude plan, except those of v14 (DeepSeek, about 2.5 USD). At API prices the largest runs

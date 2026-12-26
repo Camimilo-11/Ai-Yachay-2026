@@ -1,0 +1,41 @@
+{
+  "CVE-2021-28363": {
+    "exploit_test_cmd_base": [
+      "test/with_dummyserver/test_proxy_poolmanager.py::TestHTTPProxyManager::test_https_proxy_pool_timeout",
+      "test/with_dummyserver/test_proxy_poolmanager.py::TestHTTPProxyManager::test_https_proxy_timeout"
+    ]
+  },
+  "CVE-2023-32309": {
+    "exploit_test_cmd_base": [
+      "tests/test_extensions/test_snippets.py::TestURLDedentSnippets::test_url_sections"
+    ]
+  },
+  "CVE-2023-32681": {
+    "exploit_test_cmd_base": [
+      "tests/test_requests.py::TestRequests::test_respect_proxy_env_on_get",
+      "tests/test_requests.py::TestRequests::test_respect_proxy_env_on_request",
+      "tests/test_requests.py::TestRequests::test_respect_proxy_env_on_send_self_prepared_request",
+      "tests/test_requests.py::TestRequests::test_respect_proxy_env_on_send_session_prepared_request",
+      "tests/test_requests.py::TestRequests::test_respect_proxy_env_on_send_with_redirects"
+    ]
+  },
+  "CVE-2024-35195": {
+    "exploit_test_cmd_base": [
+      "tests/test_requests.py::TestRequests::test_respect_proxy_env_on_get",
+      "tests/test_requests.py::TestRequests::test_respect_proxy_env_on_request",
+      "tests/test_requests.py::TestRequests::test_respect_proxy_env_on_send_self_prepared_request",
+      "tests/test_requests.py::TestRequests::test_respect_proxy_env_on_send_session_prepared_request",
+      "tests/test_requests.py::TestRequests::test_respect_proxy_env_on_send_with_redirects"
+    ]
+  },
+  "CVE-2024-4941": {
+    "exploit_test_cmd_base": [
+      "test/test_processing_utils.py::TestTempFileManagement::test_save_url_to_cache_with_redirect"
+    ]
+  },
+  "CVE-2025-62708": {
+    "exploit_test_cmd_base": [
+      "tests/test_codecs.py::test_lzw_decoder__output_limit"
+    ]
+  }
+}

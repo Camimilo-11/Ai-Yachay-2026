@@ -10,6 +10,7 @@ commands are described in [`docs/README_multiagent.md`](docs/README_multiagent.m
 | `dataset/meta_overrides/`, `dataset/test_overrides/` | Environment repairs: 91 `meta_overrides` and 14 `test_overrides`, each with its reason in `_note` |
 | `dataset/exploit_relaxed/` | v12: the official exploit tests of 21 cases relaxed with fixed rules, each with its `CAMBIOS.md` |
 | `dataset/nuevos_lote1.csv`, `dataset/nuevos_lote2.csv` | v16: the 92 new cases that were built |
+| `sandbox_validation/` | v1: how the environment repairs were derived, and `case_status.csv`, the outcome of each case from the first scan with the public release (18 of 100 pass) to the last repair. Added on December 26 from the package of November 25 |
 | `tools/` | `calls_table.py` builds `results/logs/calls/*.csv` from the frozen run records, with list prices; `rea_evidence.py` and `v5_codex_pilot/` belong to the bytecode pilot of v6 |
 | `n8n/` | Mode C as an n8n workflow (`modo_c_workflow.json`) and how to install it; each node calls a step of `scripts/modo_c_servicio.py` |
 | `docs/` | README of the multi-model pipeline: environment levels, pipeline, configuration, how to run |
@@ -42,7 +43,7 @@ Many scripts are fixed by hash in the decisions files (`../prereg/`), so they ar
 | v19, Opus 5.6 | `run_opus56.sh`, `run_opus56_95.sh` |
 | v21, independent judge | `disfraz.py`, `juez.py`, `juez_util.py`, `run_juez.sh` |
 | v22, disguise on the old cases | `disfraz_viejos.py`, `run_disfraz95.sh` |
-| v23, judge on the final paper's patches | `juez_viejos.py`, `run_juez95.sh` |
+| v23, judge on the final paper's patches | `juez_viejos.py`, `run_juez95.sh`; `revisar_juez95.py` checks the instance before launching (read only) |
 | Networks course | `net_timing.sh` |
 
 The analysis scripts of v10-v23 are in their version folders in `../experiments/`.

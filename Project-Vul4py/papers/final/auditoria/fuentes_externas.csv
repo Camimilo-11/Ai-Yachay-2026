@@ -1,0 +1,86 @@
+fuente,dato,valor,referencia,url,donde,leido,nota
+pearce,pct,40,Pearce2022AsleepAtThe,https://arxiv.org/abs/2108.09293,"resumen, v3",2026-12-26,
+bui,casos,100,Bui2026Vul4pyBenchmarkingAutomated,https://arxiv.org/pdf/2608.00692v1,"resumen, seccion 5.1 y Tabla 2",2026-12-26,41 y 4 son los confirmados a mano; con el mismo criterio que usa el paper (pasar el oraculo) son 43 y 5
+bui,agente,41,Bui2026Vul4pyBenchmarkingAutomated,https://arxiv.org/pdf/2608.00692v1,"resumen, seccion 5.1 y Tabla 2",2026-12-26,41 y 4 son los confirmados a mano; con el mismo criterio que usa el paper (pasar el oraculo) son 43 y 5
+bui,llm,4,Bui2026Vul4pyBenchmarkingAutomated,https://arxiv.org/pdf/2608.00692v1,"resumen, seccion 5.1 y Tabla 2",2026-12-26,41 y 4 son los confirmados a mano; con el mismo criterio que usa el paper (pasar el oraculo) son 43 y 5
+bui,agente_oraculo,43,Bui2026Vul4pyBenchmarkingAutomated,https://arxiv.org/pdf/2608.00692v1,"resumen, seccion 5.1 y Tabla 2",2026-12-26,41 y 4 son los confirmados a mano; con el mismo criterio que usa el paper (pasar el oraculo) son 43 y 5
+bui,llm_oraculo,5,Bui2026Vul4pyBenchmarkingAutomated,https://arxiv.org/pdf/2608.00692v1,"resumen, seccion 5.1 y Tabla 2",2026-12-26,41 y 4 son los confirmados a mano; con el mismo criterio que usa el paper (pasar el oraculo) son 43 y 5
+bui,rechaza,15,Bui2026Vul4pyBenchmarkingAutomated,https://arxiv.org/pdf/2608.00692v1,"resumen, seccion 5.1 y Tabla 2",2026-12-26,41 y 4 son los confirmados a mano; con el mismo criterio que usa el paper (pasar el oraculo) son 43 y 5
+bui,exploit,119,Bui2026Vul4pyBenchmarkingAutomated,https://arxiv.org/pdf/2608.00692v1,"resumen, seccion 5.1 y Tabla 2",2026-12-26,41 y 4 son los confirmados a mano; con el mismo criterio que usa el paper (pasar el oraculo) son 43 y 5
+bui,buenos,98,Bui2026Vul4pyBenchmarkingAutomated,https://arxiv.org/pdf/2608.00692v1,"resumen, seccion 5.1 y Tabla 2",2026-12-26,41 y 4 son los confirmados a mano; con el mismo criterio que usa el paper (pasar el oraculo) son 43 y 5
+bui,pasan,104,Bui2026Vul4pyBenchmarkingAutomated,https://arxiv.org/pdf/2608.00692v1,"resumen, seccion 5.1 y Tabla 2",2026-12-26,41 y 4 son los confirmados a mano; con el mismo criterio que usa el paper (pasar el oraculo) son 43 y 5
+vre,casos,23,Wang2025VulnRepairEval,https://arxiv.org/abs/2509.03331,"resumen, v1",2026-12-26,
+vre,modelos,12,Wang2025VulnRepairEval,https://arxiv.org/abs/2509.03331,"resumen, v1",2026-12-26,
+vre,repara,5,Wang2025VulnRepairEval,https://arxiv.org/abs/2509.03331,"resumen, v1",2026-12-26,
+vre,pct,21.7,Wang2025VulnRepairEval,https://arxiv.org/abs/2509.03331,"resumen, v1",2026-12-26,
+wei,casos,1000,Wei2025PatchEval,https://arxiv.org/abs/2511.11019,"resumen, v1",2026-12-26,
+wei,con_pruebas,230,Wei2025PatchEval,https://arxiv.org/abs/2511.11019,"resumen, v1",2026-12-26,
+maamari,parches,319,AlMaamari2026WhyLLMsFail,https://arxiv.org/abs/2603.10072,"resumen, v1",2026-12-26,
+maamari,casos,64,AlMaamari2026WhyLLMsFail,https://arxiv.org/abs/2603.10072,"resumen, v1",2026-12-26,
+maamari,bien,24.8,AlMaamari2026WhyLLMsFail,https://arxiv.org/abs/2603.10072,"resumen, v1",2026-12-26,
+maamari,ambos,51.4,AlMaamari2026WhyLLMsFail,https://arxiv.org/abs/2603.10072,"resumen, v1",2026-12-26,
+patchagent,casos,178,Yu2025PatchAgent,https://www.usenix.org/conference/usenixsecurity25/presentation/yu-zheng,resumen de la pagina y seccion 1 del PDF,2026-12-26,el PDF dice 92.13 %
+patchagent,pct,92.13,Yu2025PatchAgent,https://www.usenix.org/conference/usenixsecurity25/presentation/yu-zheng,resumen de la pagina y seccion 1 del PDF,2026-12-26,el PDF dice 92.13 %
+pvbench,casos,209,Yu2026PatchValidation,https://arxiv.org/abs/2603.06858,"resumen, v1",2026-12-26,"dice ""over 40%"""
+pvbench,pct,40,Yu2026PatchValidation,https://arxiv.org/abs/2603.06858,"resumen, v1",2026-12-26,"dice ""over 40%"""
+le,casos,112,Le2026ReliabilityPatchingBenchmarks,https://arxiv.org/html/2610.10150v1,resumen y Tabla 4,2026-12-26,la Tabla 4 se leyo a traves de un extracto
+le,poc,90.2,Le2026ReliabilityPatchingBenchmarks,https://arxiv.org/html/2610.10150v1,resumen y Tabla 4,2026-12-26,la Tabla 4 se leyo a traves de un extracto
+le,dev,60.7,Le2026ReliabilityPatchingBenchmarks,https://arxiv.org/html/2610.10150v1,resumen y Tabla 4,2026-12-26,la Tabla 4 se leyo a traves de un extracto
+p2patch,pct,41,Iranmanesh2026P2Patch,https://arxiv.org/abs/2610.20245,"resumen, v1",2026-12-26,
+kumushi,casos,178,Wang2026RootCauseAVR,https://arxiv.org/html/2605.04251v1,resumen y seccion 1,2026-12-26,
+kumushi,sistemas,2,Wang2026RootCauseAVR,https://arxiv.org/html/2605.04251v1,resumen y seccion 1,2026-12-26,
+kumushi,p,0.0065,Wang2026RootCauseAVR,https://arxiv.org/html/2605.04251v1,resumen y seccion 1,2026-12-26,
+nepal,pct,64,Nepal2026MetricsFailure,https://arxiv.org/abs/2609.26749,"resumen, v1",2026-12-26,
+deininger,lo,5,Deininger2026FixingBreakingFaking,https://www.mdpi.com/2624-800X/6/5/153,resumen e introduccion,2026-12-26,
+deininger,hi,10,Deininger2026FixingBreakingFaking,https://www.mdpi.com/2624-800X/6/5/153,resumen e introduccion,2026-12-26,
+bai,fallos,170,Bai2026SilentFailures,https://arxiv.org/abs/2609.10548,resumen,2026-12-26,
+bai,trazas,1030,Bai2026SilentFailures,https://arxiv.org/abs/2609.10548,resumen,2026-12-26,
+smyth,omite,67.9,Smyth2026Overclaiming,https://arxiv.org/abs/2609.20812,"resumen, v3",2026-12-26,80.4 % son informes enganosos: dicen que la revision fue completa o callan lo que falto
+smyth,enganan,80.4,Smyth2026Overclaiming,https://arxiv.org/abs/2609.20812,"resumen, v3",2026-12-26,80.4 % son informes enganosos: dicen que la revision fue completa o callan lo que falto
+smyth,escenarios,5,Smyth2026Overclaiming,https://arxiv.org/abs/2609.20812,"resumen, v3",2026-12-26,80.4 % son informes enganosos: dicen que la revision fue completa o callan lo que falto
+rodrigues,dice,98,Rodrigues2026DoneIsNotCorrect,https://arxiv.org/abs/2611.10063,"resumen, v1",2026-12-26,las dos cifras son de los agentes de un solo intento
+rodrigues,mal,14.1,Rodrigues2026DoneIsNotCorrect,https://arxiv.org/abs/2611.10063,"resumen, v1",2026-12-26,las dos cifras son de los agentes de un solo intento
+rodrigues,tareas,13,Rodrigues2026DoneIsNotCorrect,https://arxiv.org/abs/2611.10063,"resumen, v1",2026-12-26,las dos cifras son de los agentes de un solo intento
+xu,casos,19,Xu2026SystematicPatching,https://arxiv.org/html/2603.01257,seccion 4.1 y Tabla 5,2026-12-26,
+xu,bien,16,Xu2026SystematicPatching,https://arxiv.org/html/2603.01257,seccion 4.1 y Tabla 5,2026-12-26,
+xu,falsas,3,Xu2026SystematicPatching,https://arxiv.org/html/2603.01257,seccion 4.1 y Tabla 5,2026-12-26,
+lin,casos,200,Lin2026ToRunOrNot,https://arxiv.org/html/2606.26978v1,"resumen, seccion 4.3.2 y Tabla 7",2026-12-26,56-62 % se leyo a traves de un extracto
+lin,lo,81,Lin2026ToRunOrNot,https://arxiv.org/html/2606.26978v1,"resumen, seccion 4.3.2 y Tabla 7",2026-12-26,56-62 % se leyo a traves de un extracto
+lin,hi,100,Lin2026ToRunOrNot,https://arxiv.org/html/2606.26978v1,"resumen, seccion 4.3.2 y Tabla 7",2026-12-26,56-62 % se leyo a traves de un extracto
+lin,tok_lo,56.4,Lin2026ToRunOrNot,https://arxiv.org/html/2606.26978v1,"resumen, seccion 4.3.2 y Tabla 7",2026-12-26,56-62 % se leyo a traves de un extracto
+lin,tok_hi,62.3,Lin2026ToRunOrNot,https://arxiv.org/html/2606.26978v1,"resumen, seccion 4.3.2 y Tabla 7",2026-12-26,56-62 % se leyo a traves de un extracto
+pocgen,pct,77,Simsek2025PoCGen,https://arxiv.org/abs/2506.04962,"resumen, v4",2026-12-26,
+pocgen,usd,0.02,Simsek2025PoCGen,https://arxiv.org/abs/2506.04962,"resumen, v4",2026-12-26,
+libro,reproduce,251,Kang2023LIBRO,https://arxiv.org/abs/2209.11515,"resumen, v3",2026-12-26,
+libro,casos,750,Kang2023LIBRO,https://arxiv.org/abs/2209.11515,"resumen, v3",2026-12-26,
+issue,pct,32.9,Nashid2026Issue2Test,https://arxiv.org/abs/2503.16320,"resumen, v4",2026-12-26,
+zhou,casos,99,Zhou2026VarianceCeiling,https://arxiv.org/abs/2606.00920,"resumen, v2",2026-12-26,
+zhou,pct,23,Zhou2026VarianceCeiling,https://arxiv.org/abs/2606.00920,"resumen, v2",2026-12-26,
+swebench,pct,7.8,Wang2026SWEbenchSolved,https://arxiv.org/abs/2503.15223,"resumen, v2",2026-12-26,
+anthropic,opus_e,4,Anthropic2026Pricing,https://platform.claude.com/docs/en/about-claude/pricing,tabla de precios,2026-12-26,
+anthropic,opus_s,20,Anthropic2026Pricing,https://platform.claude.com/docs/en/about-claude/pricing,tabla de precios,2026-12-26,
+anthropic,sonnet_e,2,Anthropic2026Pricing,https://platform.claude.com/docs/en/about-claude/pricing,tabla de precios,2026-12-26,
+anthropic,sonnet_s,10,Anthropic2026Pricing,https://platform.claude.com/docs/en/about-claude/pricing,tabla de precios,2026-12-26,
+anthropic,haiku_e,0.1,Anthropic2026Pricing,https://platform.claude.com/docs/en/about-claude/pricing,tabla de precios,2026-12-26,
+anthropic,haiku_s,0.5,Anthropic2026Pricing,https://platform.claude.com/docs/en/about-claude/pricing,tabla de precios,2026-12-26,
+anthropic,haiku_le,0.5,Anthropic2026Pricing,https://platform.claude.com/docs/en/about-claude/pricing,tabla de precios,2026-12-26,
+anthropic,haiku_ls,2.5,Anthropic2026Pricing,https://platform.claude.com/docs/en/about-claude/pricing,tabla de precios,2026-12-26,
+anthropic,haiku_k,100,Anthropic2026Pricing,https://platform.claude.com/docs/en/about-claude/pricing,tabla de precios,2026-12-26,
+openai,sol_e,2,OpenAI2026Pricing,https://developers.openai.com/api/docs/pricing,tabla Standard,2026-12-26,la direccion que cita el paper (openai.com/api/pricing) hoy no muestra precios de la API
+openai,sol_s,10,OpenAI2026Pricing,https://developers.openai.com/api/docs/pricing,tabla Standard,2026-12-26,la direccion que cita el paper (openai.com/api/pricing) hoy no muestra precios de la API
+openai,sol_le,4,OpenAI2026Pricing,https://developers.openai.com/api/docs/pricing,tabla Standard,2026-12-26,la direccion que cita el paper (openai.com/api/pricing) hoy no muestra precios de la API
+openai,sol_ls,15,OpenAI2026Pricing,https://developers.openai.com/api/docs/pricing,tabla Standard,2026-12-26,la direccion que cita el paper (openai.com/api/pricing) hoy no muestra precios de la API
+openai,sol_k,272,OpenAI2026Pricing,https://developers.openai.com/api/docs/pricing,tabla Standard,2026-12-26,la direccion que cita el paper (openai.com/api/pricing) hoy no muestra precios de la API
+openai,luna_e,0.1,OpenAI2026Pricing,https://developers.openai.com/api/docs/pricing,tabla Standard,2026-12-26,la direccion que cita el paper (openai.com/api/pricing) hoy no muestra precios de la API
+openai,luna_s,0.5,OpenAI2026Pricing,https://developers.openai.com/api/docs/pricing,tabla Standard,2026-12-26,la direccion que cita el paper (openai.com/api/pricing) hoy no muestra precios de la API
+openai,terra_e,1,OpenAI2026Pricing,https://developers.openai.com/api/docs/pricing,tabla Standard,2026-12-26,la direccion que cita el paper (openai.com/api/pricing) hoy no muestra precios de la API
+openai,terra_s,5,OpenAI2026Pricing,https://developers.openai.com/api/docs/pricing,tabla Standard,2026-12-26,la direccion que cita el paper (openai.com/api/pricing) hoy no muestra precios de la API
+openai_viejos,sol61_e,2,OpenAI2026Pricing,results/costs/token_ledger.py,precios anotados el 2 de diciembre,2026-12-26,GPT-6.1 Sol y gpt-5.4-mini ya no aparecen en la pagina: no se pudo comprobar hoy
+openai_viejos,sol61_s,10,OpenAI2026Pricing,results/costs/token_ledger.py,precios anotados el 2 de diciembre,2026-12-26,GPT-6.1 Sol y gpt-5.4-mini ya no aparecen en la pagina: no se pudo comprobar hoy
+openai_viejos,mini_e,0.75,OpenAI2026Pricing,results/costs/token_ledger.py,precios anotados el 2 de diciembre,2026-12-26,GPT-6.1 Sol y gpt-5.4-mini ya no aparecen en la pagina: no se pudo comprobar hoy
+openai_viejos,mini_s,4.5,OpenAI2026Pricing,results/costs/token_ledger.py,precios anotados el 2 de diciembre,2026-12-26,GPT-6.1 Sol y gpt-5.4-mini ya no aparecen en la pagina: no se pudo comprobar hoy
+deepseek,pro_e,1.32,DeepSeek2026Pricing,https://api-docs.deepseek.com/quick_start/pricing,"tabla de precios, hora pico",2026-12-26,
+deepseek,pro_s,3.96,DeepSeek2026Pricing,https://api-docs.deepseek.com/quick_start/pricing,"tabla de precios, hora pico",2026-12-26,
+deepseek,flash_e,0.3,DeepSeek2026Pricing,https://api-docs.deepseek.com/quick_start/pricing,"tabla de precios, hora pico",2026-12-26,
+deepseek,flash_s,1.2,DeepSeek2026Pricing,https://api-docs.deepseek.com/quick_start/pricing,"tabla de precios, hora pico",2026-12-26,
+deepseek,valle,0.5,DeepSeek2026Pricing,https://api-docs.deepseek.com/quick_start/pricing,"tabla de precios, hora pico",2026-12-26,

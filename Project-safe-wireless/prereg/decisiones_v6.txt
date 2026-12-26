@@ -1,0 +1,15 @@
+# v6: sesiones controladas en un enlace Wi-Fi. Resumen escrito el 2026-12-26; la predicción se registró el 2026-11-22 antes de capturar
+estado=predicción registrada antes de la captura; dos análisis añadidos después (mínimos locales al caminar y EM del ruido vacío) son exploratorios
+declaracion=Safe-Wireless-Compartido/sesiones/2026-11-22_claude_declaracion_S01.md, sha256 7b4e951925c44ff87eb9321912339001a314f8bd461e96f658e4d7ed910f8061, con dos adendas del mismo día, antes de capturar, que corrigen las medidas corporales caseras. Los valores predichos y las medidas quedan en la carpeta privada; aquí solo van las huellas
+
+pregunta=cómo cambia el RSSI de un enlace con una persona quieta a 0, 15, 30 y 60 cm de la línea de vista, caminando y con una silla, y si M2 escalado por kappa lo predice
+montaje=router de 2,4 GHz y ESP32-D0WD-V3 a 2,70 m, antenas a 0,90 m, canal 11; marcas M0, M15, M30 y M60 en la perpendicular del punto medio; silla de plástico como control no humano
+sesion=protocolo P04, semilla 20261106: preflight de 30 s y 7 bloques de 60 s (vacío, caminando, vacío, quieto, vacío, silla, vacío), 810 s. Anotaciones de Camilo antes de cualquier análisis
+calidad=al menos 80 % de ventanas de 2 s con 100 paquetes o más, al menos 50 paquetes/s, canal y longitud constantes, como mucho 1 % de identificadores faltantes y de líneas rechazadas
+prediccion=banda kappa*M2 con kappa entre 0,11 y 0,28 (de v5). Regla: comparar solo signo y orden de magnitud. kappa no se estima como parámetro corporal
+medida=cambio de RSSI de cada bloque frente a la media de los cuatro vacíos de la misma sesión
+sesiones=una principal por marca (4). Tres auxiliares con errores del participante y cuatro interrumpidas se conservan fuera del análisis principal
+
+resultado=quieto: -7,86 (M0), -4,63 (M15), -6,45 (M30), +3,23 dB (M60). Signo correcto en M0-M30, pero la banda subestima la magnitud 3,8, 2,3 y 13,2 veces frente a su extremo superior; en M60 el signo es el contrario. Caminando: DE 3,35-3,83 dB frente a 1,40-1,54 dB del vacío. Silla: -0,82 a -1,94 dB en M0-M30
+exploratorio=EM sobre los residuos vacíos converge a dos componentes iguales (DE 1,45-1,52 dB), autocorrelación 0,01-0,06: el ruido del enlace vacío es una sola gaussiana casi blanca; el componente ancho de 3 dB de la mezcla publicada no aparece
+limites=un participante, un enlace, una sesión por marca; la incertidumbre entre sesiones no se midió; medidas corporales caseras. La predicción falló y se reporta así

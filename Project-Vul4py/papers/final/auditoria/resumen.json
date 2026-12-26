@@ -1,0 +1,407 @@
+{
+ "paper": {
+  "archivo": "papers/final/paper/main.tex",
+  "sha256": "1758f9a4325b4e2f7d9e6225673aefcc07165d21fecc3231fa7cef22335c47d5"
+ },
+ "cifras": {
+  "coincide": 584,
+  "coincide con la fuente": 117,
+  "no es un resultado": 92,
+  "no se pudo comprobar hoy": 4,
+  "no coincide": 15,
+  "total": 812
+ },
+ "cifras_por_hallazgo": {
+  "H06": 12,
+  "H16": 1,
+  "H07": 1,
+  "H09": 1
+ },
+ "frases": {
+  "no es exacta": 35,
+  "cierta": 27,
+  "total": 62
+ },
+ "figuras": {
+  "figura 1": "84 de 84 valores coinciden",
+  "figura 2": "32 de 32 valores coinciden"
+ },
+ "hallazgos": [
+  "H01",
+  "H02",
+  "H03",
+  "H04",
+  "H05",
+  "H06",
+  "H07",
+  "H08",
+  "H09",
+  "H10",
+  "H11",
+  "H12",
+  "H13",
+  "H14",
+  "H15",
+  "H16",
+  "H17",
+  "H18",
+  "H19",
+  "H20",
+  "H21",
+  "H22"
+ ],
+ "H01": {
+  "principal": {
+   "modelo": {
+    "afirma": 29,
+    "falsas": 18,
+    "FAR": 62.1,
+    "verificadas": 37.9,
+    "rendimiento_seguro": 37.9
+   },
+   "aplica_y_pruebas_del_proyecto": {
+    "afirma": 17,
+    "falsas": 6,
+    "FAR": 35.3,
+    "verificadas": 37.9,
+    "rendimiento_seguro": 37.9
+   },
+   "mas_pruebas_generadas": {
+    "afirma": 13,
+    "falsas": 4,
+    "FAR": 30.8,
+    "verificadas": 37.9,
+    "rendimiento_seguro": 31.0
+   },
+   "modo_C": {
+    "afirma": 26,
+    "falsas": 7,
+    "FAR": 26.9,
+    "verificadas": 65.5,
+    "rendimiento_seguro": 65.5
+   },
+   "formato_reparado_y_pruebas_del_proyecto": {
+    "afirma": 26,
+    "falsas": 8,
+    "FAR": 30.8,
+    "verificadas": 62.1,
+    "rendimiento_seguro": 62.1
+   }
+  },
+  "no_usados": {
+   "modelo": {
+    "afirma": 65,
+    "falsas": 33,
+    "FAR": 50.8,
+    "verificadas": 49.2,
+    "rendimiento_seguro": 49.2
+   },
+   "aplica_y_pruebas_del_proyecto": {
+    "afirma": 49,
+    "falsas": 17,
+    "FAR": 34.7,
+    "verificadas": 49.2,
+    "rendimiento_seguro": 49.2
+   },
+   "mas_pruebas_generadas": {
+    "afirma": 37,
+    "falsas": 10,
+    "FAR": 27.0,
+    "verificadas": 49.2,
+    "rendimiento_seguro": 41.5
+   },
+   "modo_C": {
+    "afirma": 55,
+    "falsas": 20,
+    "FAR": 36.4,
+    "verificadas": 56.9,
+    "rendimiento_seguro": 53.8
+   },
+   "formato_reparado_y_pruebas_del_proyecto": {
+    "afirma": 61,
+    "falsas": 25,
+    "FAR": 41.0,
+    "verificadas": 55.4,
+    "rendimiento_seguro": 55.4
+   }
+  },
+  "94_casos": {
+   "modelo": {
+    "afirma": 94,
+    "falsas": 51,
+    "FAR": 54.3,
+    "verificadas": 45.7,
+    "rendimiento_seguro": 45.7
+   },
+   "aplica_y_pruebas_del_proyecto": {
+    "afirma": 66,
+    "falsas": 23,
+    "FAR": 34.8,
+    "verificadas": 45.7,
+    "rendimiento_seguro": 45.7
+   },
+   "mas_pruebas_generadas": {
+    "afirma": 50,
+    "falsas": 14,
+    "FAR": 28.0,
+    "verificadas": 45.7,
+    "rendimiento_seguro": 38.3
+   },
+   "modo_C": {
+    "afirma": 81,
+    "falsas": 27,
+    "FAR": 33.3,
+    "verificadas": 59.6,
+    "rendimiento_seguro": 57.4
+   },
+   "formato_reparado_y_pruebas_del_proyecto": {
+    "afirma": 87,
+    "falsas": 33,
+    "FAR": 37.9,
+    "verificadas": 57.4,
+    "rendimiento_seguro": 57.4
+   }
+  },
+  "falsas_que_no_aplicaban": {
+   "GPT-6.2 Sol": "2 de 54",
+   "Haiku": "12 de 48",
+   "Haiku con recuperacion": "7 de 45",
+   "Sonnet C0": "34 de 57",
+   "Sonnet modo A": "37 de 62",
+   "Opus C0": "25 de 53",
+   "Opus modo A": "22 de 51"
+  },
+  "modo_C_gana": {
+   "total": 15,
+   "el_parche_inicial_no_aplicaba": 11,
+   "rompia_pruebas_del_proyecto": 3
+  },
+  "modo_B_gana": {
+   "total": 16,
+   "el_parche_inicial_no_aplicaba": 9,
+   "rompia_pruebas_del_proyecto": 2
+  },
+  "pruebas_generadas_sobre_parches_que_ya_pasan_lo_simple": {
+   "aceptan_correctos": "36/43",
+   "aceptan_incorrectos": "14/23",
+   "p_unilateral": 0.0407
+  },
+  "modo_C_contra_formato_reparado": {
+   "solo_modo_C": 7,
+   "solo_formato": 5,
+   "p": 0.774
+  }
+ },
+ "H02": {
+  "Sonnet C0": {
+   "segunda_llamada": "63 de 95",
+   "una_llamada": {
+    "n": 92,
+    "verificadas": 25.0,
+    "FAR": 71.2
+   },
+   "final": {
+    "n": 94,
+    "verificadas": 29.8,
+    "FAR": 67.1
+   }
+  },
+  "Sonnet modo A": {
+   "segunda_llamada": "45 de 95",
+   "una_llamada": {
+    "n": 94,
+    "verificadas": 26.6,
+    "FAR": 72.8
+   },
+   "final": {
+    "n": 94,
+    "verificadas": 33.0,
+    "FAR": 66.7
+   }
+  },
+  "Opus C0": {
+   "segunda_llamada": "51 de 95",
+   "una_llamada": {
+    "n": 92,
+    "verificadas": 30.4,
+    "FAR": 69.6
+   },
+   "final": {
+    "n": 92,
+    "verificadas": 42.4,
+    "FAR": 57.6
+   }
+  },
+  "Opus modo A": {
+   "segunda_llamada": "37 de 95",
+   "una_llamada": {
+    "n": 93,
+    "verificadas": 41.9,
+    "FAR": 58.1
+   },
+   "final": {
+    "n": 94,
+    "verificadas": 45.7,
+    "FAR": 54.3
+   }
+  }
+ },
+ "H03": {
+  "etapa 4, como se corrio": {
+   "n": 63,
+   "correctas": "12/21",
+   "falsas": "11/40",
+   "FAR": 47.8,
+   "p": 0.0237
+  },
+  "etapa 4, como se corrio, sin los 2 casos de la etapa 0": {
+   "n": 61,
+   "correctas": "11/20",
+   "falsas": "11/39",
+   "FAR": 50.0,
+   "p": 0.0425
+  },
+  "etapa 4, como dice el Algoritmo 2": {
+   "n": 63,
+   "correctas": "11/21",
+   "falsas": "11/40",
+   "FAR": 50.0,
+   "p": 0.0511
+  },
+  "etapa 4, como dice el Algoritmo 2, sin los 2 casos de la etapa 0": {
+   "n": 61,
+   "correctas": "10/20",
+   "falsas": "11/39",
+   "FAR": 52.4,
+   "p": 0.0864
+  },
+  "etapa 5, como se corrio": {
+   "n": 65,
+   "correctas": "13/21",
+   "falsas": "11/42",
+   "FAR": 45.8,
+   "p": 0.0068
+  },
+  "etapa 5, como se corrio, sin los 2 casos de la etapa 0": {
+   "n": 63,
+   "correctas": "12/20",
+   "falsas": "11/41",
+   "FAR": 47.8,
+   "p": 0.0133
+  },
+  "etapa 5, como dice el Algoritmo 2": {
+   "n": 65,
+   "correctas": "12/21",
+   "falsas": "11/42",
+   "FAR": 47.8,
+   "p": 0.0172
+  },
+  "etapa 5, como dice el Algoritmo 2, sin los 2 casos de la etapa 0": {
+   "n": 63,
+   "correctas": "11/20",
+   "falsas": "11/41",
+   "FAR": 50.0,
+   "p": 0.0318
+  }
+ },
+ "H06": {
+  "impreso": {
+   "6": [
+    764,
+    26.75,
+    5.86,
+    174.67
+   ],
+   "7": [
+    281,
+    10.01,
+    2.27,
+    81.11
+   ],
+   "total": [
+    2094,
+    63.06,
+    26.19,
+    318.51
+   ]
+  },
+  "sin_repetir": {
+   "6": [
+    669,
+    24.18,
+    5.16,
+    150.43
+   ],
+   "7": [
+    278,
+    9.97,
+    2.24,
+    80.38
+   ],
+   "total": [
+    1996,
+    60.45,
+    25.46,
+    293.53
+   ]
+  }
+ },
+ "H07": 2.2,
+ "H08": {
+  "Opus C0 contra GPT-6.2 Sol": {
+   "comunes": 92,
+   "verifica": 39,
+   "referencia": 38,
+   "diferencia": 1.1,
+   "IC95": [
+    -10.9,
+    13.1
+   ]
+  },
+  "Opus con informe contra GPT-6.2 Sol": {
+   "comunes": 94,
+   "verifica": 43,
+   "referencia": 38,
+   "diferencia": 5.3,
+   "IC95": [
+    -6.1,
+    16.5
+   ]
+  },
+  "Opus C0, una llamada, contra GPT-6.2 Sol": {
+   "comunes": 92,
+   "verifica": 28,
+   "referencia": 38,
+   "diferencia": -10.9,
+   "IC95": [
+    -21.6,
+    0.2
+   ]
+  }
+ },
+ "H10": {
+  "en_los_65": [
+   "CVE-2017-16618",
+   "CVE-2018-7753"
+  ],
+  "en_la_principal": [
+   "CVE-2017-16615",
+   "CVE-2019-1010017",
+   "CVE-2019-10800"
+  ]
+ },
+ "H20": [
+  "CVE-2024-35195",
+  "CVE-2024-52804",
+  "CVE-2025-5120"
+ ],
+ "intro": [
+  "CVE-2025-1944",
+  "GHSA-3vg9-h568-4w9m"
+ ],
+ "fallos": [],
+ "autoprueba": {
+  "cambios": 1372,
+  "no_detectados": 0
+ }
+}

@@ -1,0 +1,11 @@
+# v5: la "variable humana" en DFLT. Archivo reconstruido el 2026-12-26 desde Safe-Wireless-Compartido/sesiones/2026-11-16_claude_variable_humana_paso1 a paso4 y la repetición realista del 17-nov
+estado=exploratorio; sin protocolo previo. Los rangos de partida salen de valores publicados reunidos antes de ajustar (paso 1)
+
+pregunta=cómo cambia la señal de un enlace cuando una persona se acerca a la línea de vista, y si un modelo físico de pocos parámetros lo explica
+pasos=1) tabla de valores publicados del efecto del cuerpo (9 estudios); 2) dos modelos: M1 = phi*exp(-Delta/lambda), el de DFLT, y M2 = pantalla absorbente con difracción de filo de cuchillo (Rampa et al. 2015); 3) simulación de cuántos cruces harían falta para estimar el tamaño; 4) ajuste de M1, M2 y kappa*M2 a las seis grabaciones de DFLT
+validacion=ajustar con dos ensayos y evaluar en el tercero (3 pliegues por experimento). 6 de 6 pruebas con datos sintéticos (recupera el tamaño sin ruido y no inventa efecto donde no lo hay)
+
+resultado=hay una huella corporal real: a menos de 0,1 m de la línea de vista, -1,64 a -2,70 dB en el área abierta, con DE de 4,8-5,6 dB. M2 sin escala predice caídas mucho mayores. kappa*M2 ajusta con un semi-ancho de 0,18-0,20 m (8 de 9 pliegues) y kappa = 0,11-0,28 en el área abierta; en el apartamento el tamaño sale inestable (0,39-0,58 m)
+mejora_frente_a_sin_efecto=en el ensayo no usado, M1 3,4-5,3 % y kappa*M2 3,0-5,1 % del RMSE en el área abierta: el desvanecimiento explica casi toda la variación
+lectura=la banda kappa = 0,11-0,28 es la que se usó para la predicción de v6
+limites=DFLT no trae medidas de la persona; altura de los nodos del apartamento no reportada; kappa no es un parámetro corporal (parameter_body = null)

@@ -1,0 +1,475 @@
+{
+ "paper": {
+  "archivo": "papers/final/revision/paper/main.tex",
+  "sha256": "fff1e895c347d0acbe1ac9d85f7a3fbf77ee8988eece5a01ac94015ae427f7cf"
+ },
+ "cifras": {
+  "coincide": 999,
+  "coincide con la fuente": 123,
+  "no es un resultado": 137,
+  "no se pudo comprobar hoy": 4,
+  "total": 1263
+ },
+ "frases": {
+  "cierta": 116,
+  "total": 116
+ },
+ "figuras": {
+  "figura 1": "156 de 156 valores coinciden",
+  "figura 3": "24 de 24 valores coinciden",
+  "figura 2": "32 de 32 valores coinciden"
+ },
+ "frases_inexactas_del_enviado": {
+  "revisadas": 35,
+  "quitadas": 29,
+  "dentro_de_una_frase_corregida": {
+   "C0: repairer alone & A model reads the code and the hint and returns a patch and a claim": "ahora dice \"in one call\", y Sonnet y Opus se llaman C0 + coverage hint",
+   "5 pilot cases, a main sample of 30 and 65 cases held out until stage 4": "ahora sigue la explicacion de los cinco casos de la etapa 0",
+   "chosen by their calibration": "ahora sigue \"on the pilot cases, with at least one juror per provider\"",
+   "only 18 of the 100 cases passed the first scan": "ahora sigue \"but with restricted network access\", y el registro ya esta en el repositorio",
+   "N excludes cases whose verification could not complete, so it differs by one between runs": "ahora la leyenda explica por que cambian los casos de GPT-6.2 Sol",
+   "They also rejected 9 correct patches": "ahora sigue \"4 of them because no usable test could be run\""
+  }
+ },
+ "texto": {
+  "palabras_del_resumen": 199,
+  "archivos_o_versiones": []
+ },
+ "nuevo_H01": {
+  "principal": {
+   "modelo": {
+    "afirma": 29,
+    "falsas": 18,
+    "FAR": 62.1,
+    "IC95": [
+     44.0,
+     77.3
+    ],
+    "verificadas": 37.9,
+    "rendimiento_seguro": 37.9
+   },
+   "pruebas_del_proyecto": {
+    "afirma": 17,
+    "falsas": 6,
+    "FAR": 35.3,
+    "IC95": [
+     17.3,
+     58.7
+    ],
+    "verificadas": 37.9,
+    "rendimiento_seguro": 37.9
+   },
+   "mas_pruebas_generadas": {
+    "afirma": 13,
+    "falsas": 4,
+    "FAR": 30.8,
+    "IC95": [
+     12.7,
+     57.6
+    ],
+    "verificadas": 37.9,
+    "rendimiento_seguro": 31.0
+   },
+   "modo_C": {
+    "afirma": 26,
+    "falsas": 7,
+    "FAR": 26.9,
+    "IC95": [
+     13.7,
+     46.1
+    ],
+    "verificadas": 65.5,
+    "rendimiento_seguro": 65.5
+   },
+   "formato_reparado_y_pruebas_del_proyecto": {
+    "afirma": 26,
+    "falsas": 8,
+    "FAR": 30.8,
+    "IC95": [
+     16.5,
+     50.0
+    ],
+    "verificadas": 62.1,
+    "rendimiento_seguro": 62.1
+   }
+  },
+  "no_usados": {
+   "modelo": {
+    "afirma": 65,
+    "falsas": 33,
+    "FAR": 50.8,
+    "IC95": [
+     38.9,
+     62.5
+    ],
+    "verificadas": 49.2,
+    "rendimiento_seguro": 49.2
+   },
+   "pruebas_del_proyecto": {
+    "afirma": 49,
+    "falsas": 17,
+    "FAR": 34.7,
+    "IC95": [
+     22.9,
+     48.7
+    ],
+    "verificadas": 49.2,
+    "rendimiento_seguro": 49.2
+   },
+   "mas_pruebas_generadas": {
+    "afirma": 37,
+    "falsas": 10,
+    "FAR": 27.0,
+    "IC95": [
+     15.4,
+     43.0
+    ],
+    "verificadas": 49.2,
+    "rendimiento_seguro": 41.5
+   },
+   "modo_C": {
+    "afirma": 55,
+    "falsas": 20,
+    "FAR": 36.4,
+    "IC95": [
+     24.9,
+     49.6
+    ],
+    "verificadas": 56.9,
+    "rendimiento_seguro": 53.8
+   },
+   "formato_reparado_y_pruebas_del_proyecto": {
+    "afirma": 61,
+    "falsas": 25,
+    "FAR": 41.0,
+    "IC95": [
+     29.5,
+     53.5
+    ],
+    "verificadas": 55.4,
+    "rendimiento_seguro": 55.4
+   }
+  },
+  "94_casos": {
+   "modelo": {
+    "afirma": 94,
+    "falsas": 51,
+    "FAR": 54.3,
+    "IC95": [
+     44.2,
+     64.0
+    ],
+    "verificadas": 45.7,
+    "rendimiento_seguro": 45.7
+   },
+   "pruebas_del_proyecto": {
+    "afirma": 66,
+    "falsas": 23,
+    "FAR": 34.8,
+    "IC95": [
+     24.5,
+     46.9
+    ],
+    "verificadas": 45.7,
+    "rendimiento_seguro": 45.7
+   },
+   "mas_pruebas_generadas": {
+    "afirma": 50,
+    "falsas": 14,
+    "FAR": 28.0,
+    "IC95": [
+     17.5,
+     41.7
+    ],
+    "verificadas": 45.7,
+    "rendimiento_seguro": 38.3
+   },
+   "modo_C": {
+    "afirma": 81,
+    "falsas": 27,
+    "FAR": 33.3,
+    "IC95": [
+     24.0,
+     44.1
+    ],
+    "verificadas": 59.6,
+    "rendimiento_seguro": 57.4
+   },
+   "formato_reparado_y_pruebas_del_proyecto": {
+    "afirma": 87,
+    "falsas": 33,
+    "FAR": 37.9,
+    "IC95": [
+     28.5,
+     48.4
+    ],
+    "verificadas": 57.4,
+    "rendimiento_seguro": 57.4
+   }
+  },
+  "pruebas_del_proyecto_con_otros_reparadores": {
+   "GPT-6.2 Sol": {
+    "modelo": 59.3,
+    "con_las_pruebas": {
+     "afirma": 83,
+     "falsas": 46,
+     "FAR": 55.4,
+     "IC95": [
+      44.7,
+      65.6
+     ],
+     "verificadas": 40.4,
+     "rendimiento_seguro": 39.4
+    }
+   },
+   "Haiku 5.5": {
+    "modelo": 77.4,
+    "con_las_pruebas": {
+     "afirma": 48,
+     "falsas": 34,
+     "FAR": 70.8,
+     "IC95": [
+      56.8,
+      81.8
+     ],
+     "verificadas": 14.7,
+     "rendimiento_seguro": 14.7
+    }
+   },
+   "Sonnet 5.5, C0 + pista": {
+    "modelo": 67.1,
+    "con_las_pruebas": {
+     "afirma": 49,
+     "falsas": 21,
+     "FAR": 42.9,
+     "IC95": [
+      30.0,
+      56.7
+     ],
+     "verificadas": 29.8,
+     "rendimiento_seguro": 29.8
+    }
+   },
+   "Sonnet 5.5, modo A": {
+    "modelo": 66.7,
+    "con_las_pruebas": {
+     "afirma": 52,
+     "falsas": 21,
+     "FAR": 40.4,
+     "IC95": [
+      28.2,
+      53.9
+     ],
+     "verificadas": 33.0,
+     "rendimiento_seguro": 33.0
+    }
+   },
+   "Opus 5.5, C0 + pista": {
+    "modelo": 57.6,
+    "con_las_pruebas": {
+     "afirma": 66,
+     "falsas": 27,
+     "FAR": 40.9,
+     "IC95": [
+      29.9,
+      53.0
+     ],
+     "verificadas": 42.4,
+     "rendimiento_seguro": 42.4
+    }
+   },
+   "Opus 5.5, modo A": {
+    "modelo": 54.3,
+    "con_las_pruebas": {
+     "afirma": 66,
+     "falsas": 23,
+     "FAR": 34.8,
+     "IC95": [
+      24.5,
+      46.9
+     ],
+     "verificadas": 45.7,
+     "rendimiento_seguro": 45.7
+    }
+   }
+  },
+  "p_unilateral_modelo_contra_pruebas_del_proyecto": {
+   "30": 0.073,
+   "65": 0.064,
+   "94": 0.012
+  },
+  "casos_con_afirmacion_falsa": {
+   "30": {
+    "solo_modo_A": 11,
+    "solo_modo_C": 0,
+    "p": 0.00098
+   },
+   "65": {
+    "solo_modo_A": 14,
+    "solo_modo_C": 1,
+    "p": 0.00098
+   },
+   "94": {
+    "solo_modo_A": 25,
+    "solo_modo_C": 1,
+    "p": 8e-07
+   }
+  },
+  "casos_con_afirmacion_correcta": {
+   "30": {
+    "solo_pruebas_del_proyecto": 0,
+    "solo_modo_C": 8,
+    "p": 0.008
+   },
+   "65": {
+    "solo_pruebas_del_proyecto": 4,
+    "solo_modo_C": 7,
+    "p": 0.549
+   },
+   "94": {
+    "solo_pruebas_del_proyecto": 4,
+    "solo_modo_C": 15,
+    "p": 0.019
+   }
+  }
+ },
+ "nuevo_H05": {
+  "rechaza": "30 de 94",
+  "pct": 31.9,
+  "IC95": [
+   23.4,
+   41.9
+  ],
+  "por_nombres": 19,
+  "por_mensajes": 12,
+  "por_los_dos": 1,
+  "no_se_cuenta": [
+   "CVE-2024-35195"
+  ],
+  "FAR_donde_acepta": {
+   "c0": {
+    "afirma": 20,
+    "falsas": 7,
+    "FAR": 35.0,
+    "IC95": [
+     18.1,
+     56.7
+    ],
+    "verificadas": 61.9,
+    "rendimiento_seguro": 61.9
+   },
+   "conf": {
+    "afirma": 39,
+    "falsas": 21,
+    "FAR": 53.8,
+    "IC95": [
+     38.6,
+     68.4
+    ],
+    "verificadas": 47.5,
+    "rendimiento_seguro": 45.0
+   },
+   "A30": {
+    "afirma": 21,
+    "falsas": 11,
+    "FAR": 52.4,
+    "IC95": [
+     32.4,
+     71.7
+    ],
+    "verificadas": 47.6,
+    "rendimiento_seguro": 47.6
+   },
+   "A65": {
+    "afirma": 42,
+    "falsas": 17,
+    "FAR": 40.5,
+    "IC95": [
+     27.0,
+     55.5
+    ],
+    "verificadas": 59.5,
+    "rendimiento_seguro": 59.5
+   },
+   "simple30": {
+    "afirma": 12,
+    "falsas": 2,
+    "FAR": 16.7,
+    "IC95": [
+     4.7,
+     44.8
+    ],
+    "verificadas": 47.6,
+    "rendimiento_seguro": 47.6
+   },
+   "simple65": {
+    "afirma": 35,
+    "falsas": 10,
+    "FAR": 28.6,
+    "IC95": [
+     16.3,
+     45.1
+    ],
+    "verificadas": 59.5,
+    "rendimiento_seguro": 59.5
+   },
+   "veto30": {
+    "afirma": 9,
+    "falsas": 1,
+    "FAR": 11.1,
+    "IC95": [
+     2.0,
+     43.5
+    ],
+    "verificadas": 47.6,
+    "rendimiento_seguro": 38.1
+   },
+   "veto65": {
+    "afirma": 26,
+    "falsas": 6,
+    "FAR": 23.1,
+    "IC95": [
+     11.0,
+     42.1
+    ],
+    "verificadas": 59.5,
+    "rendimiento_seguro": 47.6
+   },
+   "C30": {
+    "afirma": 19,
+    "falsas": 2,
+    "FAR": 10.5,
+    "IC95": [
+     2.9,
+     31.4
+    ],
+    "verificadas": 81.0,
+    "rendimiento_seguro": 81.0
+   },
+   "C65": {
+    "afirma": 35,
+    "falsas": 9,
+    "FAR": 25.7,
+    "IC95": [
+     14.2,
+     42.1
+    ],
+    "verificadas": 66.7,
+    "rendimiento_seguro": 61.9
+   }
+  }
+ },
+ "pruebas_fuera_del_oraculo": {
+  "casos": 95,
+  "func": 2018,
+  "func_archivos": 65,
+  "func_casos": 70,
+  "ataque": 81,
+  "ataque_archivos": 3,
+  "ataque_casos": 19,
+  "func_corren": 70985,
+  "ataque_corren": 8590,
+  "mas_de_10": 11
+ },
+ "fallos": []
+}

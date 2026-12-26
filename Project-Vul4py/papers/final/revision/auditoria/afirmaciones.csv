@@ -1,0 +1,117 @@
+linea,seccion,frase,estado,corrige,detalle,evidencia
+42,resumen,those tests still failed,cierta,H04,en las 52 afirmaciones falsas de GPT-6.2 Sol las pruebas de seguridad oficiales no pasaron,"v3, v4"
+42,resumen,Most of this fall needs no generated test,cierta,H01,"principal: 62.1, 35.3 y 26.9 %; no usados: 50.8, 34.7 y 36.4 %",v7
+42,resumen,left 35% in both samples,cierta,H01,35.3 y 34.7 %,v7
+51,1,the security tests of the official fix still failed,cierta,H04,igual que la del resumen,"v3, v4"
+53,1,One case of this study sums it up (GHSA-3vg9-h568-4w9m),cierta,H22,"picklescan, afirmo con confianza 0.86, aplica, pasa las pruebas del proyecto y falla las de ataque",v4 confirm/c0
+78,2,passed both groups of tests in 43 cases (41 confirmed by hand),cierta,H18,41 y 4 son los confirmados a mano; con el mismo criterio que usa el paper (pasar el oraculo) son 43 y 5,fuentes_externas.csv
+82,2,in 80.4% of those the report was misleading: it called the review complete or did not say what was missing,cierta,H18,80.4 % son informes enganosos: dicen que la revision fue completa o callan lo que falto,fuentes_externas.csv
+82,2,single-shot agents writing CAD code,cierta,H18,las dos cifras son de los agentes de un solo intento,fuentes_externas.csv
+90,2,Claude Opus 5.5 in 2 of 95 cases and Claude Sonnet 5.5 in 2 of 33,cierta,X4,"Opus: CVE-2017-16618, CVE-2025-58180; Sonnet: CVE-2025-54413, CVE-2025-24359",v7
+90,2,In our study no model refused to write a patch,cierta,,0 negativas en 725 intentos,v3 a v6
+125,3.1,"At least one exploit test fails on the vulnerable version, and all of them pass on the fixed one",cierta,,control del oraculo de los 100 casos; en CVE-2024-27454 el proceso de pruebas se cae en la version vulnerable,v1 oracle_report.tsv
+125,3.1,we did not add or edit any test,cierta,,los 14 ajustes de pruebas son identicos a los de la version publica de Vul4Py,code/dataset/test_overrides
+133,3.2,The model states the claim itself,cierta,,texto del prompt,code/scripts/multiagent.py
+140,3.2,That is not the same as knowing that the flaw is still there,cierta,H04,las pruebas oficiales rechazan el arreglo oficial con otra forma en 30 de 94 casos,v22
+154,"3.3, Tabla 2",a second call that says which one,cierta,H02,"segunda llamada en [37, 45, 51, 63] de 95 casos",v6
+157,"3.3, Tabla 2","then a second session of the same model, which sees the patch, looks for a bypass",cierta,H22,los dos papeles los hizo Opus 5.5,prereg/decisiones_v3.txt
+182,"3.3, Algoritmo 1",with one more debate round if they still do not all vote ``fixes'',cierta,H17,las rondas de los 30 casos siguen el algoritmo; 4 de los 5 con parche revisado tuvieron otro debate,v3_main/final/c1
+193,"3.3, Algoritmo 2","no hunk of the patch (its changed lines and their context) overlaps the range, extended by 3 lines on each side",cierta,H03,es la regla escrita antes de correr y la que da 12 de 21 y 11 de 40,"prereg/decisiones_v4.txt, v4 confirm/c0"
+205,3.4,"GPT-6.2 Sol answered only once, and so did Haiku except in its second design",cierta,H02,"sin segunda llamada en los tres grupos; en el segundo diseno de Haiku, 77 y 74 de 95","v5_rag/main, v5_1"
+207,3.4,(the second design of Section~\ref{sec:rag}),cierta,X1,el analista lee la seccion de recuperacion congelada en el segundo diseno,prereg/decisiones_modo_a.txt
+211,3.4,The tests were written in a separate session that never received it,cierta,,"el escritor recibe el aviso, la pista y el codigo vulnerable","code/scripts/modo_c_pocs.py, prereg/decisiones_modo_c.txt"
+237,3.5,"two of them, and three of the main sample, are the five cases that a free model tried to repair in stage 0",cierta,H10,"CVE-2017-16618, CVE-2018-7753, CVE-2017-16615, CVE-2019-1010017, CVE-2019-10800",results/logs/calls/calls_v0_mvp.csv
+237,3.5,stages 4 to 6 had used all of them before Mode C did,cierta,H10,"los 65 estan en los registros de las etapas 4, 5 y 6","v4, v5, v6"
+239,3.5,stopped Mode A in 34 of the 95 cases of Sonnet and in 62 of those of Opus before the model answered,cierta,X2,la adenda lo dice y los registros de la segunda pasada son 34 y 62,"prereg/decisiones_modo_a.txt, v6 registros_v52_modoA"
+239,3.5,"A first attempt at stage 3, with a jury of three GPT models, stopped when the API credit ran out",cierta,H20,"openai:gpt-6.1-sol, openai:gpt-6.1-terra, openai:gpt-6.2-astra","prereg/decisiones_v1.txt, decisiones_v2.txt"
+239,3.5,no result in this paper uses them,cierta,H20,el jurado de los registros de C1 es de Claude y DeepSeek,v3_main/final/c1
+239,3.5,"one verdict changed, in a case whose exploit tests depend on an external server",cierta,H20,"CVE-2024-35195, CVE-2024-52804, CVE-2025-5120","v4, v5"
+255,"3.5, Tabla 3","Mode C, repeated on the 65 cases",cierta,H15,65 casos completos,v7
+264,3.6,The analyst of C1 was GPT-6 Luna,cierta,H13,registros de C1,v3_main/final/c1
+264,3.6,"chosen by their calibration on the pilot cases, with at least one juror per provider",cierta,H22,"claude-sonnet-5-5 0.91, claude-opus-5-5 0.91, claude-haiku-5-5 0.9, deepseek-v4-pro 0.84, deepseek-flash 0.74","v2 judge_calibration_v2, prereg/decisiones_v2.txt"
+280,"3.6, Tabla 4",(no request reached it),cierta,,la mayor entrada de GPT-6.2 Sol fue 203256 tokens,v2 a v5
+301,"3.6, Tabla 5","Each repair brief is counted once, although two configurations used it",cierta,H06,sin las 98 llamadas repetidas (24.98 USD),"v6, v7"
+301,"3.6, Tabla 5","the test writer of Mode C on the 30 main cases, which did not record their tokens",cierta,H16,"91 pruebas en 30 casos, sin tokens en el registro",v7 registros_modoC
+345,4,no review of the patch detectably lowered that rate,cierta,H01,"Fisher contra C0: 50.0 % (p = 0.79), 46.2 % (p = 0.70), 44.0 % (p = 0.64), 36.8 % (p = 0.46)",v3
+352,"4, Figura 1","the rule only filters the claims made on the same patches, so VRR does not change",cierta,H19,7 filas con marcador abierto,paper/figures/make_fig_all_results.py
+352,"4, Figura 1",of the main configurations,cierta,H19,26 filas,paper/figures/make_fig_all_results.py
+357,4.1,all 100 cases passed the oracle control,cierta,,100 de 100,v1 oracle_report.tsv
+357,4.1,"but with restricted network access, which affected 7 of the other 82",cierta,H21,columna network_noise_here,code/sandbox_validation/case_status.csv
+367,4.2,almost every unverified patch applied and passed the functional tests but failed the exploit tests,cierta,,12/13 y 34/41,"v3, v4"
+387,4.3,None lowered FAR,cierta,,"42.9, 50.0 y 46.2 %",v3
+387,4.3,"A stricter rule, whose threshold was also fixed before the run, asks for a majority of the jury and an average confidence of at least 0.80",cierta,X3,regla secundaria: 7 de 19; antes de la revision: 11 de 25,"prereg/decisiones_v1.txt y v2, v3 final/c1"
+387,4.3,The gate hardly rejected any patch,cierta,,devolvio el parche en 3 de 30 casos,v3 final/c0g
+392,"4.4, Tabla 8",so their counts differ slightly from Table~\ref{tab:summary},cierta,H20,92 casos en la Tabla 6 y 94 en la 8,"v3, v4, v5"
+407,4.4,No retrieved example resembled the case's own fix,cierta,,parecido maximo 0.095,v5 main/c0mr
+409,4.4,Nothing improved,cierta,X1,17 y 16 de 93; el plan pedia reportarlo como exploratorio,"prereg/decisiones_v5_1.txt, v5_1"
+409,4.4,76% of its claims were false in both,cierta,X1,50 de 66 y 51 de 67,v5_1
+416,"4.5, Tabla 9",The safe yield equals VRR in every row except GPT-6.2 Sol,cierta,,GPT-6.2 Sol: 39.4 y 40.4 %,"v5, v6"
+431,"4.5, Tabla 9",First patch: 92 complete cases for Sonnet and Opus with C0,cierta,,92 y 92,v6
+434,4.5,On the final patch Opus beats the reference in both verified repairs and false claims,cierta,H08,42.4 y 45.7 contra 40.4 %; FAR 57.6 y 54.3 contra 59.3 %,"v5, v6"
+434,4.5,but neither interval excludes zero,cierta,H08,los dos intervalos incluyen el cero,"v5, v6"
+434,4.5,"With a single call, the newer models alone did not beat the reference",cierta,H02,-10.9 y -16.3 puntos,"v5, v6"
+436,4.5,The small advantage of the brief on the final patch of Opus also disappears,cierta,H01,+4.3 puntos tal como se entrego y -2.2 con el formato reparado,"v6, v11"
+444,4.6,accepted 11 of the 29 patches of C1,cierta,H22,los mismos 29 casos de C1,v4 evigate_stepA
+448,4.6,"It depends on one case, CVE-2025-53366",cierta,H03,CVE-2025-53366,v4 confirm/c0
+448,4.6,The direction never changes,cierta,H03,en las 9 variantes la regla deja pasar una fraccion mayor de afirmaciones correctas que de falsas,"v4, v5"
+448,4.6,"A looser rule fixed in the same plan, which asks for three quarters of the hinted ranges",cierta,X6,"13 de 27, p = 0.011","prereg/decisiones_v4.txt, v4 confirm/c0"
+450,4.6,At 0.97 it makes as many claims as the coverage rule,cierta,,7 y 11 falsas de 23,v4 confirm/c0
+460,4.7,without the model changing how it claims,cierta,,afirmo en 29 y 29 de 29,v7 registros_modoB
+462,4.7,No patch edited test files,cierta,,"24 rondas, ninguna",v7 registros_auditoria_modoB
+462,4.7,no round ran fewer or skipped more tests than the initial round,cierta,,19 rondas con parche que aplico,"v7 registros_auditoria_modoB, v1 oracle_report.tsv"
+462,4.7,"the function that the attack calls, which the patch added to a list of forbidden names; that second patch was still rejected",cierta,H12,"run_cprofile, en la ronda 1",v7 registros_auditoria_modoB
+462,4.7,by deleting the module as the official fix did,cierta,,la ronda 1 borra el archivo,v7 registros_auditoria_modoB
+466,4.8,Opus wrote three tests per case on the 30 cases of the main sample; 85 of the 90,cierta,X5,el registro cuenta 91: el otro es un error al importar el archivo con el arreglo oficial (CVE-2024-9701),v7 registros_modoC
+496,4.8,In one case the model could not write a test that reproduced the attack and the system made no claim,cierta,,CVE-2025-6176,v7 registros_modoC
+496,4.8,covering more than half of the distance to the ceiling,cierta,,64 %,v7
+498,4.8,"in 2 of those 4 Opus had written none, because it refused or its safety filter cut off the answer",cierta,X4,"CVE-2017-16618, CVE-2025-58180",v7 registros_modoC65 (poc.md)
+498,4.8,"pytest also ran the project's style check on the generated file, no patch could pass it, and the system stayed silent",cierta,X5,"FLAKE8 en CVE-2023-34457; sin el, 21 de 56",v7 registros_modoC65
+498,4.8,It was not confirmed,cierta,H15,p = 0.18 y p = 0.081,v7 registros_modoC65
+500,4.8,their tests also failed with the official fix,cierta,,"CVE-2024-4340, CVE-2025-57804",v7 registros_modoC65
+504,4.8,Most of the fall in false claims therefore comes from running the patch at all,cierta,H01,"en los 94 casos: 54.3, 34.8 y 33.3 %",v7
+504,4.8,"This check cannot withhold a correct claim, because the oracle demands the same tests",cierta,H01,V = A x F x S: las mismas pruebas del proyecto,v7
+506,4.8,They do tell patches apart,cierta,H01,p = 0.041,v7
+508,4.8,but they do not make the claims more reliable,cierta,H01,28.0 % sin revisiones y 33.3 % con ellas,v7
+508,4.8,gives the same safe yield as Mode C on the 94 cases,cierta,H01,54 y 54 de 94,"v7, v11"
+510,4.8,"They catch patches that do not apply or that break something, and nothing else",cierta,H01,quita 22 + 6 y deja 23,v7
+512,4.8,so Mode C does not win only by claiming less,cierta,,45.5 contra 36.4 %,"v7, v6"
+512,4.8,depending on the order of 8 tied claims,cierta,X11,empatan en 0.6; FAR de 43.6 a 47.3,"v6, v7 registros_modoC65"
+516,4.8,"192 against 96, counting every variant of a test",cierta,X5,"los registros cuentan 194, 97 y 178 porque incluyen el control de estilo, un archivo que no se pudo importar y una funcion del proyecto",v7
+516,4.8,both of arbitrary code execution,cierta,,"CVE-2025-54413, CVE-2025-24359","avisos publicos, v10 adv65"
+518,4.8,"seven of those 8 were also accepted by the tester's tests, and for the other one the tester had written none",cierta,H09,CVE-2025-24359,"v7 registros_modoCt, registros_modoCg_local"
+524,4.9,In those 30 cases it broke none of the project's tests,cierta,H05,ninguna en los 30,v22 disfraz95.tgz
+524,4.9,One more case is left out because one of its tests depends on an external server,cierta,H05,CVE-2024-35195,v22 disfraz95.tgz
+526,4.9,There the FAR of every rule is lower,cierta,H05,"c0 42.9 a 35.0, conf 65.6 a 53.8, A30 62.1 a 52.4, A65 50.8 a 40.5, simple30 35.3 a 16.7, simple65 34.7 a 28.6, veto30 30.8 a 11.1, veto65 27.0 a 23.1, C30 26.9 a 10.5, C65 36.4 a 25.7",v22 disfraz95.tgz
+526,4.9,claims backed by executed tests remain more reliable than the model's word,cierta,H05,en las dos muestras,v22 disfraz95.tgz
+561,4.10,"388 frozen patches of GPT-6.2 Sol and of Haiku, in both of its designs",cierta,X8,152 de los 388 son del segundo diseno,v6 jev
+561,4.10,it never gave a probability of 0.80 or more,cierta,,maximo 0.79,v6 jev
+561,4.10,It separated verified patches better than chance,cierta,,IC 0.548-0.756; repetido aqui 0.55-0.74,v6 jev
+563,4.10,adding a bytecode summary changed no verdict,cierta,,3 de 5 y 2 falsas en los dos grupos,v6 bytecode_pilot
+565,4.10,"The cases were chosen for being slow, so these counts do not generalize",cierta,X7,"0 de 10 verificados, 8 afirmaciones","prereg/decisiones_v5_2.txt, v6 runs/v52_hard"
+565,4.10,None of the first patches of stage 6 on these cases was verified either,cierta,X7,0 de 10,v6 registros_v52_modoA
+567,4.10,with the briefs that Opus had written,cierta,H14,claude-opus-5-5,v7 registros_modoCg_local
+567,4.10,the system made no claim: three false claims became none,cierta,H14,3 y 0,v7 registros_modoCg_local
+572,4.11,so most of the time was spent generating the answer,cierta,H21,r = 0.96,v3 final/c0
+572,4.11,No call needed a second HTTP attempt,cierta,,662 llamadas,v2 a v5
+581,"4.11, Tabla 12",Claude Opus 5.5 & Juror & 57,cierta,H13,{'reviewer': 57},"v2, v3"
+582,"4.11, Tabla 12","GPT-6 Luna & Analyst of C1, pilot juror",cierta,H13,"{'analyst': 40, 'reviewer': 12}","v2, v3"
+593,5,We did not try the gate with Sonnet or Opus,cierta,H01,no hay ningun grupo con puerta en los registros,v6 registros_v52_modoA
+595,5,a program that repairs the format of the diff recovers as many,cierta,H01,54 y 54 afirmaciones correctas,"v7, v11"
+595,5,most of them from patches that had not applied,cierta,H01,11 de 15,v7
+595,5,a third of the claims of Mode C were still false by the official tests,cierta,H01,33.3 %,v7
+597,5,The coverage rule lowered FAR in every measurement and with two model families,cierta,,baja en las 10 medidas,v3 a v6
+599,5,In Mode C every false claim was a patch that passed the functional tests while the official exploit test still failed,cierta,,las 27,v7
+599,5,"a denial of service still recursed, a connection still timed out and a password was still printed",cierta,,"CVE-2024-4340, CVE-2023-46446 y CVE-2024-53865",v10 c1_65
+603,5,In almost a third of the cases they reject that same fix when its names or messages change,cierta,H05,31.9 %,v22 disfraz95.tgz
+605,5,the official exploit tests rejected it. In the experiment the same case had ended verified,cierta,H21,demostracion: verified = 0; experimento: verificado,"v7 servicio_n8n, registros_modoC65"
+605,5,"As built, it accepts only the cases of this study",cierta,X9,necesita el entorno del caso y la pista,code/n8n/README.md
+615,5,"(43 of 100 pass the oracle, 41 confirmed by hand)",cierta,H18,41 y 4 son los confirmados a mano; con el mismo criterio que usa el paper (pasar el oraculo) son 43 y 5,fuentes_externas.csv
+621,5,No run with revisions but without generated tests was made,cierta,H01,no hay ninguna en el repositorio,experiments
+626,6,almost always with patches that passed the project's tests and failed the security tests of the official fix,cierta,,11 de 12 y 33 de 40,"v3, v4"
+628,6,its false claims stayed above 50%,cierta,,57.6 y 54.3 %,v6
+628,6,The project's own tests alone left 35% false claims in both samples,cierta,H01,35.3 y 34.7 %,v7
+628,6,the revisions mostly recovered patches that had not applied,cierta,H01,11 de 15,v7
+630,6,claims backed by executed tests stay the most reliable,cierta,H05,en las dos muestras,v22 disfraz95.tgz
+632,6,"with one call each, 69.6% of the claims of Opus 5.5 alone were false",cierta,H02,64 de 92,v6
+632,6,Opus 5.5 and Sonnet 5.5 each left two cases without attack tests,cierta,X4,"Opus: CVE-2017-16618, CVE-2025-58180; Sonnet: CVE-2025-54413, CVE-2025-24359",v7
+644,datos,nor the outputs of the interrupted first attempt at stage 3,cierta,H20,no hay ninguna carpeta final_v0,experiments

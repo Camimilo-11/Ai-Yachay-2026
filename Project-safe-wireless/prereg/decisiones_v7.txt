@@ -1,0 +1,16 @@
+# v7: detector de presencia frente a métodos de las referencias. Resumen escrito el 2026-12-26; el protocolo original se fijó el 2026-11-24
+estado=fijado antes de calcular cualquier característica por ventana o resultado de clasificación. Los resúmenes por bloque de v6 ya se conocían
+protocolo=Codex/Research/Entregas-Finales-Algoritmos-IA/ia/presencia_v5/PROTOCOLO_PRESENCIA_v1.md, sha256 80c28d8f08b8272a86c597fed105ed7ecd4edbea1ab60828deb29c03c60a98a9 (la misma huella figura en resultados_presencia_v1.json)
+adenda=ABLACION_PRESENCIA_v1.md, sha256 53e19199d1057d5e61f54fc8288b76f176cd70c023e33d957d65882424d303e9, escrita después del resultado principal y antes de calcular la ablación: exploratoria
+
+datos=las 7 sesiones completas de v6 (4 principales y 3 auxiliares). El primer bloque vacío de cada sesión es su calibración y nunca se puntúa. Ventanas de 2 s sin solapamiento, con al menos 100 paquetes y sin huecos de más de 0,1 s. Persona quieta o caminando = 1; vacío o silla = 0
+referencias=umbral sobre un estadístico, elegido en entrenamiento: DE del RSSI (Zhao y Patwari 2011); |media - calibración| (Wilson y Patwari 2010); variabilidad temporal del CSI (Wang et al. 2015, CARM). Más el bosque de v1 reentrenado con la misma calibración
+propuesto=EM ajusta la mezcla de media cero al ruido de la calibración; su DE sigma0 normaliza 5 características (z, |z|, log(s/sigma0), log del descriptor CSI frente a su calibración, cambio estático del CSI). Regresión logística L2, C=1, pesos balanceados
+evaluacion=dejar una sesión fuera (7 pliegues); medida principal: BA de las predicciones reservadas juntas
+regla=el propuesto es "mejor" que una referencia solo si la diferencia es positiva y su IC 95 % por bootstrap de sesiones (2000 remuestreos, semilla fija) excluye 0
+sensibilidad_fijada=solo sesiones principales; sin la sesión auxiliar con el bloque vacío dudoso (E); sin ventanas de silla
+
+resultado=BA: varianza RSS 0,766; sombra RSS 0,774; variabilidad CSI 0,797; bosque del proyecto 0,906; propuesto 0,859. Diferencias +0,093, +0,085 y +0,062 con IC que incluyen 0: la regla no se cumple con 7 sesiones
+sensibilidad=propuesto 0,992 (principales), 0,990 (sin E), 0,859 (sin silla)
+ablacion=solo nivel RSSI 0,772 (36 % de caminando); solo variabilidad 0,849; sin variabilidad CSI la detección al caminar baja de 0,97 a 0,55; las dos pistas CSI solas 0,891; sin calibrar 0,876 (con E) y 0,918 frente a 0,990 (sin E)
+lectura=ventaja constante en la estimación, no establecida. El par CSI es una hipótesis para datos nuevos

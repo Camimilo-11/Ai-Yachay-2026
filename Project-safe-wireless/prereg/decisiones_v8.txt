@@ -1,0 +1,8 @@
+# v8: análisis del algoritmo EM en C++. Archivo reconstruido el 2026-12-26 desde Codex/Research/Entregas-Finales-Algoritmos-IA/algoritmos (informe IEEE del 15-nov, presentación del 28-29-nov)
+estado=mediciones deterministas con generador y semillas fijas; sin hipótesis previa. Los tiempos cambian de una máquina a otra
+
+pregunta=cuánto cuesta el EM de la mezcla de dos gaussianas de media cero, qué tan exacto es frente a alternativas y cómo se puede mejorar
+codigo=el núcleo de em.cpp copiado sin cambios en el programa de medición
+costo=Θ(N·I) en tiempo y Θ(N) en memoria. Unos 40 ns por residuo e iteración (36-44); pendiente log-log 0,991. Iteraciones: mediana de 22-67 con componentes separados (razón de sigmas 10) y 18.300-22.300 con razón 1,25; convergencia lineal, por eso el número de iteraciones depende del solapamiento
+alternativas=200 muestras por tamaño. Método de momentos: sin solución real en hasta 63 % de muestras pequeñas; error en sigma1 de 1,6 a 8,2 veces el de EM. Asignación dura: sesgada en todos los tamaños
+mejoras=una pasada: mismas estimaciones, 5,9-6,4 veces más rápida y memoria auxiliar O(1); agrupar residuos enteros en dB: 45-147 veces más rápido; SQUAREM: mediana de 4,9 veces menos pasadas, con más costo por pasada
