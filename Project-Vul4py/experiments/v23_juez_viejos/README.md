@@ -16,13 +16,15 @@ configuraciones. Las cifras con las pruebas oficiales no cambian: esta medida va
 | `revisar_pruebas.py` | se corre al descargar `juez95_pruebas.tgz`: comprueba que es lo congelado, cuenta pruebas validas por caso, senala que leer y da el sha256 para medir |
 | `analisis_juez_viejos.py` | analisis escrito antes de escribir ninguna prueba; genera `resultados_juez_viejos.md` |
 | `analisis_control_simple.py` | adenda 1: afirmar solo si el parche aplica y pasa las pruebas del proyecto, contra el Modo C; genera `resultados_control_simple.md`. `--probar` lo comprueba con resultados inventados |
+| `analisis_sin_respaldo.py` | adenda 2: lo mismo sin los 11 casos cuyas pruebas escribio el modelo de respaldo; genera `resultados_sin_respaldo.md` |
 
 Aparecen al correrlo:
 
 | Archivo | Que es |
 |---|---|
 | `juez95_pruebas.tgz` | lo que deja la primera corrida: pruebas, advisories y registro |
-| `pruebas/`, `revision_pruebas.md` | las pruebas congeladas con `congelado.json` (sha256 y cuales son validas), y la revision antes de medir |
+| `pruebas/`, `revision_pruebas.md` | las pruebas congeladas con `congelado.json` (sha256 y cuales son validas), y la cuenta por caso antes de medir |
+| [`lectura_pruebas.md`](lectura_pruebas.md) | lo que se leyo de esas pruebas antes de medir, y lo que hay que tener en cuenta |
 | `juez95.tgz` | registros completos de la medicion |
 
 Los comandos, en la instancia de AWS donde estan los 95 entornos:
@@ -37,3 +39,4 @@ Y en el repositorio, con `juez95.tgz` en esta carpeta:
 
     python analisis_juez_viejos.py
     python analisis_control_simple.py
+    python analisis_sin_respaldo.py
