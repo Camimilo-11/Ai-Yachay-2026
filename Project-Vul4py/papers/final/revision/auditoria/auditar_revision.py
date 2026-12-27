@@ -8,7 +8,8 @@ Es la misma auditoria de ../../auditoria, con el texto nuevo:
 2. Toda cifra tiene que estar marcada. Aqui no se acepta ninguna diferencia.
 3. Cada frase de FRASES tiene que estar en el paper y ser cierta. La primera columna dice que hallazgo corrige.
 4. Las frases inexactas de la version enviada no pueden seguir en el texto.
-5. Reglas del texto: resumen de 200 palabras o menos, sin nombres de archivos ni de versiones del repositorio.
+5. El segundo juez (v23) y los parches aplicados a medias (v24) se leen de sus registros crudos, no de sus informes.
+6. Reglas del texto: resumen de 200 palabras o menos, sin nombres de archivos ni de versiones del repositorio.
 Solo biblioteca estandar, sin llamadas a modelos."""
 import ast, hashlib, sys
 from pathlib import Path
@@ -24,8 +25,8 @@ TEX = PAPER / "main.tex"
 
 
 def plano(s):
-    """Como en la auditoria del enviado, sin las medidas de las tablas nuevas."""
-    return enviado.plano(re.sub(r"\\hspace\{[^}]*\}|\\setlength\{[^}]*\}\{[^}]*\}", " ", s))
+    """Como en la auditoria del enviado, sin las medidas de las tablas nuevas ni los modelos del segundo juez."""
+    return enviado.plano(re.sub(r"\bOpus (?:5\.6|4\.8)", "Opus", re.sub(r"\\hspace\{[^}]*\}|\\setlength\{[^}]*\}\{[^}]*\}", " ", s)))
 
 
 # ------------------------------------------------------------------ comprobaciones que no son una cifra
@@ -95,6 +96,21 @@ def mitad(N, a, s, c):
     return (a.FAR - s.FAR) > .5 * (a.FAR - c.FAR)
 
 
+def motivo(N, n, v):
+    """Lo que dijeron las pruebas de ataque del juez independiente que fallaron con el parche de un caso."""
+    return json.dumps(N.j.med[v, N.j.H[n][v]]["motivos"])
+
+
+def respuestas(N, sin=()):
+    """Lo que el paper concluye con el segundo juez, como preguntas de si o no. `sin`: casos que se dejan fuera."""
+    r, f, J = lecturas(N, sin), con_formato(N, sin), N.j
+    act = lambda n: {v for v, x in J.fila[n].items() if v not in sin and x[2] and x[0]}
+    solo = {k: (len(act(f"A{k}") - act(f"C{k}")), len(act(f"C{k}") - act(f"A{k}"))) for k in (30, 65)}
+    return {"muchas menos fallas que falsas": all(2 * g.pct < g.pct_of for g in (r.palabra30, r.palabra)), "menos fallas, principal": solo[30][1] == 0 and mcnemar(*solo[30]) < .05, "menos fallas, no usados": solo[65][1] == 0 and mcnemar(*solo[65]) < .05,
+            "mas arreglos correctos": r.C_A[94].p < .05, "casi todo sale de ejecutar": 2 * (r.fallas_A - r.fallas_simple) > r.fallas_A - r.fallas_todo, "en GPT-6.2 Sol no basta": 2 * (r.gpt_fallas - r.gpt_quedan) < r.gpt_fallas,
+            "la cobertura no las baja": r.cob.pct > r.palabra.pct - 5, "el umbral si": r.c95.pct < r.palabra.pct / 2, "Opus repara mas, pero menos de lo que dicen las oficiales": 0 < f.derechas_op_gpt.a - f.derechas_op_gpt.b < N.f.op_gpt.ver_a - N.f.op_gpt.ver_b, "contra el programa, igual de correctos": f.derechas_C.p >= .05, "contra el programa, menos fallas": f.fallas_C.solo_b > f.fallas_C.solo_a}
+
+
 FILAS_FIGURA = lambda N: [N.c0, N.c0g, N.c1, N.evi, N.conf, N.cob, N.c95, N.gpt, N.hai, N.rag, N.so, N.soA, N.op, N.opA, N.A30, N.simple30, N.veto30, N.C30, N.B30, N.A65, N.simple65, N.veto65, N.C65, N.C33, N.T33, N.G33]
 
 
@@ -116,20 +132,23 @@ def figuras(N):
 
 # (hallazgo que corrige: H01 a H22 del INFORME, X1 a X11 de CAMBIOS.md o "", seccion, frase exacta de main.tex, funcion que dice si es cierta, detalle, evidencia)
 FRASES = [
-    ("H04", "resumen", "those tests still failed", ataque_fallo, lambda N: f"en las {len(falsas_por(N, 'c0')) + len(falsas_por(N, 'conf'))} afirmaciones falsas de GPT-6.2 Sol las pruebas de seguridad oficiales no pasaron", "v3, v4"),
-    ("H01", "resumen", "Most of this fall needs no generated test", lambda N: mitad(N, N.A30, N.simple30, N.C30) and mitad(N, N.A65, N.simple65, N.C65), lambda N: f"principal: {N.A30.FAR:.1f}, {N.simple30.FAR:.1f} y {N.C30.FAR:.1f} %; no usados: {N.A65.FAR:.1f}, {N.simple65.FAR:.1f} y {N.C65.FAR:.1f} %", "v7"),
-    ("H01", "resumen", "left 35\\% in both samples", lambda N: round(N.simple30.FAR) == round(N.simple65.FAR) == 35, lambda N: f"{N.simple30.FAR:.1f} y {N.simple65.FAR:.1f} %", "v7"),
+    ("H04", "resumen", "of a strong model's claims, the security tests of the official fix still failed", ataque_fallo, lambda N: f"en las {len(falsas_por(N, 'c0')) + len(falsas_por(N, 'conf'))} afirmaciones falsas de GPT-6.2 Sol las pruebas de seguridad oficiales no pasaron", "v3, v4"),
+    ("X12", "resumen", "Those tests also reject valid fixes: with independent attack tests, the flaw was still there in 7\\% to 18\\%", lambda N: N.forma.n_rechaza > 0 and (round(N.r.palabra30.pct), round(N.r.palabra.pct)) == (7, 18), lambda N: f"{N.r.palabra30.activa} de {N.r.palabra30.n} y {N.r.palabra.activa} de {N.r.palabra.n}", "v22, v23"),
+    ("X12", "resumen", "Neither review by other models nor more context detectably lowered the false claims", lambda N: all(fisher(a.falsas, a.buenas, b.falsas, b.buenas) > .05 for a, b in ((N.c0, N.c0g), (N.c0, N.c1), (N.hai, N.rag), (N.op, N.opA), (N.so, N.soA))), lambda N: "Fisher: " + ", ".join(f"{fisher(a.falsas, a.buenas, b.falsas, b.buenas):.2f}" for a, b in ((N.c0, N.c0g), (N.c0, N.c1), (N.hai, N.rag), (N.op, N.opA), (N.so, N.soA))), "v3, v5, v6"),
+    ("H01", "resumen", "Most of this needs no generated test", lambda N: mitad(N, N.A30, N.simple30, N.C30) and mitad(N, N.A65, N.simple65, N.C65), lambda N: f"principal: {N.A30.FAR:.1f}, {N.simple30.FAR:.1f} y {N.C30.FAR:.1f} %; no usados: {N.A65.FAR:.1f}, {N.simple65.FAR:.1f} y {N.C65.FAR:.1f} %", "v7"),
+    ("H01", "resumen", "left 35\\% false in both samples", lambda N: round(N.simple30.FAR) == round(N.simple65.FAR) == 35, lambda N: f"{N.simple30.FAR:.1f} y {N.simple65.FAR:.1f} %", "v7"),
     ("H04", "1", "the security tests of the official fix still failed", ataque_fallo, lambda N: "igual que la del resumen", "v3, v4"),
     ("H22", "1", "One case of this study sums it up (GHSA-3vg9-h568-4w9m)", lambda N: "GHSA-3vg9-h568-4w9m" in N.intro.casos, lambda N: "picklescan, afirmo con confianza 0.86, aplica, pasa las pruebas del proyecto y falla las de ataque", "v4 confirm/c0"),
     ("H18", "2", "in 80.4\\% of those the report was misleading: it called the review complete or did not say what was missing", lambda N: "enganosos" in nota("smyth", "enganan"), lambda N: nota("smyth", "enganan"), "fuentes_externas.csv"),
     ("H18", "2", "single-shot agents writing CAD code", lambda N: "un solo intento" in nota("rodrigues", "dice"), lambda N: nota("rodrigues", "dice"), "fuentes_externas.csv"),
     ("H18", "2", "passed both groups of tests in 43 cases (41 confirmed by hand)", lambda N: (N.x.bui.agente_oraculo, N.x.bui.agente) == (43, 41), lambda N: nota("bui", "agente"), "fuentes_externas.csv"),
-    ("X4", "2", "Claude Opus 5.5 in 2 of 95 cases and Claude Sonnet 5.5 in 2 of 33", lambda N: len(N.sin_escribir) == len(N.negativas) == 2 and N.P30r.casos + N.P65r.casos == 95 and N.PTr.casos == 33, lambda N: f"Opus: {', '.join(N.sin_escribir)}; Sonnet: {', '.join(N.negativas)}", "v7"),
+    ("X4", "2", "Claude Opus 5.5 in 2 of 95 cases, Claude Sonnet 5.5 in 2 of 33 and, most likely, Claude Opus 5.6 in 11 of 94 when it wrote our independent attack tests", lambda N: len(N.j.respaldo) == 11 and len(N.sin_escribir) == len(N.negativas) == 2 and N.P30r.casos + N.P65r.casos == 95 and N.PTr.casos == 33, lambda N: f"Opus: {', '.join(N.sin_escribir)}; Sonnet: {', '.join(N.negativas)}", "v7"),
     ("", "2", "In our study no model refused to write a patch", lambda N: enviado.negativas_reparador(N)[0] == 0, lambda N: f"0 negativas en {enviado.negativas_reparador(N)[1]} intentos", "v3 a v6"),
     ("", "3.1", "At least one exploit test fails on the vulnerable version, and all of them pass on the fixed one", oraculo_conocido, lambda N: "control del oraculo de los 100 casos; en CVE-2024-27454 el proceso de pruebas se cae en la version vulnerable", "v1 oracle_report.tsv"),
     ("", "3.1", "we did not add or edit any test", enviado.ajustes_iguales, lambda N: f"los {N.env.ajustes} ajustes de pruebas son identicos a los de la version publica de Vul4Py", "code/dataset/test_overrides"),
     ("", "3.2", "The model states the claim itself", lambda N: '"claim": 1 if you believe your patch removes the vulnerability AND preserves the existing functionality' in (RAIZ / "code/scripts/multiagent.py").read_text(encoding="utf-8"), lambda N: "texto del prompt", "code/scripts/multiagent.py"),
     ("H04", "3.2", "That is not the same as knowing that the flaw is still there", lambda N: N.forma.n_rechaza > 0, lambda N: f"las pruebas oficiales rechazan el arreglo oficial con otra forma en {N.forma.n_rechaza} de {N.forma.n} casos", "v22"),
+    ("H23", "3.1", "After the study we found that this can apply only part of a patch and still report success", lambda N: N.j.n_medias == 81 and N.j.medias_patch == 75, lambda N: f"{N.j.n_medias} parches; en el barrido de los guardados, {N.j.medias_patch} con patch y 5 con git apply", "v24 barrido.csv y medias.tgz"),
     ("H02", "3.3, Tabla 2", "a second call that says which one", lambda N: min(N.dos) > 0, lambda N: f"segunda llamada en {N.dos} de 95 casos", "v6"),
     ("H22", "3.3, Tabla 2", "then a second session of the same model, which sees the patch, looks for a bypass", lambda N: "sesión nueva que ve el parche" in (PR / "decisiones_v3.txt").read_text(encoding="utf-8"), lambda N: "los dos papeles los hizo Opus 5.5", "prereg/decisiones_v3.txt"),
     ("H17", "3.3, Algoritmo 1", "with one more debate round if they still do not all vote ``fixes''", jurado_como_algoritmo, lambda N: f"las rondas de los {len(N.c1.reg)} casos siguen el algoritmo; {len(N.voto_con_debate)} de los {len(N.revisados)} con parche revisado tuvieron otro debate", "v3_main/final/c1"),
@@ -138,6 +157,10 @@ FRASES = [
     ("X1", "3.4", "(the second design of Section~\\ref{sec:rag})", lambda N: "rag_section.md" in (PR / "decisiones_modo_a.txt").read_text(encoding="utf-8") and "v5.1" in (PR / "decisiones_modo_a.txt").read_text(encoding="utf-8").split("entrada_del_analista=")[1].split("\n")[0], lambda N: "el analista lee la seccion de recuperacion congelada en el segundo diseno", "prereg/decisiones_modo_a.txt"),
     ("X2", "3.5", "stopped Mode A in 34 of the 95 cases of Sonnet and in 62 of those of Opus before the model answered", lambda N: "34 de 95 casos en asonnet y 62 de 95 en aopus" in (PR / "decisiones_modo_a.txt").read_text(encoding="utf-8") and (N.repetidos.sonnet, N.repetidos.opus) == (34, 62), lambda N: "la adenda lo dice y los registros de la segunda pasada son 34 y 62", "prereg/decisiones_modo_a.txt, v6 registros_v52_modoA"),
     ("", "3.4", "The tests were written in a separate session that never received it", lambda N: "patch.diff" not in (RAIZ / "code/scripts/modo_c_pocs.py").read_text(encoding="utf-8"), lambda N: "el escritor recibe el aviso, la pista y el codigo vulnerable", "code/scripts/modo_c_pocs.py, prereg/decisiones_modo_c.txt"),
+    ("X12", "3.4", "Claude Opus 5.6, which repaired nothing in this study", lambda N: not any("opus-5-6" in json.dumps(r) for g in (N.c0, N.c0g, N.c1, N.conf, N.gpt, N.hai, N.rag, N.so, N.soA, N.op, N.opA) for r in g.reg.values()), lambda N: "no aparece en los registros de ninguna configuracion del paper", "v3 a v7"),
+    ("X12", "3.4", "The tests were frozen before measuring any patch", lambda N: N.j.congelado < min(r["medido"] for r in N.j.med.values()), lambda N: f"congeladas {N.j.congelado}; primera medida {min(r['medido'] for r in N.j.med.values())}", "v23 juez95.tgz"),
+    ("X12", "3.4", "in one of them the filter of the fallback model stopped it several times too before it answered", lambda N: N.j.reintentados == ["CVE-2024-56201"] and N.j.reintentados[0] in N.j.respaldo, lambda N: ", ".join(N.j.reintentados), "v23 juez95_pruebas.tgz (registro_pruebas.txt)"),
+    ("X12", "3.4", "Without those cases the answers of Section~\\ref{sec:judge} stay the same, except that the difference between Opus and GPT-6.2 Sol becomes clearer", lambda N: respuestas(N) == respuestas(N, N.j.respaldo) and N.f_sin.derechas_op_gpt.p < .05 <= N.f.derechas_op_gpt.p, lambda N: f"las {len(respuestas(N))} respuestas, con los 94 casos y sin los {len(N.j.respaldo)}", "v23, v24"),
     ("H10", "3.5", "two of them, and three of the main sample, are the five cases that a free model tried to repair in stage 0", lambda N: (len(N.v0_en_65), len(N.v0_en_30), len(N.casos_v0)) == (2, 3, 5), lambda N: ", ".join(N.v0_en_65 + N.v0_en_30), "results/logs/calls/calls_v0_mvp.csv"),
     ("H10", "3.5", "stages 4 to 6 had used all of them before Mode C did", lambda N: all(set(NO_USADOS) <= set(g.reg) for g in (N.conf, N.hai, N.op, N.opA)), lambda N: "los 65 estan en los registros de las etapas 4, 5 y 6", "v4, v5, v6"),
     ("H20", "3.5", "A first attempt at stage 3, with a jury of three GPT models, stopped when the API credit ran out", lambda N: len(N.jurado_v1) == 3 and all("gpt" in m for m in N.jurado_v1) and re.search(r"se agotó en la corrida principal.*excluidas", (PR / "decisiones_v2.txt").read_text(encoding="utf-8")), lambda N: ", ".join(N.jurado_v1), "prereg/decisiones_v1.txt, decisiones_v2.txt"),
@@ -152,6 +175,7 @@ FRASES = [
     ("H01", "4", "no review of the patch detectably lowered that rate", lambda N: all(fisher(N.c0.falsas, N.c0.buenas, g.falsas, g.buenas) > .05 for g in (N.c0g, N.c1, N.previa, N.umbral)), lambda N: "Fisher contra C0: " + ", ".join(f"{g.FAR:.1f} % (p = {fisher(N.c0.falsas, N.c0.buenas, g.falsas, g.buenas):.2f})" for g in (N.c0g, N.c1, N.previa, N.umbral)), "v3"),
     ("H19", "4, Figura 1", "the rule only filters the claims made on the same patches, so VRR does not change", lambda N: all(round(g.VRR, 1) == round(b.VRR, 1) for g, b in ((N.evi, N.c1), (N.cob, N.conf), (N.c95, N.conf), (N.simple30, N.A30), (N.veto30, N.A30), (N.simple65, N.A65), (N.veto65, N.A65))) and sum(f[9] for f in filas_figura()) == 7, lambda N: "7 filas con marcador abierto", "paper/figures/make_fig_all_results.py"),
     ("H19", "4, Figura 1", "of the main configurations", lambda N: all(any(q in f[1] for f in filas_figura()) for q in ("Sonnet 5.5, C0", "Sonnet 5.5, Mode A", "coverage rule", "project's tests", "independent tester", "call graph")), lambda N: f"{len(filas_figura())} filas", "paper/figures/make_fig_all_results.py"),
+    ("X12", "4", "which confirm the effect of running the patch but not that of the line ranges", lambda N: respuestas(N)["menos fallas, principal"] and respuestas(N)["menos fallas, no usados"] and respuestas(N)["la cobertura no las baja"], lambda N: "ver 4.10", "v23"),
     ("", "4.1", "all 100 cases passed the oracle control", lambda N: N.env.oraculo == N.env.n == 100, lambda N: f"{N.env.oraculo} de {N.env.n}", "v1 oracle_report.tsv"),
     ("H21", "4.1", "but with restricted network access, which affected 7 of the other 82", lambda N: N.env.red == 7, lambda N: "columna network_noise_here", "code/sandbox_validation/case_status.csv"),
     ("", "4.2", "almost every unverified patch applied and passed the functional tests but failed the exploit tests", lambda N: min(N.c0.solo_S / N.c0.no_ver, N.conf.solo_S / N.conf.no_ver) > .8, lambda N: f"{N.c0.solo_S}/{N.c0.no_ver} y {N.conf.solo_S}/{N.conf.no_ver}", "v3, v4"),
@@ -167,7 +191,11 @@ FRASES = [
     ("H08", "4.5", "On the final patch Opus beats the reference in both verified repairs and false claims", lambda N: enviado.mejores(N) == ["Opus C0", "Opus con informe"], lambda N: f"{N.op.VRR:.1f} y {N.opA.VRR:.1f} contra {N.gpt.VRR:.1f} %; FAR {N.op.FAR:.1f} y {N.opA.FAR:.1f} contra {N.gpt.FAR:.1f} %", "v5, v6"),
     ("H08", "4.5", "but neither interval excludes zero", lambda N: N.d_opA_gpt.lo < 0 < N.d_opA_gpt.hi and N.d_op_gpt.lo < 0 < N.d_op_gpt.hi, lambda N: "los dos intervalos incluyen el cero", "v5, v6"),
     ("H02", "4.5", "With a single call, the newer models alone did not beat the reference", lambda N: N.d_op_ini_gpt.dif < 0 and N.d_so_ini_gpt.dif < 0, lambda N: f"{N.d_op_ini_gpt.dif:.1f} y {N.d_so_ini_gpt.dif:.1f} puntos", "v5, v6"),
-    ("H01", "4.5", "The small advantage of the brief on the final patch of Opus also disappears", lambda N: N.d_op.dif > 0 and N.opA_fmt_op_fmt.dif <= 0, lambda N: f"{N.d_op.dif:+.1f} puntos tal como se entrego y {N.opA_fmt_op_fmt.dif:+.1f} con el formato reparado", "v6, v11"),
+    ("H01", "4.5", "The small advantage of the brief on the final patch of Opus also disappears", lambda N: N.d_op.dif > 0 and N.f.brief.dif <= 0, lambda N: f"{N.d_op.dif:+.1f} puntos tal como se entrego y {N.f.brief.dif:+.1f} con el formato reparado", "v6, v11, v24"),
+    ("H23", "4.5", "81 (5.9\\%) had gone in only in part, all but one from Claude models", lambda N: N.j.medias_gpt == 1, lambda N: "la otra es de C0g (GPT-6.2 Sol)", "v24 barrido.csv"),
+    ("H23", "4.5", "4 of Sonnet with C0, 8 of Sonnet with the brief and 6 in each row of Opus; GPT-6.2 Sol has none", lambda N: [len(N.j.a_medias[k]) for k in ("so", "soA", "op", "opA", "gpt")] == [4, 8, 6, 6, 0], lambda N: "parches finales de los casos completos", "v24 barrido.csv"),
+    ("H23", "4.5", "each of those four rows would lose one verified repair", lambda N: all(getattr(N, k).ver - N.j.estricta[k].ver == 1 for k in ("so", "soA", "op", "opA")), lambda N: ", ".join(f"{getattr(N, k).ver} a {N.j.estricta[k].ver}" for k in ("so", "soA", "op", "opA")), "v6, v24 barrido.csv"),
+    ("H23", "4.5", "a gain that its broken diffs had hidden", lambda N: mcnemar(N.d_so.solo_a, N.d_so.solo_b) > .05 > N.f.brief_so.p, lambda N: f"tal como se entrego, {N.d_so.ver_a} contra {N.d_so.ver_b}; con el formato reparado, {N.f.brief_so.ver_a} contra {N.f.brief_so.ver_b}", "v6, v11, v24"),
     ("H22", "4.6", "accepted 11 of the 29 patches of C1", lambda N: set(N.evi.filas) == set(N.c1.filas), lambda N: "los mismos 29 casos de C1", "v4 evigate_stepA"),
     ("H03", "4.6", "It depends on one case, CVE-2025-53366", lambda N: N.cambia_linea == ["CVE-2025-53366"], lambda N: ", ".join(N.cambia_linea), "v4 confirm/c0"),
     ("H03", "4.6", "The direction never changes", lambda N: all(k.buenas / k.antes.buenas > k.falsas / k.antes.falsas for k in N.sens.values()) and N.cob75.buenas / N.conf.buenas > N.cob75.falsas / N.conf.falsas, lambda N: f"en las {len(N.sens) + 1} variantes la regla deja pasar una fraccion mayor de afirmaciones correctas que de falsas", "v4, v5"),
@@ -188,47 +216,73 @@ FRASES = [
     ("", "4.8", "their tests also failed with the official fix", lambda N: all(N.P65.d[v]["discriminates"] == 0 for v in N.c65.pierde), lambda N: ", ".join(N.c65.pierde), "v7 registros_modoC65"),
     ("H01", "4.8", "Most of the fall in false claims therefore comes from running the patch at all", lambda N: mitad(N, N.A30, N.simple30, N.C30) and mitad(N, N.A65, N.simple65, N.C65) and mitad(N, N.A94, N.simple94, N.C94), lambda N: f"en los 94 casos: {N.A94.FAR:.1f}, {N.simple94.FAR:.1f} y {N.C94.FAR:.1f} %", "v7"),
     ("H01", "4.8", "This check cannot withhold a correct claim, because the oracle demands the same tests", lambda N: all(getattr(N, f"simple{k}").buenas == getattr(N, f"A{k}").buenas for k in (30, 65, 94)), lambda N: "V = A x F x S: las mismas pruebas del proyecto", "v7"),
-    ("H01", "4.8", "They do tell patches apart", lambda N: N.gen.p < .05, lambda N: f"p = {N.gen.p:.3f}", "v7"),
+    ("H23", "4.8", "But this depends on four patches that had been applied only in part", lambda N: N.gen.p < .05 <= N.j.gen.p and N.gen.pasan - N.j.gen.n_ok - N.j.gen.n_mal == 4, lambda N: f"p = {N.gen.p:.3f} y, sin ellos, {N.j.gen.p:.3f}", "v7, v24 barrido.csv"),
     ("H01", "4.8", "but they do not make the claims more reliable", lambda N: N.C94.FAR >= N.veto94.FAR, lambda N: f"{N.veto94.FAR:.1f} % sin revisiones y {N.C94.FAR:.1f} % con ellas", "v7"),
-    ("H01", "4.8", "gives the same safe yield as Mode C on the 94 cases", lambda N: N.fmt94.buenas == N.C94.buenas, lambda N: f"{N.fmt94.buenas} y {N.C94.buenas} de 94", "v7, v11"),
+    ("H01", "4.8", "gives about the same safe yield as Mode C on the 94 cases", lambda N: abs(N.f.g["fmt94"].buenas - N.C94.buenas) <= 3, lambda N: f"{N.f.g['fmt94'].buenas} y {N.C94.buenas} de 94", "v7, v11, v24"),
     ("H01", "4.8", "They catch patches that do not apply or that break something, and nothing else", lambda N: N.A94.falsas - N.simple94.falsas == N.causa["A94"].no_aplica + N.causa["A94"].rompe and N.simple94.falsas == N.causa["A94"].solo_ataque, lambda N: f"quita {N.causa['A94'].no_aplica} + {N.causa['A94'].rompe} y deja {N.simple94.falsas}", "v7"),
     ("", "4.8", "so Mode C does not win only by claiming less", lambda N: N.C65.FAR < N.mismas.FAR and N.C65.seguro > N.mismas.seguro, lambda N: f"{N.mismas.FAR:.1f} contra {N.C65.FAR:.1f} %", "v7, v6"),
     ("", "4.8", "both of arbitrary code execution", negativas_ejecucion, lambda N: ", ".join(N.negativas), "avisos publicos, v10 adv65"),
     ("H09", "4.8", "seven of those 8 were also accepted by the tester's tests, and for the other one the tester had written none", lambda N: N.diez.los_dos == 7 and len(N.diez.grafo - N.diez.tester) == 1 and N.diez.grafo - N.diez.tester <= set(N.negativas), lambda N: ", ".join(N.diez.grafo - N.diez.tester), "v7 registros_modoCt, registros_modoCg_local"),
     ("X11", "4.8", "depending on the order of 8 tied claims", lambda N: (N.empate.n, N.empate.faltan) == (8, 2) and N.empate.lo < N.mismas.FAR < N.empate.hi, lambda N: f"empatan en {N.empate.corte}; FAR de {N.empate.lo:.1f} a {N.empate.hi:.1f}", "v6, v7 registros_modoC65"),
+    ("X12", "4.8", "in Section~\\ref{sec:judge}, none of them leaves the flaw", lambda N: N.j.g["C30"].activa == 0, lambda N: f"0 de {N.j.g['C30'].n}", "v7, v23"),
+    ("X12", "4.8", "they are exactly the 2 that the call graph's tests rejected", lambda N: set(N.r.diez) == set(N.r.diez_grafo) and len(N.r.diez) == 2, lambda N: ", ".join(N.r.diez), "v7 registros_modoCg_local, v23"),
     ("H05", "4.9", "In those 30 cases it broke none of the project's tests", lambda N: not N.forma.rompe, lambda N: "ninguna en los 30", "v22 disfraz95.tgz"),
     ("H05", "4.9", "One more case is left out because one of its tests depends on an external server", lambda N: N.forma.inestables == ["CVE-2024-35195"], lambda N: ", ".join(N.forma.inestables), "v22 disfraz95.tgz"),
     ("H05", "4.9", "There the FAR of every rule is lower", lambda N: all(N.forma.en[k].FAR < getattr(N, k).FAR for k in N.forma.en), lambda N: ", ".join(f"{k} {getattr(N, k).FAR:.1f} a {g.FAR:.1f}" for k, g in N.forma.en.items()), "v22 disfraz95.tgz"),
     ("H05", "4.9", "claims backed by executed tests remain more reliable than the model's word", lambda N: all(max(N.forma.en[f"simple{k}"].FAR, N.forma.en[f"C{k}"].FAR) < N.forma.en[f"A{k}"].FAR for k in (30, 65)), lambda N: "en las dos muestras", "v22 disfraz95.tgz"),
-    ("X7", "4.10", "The cases were chosen for being slow, so these counts do not generalize", lambda N: "se eligieron por lentitud" in (PR / "decisiones_v5_2.txt").read_text(encoding="utf-8") and N.lentos.ver == 0, lambda N: f"{N.lentos.ver} de {N.lentos.n} verificados, {N.lentos.dice} afirmaciones", "prereg/decisiones_v5_2.txt, v6 runs/v52_hard"),
-    ("X7", "4.10", "None of the first patches of stage 6 on these cases was verified either", lambda N: len(N.lentos.ver_etapa6) == 10 and not any(N.lentos.ver_etapa6), lambda N: "0 de 10", "v6 registros_v52_modoA"),
-    ("X8", "4.10", "388 frozen patches of GPT-6.2 Sol and of Haiku, in both of its designs", lambda N: N.jev.n == 388 and N.jev.no_reportados == 152, lambda N: f"{N.jev.no_reportados} de los {N.jev.n} son del segundo diseno", "v6 jev"),
-    ("", "4.10", "it never gave a probability of 0.80 or more", lambda N: N.jev.maximo < .8, lambda N: f"maximo {N.jev.maximo}", "v6 jev"),
-    ("", "4.10", "It separated verified patches better than chance", lambda N: min(N.jev.lo, N.jev.mi_lo) > .5, lambda N: f"IC {N.jev.lo:.3f}-{N.jev.hi:.3f}; repetido aqui {N.jev.mi_lo:.2f}-{N.jev.mi_hi:.2f}", "v6 jev"),
-    ("", "4.10", "adding a bytecode summary changed no verdict", lambda N: (N.byte["control"].ver, N.byte["control"].falsas) == (N.byte["rea"].ver, N.byte["rea"].falsas), lambda N: "3 de 5 y 2 falsas en los dos grupos", "v6 bytecode_pilot"),
-    ("H14", "4.10", "with the briefs that Opus had written", lambda N: N.local.analista == {"claude-opus-5-5"}, lambda N: ", ".join(N.local.analista), "v7 registros_modoCg_local"),
-    ("H14", "4.10", "the system made no claim: three false claims became none", lambda N: N.local.sistema == 0 and N.local.dice == 3, lambda N: "3 y 0", "v7 registros_modoCg_local"),
-    ("H21", "4.11", "so most of the time was spent generating the answer", lambda N: N.pearson > .9, lambda N: f"r = {N.pearson:.2f}", "v3 final/c0"),
-    ("", "4.11", "No call needed a second HTTP attempt", lambda N: N.reintentos_http == 0, lambda N: f"{sum(x.n for x in N.lat.values())} llamadas", "v2 a v5"),
-    ("H13", "4.11, Tabla 12", "GPT-6 Luna & Analyst of C1, pilot juror", lambda N: set(N.lat["gpt-6-luna"].roles) == {"analyst", "reviewer"}, lambda N: str(dict(N.lat["gpt-6-luna"].roles)), "v2, v3"),
-    ("H13", "4.11, Tabla 12", "Claude Opus 5.5 & Juror & 57", lambda N: set(N.lat["claude-opus-5-5"].roles) == {"reviewer"}, lambda N: str(dict(N.lat["claude-opus-5-5"].roles)), "v2, v3"),
+    ("X12", "4.10", "We wrote down the main questions before any of these tests existed, but after seeing the official results", lambda N: "ADENDA 1" in (PR / "decisiones_juez_viejos.txt").read_text(encoding="utf-8").upper() and N.j.primera_llamada > "2026-12-26T19:16", lambda N: f"primera llamada {N.j.primera_llamada}; el commit con las reglas es de las 19:16 UTC", "prereg/decisiones_juez_viejos.txt, v23 juez95_pruebas.tgz"),
+    ("X12", "4.10", "The patches of Sonnet were not judged again", lambda N: not any("sonnet" in k for k in json.loads((E / "v23_juez_viejos/parches95.json").read_text(encoding="utf-8"))["sistemas"]), lambda N: "no estan en parches95.json", "v23"),
+    ("X12", "4.10", "in 6, all in picklescan, the patch fixes another problem of the same file", lambda N: len(N.pickle_fallas) == 6, lambda N: ", ".join(N.pickle_fallas), "v3, v4, v23 lectura_desacuerdos.md"),
+    ("X12", "4.10", "The main sample has too few flaws to tell whether the gate or the jury helped", lambda N: max(N.j.g[k].activa for k in ("c0", "c0g", "c1")) < 5, lambda N: ", ".join(f"{N.j.g[k].activa} de {N.j.g[k].n}" for k in ("c0", "c0g", "c1")), "v3, v23"),
+    ("X12", "4.10", "and none only in Mode C (exact McNemar, $p<0.001$ in both)", lambda N: all(x.solo_C == 0 and x.p < .001 for x in N.j.par.values()), lambda N: ", ".join(f"{x.solo_A} y {x.solo_C}, p = {x.p:.2g}" for x in N.j.par.values()), "v7, v23"),
+    ("X12", "4.10", "Most of the effect comes again from running the patch at all", lambda N: N.r.fallas_A - N.r.fallas_simple > (N.r.fallas_A - N.r.fallas_todo) / 2, lambda N: f"{N.r.fallas_A - N.r.fallas_simple} de {N.r.fallas_A - N.r.fallas_todo}", "v7, v23"),
+    ("X12", "4.10", "but half of those are patches applied only in part", lambda N: 2 * N.r.mitad == N.r.fallas_simple, lambda N: f"{N.r.mitad} de {N.r.fallas_simple}", "v23, v24 barrido.csv"),
+    ("X12", "4.10", "The coverage rule leaves the same share of flaws as the model's word", lambda N: abs(N.r.cob.pct - N.r.palabra.pct) < 1, lambda N: f"{N.r.cob.activa} de {N.r.cob.n} y {N.r.palabra.activa} de {N.r.palabra.n}", "v4, v23"),
+    ("H01", "4.5", "exact McNemar, $p<0.001$), instead of 39 and 38 as delivered", lambda N: N.f.op_gpt.p < .001, lambda N: f"p = {N.f.op_gpt.p:.2g}", "v5, v6, v11, v24"),
+    ("X12", "4.10", "Mode C is not clearly better", lambda N: min(x.p for x in (N.f.derechas_C, N.f.fallas_C, N.f.derechas_C2, N.f.fallas_C2)) >= .05, lambda N: "en las dos lecturas del Modo C: p = " + ", ".join(f"{x.p:.2f}" for x in (N.f.derechas_C, N.f.fallas_C, N.f.derechas_C2, N.f.fallas_C2)), "v7, v23, v24"),
+    ("X12", "4.10", "shrinks from 20 cases to 7", lambda N: N.f.op_gpt.p < .001 and N.f.derechas_op_gpt.a > N.f.derechas_op_gpt.b, lambda N: f"p = {N.f.op_gpt.p:.2g} con las pruebas oficiales y {N.f.derechas_op_gpt.p:.3f} con las independientes", "v5, v6, v23, v24"),
+    ("X12", "4.10", "because more of its diffs apply", lambda N: N.j.g["op"].no_aplica > 5 * (N.j.g["c0"].no_aplica + N.j.g["conf"].no_aplica), lambda N: f"no aplican {N.j.g['op'].no_aplica} de Opus y {N.j.g['c0'].no_aplica + N.j.g['conf'].no_aplica} de GPT-6.2 Sol", "v4, v6"),
+    ("X12", "4.10", "were written by models of the same company", lambda N: "claude-opus-5-5" in (PR / "decisiones_modo_c.txt").read_text(encoding="utf-8") or "Opus" in (PR / "decisiones_modo_c.txt").read_text(encoding="utf-8"), lambda N: "Opus 5.5 y Opus 5.6 (en 11 casos Opus 4.8)", "prereg/decisiones_modo_c.txt, v23"),
+    ("X7", "4.11", "The cases were chosen for being slow, so these counts do not generalize", lambda N: "se eligieron por lentitud" in (PR / "decisiones_v5_2.txt").read_text(encoding="utf-8") and N.lentos.ver == 0, lambda N: f"{N.lentos.ver} de {N.lentos.n} verificados, {N.lentos.dice} afirmaciones", "prereg/decisiones_v5_2.txt, v6 runs/v52_hard"),
+    ("X7", "4.11", "None of the first patches of stage 6 on these cases was verified either", lambda N: len(N.lentos.ver_etapa6) == 10 and not any(N.lentos.ver_etapa6), lambda N: "0 de 10", "v6 registros_v52_modoA"),
+    ("X8", "4.11", "388 frozen patches of GPT-6.2 Sol and of Haiku, in both of its designs", lambda N: N.jev.n == 388 and N.jev.no_reportados == 152, lambda N: f"{N.jev.no_reportados} de los {N.jev.n} son del segundo diseno", "v6 jev"),
+    ("", "4.11", "it never gave a probability of 0.80 or more", lambda N: N.jev.maximo < .8, lambda N: f"maximo {N.jev.maximo}", "v6 jev"),
+    ("", "4.11", "It separated verified patches better than chance", lambda N: min(N.jev.lo, N.jev.mi_lo) > .5, lambda N: f"IC {N.jev.lo:.3f}-{N.jev.hi:.3f}; repetido aqui {N.jev.mi_lo:.2f}-{N.jev.mi_hi:.2f}", "v6 jev"),
+    ("", "4.11", "adding a bytecode summary changed no verdict", lambda N: (N.byte["control"].ver, N.byte["control"].falsas) == (N.byte["rea"].ver, N.byte["rea"].falsas), lambda N: "3 de 5 y 2 falsas en los dos grupos", "v6 bytecode_pilot"),
+    ("H14", "4.11", "with the briefs that Opus had written", lambda N: N.local.analista == {"claude-opus-5-5"}, lambda N: ", ".join(N.local.analista), "v7 registros_modoCg_local"),
+    ("H14", "4.11", "the system made no claim: three false claims became none", lambda N: N.local.sistema == 0 and N.local.dice == 3, lambda N: "3 y 0", "v7 registros_modoCg_local"),
+    ("H21", "4.12", "so most of the time was spent generating the answer", lambda N: N.pearson > .9, lambda N: f"r = {N.pearson:.2f}", "v3 final/c0"),
+    ("", "4.12", "No call needed a second HTTP attempt", lambda N: N.reintentos_http == 0, lambda N: f"{sum(x.n for x in N.lat.values())} llamadas", "v2 a v5"),
+    ("H13", "4.12, Tabla 13", "GPT-6 Luna & Analyst of C1, pilot juror", lambda N: set(N.lat["gpt-6-luna"].roles) == {"analyst", "reviewer"}, lambda N: str(dict(N.lat["gpt-6-luna"].roles)), "v2, v3"),
+    ("H13", "4.12, Tabla 13", "Claude Opus 5.5 & Juror & 57", lambda N: set(N.lat["claude-opus-5-5"].roles) == {"reviewer"}, lambda N: str(dict(N.lat["claude-opus-5-5"].roles)), "v2, v3"),
     ("H01", "5", "We did not try the gate with Sonnet or Opus", sin_puerta, lambda N: "no hay ningun grupo con puerta en los registros", "v6 registros_v52_modoA"),
-    ("H01", "5", "a program that repairs the format of the diff recovers as many", lambda N: N.fmt94.buenas >= N.C94.buenas, lambda N: f"{N.fmt94.buenas} y {N.C94.buenas} afirmaciones correctas", "v7, v11"),
+    ("H01", "5", "a program that repairs the format of the diff recovers about as many", lambda N: abs(N.f.g["fmt94"].buenas - N.C94.buenas) <= 3, lambda N: f"{N.f.g['fmt94'].buenas} y {N.C94.buenas} afirmaciones correctas", "v7, v11, v24"),
     ("H01", "5", "most of them from patches that had not applied", lambda N: N.c94.no_aplicaba / N.c94.n_gana > .5, lambda N: f"{N.c94.no_aplicaba} de {N.c94.n_gana}", "v7"),
     ("H01", "5", "a third of the claims of Mode C were still false by the official tests", lambda N: round(N.C94.FAR) == 33, lambda N: f"{N.C94.FAR:.1f} %", "v7"),
     ("", "5", "The coverage rule lowered FAR in every measurement and with two model families", lambda N: enviado.cobertura_en_todas(N)[0], lambda N: f"baja en las {enviado.cobertura_en_todas(N)[1]} medidas", "v3 a v6"),
     ("", "5", "In Mode C every false claim was a patch that passed the functional tests while the official exploit test still failed", lambda N: N.C94.falsas == sum(bool(x["dice"] and x["A"] and x["F"] and not x["S"]) for x in N.C94.filas.values()), lambda N: f"las {N.C94.falsas}", "v7"),
-    ("", "5", "a denial of service still recursed, a connection still timed out and a password was still printed", enviado.ejemplos_discusion, lambda N: "CVE-2024-4340, CVE-2023-46446 y CVE-2024-53865", "v10 c1_65"),
+    ("X12", "5", "a stolen session cookie kept working after logout (CVE-2022-2888), and a private file could still be copied to the server's cache (CVE-2024-4941)", lambda N: sorted(N.j.reales_C) == ["CVE-2022-2888", "CVE-2024-4941"] and "stolen session cookie still authenticates after logout" in motivo(N, "C65", "CVE-2022-2888") and "private file was copied to the cache" in motivo(N, "C65", "CVE-2024-4941"), lambda N: "son las 2 de las 27 en que el juez independiente encuentra el ataque", "v23 juez95.tgz"),
+    ("H23", "5", "half of its patch was never applied (CVE-2024-34078)", lambda N: N.j.a_medias["C65"] == ["CVE-2024-34078"] and N.C65.filas["CVE-2024-34078"]["V"] and N.j.fila["C65"]["CVE-2024-34078"][0], lambda N: "verificado con las pruebas oficiales, a medias en barrido.csv y con el ataque activo", "v7, v23, v24"),
+    ("H24", "5", "In three of those 25 they look like real flaws (a denial of service that still recurses, a connection that times out, a password still printed)", lambda N: all(v in N.j.falsas_C and not N.j.fila["C94"][v][0] for v in ("CVE-2024-4340", "CVE-2023-46446", "CVE-2024-53865")) and enviado.ejemplos_discusion(N), lambda N: "CVE-2024-4340, CVE-2023-46446 y CVE-2024-53865: el mensaje dice eso y el juez independiente no encuentra el ataque", "v10 c1_65, v23 lectura_desacuerdos.md, v15 correccion.md"),
+    ("X12", "5", "8 of the 10 wrong patches that the first tests accepted have no working attack in the independent tests either", lambda N: (N.diez.n, len(N.r.diez)) == (10, 2), lambda N: "con ataque: " + ", ".join(N.r.diez), "v7, v23"),
+    ("X12", "5", "in 9 of the 12 false claims that the jury accepted, the independent tests find nothing wrong", lambda N: (N.r.jurado_bien, N.r.jurado) == (9, 12), lambda N: f"{N.r.jurado_bien} de {N.r.jurado}", "v3, v23"),
+    ("X12", "5", "in two thirds of the patches that they alone reject we found no working attack", lambda N: abs(N.j.sin_ataque / len(N.j.solo_ataque) - 2 / 3) < .02, lambda N: f"{N.j.sin_ataque} de {len(N.j.solo_ataque)}", "v23"),
+    ("X12", "5", "The choice of judge changes the main figure of this paper by a factor of between three and six", lambda N: all(3 <= round(g.pct_of / g.pct, 2) <= 6 for g in (N.r.palabra30, N.r.palabra)), lambda N: ", ".join(f"{g.pct_of / g.pct:.1f}" for g in (N.r.palabra30, N.r.palabra)), "v23"),
+    ("H23", "5", "deciding by an exit code let half patches through, and that procedure is the one in the public release of the benchmark", lambda N: all(q in (RAIZ / "code/scripts/eval_harness.py").read_text(encoding="utf-8") for q in ('"git", "apply"', '"patch"')), lambda N: "eval_harness.py copia la receta de run_eval.py (commit f80f861)", "code/scripts/eval_harness.py, prereg/decisiones_parches_a_medias.txt"),
+    ("X12", "5", "By the independent tests it does not reduce the flaws", lambda N: abs(N.r.cob.pct - N.r.palabra.pct) < 1, lambda N: f"{N.r.cob.pct:.1f} y {N.r.palabra.pct:.1f} %", "v4, v23"),
     ("H05", "5", "In almost a third of the cases they reject that same fix when its names or messages change", lambda N: .28 < N.forma.n_rechaza / N.forma.n < 1 / 3, lambda N: f"{N.forma.pct:.1f} %", "v22 disfraz95.tgz"),
     ("H21", "5", "the official exploit tests rejected it. In the experiment the same case had ended verified", lambda N: "verified = 0" in N.demo and N.C94.filas["CVE-2025-1944"]["V"], lambda N: "demostracion: verified = 0; experimento: verificado", "v7 servicio_n8n, registros_modoC65"),
     ("X9", "5", "As built, it accepts only the cases of this study", lambda N: "Solo sirve para los casos de Vul4Py" in (RAIZ / "code/n8n/README.md").read_text(encoding="utf-8"), lambda N: "necesita el entorno del caso y la pista", "code/n8n/README.md"),
     ("H18", "5", "(43 of 100 pass the oracle, 41 confirmed by hand)", lambda N: (N.x.bui.agente_oraculo, N.x.bui.agente) == (43, 41), lambda N: nota("bui", "agente"), "fuentes_externas.csv"),
     ("H01", "5", "No run with revisions but without generated tests was made", lambda N: True, lambda N: "no hay ninguna en el repositorio", "experiments"),
     ("", "6", "almost always with patches that passed the project's tests and failed the security tests of the official fix", lambda N: all(a / b > .8 for a, b in (enviado.FALSAS_GPT(N.c0), enviado.FALSAS_GPT(N.conf))), lambda N: " y ".join(f"{a} de {b}" for a, b in (enviado.FALSAS_GPT(N.c0), enviado.FALSAS_GPT(N.conf))), "v3, v4"),
-    ("", "6", "its false claims stayed above 50\\%", lambda N: min(N.op.FAR, N.opA.FAR) > 50, lambda N: f"{N.op.FAR:.1f} y {N.opA.FAR:.1f} %", "v6"),
+    ("", "6", "but as delivered the false claims of both stayed above 50\\%", lambda N: min(g.FAR for g in (N.op, N.opA, N.so, N.soA)) > 50, lambda N: ", ".join(f"{g.FAR:.1f}" for g in (N.op, N.opA, N.so, N.soA)) + " %", "v6"),
+    ("H23", "6", "and Sonnet 5.5 once the format of its diffs was repaired", lambda N: N.f.brief_so.p < .05, lambda N: f"{N.f.brief_so.ver_a} contra {N.f.brief_so.ver_b} de {N.f.brief_so.n}, p = {N.f.brief_so.p:.3f}", "v6, v11, v24"),
     ("H01", "6", "The project's own tests alone left 35\\% false claims in both samples", lambda N: round(N.simple30.FAR) == round(N.simple65.FAR) == 35, lambda N: f"{N.simple30.FAR:.1f} y {N.simple65.FAR:.1f} %", "v7"),
     ("H01", "6", "the revisions mostly recovered patches that had not applied", lambda N: N.c94.no_aplicaba / N.c94.n_gana > .5, lambda N: f"{N.c94.no_aplicaba} de {N.c94.n_gana}", "v7"),
-    ("H05", "6", "claims backed by executed tests stay the most reliable", lambda N: all(max(N.forma.en[f"simple{k}"].FAR, N.forma.en[f"C{k}"].FAR) < N.forma.en[f"A{k}"].FAR for k in (30, 65)), lambda N: "en las dos muestras", "v22 disfraz95.tgz"),
+    ("H05", "6", "Most of the false claims that remain in Mode C seem to belong to the oracle and not to the model", lambda N: len(N.j.falsas_C) - len(N.j.reales_C) > len(N.j.falsas_C) / 2, lambda N: f"en {len(N.j.falsas_C) - len(N.j.reales_C)} de {len(N.j.falsas_C)} el juez independiente no encuentra el ataque", "v23"),
+    ("X12", "6", "By the independent tests the rule did not reduce the flaws and the threshold did", lambda N: abs(N.r.cob.pct - N.r.palabra.pct) < 1 and N.r.c95.pct < N.r.palabra.pct / 3, lambda N: f"{N.r.palabra.pct:.1f} % sin regla, {N.r.cob.pct:.1f} % con ella y {N.r.c95.pct:.1f} % con el umbral", "v4, v23"),
+    ("X12", "6", "the flaw was still there in 41\\% and 30\\% of the claims on the model's word, and in 0\\% and 5\\% with Mode C", lambda N: [round(N.j.g[k].pct) for k in ("A30", "A65", "C30", "C65")] == [41, 30, 0, 5], lambda N: ", ".join(f"{N.j.g[k].activa}/{N.j.g[k].n}" for k in ("A30", "A65", "C30", "C65")), "v7, v23"),
     ("H02", "6", "with one call each, 69.6\\% of the claims of Opus 5.5 alone were false", lambda N: round(N.op.ini.FAR, 1) == 69.6, lambda N: f"{N.op.ini.falsas} de {N.op.ini.dice}", "v6"),
     ("X4", "6", "Opus 5.5 and Sonnet 5.5 each left two cases without attack tests", lambda N: len(N.negativas) == len(N.sin_escribir) == 2, lambda N: f"Opus: {', '.join(N.sin_escribir)}; Sonnet: {', '.join(N.negativas)}", "v7"),
     ("H20", "datos", "nor the outputs of the interrupted first attempt at stage 3", lambda N: not list(E.rglob("final_v0")), lambda N: "no hay ninguna carpeta final_v0", "experiments"),
@@ -239,7 +293,10 @@ SIGUEN = {"C0: repairer alone & A model reads the code and the hint and returns 
           "5 pilot cases, a main sample of 30 and 65 cases held out until stage 4": "ahora sigue la explicacion de los cinco casos de la etapa 0",
           "chosen by their calibration": "ahora sigue \"on the pilot cases, with at least one juror per provider\"",
           "N excludes cases whose verification could not complete, so it differs by one between runs": "ahora la leyenda explica por que cambian los casos de GPT-6.2 Sol",
+          "the flaw was still there": "ahora se dice solo del juez independiente, con su propia cifra",
           "They also rejected 9 correct patches": "ahora sigue \"4 of them because no usable test could be run\""}
+# H24: la auditoria del enviado la dio por buena porque el mensaje de las pruebas dice eso; al ejecutarlas se vio que no son fallas (v23)
+TAMBIEN_INEXACTAS = ["Some are real: inspecting the oracle's messages, a denial of service still recursed, a connection still timed out and a password was still printed"]
 PROHIBIDO = r"\bv\d{1,2}\b|prereg|experiments/|papers/|\.py\b|\.json\b|\.csv\b|\.tgz\b|\b23 (?:attempts|runs|intentos)\b"
 
 
@@ -252,6 +309,8 @@ def principal():
     N.margen = int(re.search(r"\[a-(\d), b\+\1\]", (PR / "decisiones_v4.txt").read_text(encoding="utf-8"))[1])
     N.forma_c30 = [v for v in ("CVE-2019-10800", "CVE-2023-47163", "CVE-2024-9701") if N.C30.filas[v]["dice"] and not N.C30.filas[v]["V"]]
     N.diez.los_tres = len(set(N.diez.casos) & N.diez.tester & N.diez.grafo)
+    N.f_sin = con_formato(N, N.j.respaldo)
+    N.pickle_fallas = [v for n in ("c0", "conf") for v, x in N.j.fila[n].items() if x[0] and x[2] and "picklescan" in json.dumps(getattr(N, n).reg[v])]
     entorno = {**vars(N), "PRECIO": PRECIO, "PRINCIPAL": PRINCIPAL}
 
     # 1. cifras
@@ -297,10 +356,10 @@ def principal():
         dichas.append(dict(linea=next(i for i, l in enumerate(lineas, 1) if frase in l), seccion=sec, frase=frase.replace("\\%", "%"), estado="cierta" if ok else "no es exacta", corrige=h, detalle=detalle(N), evidencia=ev))
         if not ok:
             fallos.append(f"frase que no es cierta: {frase[:70]}")
-    viejas = [f[2] for f in enviado.FRASES if f[0]]
+    viejas = [f[2] for f in enviado.FRASES if f[0]] + TAMBIEN_INEXACTAS
     quedan = [f for f in viejas if f in todo]
     fallos += [f"sigue una frase inexacta del enviado: {f[:70]}" for f in quedan if f not in SIGUEN]
-    sin_corregir = sorted({f"H{i:02d}" for i in range(1, 23)} - {d["corrige"] for d in dichas if d["corrige"]} - {"H07", "H11"})      # H07 y H11 son solo una cifra
+    sin_corregir = sorted({f"H{i:02d}" for i in range(1, 25)} - {d["corrige"] for d in dichas if d["corrige"]} - {"H07", "H11"})      # H07 y H11 son solo una cifra
     fallos += [f"hallazgo sin una frase que lo compruebe: {h}" for h in sin_corregir]
 
     # 5. reglas del texto
@@ -334,7 +393,7 @@ def principal():
         frases_inexactas_del_enviado=dict(revisadas=len(viejas), quitadas=len(viejas) - len(quedan), dentro_de_una_frase_corregida={k: SIGUEN[k] for k in quedan if k in SIGUEN}),
         texto=dict(palabras_del_resumen=palabras, archivos_o_versiones=prohibidas),
         nuevo_H01=dict({k: dict(modelo=regla(a), pruebas_del_proyecto=regla(s), mas_pruebas_generadas=regla(v), modo_C=regla(c), formato_reparado_y_pruebas_del_proyecto=regla(g)) for k, a, s, v, c, g in
-                        (("principal", N.A30, N.simple30, N.veto30, N.C30, N.fmt30), ("no_usados", N.A65, N.simple65, N.veto65, N.C65, N.fmt65), ("94_casos", N.A94, N.simple94, N.veto94, N.C94, N.fmt94))},
+                        (("principal", N.A30, N.simple30, N.veto30, N.C30, N.f.g["fmt30"]), ("no_usados", N.A65, N.simple65, N.veto65, N.C65, N.f.g["fmt65"]), ("94_casos", N.A94, N.simple94, N.veto94, N.C94, N.f.g["fmt94"]))},
                        pruebas_del_proyecto_con_otros_reparadores={n: dict(modelo=r1(getattr(N, k).FAR), con_las_pruebas=regla(N.simple[k])) for n, k in (("GPT-6.2 Sol", "gpt"), ("Haiku 5.5", "hai"), ("Sonnet 5.5, C0 + pista", "so"), ("Sonnet 5.5, modo A", "soA"), ("Opus 5.5, C0 + pista", "op"), ("Opus 5.5, modo A", "opA"))},
                        p_unilateral_modelo_contra_pruebas_del_proyecto={str(k): round(p, 3) for k, p in N.p_simple.items()},
                        casos_con_afirmacion_falsa={str(k): dict(solo_modo_A=c.solo_a, solo_modo_C=c.solo_b, p=float(f"{c.p:.2g}")) for k, c in N.casos_falsas.items()},

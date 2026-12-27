@@ -59,6 +59,8 @@ zhou,pct,23,Zhou2026VarianceCeiling,https://arxiv.org/abs/2606.00920,"resumen, v
 swebench,pct,7.8,Wang2026SWEbenchSolved,https://arxiv.org/abs/2503.15223,"resumen, v2",2026-12-26,
 anthropic,opus_e,4,Anthropic2026Pricing,https://platform.claude.com/docs/en/about-claude/pricing,tabla de precios,2026-12-26,
 anthropic,opus_s,20,Anthropic2026Pricing,https://platform.claude.com/docs/en/about-claude/pricing,tabla de precios,2026-12-26,
+anthropic,opus56_e,4,Anthropic2026Pricing,https://platform.claude.com/docs/en/about-claude/pricing,tabla de precios,2026-12-26,
+anthropic,opus56_s,20,Anthropic2026Pricing,https://platform.claude.com/docs/en/about-claude/pricing,tabla de precios,2026-12-26,
 anthropic,sonnet_e,2,Anthropic2026Pricing,https://platform.claude.com/docs/en/about-claude/pricing,tabla de precios,2026-12-26,
 anthropic,sonnet_s,10,Anthropic2026Pricing,https://platform.claude.com/docs/en/about-claude/pricing,tabla de precios,2026-12-26,
 anthropic,haiku_e,0.1,Anthropic2026Pricing,https://platform.claude.com/docs/en/about-claude/pricing,tabla de precios,2026-12-26,

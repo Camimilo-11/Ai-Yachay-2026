@@ -4,10 +4,10 @@ When a large language model repairs a real Python vulnerability and claims that 
 claim false when executable tests check the patch, and which verification steps lower that false assurance without
 losing correct repairs?
 
-**Status (December 26, 2026).** The final paper, *A Claim Is Not Evidence: False Assurance in LLM-Based Vulnerability
+**Status (December 27, 2026).** The final paper, *A Claim Is Not Evidence: False Assurance in LLM-Based Vulnerability
 Repair*, covers v0-v7 and is under review. v8-v24 are the follow-up: newer models, 24 vulnerabilities fixed after the
-models' training cutoff, and a check of the tests that judge the patches. v23 is measured; its readings are provisional
-until v24, which measures again 50 patches that the evaluator had applied only in part.
+models' training cutoff, and a check of the tests that judge the patches (v21-v24). That check changes how some results of the
+paper read, and the corrected version, ready for when the reviews arrive, already includes it.
 
 ## Start here
 
@@ -18,7 +18,7 @@ until v24, which measures again 50 patches that the evaluator had applied only i
 | see the corrected version, not submitted yet | [`papers/final/revision/`](papers/final/revision/): the paper with every correction applied, the list of changes and a draft answer to the reviewers |
 | read the proposal and the five-case pilot (v0) | [`papers/v0_proposal/paper/main.pdf`](papers/v0_proposal/paper/main.pdf) |
 | see what each version ran and found | [Versions](#versions) below and [`experiments/`](experiments/), one folder per version |
-| see the latest results | [new cases (v16)](experiments/v16_casos_nuevos/), [independent judge (v21)](experiments/v21_juez/) and [disguised fix (v22)](experiments/v22_disfraz95/) |
+| see the latest results | [independent judge on the paper's patches (v23)](experiments/v23_juez_viejos/), [patches measured whole (v24)](experiments/v24_parches_a_medias/), [new cases (v16)](experiments/v16_casos_nuevos/) and [their independent judge (v21)](experiments/v21_juez/) |
 | check what was fixed before each run | [`prereg/`](prereg/) |
 | see the figures, the costs and the model calls | [`results/`](results/) |
 | run the code | [`code/`](code/) and its [pipeline README](code/docs/README_multiagent.md) |
@@ -44,8 +44,8 @@ Intervals are 95% Wilson intervals.
 
 ### Final paper (v0-v7)
 
-These are the figures of the paper. The [audit](papers/final/auditoria/INFORME.md) reproduces them; its findings on how to read them are in
-points 6 and 7 below.
+These are the figures of the paper. The [audit](papers/final/auditoria/INFORME.md) reproduces them; what changes in how to read them is in
+points 6 to 9 below.
 
 | Finding | Value |
 |---|---|
@@ -81,17 +81,23 @@ points 6 and 7 below.
    cases the agent repairs 12 of 24 and the pipeline 7 of 23 (paired, p = 0.219). They do not receive the same information:
    the agent reads the advisory and the whole repository ([v16](experiments/v16_casos_nuevos/), [v17](experiments/v17_agente_cc/)).
 6. **Part of the final paper's FAR for the Claude models was patch format.** With only the format of its patches repaired,
-   Opus 5.5 alone goes from a FAR of 57.6% to 39.1%; GPT-6.2 Sol does not change ([v11](experiments/v11_reeval_formato/)).
+   Opus 5.5 alone goes from a FAR of 57.6% to 37.0%; GPT-6.2 Sol does not change. The brief of Mode A then helps Sonnet 5.5, with 52
+   verified repairs against 41 of 94 (p = 0.007, exploratory), and not Opus ([v11](experiments/v11_reeval_formato/), [v24](experiments/v24_parches_a_medias/)).
 7. **Most of the fall in false claims that the final paper credits to Mode C does not need its generated tests.** Claiming only
    when the first patch of Opus 5.5 applies and passes the project's own tests, with no other model call, already gives a FAR of
    35.3% on the main sample and 34.7% on the 65 unused cases, against 26.9% and 36.4% for Mode C. The generated tests add a smaller
    part ([audit, H01](papers/final/auditoria/INFORME.md)). On the 24 new cases every claimed patch already passed that check.
 
-**Next (v23 and v24).** The independent judge already ran on the patches of the final paper ([v23](experiments/v23_juez_viejos/)).
-Reading its disagreements by hand showed a defect in the evaluator, which comes from the benchmark's own script: when a model
-miscounts the lines of its diff, only part of the patch may go in and it still counts as applied. It happened to 80 of the 1,355
-model patches counted as applied, almost all from the Claude models. v24 measures the 50 delivered ones whole
-([rules](prereg/decisiones_parches_a_medias.txt), [v24](experiments/v24_parches_a_medias/)), and then the results of both are read together.
+8. **Far fewer flaws remain than the final paper's false claims suggest.** With attack tests written by a model that repaired nothing,
+   the flaw was still there in 2 of 28 and 11 of 60 claims of GPT-6.2 Sol (7.1% and 18.3%); the official tests reject 12 and 39 of them.
+   Running the patch still helps: 0 of 26 and 3 of 55 claims of Mode C leave the flaw, against 12 of 29 and 19 of 64 on the word of Opus 5.5.
+   The coverage rule does not: 4 of 22 (18.2%). The rates of this judge are a lower bound ([v23](experiments/v23_juez_viejos/)).
+9. **The evaluator had applied some patches only in part.** When a model miscounts the lines of its diff, the benchmark's own procedure
+   can apply half of the patch and count it as applied. It happened to 81 of 1,367 model patches, all but one from the Claude models.
+   Measured whole, the official tests accept 21 of 50 ([v24](experiments/v24_parches_a_medias/)).
+
+**Next.** A second person has to read the [disagreements between the two judges](experiments/v23_juez_viejos/lectura_desacuerdos.md).
+Whether at least 90% of the pipeline's claims leave no flaw needs new cases: 35 claims without a false one, or 53 with one.
 
 ## Benchmark
 
@@ -162,8 +168,8 @@ except v16, which is confirmatory; v21-v24 were designed after seeing the result
 | [**v20**](experiments/v20_memoria/) | Dec 22 | Do the models remember the official fix? (no model calls) | Fable 5.2 writes names of the official fix in 39 of 47 old cases and 3 of 16 new ones |
 | [**v21**](experiments/v21_juez/) | Dec 22 | The official fix in disguise, and an independent judge, on the 24 new cases | Official tests reject the disguised fix in 10 of 24. False claims with the independent judge: pipeline 0 of 21, agent 0 of 24, model alone 2 of 22 |
 | [**v22**](experiments/v22_disfraz95/) | Dec 23 | The official fix in disguise on the old cases (no model calls) | Rejected in 30 of 94 |
-| [**v23**](experiments/v23_juez_viejos/) | from Dec 24 | The independent judge on the patches of the final paper | Measured; provisional until v24 |
-| [**v24**](experiments/v24_parches_a_medias/) | from Dec 26 | Patches that the evaluator applied only in part, measured whole (no model calls) | 80 of the 1,355 model patches counted as applied; the run is pending |
+| [**v23**](experiments/v23_juez_viejos/) | from Dec 24 | The independent judge on the patches of the final paper | Flaw still there in 7.1% and 18.3% of the claims of GPT-6.2 Sol (official FAR 42.9% and 65.0%), and in 0% and 5.5% of those of Mode C |
+| [**v24**](experiments/v24_parches_a_medias/) | from Dec 26 | Patches that the evaluator applied only in part, measured whole (no model calls) | 81 of the 1,367 model patches counted as applied. Whole, the official tests accept 21 of 50, and the flaw remains in 4 of the 20 where it did |
 
 ## Reproducing
 
@@ -215,7 +221,7 @@ Mode B, 26.62; v8, 23.4.
 Large language models are the object of study: their answers and the tokens, time and cost of their calls are in the version
 folders and in `results/`. The code, the decisions files, the analyses and this guide were written with the help of an AI
 assistant (Claude, Anthropic), which belongs to the same family as several of the models under study. The readings by
-hand in v8, v9, v15, v16, v20 and v22 were also made by the assistant and still need a human reviewer.
+hand in v8, v9, v15, v16, v20, v22 and v23 were also made by the assistant and still need a human reviewer.
 
 ## Networks course: where each requirement is
 

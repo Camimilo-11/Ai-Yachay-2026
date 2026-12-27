@@ -5,7 +5,8 @@ El enviado y su PDF no se tocaron.
 
 - `cambios_marcados.pdf` muestra todo: rojo = quitado, azul = nuevo. En tablas y algoritmos solo se marca en azul lo nuevo; las notas al pie
   de las tablas y las figuras no llevan marca.
-- Los códigos H01 a H22 son los de `../auditoria/INFORME.md`. Los códigos X1 a X11 son cosas que aparecieron al preparar la revisión.
+- Los códigos H01 a H24 son los de `../auditoria/INFORME.md` (H23 y H24 aparecieron después, su sección 9). Los códigos X1 a X12 son cosas que
+  aparecieron al preparar la revisión. X12 es el juez independiente.
 - De dónde sale cada cifra: `auditoria/paper_marcado.txt` (la cuenta) y `auditoria/comprobaciones.csv` (impreso, recalculado y registro).
   Cada frase comprobada, con su línea y el hallazgo que corrige: `auditoria/afirmaciones.csv`.
 
@@ -15,16 +16,24 @@ El enviado y su PDF no se tocaron.
    del proyecto quedan 35 % en las dos muestras (H01).
 2. Las pruebas generadas añaden algo (28 % en los 94 casos), pero las revisiones lo devuelven a 33 %. El Modo C completo no es más fiable que la
    comprobación simple (34.8 %); lo que gana son reparaciones, y un programa que solo arregla el formato del diff consigue casi las mismas
-   (57.4 contra 59.6 %) (H01).
+   (60.6 contra 59.6 %) (H01).
 3. Con GPT-6.2 Sol, cuyos parches casi siempre aplican, la comprobación simple casi no ayuda: de 59 % a 55 % (H01).
 4. Con una sola llamada, Sonnet y Opus reparan menos que GPT-6.2 Sol (en Opus el intervalo llega justo al cero). Con el formato del diff arreglado,
-   Opus lo supera con claridad (56 contra 38 de 92) y la ventaja del informe del analista desaparece (H01, H02).
+   Opus lo supera con claridad según las pruebas oficiales (58 contra 38 de 92). El informe del analista deja de ayudar a Opus, pero ayuda a Sonnet: 52 contra
+   41 de 94 (p = 0.007) (H01, H02, H23).
 5. Las pruebas oficiales rechazan el propio arreglo oficial, con otros nombres o mensajes, en 30 de 94 casos. "Falso" significa "no pasó las
    pruebas oficiales", no "la falla sigue ahí" (H04, H05).
+6. **Con pruebas de ataque independientes quedan muchas menos fallas que afirmaciones falsas.** Cuando GPT-6.2 Sol afirma un arreglo, la falla sigue en
+   7.1 y 18.3 % de los casos, no en 43 y 66 % (X12).
+7. **Lo principal se mantiene con ese juez:** ejecutar el parche también baja las fallas, de 41 a 0 % y de 30 a 5 % con el Modo C (X12).
+8. **Una cosa no se mantiene y otra pierde fuerza.** La regla de cobertura deja la misma proporción de fallas (18.2 contra 18.3 %). Y la ventaja de Opus sobre
+   GPT-6.2 Sol con el formato arreglado baja de 20 casos a 7: 76 contra 69 arreglos bien hechos en los mismos 89 casos (p = 0.065) (X12).
+9. El evaluador del benchmark aplicó a medias 81 de 1367 parches y los contó como aplicados. Las tablas cambian poco, pero ya no se puede decir que las
+   pruebas generadas distingan los parches que pasan la comprobación simple: p pasa de 0.041 a 0.19 (H23).
 
 La idea central sigue igual: lo que baja las afirmaciones falsas es ejecutar el parche, no pedirle otra opinión a un modelo.
 
-## 2. Los 22 hallazgos
+## 2. Los 24 hallazgos
 
 ### H01. Qué parte aporta cada exigencia del Modo C
 
@@ -35,10 +44,12 @@ La idea central sigue igual: lo que baja las afirmaciones falsas es ejecutar el 
 - **Dice:**
   - 4.8, solo las pruebas del proyecto: 6 de 17 falsas (35.3 %) y 17 de 49 (34.7 %). "Most of the fall in false claims therefore comes from running
     the patch at all." También avisa que esa regla no puede quitar una afirmación correcta, porque el oráculo exige las mismas pruebas.
-  - 4.8, más las pruebas generadas: 30.8 % y 27.0 %. Aceptan 36 de 43 parches correctos y 14 de 23 malos (p = 0.041).
+  - 4.8, más las pruebas generadas: 30.8 % y 27.0 %. Aceptan 36 de 43 parches correctos y 14 de 23 malos (p = 0.041), pero sin cuatro
+    que se habían aplicado a medias son 35 de 42 y 14 de 20 (p = 0.19): "we cannot say that these tests tell the remaining patches apart" (H23).
   - 4.8, más las revisiones: 18 afirmaciones correctas y 13 falsas de más; de 28.0 % vuelve a 33.3 %.
-  - 4.8 y 4.5, solo el formato del diff arreglado, sin modelos: el mismo rendimiento seguro que el Modo C en los 94 casos (57.4 %), y Opus C0
-    56 contra 38 de GPT-6.2 Sol (p = 0.0003). El informe pierde su ventaja: 54 con él, 56 sin él.
+  - 4.8 y 4.5, solo el formato del diff arreglado, sin modelos: 60.6 % de rendimiento seguro en los 94 casos (Modo C, 57.4 %), y Opus C0
+    58 contra 38 de GPT-6.2 Sol (p < 0.001). El informe pierde su ventaja en Opus (57 con él, 58 sin él) y ayuda a Sonnet (52 contra 41). Estas
+    cifras cuentan enteros los parches que habían entrado a medias (H23).
   - 6: "The project's own tests alone left 35% false claims in both samples, so most of the fall comes from running the patch at all."
 - **Tabla 10:** pasa de 3 filas a 11, con las dos muestras y sus intervalos. **Tabla 6 y Figura 1:** filas del control nuevo, con †.
 - **Evidencia:** `v7_evidence_loops` (registros_modoC y modoC65), `v11_reeval_formato/reeval.tgz`, `v5_rag/main/c0`.
@@ -67,8 +78,8 @@ La idea central sigue igual: lo que baja las afirmaciones falsas es ejecutar el 
 
 - **Dónde:** resumen; primer párrafo; 3.2; primer párrafo de 6.
 - **Decía:** "the flaw was still there"; en 6, "patches that broke nothing but did not stop the attack".
-- **Dice:** "For 43% to 66% of a strong model's claims, those tests still failed"; "the security tests of the official fix still failed". En 3.2: "That is
-  not the same as knowing that the flaw is still there". Es exacto: en las 52 afirmaciones falsas de GPT-6.2 Sol fallaron las pruebas de ataque.
+- **Dice:** "For 43% to 66% of a strong model's claims, the security tests of the official fix still failed. Those tests also reject valid fixes: with
+  independent attack tests, the flaw was still there in 7% to 18%." En 3.2: "That is not the same as knowing that the flaw is still there". Es exacto: en las 52 afirmaciones falsas de GPT-6.2 Sol fallaron las pruebas de ataque.
 - **Evidencia:** `v3_main/final/c0`, `v4_evigate_confirmation/confirm/c0`.
 
 ### H05. El arreglo oficial con otros nombres y mensajes
@@ -77,10 +88,9 @@ La idea central sigue igual: lo que baja las afirmaciones falsas es ejecutar el 
 - **Decía:** "in 12 of the 95 cases the exploit tests use functions or classes that exist only in the official fix".
 - **Dice (4.9):** las pruebas oficiales rechazan el arreglo cambiado en 30 de 94 casos (31.9 %, IC 23.4 a 41.9): 19 por un nombre y 12 por un mensaje.
   La Tabla 11 da el FAR en todos los casos y en los 64 donde sí lo aceptan: baja en todas las reglas y el orden se mantiene (Opus, muestra principal:
-  52.4, 16.7 y 10.5 %; no usados: 40.5, 28.6 y 25.7 %). En 5: 15 de las 27 afirmaciones falsas del Modo C están en esos 30 casos.
+  52.4, 16.7 y 10.5 %; no usados: 40.5, 28.6 y 25.7 %).
 - **La cuenta de la Tabla 11:** el caso que el análisis deja fuera (CVE-2024-35195) solo está en la columna "All cases". Por eso las falsas del Modo C bajan 16 y no 15: una es de ese caso.
-- **Juez independiente:** su lugar está comentado en `main.tex`, al final de 4.9, sin cifras. Dice qué añadir y dónde. Qué frase cambia con cada resultado quedó fijado antes
-  de correr: adenda 1 de `prereg/decisiones_juez_viejos.txt` (el `README.md` de esta carpeta dice cómo aplicarla).
+- **Juez independiente:** cuántos de los rechazados eran válidos lo mide la sección 4.10 (X12).
 - **Evidencia:** `v22_disfraz95/disfraz95.tgz`.
 
 ### H06 a H22
@@ -94,18 +104,43 @@ La idea central sigue igual: lo que baja las afirmaciones falsas es ejecutar el 
 | H10 | resumen, 3.5, 4.6 | "65 new cases"; "the 65 cases nobody had used" | resumen: "the 29 cases used to design it" y "65 others"; 4.6: "the 65 held-out cases". 3.5 explica que dos de los 65 pasaron por la etapa 0 y que las etapas 4 a 6 usaron los 65 antes que el Modo C | `results/logs/calls/calls_v0_mvp.csv` |
 | H11 | 6 | "for Opus, 0.95 would have kept no claim" | "would have kept 1 claim of 94" | `v6` |
 | H12 | 4.7 | "no attack values were copied into the code" | se quitó. Ahora: "in picklescan (GHSA-4r9r-ch6f-vxmx), the function that the attack calls, which the patch added to a list of forbidden names; that second patch was still rejected" | `v7` registros_auditoria_modoB |
-| H13 | 3.6, Tablas 4, 6 y 12 | GPT-6 Luna, "Pilot repairer"; Opus, "Analyst, juror" | "The analyst of C1 was GPT-6 Luna"; Luna, "Analyst of C1, pilot juror"; Opus, "Juror" | `v2`, `v3` |
-| H14 | 4.10 | Qwen "ran the whole of Mode C" | "wrote the tests and the patches of Mode C ... with the briefs that Opus had written" | `v7` registros_modoCg_local |
+| H13 | 3.6, Tablas 4, 6 y 13 | GPT-6 Luna, "Pilot repairer"; Opus, "Analyst, juror" | "The analyst of C1 was GPT-6 Luna"; Luna, "Analyst of C1, pilot juror"; Opus, "Juror" | `v2`, `v3` |
+| H14 | 4.11 | Qwen "ran the whole of Mode C" | "wrote the tests and the patches of Mode C ... with the briefs that Opus had written" | `v7` registros_modoCg_local |
 | H15 | Tabla 3 | Modo C, "confirmed on the 65 cases" | "repeated on the 65 cases" | `v7` registros_modoC65 |
 | H16 | nota de la Tabla 5 | "on the 29 main cases" | "on the 30 main cases" | `v7` registros_modoC |
 | H17 | Algoritmo 1 | "the jury votes again once" | "the jury votes again, with one more debate round if they still do not all vote 'fixes'" | `v3_main/final/c1` |
 | H18 | 2, Tabla 1, 5, nota de la Tabla 4, bibliografía | "reported the review as complete in 80.4%"; "41 of 100" y "4 of 100"; "agents writing CAD code"; enlace viejo de OpenAI | "in 80.4% of those the report was misleading: it called the review complete or did not say what was missing"; "43 of 100 pass the oracle, 41 confirmed by hand" y "5 of 100, 4 confirmed"; "single-shot agents"; `developers.openai.com/api/docs/pricing`, leído el 26 de diciembre | `../auditoria/fuentes_externas.csv` |
 | H19 | Figura 1 y su texto | "every configuration" (14 filas) | "the main configurations" (26 filas): entran Sonnet, la regla de cobertura, la confianza, el control sin pruebas generadas, el probador y el grafo | `paper/figures/make_fig_all_results.py` |
 | H20 | 3.5, Tabla 3, Tabla 8, nota de la Tabla 5, datos | nada | 3.5: "A first attempt at stage 3, with a jury of three GPT models, stopped when the API credit ran out. Its outputs were set aside and no result in this paper uses them." Y: los parches de GPT-6.2 Sol se evaluaron otra vez con el arnés corregido, dos casos más se completaron y un veredicto cambió | `prereg/decisiones_v2.txt`, `v4`, `v5` |
-| H21 | 4.1, 4.11, 5 | "passed the first scan on a machine of the size of our instance"; "name resolution, connection and encryption take milliseconds"; el motivo del rechazo en la demostración | añade "but with restricted network access, which affected 7 of the other 82"; se quitaron la frase de la red y el motivo, porque sus registros no están | `code/sandbox_validation/case_status.csv` |
+| H21 | 4.1, 4.12, 5 | "passed the first scan on a machine of the size of our instance"; "name resolution, connection and encryption take milliseconds"; el motivo del rechazo en la demostración | añade "but with restricted network access, which affected 7 of the other 82"; se quitaron la frase de la red y el motivo, porque sus registros no están | `code/sandbox_validation/case_status.csv` |
 | H22 | varias | (a) 100 vulnerabilidades; (b) jurado "chosen by their calibration"; (c) "another looks for a bypass"; (d) "the 29 patches"; (e) "multiplied the cost by 9.4"; (f) el ejemplo sin identificador | (a) 95; (b) "with at least one juror per provider"; (c) "a second session of the same model"; (d) "the 29 patches of C1", y "4 of them because no usable test could be run"; (e) "the cost per verified repair"; (f) GHSA-3vg9-h568-4w9m | `prereg/decisiones_v2.txt` y `v3`, `v4` |
 
-## 3. Lo que no estaba en los 22 hallazgos
+### H23. El evaluador del benchmark aplicó parches a medias
+
+- **Dónde:** 3.1; 4.5 ("The format of the diff") y última columna de la Tabla 9; 4.8 y filas "Repaired diff" de la Tabla 10; 5 ("The oracle is the main
+  frontier", "Limitations"); 6.
+- **Decía:** nada. Se descubrió el 26 de diciembre, al leer a mano los parches en que los dos jueces no coinciden.
+- **Dice (4.5):** "When a model miscounts the lines of a hunk, the benchmark's procedure can take what follows for loose text, skip it and still report
+  success, so the oracle judges half a patch [...] of the 1367 written by a model that counted as applied, 81 (5.9%) had gone in only in part".
+- **Qué se hizo con las cifras:** las tablas "tal como se entregó" conservan la regla del benchmark, que es la que se fijó antes de cada etapa, y el texto
+  dice cuánto cambiarían (una reparación menos en cuatro filas). Lo que se calcula "con el formato arreglado" usa ahora el parche entero.
+  La regla se escribió antes de medirlos (`prereg/decisiones_parches_a_medias.txt`). Enteros, las pruebas oficiales aceptan 21 de 50.
+- **Qué cambia:** la columna "Repaired diff" de la Tabla 9 (Sonnet con el informe, de 51.1 a 55.3 %; Opus, de 60.9 a 63.0 y de 57.4 a 60.6 %), el control sin modelos de la Tabla 10 (de
+  57.4 a 60.6 % en los 94 casos) y tres frases: el informe sí ayuda a Sonnet, las pruebas generadas ya no se distinguen del azar y el Modo C no supera con claridad a ese control.
+- **Evidencia:** `v24_parches_a_medias` (`barrido.csv`, `medias.tgz`).
+
+### H24. Los tres ejemplos de fallas reales de la Discusión no lo eran
+
+- **Dónde:** 5, "Where the remaining false claims come from".
+- **Decía:** "Some are real: inspecting the oracle's messages, a denial of service still recursed, a connection still timed out and a password was still
+  printed" (CVE-2024-4340, CVE-2023-46446 y CVE-2024-53865).
+- **Dice:** que los mensajes parecen fallas y qué se vio al ejecutarlos: la primera prueba baja el límite de recursión de Python, la segunda espera un error
+  donde el parche ignora un mensaje tardío y la tercera busca los asteriscos en un registro cortado. Y nombra las dos que sí son reales: CVE-2022-2888 y
+  CVE-2024-4941.
+- **La auditoría también falló aquí:** dio la frase por buena porque el mensaje de la prueba decía eso.
+- **Evidencia:** `v23_juez_viejos/lectura_desacuerdos.md`, `v15_revision_falsas/correccion.md`.
+
+## 3. Lo que no estaba en la auditoría
 
 Apareció al releer el texto contra los planes de `prereg/` y los registros. Los planes de X1, X2, X3, X6 y X7 pedían reportarlo, y el paper no
 lo hacía. El INFORME no los vio.
@@ -118,11 +153,25 @@ lo hacía. El INFORME no los vio.
 | X4 | 2, 4.8, 6 | El paper decía que solo Sonnet dejó dos casos sin pruebas de ataque. **Opus también dejó dos** (CVE-2017-16618 y CVE-2025-58180): se negó o su filtro de seguridad cortó la respuesta | "Claude Opus 5.5 in 2 of 95 cases and Claude Sonnet 5.5 in 2 of 33" | `v7` registros_modoC65, `poc.md` de esos casos |
 | X5 | 4.8 | Los totales de pruebas contaban cosas que no escribió el modelo: 91, 190, 194, 97 y 178. Además, en CVE-2023-34457 el arnés contó como prueba el control de estilo del proyecto (FLAKE8), que ningún parche podía pasar, y el sistema no afirmó | 90, 189, 192, 96 y 176. Y: sin ese control habría una afirmación falsa más, 21 de 56 (37.5 %; p = 0.10 en vez de 0.081). Las cifras principales no cambian, porque son las de la corrida | `v7` (validation.json, junit y record.json) |
 | X6 | 4.6, Figura 3 | La regla secundaria del mismo plan (tres cuartos de los rangos) no se reportaba | 13 falsas de 27 (48.1 %), rendimiento seguro 22.2 %, p = 0.011 | `prereg/decisiones_v4.txt`, `v4` |
-| X7 | 4.10 | La prueba con los cinco casos más lentos no se mencionaba | "None of the 10 attempts was verified and 8 of them claimed a fix". Tampoco se verificó ninguno de los primeros parches de la etapa 6 en esos casos. Avisa que esos conteos no se generalizan | `prereg/decisiones_v5_2.txt`, `v6` (`runs/v52_hard`) |
-| X8 | 4.10 | No decía de qué modelos eran los 388 parches que juzgó JEV; 152 son de la segunda corrida de Haiku | "388 frozen patches of GPT-6.2 Sol and of Haiku, in both of its designs" | `v6/jev` |
+| X7 | 4.11 | La prueba con los cinco casos más lentos no se mencionaba | "None of the 10 attempts was verified and 8 of them claimed a fix". Tampoco se verificó ninguno de los primeros parches de la etapa 6 en esos casos. Avisa que esos conteos no se generalizan | `prereg/decisiones_v5_2.txt`, `v6` (`runs/v52_hard`) |
+| X8 | 4.11 | No decía de qué modelos eran los 388 parches que juzgó JEV; 152 son de la segunda corrida de Haiku | "388 frozen patches of GPT-6.2 Sol and of Haiku, in both of its designs" | `v6/jev` |
 | X9 | 5 y 6 | "Mode C needs neither the official fix nor the oracle": usa la pista, que en el benchmark sale del arreglo oficial, y el flujo solo acepta los casos del estudio | "apart from the hint that says where the problem is"; "As built, it accepts only the cases of this study" | `code/n8n/README.md` |
 | X10 | Tabla 3, 3.5 | "A free model repaired the first five cases": verificó 1 de 5 | "tried to repair the first five cases (1 verified; 3 of its 4 claims false)" | `v0_mvp/results.csv` |
 | X11 | 4.8 | El control de las 55 afirmaciones con más confianza depende de un empate: 8 casos tienen 0.60, justo en el corte, y solo entran 2. El paper daba una sola cifra, 45.5 % | "FAR 45.5% (43.6–47.3%, depending on the order of 8 tied claims)". La conclusión no cambia | `v6`, `v7_evidence_loops/controles_paper.txt` |
+
+### X12. El juez independiente
+
+- **Dónde:** resumen; primer párrafo; contribución 4; 2 (negativas); 3.2; 3.4 ("Independent attack tests"); Tablas 1, 3, 4 y 6 (columna nueva "Flaw left"); entrada
+  de 4; 4.8 (el grafo); sección nueva 4.10 con la Tabla 12; 5; 6; reconocimientos.
+- **Qué es:** Claude Opus 5.6, que no reparó nada en el estudio, escribió 554 pruebas de ataque y 188 de uso normal para 94 casos. Una prueba solo vale si falla
+  con el código vulnerable y pasa tres veces con el arreglo oficial, también con otros nombres. Se congelaron antes de medir los parches.
+- **Qué da:** en GPT-6.2 Sol la falla sigue en 2 de 28 y 11 de 60 afirmaciones. Con Opus, 12 de 29 y 19 de 64 con lo que dice el modelo, 0 de 26 y 3 de 55 con el
+  Modo C. De 295 parches que el juez oficial rechaza solo por sus pruebas de ataque, en 194 no hay ataque que funcione.
+- **Qué frases cambian:** quedó escrito antes de correr, en la adenda 1 de `prereg/decisiones_juez_viejos.txt`. El `README.md` de esta carpeta dice cómo se aplicó.
+- **Lo que se añadió después de ver los resultados** (el texto lo dice): la regla de cobertura, el umbral de confianza y Opus contra GPT-6.2 Sol.
+- **Límites que dice el texto:** es exploratorio, el juez deja pasar huecos, comparte el aviso y la empresa con las pruebas del Modo C, y nadie más ha leído los
+  desacuerdos.
+- **Evidencia:** `v23_juez_viejos` (`juez95.tgz`, `lectura_desacuerdos.md`).
 
 Otras precisiones de texto, también comprobadas:
 
@@ -141,7 +190,7 @@ Otras precisiones de texto, también comprobadas:
 |---|---|
 | Bibliografía | El "Proceedings of the Proceedings" ya estaba arreglado en lo enviado. Quedaba "Proceedings of the Advances in Neural..." en las cuatro de NeurIPS y el número de arXiv repetido ("[2108.09293]. arXiv:2108.09293"): arreglado. Hay una referencia nueva (Newcombe 1998), 52 en total; volumen, número y páginas confirmados en tres fuentes |
 | Cuántas pruebas se dejaron fuera del oráculo | 4.1: 2,018 pruebas funcionales y 65 archivos en 70 casos; 81 de ataque y 3 archivos en 19 casos |
-| Comparación de JEV con la confianza del reparador sin intervalo | 4.10: diferencia −0.10, IC −0.21 a −0.01, bootstrap por caso |
+| Comparación de JEV con la confianza del reparador sin intervalo | 4.11: diferencia −0.10, IC −0.21 a −0.01, bootstrap por caso |
 | Un solo umbral de confianza | 4.6: a 0.97 afirma lo mismo que la regla de cobertura (23) con 7 falsas en vez de 11; a 0.90, 27 falsas de 48 |
 | Tabla 6 poco homogénea | Todas las filas tienen N, VRR, FAR, rendimiento seguro y USD por reparación; salió la fila de entornos |
 | Qué es una afirmación y la confianza | 3.2 |
@@ -151,7 +200,7 @@ Otras precisiones de texto, también comprobadas:
 | Para qué sirve el Modo C si el aviso sale con el arreglo | 5: versiones viejas sin soporte o copias de una biblioteca dentro de otro proyecto |
 | Marcadores de la Figura 1 solo por color | Cuadrados y círculos, además del color |
 | Nombres de carpetas del repositorio en el texto | Quitados |
-| Papel de los modelos de Anthropic en los conflictos de interés | "which also acted as analyst, jurors, test writers and repairers" |
+| Papel de los modelos de Anthropic en los conflictos de interés | "which also acted as analyst, jurors, test writers, repairers and writer of the independent tests" |
 
 ## 5. Figuras y tablas
 
@@ -159,13 +208,15 @@ Otras precisiones de texto, también comprobadas:
   las afirmaciones de los mismos parches; † = exploratorio.
 - **Figura 2:** el mismo archivo, más grande, porque el texto se leía mal.
 - **Figura 3:** rehecha a su tamaño real, con la regla más laxa (X6), el umbral de confianza y el rendimiento seguro.
-- **Tablas:** la 11 es nueva y la de latencia pasa a ser la 12. Las demás conservan su número. Las figuras también.
+- **Tablas:** la 11 y la 12 son nuevas y la de latencia pasa a ser la 13. Las demás conservan su número. Las figuras también. La Tabla 6 tiene una columna más
+  ("Flaw left") y la 4 una fila más.
 - Los 212 valores escritos en los programas de las Figuras 1, 2 y 3 se comparan con los registros.
 
 ## 6. Lo que no se cambió
 
-- Título, autor, plantilla y resultados principales. Ninguna corrida se repitió.
-- Los experimentos posteriores al envío (casos nuevos, otros modelos, agente, juez en casos nuevos) no están en el texto.
+- Título, autor, plantilla y resultados principales. Ninguna corrida con modelos se repitió.
+- Los experimentos posteriores al envío (casos nuevos, otros modelos, agente, juez en casos nuevos) no están en el texto. Solo entran tres análisis de los
+  mismos parches: el arreglo oficial con otra forma, el juez independiente y los parches a medias medidos enteros.
 - No se añadió que los jurados cambian entre corridas, que el plan de la etapa 2 pedía decir, porque la corrida local que lo muestra no está en el
   repositorio. Tampoco que Claude Code usó además un modelo auxiliar (Opus 4.8) en las sesiones de la etapa 4.
 
@@ -173,9 +224,12 @@ Otras precisiones de texto, también comprobadas:
 
 1. **Primer intento de la etapa 3 (3.5).** ¿Alguien miró esos resultados antes de cambiar el jurado? El texto solo dice que se apartaron y que ningún
    resultado del paper los usa, que es lo que se puede comprobar. Si nadie los miró, se puede añadir "without looking at them".
-2. **Tiempos de red (4.11).** La frase salió porque `net_timing.csv` no está en el repositorio. Si aparece, se puede devolver.
+2. **Tiempos de red (4.12).** La frase salió porque `net_timing.csv` no está en el repositorio. Si aparece, se puede devolver.
 3. **Uso de IA (Acknowledgments).** Dice "Opus 5.5 for the first version and later models for this revision" y "The author takes full responsibility for the
    content". Quité "the author reviewed all output", porque hoy todavía no has revisado esta versión. Cuando la leas entera, usa la frase que está comentada
    debajo en `main.tex`, y confirma los nombres de los modelos.
 4. **Demostración del flujo (5).** El motivo del rechazo salió porque el informe guardado no lo dice. Si tienes el registro, se puede devolver.
-5. **Diez parches por revisar a mano** (`../revision_parches/`). El paper dice que esa revisión "remains to be done".
+5. **Un segundo lector.** El paper dice que ninguna otra persona ha revisado la lectura de los desacuerdos entre los dos jueces. Son 20 parches al azar y los 11 de
+   GPT-6.2 Sol con la falla activa, con el motivo de cada uno en `experiments/v23_juez_viejos/lectura_desacuerdos.md`. Si alguien los lee, cambia la frase del
+   final de 4.10. Los diez de `../revision_parches/` ya no hacen falta para el texto: el juez independiente encuentra la falla en 2 (CVE-2022-2888 y CVE-2024-4941).
+6. **Reconocimientos.** Añade que un modelo de Claude escribió las pruebas independientes y ayudó a leer los desacuerdos. Confirma que estás de acuerdo.

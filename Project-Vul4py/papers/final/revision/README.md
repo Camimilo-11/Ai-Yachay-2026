@@ -1,11 +1,12 @@
 # Versión corregida del paper
 
 Lista para cuando llegue la revisión. **No se ha enviado**: lo enviado el 3 de diciembre está en [`../paper/`](../paper/) y no se tocó.
-Corrige los 22 hallazgos de la [auditoría](../auditoria/INFORME.md) y otros 11 que aparecieron al preparar la revisión.
+Corrige los 24 hallazgos de la [auditoría](../auditoria/INFORME.md) (dos son posteriores) y otros 12 cambios que aparecieron al preparar la revisión. Ya incluye el
+juez independiente ([v23](../../../experiments/v23_juez_viejos/)) y los parches a medias ([v24](../../../experiments/v24_parches_a_medias/)).
 
 | Archivo | Qué es |
 |---|---|
-| [`A_Claim_Is_Not_Evidence_revision.pdf`](A_Claim_Is_Not_Evidence_revision.pdf) | El paper corregido (24 páginas) |
+| [`A_Claim_Is_Not_Evidence_revision.pdf`](A_Claim_Is_Not_Evidence_revision.pdf) | El paper corregido (27 páginas) |
 | [`cambios_marcados.pdf`](cambios_marcados.pdf) | Lo mismo con los cambios a la vista: rojo = quitado, azul = nuevo |
 | [`CAMBIOS.md`](CAMBIOS.md) | Cada cambio: dónde, qué decía, qué dice y con qué evidencia. **La sección 7 es lo que falta confirmar** |
 | [`respuesta_a_revisores.md`](respuesta_a_revisores.md) | Borrador en inglés, con notas en español. No tiene comentarios inventados |
@@ -24,21 +25,19 @@ python papers/final/revision/auditoria/auditar_revision.py --autoprueba
 Tarda unos segundos. Tiene que terminar con `"fallos": []`. Si cambias una cifra o una frase del paper, también hay que cambiarla en
 `auditoria/paper_marcado.txt` o en la lista `FRASES` de `auditar_revision.py`; si no, la auditoría falla y dice en qué línea.
 
-## Cuando termine el juez independiente
+## Cómo se aplicó lo escrito antes de correr
 
-1. Busca `PENDING RESULT: INDEPENDENT JUDGE` en `paper/main.tex` (final de la sección 4.9). Ahí dice qué añadir y dónde.
-2. Aplica lo que quedó escrito antes de correr, en [`decisiones_juez_viejos.txt`](../../../prereg/decisiones_juez_viejos.txt): `regla_del_resumen` y, en la adenda 1, la tabla
-   "Qué frase del paper cambia". Sus citas son del paper enviado. Aquí el resumen ya usa la forma prudente de dos de ellas, y el resultado decide si se quedan así:
+`regla_del_resumen` y la tabla "Qué frase del paper cambia" están en [`decisiones_juez_viejos.txt`](../../../prereg/decisiones_juez_viejos.txt), y las lecturas de los
+parches a medias en [`decisiones_parches_a_medias.txt`](../../../prereg/decisiones_parches_a_medias.txt). Vale siempre la lectura más débil.
 
-   | Frase de la adenda | Cómo está aquí | Puede volver a |
-   |---|---|---|
-   | frase 2: "What helped was demanding evidence" | "What helped was running the patch", con las pruebas de ataque y el control simple al lado | nombrar las pruebas de ataque como parte de lo que ayudó, si sale clara o débil la pregunta 2, o la 3 en fallas contra el control simple |
-   | frase 3: "must be checked with executed security tests" | "must be checked by running it" | la forma enviada, si en GPT-6.2 Sol el control simple retira la mitad o menos |
-   | frase 4 (nueva): el Modo C entrega más arreglos correctos que comprobar el parche | no está | añadirse en 4.8, solo si la pregunta 3 sale clara o débil contra los dos controles; si solo sale contra el simple, se queda lo que ya dice 4.8: reparar el formato da lo mismo |
-
-3. Marca las cifras nuevas en `paper_marcado.txt` y vuelve a correr la auditoría.
-4. Añade el resultado a la respuesta B3 de `respuesta_a_revisores.md`.
-5. Compila y cambia los dos PDF y el zip.
+| Regla | Qué salió | Qué dice el paper |
+|---|---|---|
+| Resumen: "the flaw was still there" | 7.1 y 18.3 %, no 43 y 66 % | Las dos medidas, una al lado de la otra |
+| Evidencia: ejecutar pruebas deja menos fallas en las dos muestras | Se cumple en las dos lecturas | La conclusión se mantiene |
+| Frase 1: "so the tests, not the extra rounds, account for the fall" | 23 de 28 las retira la comprobación simple | Corregida: la mayor parte sale de ejecutar el parche |
+| Frase 2: "What helped was demanding evidence" | No se puede decir (4 fallas) | "What helped was running the patch", con las pruebas de ataque y el control simple al lado |
+| Frase 3: "must be checked with executed security tests" | En GPT-6.2 Sol la comprobación simple retira 3 de 13 | Vuelve la forma enviada |
+| Frase 4 (nueva): el Modo C entrega más arreglos correctos | Sí contra el control simple; contra el formato arreglado, no | 4.10 dice las dos cosas |
 
 ## Compilar
 

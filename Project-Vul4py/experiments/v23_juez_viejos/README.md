@@ -6,8 +6,22 @@ pruebas que solo miran el ataque y el uso normal, sin ver los parches, igual que
 configuraciones. Las cifras con las pruebas oficiales no cambian: esta medida va al lado.
 
 **Estado:** medido el 26 de diciembre, los 94 casos y 682 parches. Los resultados estan en `resultados_juez_viejos.md`, `resultados_control_simple.md` y
-`resultados_sin_respaldo.md`. Al leerlos aparecio un defecto del evaluador: 24 de esos parches se habian aplicado a medias. Se miden enteros en la
-[`v24`](../v24_parches_a_medias/), y hasta entonces estas lecturas son provisionales (adenda 3).
+`resultados_sin_respaldo.md`. Al leerlos aparecio un defecto del evaluador: 25 de esos parches se habian aplicado a medias. La [`v24`](../v24_parches_a_medias/) los
+midio enteros y vuelve a responder las preguntas: vale la lectura mas debil de las dos (seccion 4 de su `resultados_medias.md`).
+
+## Lo que queda, con la v24
+
+| Pregunta | Respuesta |
+|---|---|
+| En cuantas afirmaciones de GPT-6.2 Sol seguia la falla | 2 de 28 (7.1 %) y 11 de 60 (18.3 %), no 43 y 66 % |
+| Ejecutar pruebas baja las fallas, y no solo las afirmaciones falsas | Si, en las dos muestras: de 12 de 29 a 0 de 26 y de 19 de 64 a 3 de 55 |
+| De donde sale la bajada | Casi toda de comprobar que el parche aplica y pasa las pruebas del proyecto (23 de 28) |
+| Las pruebas generadas separan los parches con falla | No se puede decir: quedan 4 fallas |
+| El Modo C contra un programa que repara el formato y corre las pruebas del proyecto | No es claramente mejor |
+| En GPT-6.2 Sol, bastan las pruebas del proyecto | No: retiran 3 de las 13 afirmaciones con falla |
+
+Despues, y fuera de las reglas escritas antes, se miraron dos cosas mas para el paper (`../../papers/final/revision/`, seccion 4.10). **La regla de cobertura no baja las fallas:** 4 de 22
+(18.2 %) contra 11 de 60. Y la ventaja de Opus 5.5 sobre GPT-6.2 Sol con el formato reparado se reduce de 20 casos a 7 (76 contra 69 de 89, p = 0.065; p = 0.021 sin los 11 casos del modelo de respaldo).
 
 **Para lanzarlo:** la guia paso a paso, con los comandos de PowerShell, esta en [`GUIA.md`](GUIA.md).
 

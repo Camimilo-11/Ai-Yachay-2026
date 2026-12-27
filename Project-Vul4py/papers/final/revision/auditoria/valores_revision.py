@@ -1,6 +1,6 @@
 """Valores nuevos de la version corregida del paper. Se agregan a los de ../../auditoria/valores.py, que no se modifica:
 los mismos registros crudos, las mismas funciones. Los usa auditar_revision.py; no se ejecuta solo."""
-import csv, io, shlex, sys
+import csv, hashlib, io, shlex, sys
 from pathlib import Path
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "auditoria"))
@@ -22,6 +22,232 @@ def dejadas_fuera(cmd):
             elif x.startswith(op + "="):
                 donde.add(x.split("=", 1)[1])
     return d, i
+
+
+def juez_independiente(N):
+    """v23 y v24, desde los registros crudos: que prueba de ataque paso cada parche y cuales habia aplicado el evaluador solo en parte."""
+    J, V23, V24 = NS(), E / "v23_juez_viejos", E / "v24_parches_a_medias"
+    med, cong = {}, None
+    with tarfile.open(V23 / "juez95.tgz") as t:
+        for m in t:
+            if re.search(r"/medicion/[^/]+/[0-9a-f]{16}\.json$", m.name):
+                r = json.load(t.extractfile(m))
+                med[r["caso"], r["sha256"]] = r
+            elif m.name.endswith("/congelado/congelado.json"):
+                cong = json.load(t.extractfile(m))
+                J.congelado, cong = cong["congelado"], cong["casos"]
+    J.casos, J.ataque, J.uso = [v for v, c in cong.items() if c["medible"]], sum(len(c["ataque"]) for c in cong.values()), sum(len(c["uso"]) for c in cong.values())
+    huella = lambda b: hashlib.sha256(b).hexdigest()
+    def de_carpeta(g):
+        return {v: huella((g.ruta / v / "patch.diff").read_bytes()) for v in g.filas if (g.ruta / v / "patch.diff").exists()}
+    def de_archivo(tgz, patron):
+        with tarfile.open(tgz) as t:
+            return {q[1]: huella(t.extractfile(m).read()) for m in t if (q := re.search(patron, m.name))}
+    modoA = de_archivo(V6 / "registros_v52_modoA.tgz", r"^runs/modoA/aopus/([^/]+)/patch\.diff$")
+    def del_lazo(g):          # la ultima ronda; si es la 0, es el parche del Modo A
+        return {v: g.reg[v]["rounds"][-1]["patch_sha256"] if g.reg[v]["rounds"][-1]["round"] else modoA[v] for v in g.filas}
+    H = {"c0": de_carpeta(N.c0), "c0g": de_carpeta(N.c0g), "c1": de_carpeta(N.c1b), "conf": de_carpeta(N.conf), "hai": de_carpeta(N.hai), "rag": de_carpeta(N.rag), "C30": del_lazo(N.C30), "C65": del_lazo(N.C65), "B30": del_lazo(N.B30),
+         "op": de_archivo(V6 / "registros_v52_modoA.tgz", r"^runs/v52/c0opus/([^/]+)/patch\.diff$"), **{k: modoA for k in ("opA", "A30", "A65", "A94", "simple30", "simple65", "simple94", "veto30", "veto65", "veto94")}}
+    H["C94"] = {**H["C30"], **H["C65"]}
+    def juzga(v, x, h):
+        """(la falla sigue activa, la reparacion no es correcta)."""
+        if not x["A"]:
+            return True, True
+        r = med[v, h[v]]
+        activa = r["estado"] != "medido" or not r["ataque_ok"]
+        return activa, activa or not r["uso_ok"] or not x["F"]
+    J.g, J.fila = {}, {}
+    for n in H:
+        g = N.c1b if n == "c1" else getattr(N, n)
+        f = J.fila[n] = {v: (*juzga(v, x, H[n]), x["dice"], x["V"], x["A"]) for v, x in g.filas.items() if v in J.casos}
+        q = [x for x in f.values() if x[2]]
+        r = J.g[n] = NS(casos=len(f), n=len(q), activa=sum(x[0] for x in q), mala=sum(x[1] for x in q), oficial=sum(not x[3] for x in q), no_aplica=sum(not x[4] for x in q))
+        r.pct, r.pct_mala, r.pct_of, (r.lo, r.hi) = 100 * r.activa / r.n, 100 * r.mala / r.n, 100 * r.oficial / r.n, wilson(r.activa, r.n)
+        r.seguro = 100 * (r.n - r.mala) / r.casos
+    solo = lambda a, b: {v for v, x in J.fila[a].items() if x[2] and x[0]} - {v for v, x in J.fila[b].items() if x[2] and x[0]}
+    J.par = {k: NS(solo_A=len(solo(f"A{k}", f"C{k}")), solo_C=len(solo(f"C{k}", f"A{k}"))) for k in (30, 65)}
+    for x in J.par.values():
+        x.p = mcnemar(x.solo_A, x.solo_C)
+    # de las falsas del Modo C segun el oficial, en cuales sigue la falla
+    J.falsas_C = [v for v, x in J.fila["C94"].items() if x[2] and not x[3]]
+    J.reales_C = [v for v in J.falsas_C if J.fila["C94"][v][0]]
+
+    # los parches aplicados a medias: barrido.csv (el evaluador contra el mismo parche con las cuentas corregidas)
+    b = [r for r in tsv(V24 / "barrido.csv") if r["de_modelo"] == "1"]
+    M, aplican = {r["sha256"] for r in b if r["resultado"] == "a medias"}, {r["sha256"] for r in b if r["resultado"] in ("entero", "a medias")}
+    J.con_patch, J.medias_patch = sum(r["con"] == "patch" for r in b), sum(r["con"] == "patch" and r["resultado"] == "a medias" for r in b)
+    J.solo_instancia = []
+    if (V24 / "medias.tgz").exists():     # los 13 del Modo C que solo estaban en la maquina del estudio
+        with tarfile.open(V24 / "medias.tgz") as t:
+            J.solo_instancia = [p for k, p in json.load(t.extractfile("runs/medias/confirmacion.json")).items() if k.startswith("i")]
+        assert all((p["entero"] is False) == (p["sha256"] in M) for p in J.solo_instancia if p["sha256"] in aplican)      # uno es identico a otro ya barrido
+        aplican |= {p["sha256"] for p in J.solo_instancia if p["aplica"]}
+        M |= {p["sha256"] for p in J.solo_instancia if p["entero"] is False}
+    J.medias, J.aplicados, J.n_medias = M, len(aplican), len(M)
+    J.pct_medias = 100 * J.n_medias / J.aplicados
+    J.medias_gpt = sum(r["resultado"] == "a medias" and bool(re.search(r"v3_main/final/|v4_evigate_confirmation/confirm/|v5_rag/main/c0/", r["donde"])) for r in b)
+    H["so"], H["soA"] = (de_archivo(V6 / "registros_v52_modoA.tgz", rf"^runs/{d}/([^/]+)/patch\.diff$") for d in ("v52/c0sonnet", "modoA/asonnet"))
+    H["gpt"] = de_carpeta(N.gpt)
+    J.a_medias = {n: [v for v, x in getattr(N, n).filas.items() if H[n].get(v) in M] for n in ("so", "soA", "op", "opA", "gpt", "c0", "c0g", "conf", "hai", "rag", "A30", "A65", "A94", "C30", "C65", "simple30", "simple65", "simple94", "veto94")}
+    # si el evaluador exigiera el parche entero: a medias no aplica, y quien comprueba antes de afirmar no afirma
+    nada = dict(A=False, F=False, S=False, V=False)
+    J.estricta = {n: Grupo({v: {**x, **nada, "dice": x["dice"] and not n.startswith(("C", "veto", "simple"))} if v in J.a_medias[n] else x for v, x in getattr(N, n).filas.items()}) for n in J.a_medias}
+    q = {v: x for v, x in J.estricta["simple94"].filas.items() if x["dice"]}
+    acepta = lambda bueno: sum(J.estricta["veto94"].filas[v]["dice"] for v, x in q.items() if x["V"] == bueno)
+    J.gen = NS(ok=acepta(True), n_ok=sum(x["V"] for x in q.values()), mal=acepta(False), n_mal=sum(not x["V"] for x in q.values()))
+    J.gen.p = fisher(J.gen.ok, J.gen.n_ok - J.gen.ok, J.gen.mal, J.gen.n_mal - J.gen.mal)
+    f = {v: x for v, x in J.fila["simple94"].items() if x[2] and v not in J.a_medias["simple94"]}
+    J.simple_entero = NS(n=len(f), activa=sum(x[0] for x in f.values()))
+
+    # los dos jueces sobre parches distintos: rechazados por el oficial solo por sus pruebas de ataque
+    pares = {}
+    for s in json.loads((V23 / "parches95.json").read_text(encoding="utf-8"))["sistemas"].values():
+        for v, x in s.items():
+            for y in (x, x.get("normalizado") or {}):
+                if y.get("A") and (v, y["sha"]) in med:
+                    pares[v, y["sha"]] = y
+    J.solo_ataque = [k for k, y in pares.items() if y["F"] and not y["V"]]
+    J.sin_ataque = sum(med[k]["estado"] == "medido" and med[k]["ataque_ok"] for k in J.solo_ataque)
+    J.pct_sin_ataque = 100 * J.sin_ataque / len(J.solo_ataque)
+    # lo que costo escribir las pruebas y quien las escribio
+    J.llamadas = J.entra = J.sale = J.disfraz = 0
+    J.respaldo, llamadas, J.reintentados = [], [], []
+    with tarfile.open(V23 / "juez95_pruebas.tgz") as t:
+        for m in t:
+            if m.name.endswith("/llamadas.json"):
+                for c in json.load(t.extractfile(m)).values():
+                    J.llamadas, J.entra, J.sale = J.llamadas + 1, J.entra + c["input_tokens"] / 1e6, J.sale + c["output_tokens"] / 1e6
+                    llamadas.append(c["request_sent_at_utc"])
+            elif m.name.endswith("/juez.json"):
+                c = json.load(t.extractfile(m))
+                J.disfraz += bool(c["disfraz"])
+                J.respaldo += [c["caso"]] if any("opus-4-8" in q for q in c["respondio"]) else []
+            elif m.name.endswith("/registro_pruebas.txt"):
+                J.reintentados = re.findall(r"con error de API: \['([\w-]+)'\]", t.extractfile(m).read().decode())
+    J.primera_llamada = min(llamadas)
+    J.usd = J.entra * float(N.x.anthropic.opus56_e) + J.sale * float(N.x.anthropic.opus56_s)
+    # la lectura a mano de 20 desacuerdos: la ultima columna de la segunda tabla
+    texto = (V23 / "lectura_desacuerdos.md").read_text(encoding="utf-8").split("\n## ")[3]
+    J.lectura = Counter(l.strip(" |").split("|")[-1].strip(" *") for l in texto.split("\n") if re.match(r"\| (?:CVE|GHSA)-", l))
+    J.med, J.H = med, H
+    return J
+
+
+def lecturas(N, sin=()):
+    """Lo que cambia y lo que se mantiene en el paper con el segundo juez. `sin`: casos que se dejan fuera (para comprobar los 11 del modelo de respaldo)."""
+    J, R = N.j, NS()
+    fila = {n: {v: x for v, x in f.items() if v not in sin} for n, f in J.fila.items()}
+    def de(g, n):
+        q = [fila[n][v] for v, x in g.filas.items() if x["dice"] and v in fila[n]]
+        r = NS(n=len(q), activa=sum(x[0] for x in q), mala=sum(x[1] for x in q), oficial=sum(not x[3] for x in q))
+        r.pct, r.pct_of, (r.lo, r.hi) = 100 * r.activa / r.n, 100 * r.oficial / r.n, wilson(r.activa, r.n)
+        return r
+    R.palabra, R.palabra30 = de(N.conf, "conf"), de(N.c0, "c0")
+    R.cob, R.c95, R.c95_30, R.cob_hai, R.hai = de(N.cob, "conf"), de(N.c95, "conf"), de(N.c0.con(lambda v, x: x["dice"] and x["conf"] >= .95), "c0"), de(N.cob_haiku, "hai"), de(N.hai, "hai")
+    R.gpt30, R.gpt65 = de(N.c0.con(aplica), "c0"), de(N.conf.con(aplica), "conf")
+    afirma = lambda n, i: {v for v, x in fila[n].items() if x[2] and x[i]}                      # i = 0: con la falla; 1: no bien reparadas
+    bien = lambda n: {v for v, x in fila[n].items() if x[2] and not x[1]}
+    R.bien = {n: len(bien(n)) for n in fila}
+    R.casos = {n: len(f) for n, f in fila.items()}
+    def par(a, b):
+        r = NS(gana=len(b - a), pierde=len(a - b))
+        r.p = mcnemar(r.gana, r.pierde)
+        return r
+    R.C_A = {k: par(bien(f"A{k}"), bien(f"C{k}")) for k in (30, 65, 94)}
+    R.C_simple = par(bien("simple94"), bien("C94"))
+    R.fallas_A, R.fallas_simple, R.fallas_todo = (len(afirma(n, 0)) for n in ("A94", "simple94", "veto94"))
+    R.mitad = len(afirma("simple94", 0) & set(J.a_medias["simple94"]))
+    R.gpt_fallas, R.gpt_quedan = R.palabra.activa + R.palabra30.activa, R.gpt30.activa + R.gpt65.activa
+    falsas = [x for x in fila["c1"].values() if x[2] and not x[3]]
+    R.jurado, R.jurado_bien = len(falsas), sum(not x[1] for x in falsas)
+    limpio = [J.med[k]["estado"] == "medido" and J.med[k]["ataque_ok"] for k in J.solo_ataque if k[0] in N.forma.rechaza], [J.med[k]["estado"] == "medido" and J.med[k]["ataque_ok"] for k in J.solo_ataque if k[0] not in N.forma.rechaza]
+    R.forma_si, R.forma_no = (100 * sum(x) / len(x) for x in limpio)      # sin ataque que funcione, donde el oficial rechaza su propio arreglo con otra forma y donde no
+    R.diez = [v for v in N.diez.casos if v in fila["A65"] and fila["A65"][v][0]]
+    R.diez_grafo = [v for v in N.diez.casos if v in fila["A65"] and v not in N.diez.grafo]
+    return R
+
+
+def con_formato(N, sin=(), medias=None):
+    """Con el formato del diff reparado, sin modelos. En los que no aplicaban vale la reparacion de la v11; en los que entraron a medias, el parche entero (v24, si ya esta)."""
+    J, R, medias = N.j, NS(), Path(medias or E / "v24_parches_a_medias/medias.tgz")
+    nombre = {"modoA_aopus": "opA", "v52_c0opus": "op", "modoA_asonnet": "soA", "v52_c0sonnet": "so", "confirm_c0": "conf", "final_c0": "c0", "v5_c0": "gpt", "v5_c0m": "hai", "v5_c0mr": "rag"}
+    rep, med = defaultdict(dict), dict(J.med)                                                  # rep[configuracion][caso] = {huella del reparado, A, F, S}
+    def lee(t, patron, cual):
+        for m in t:
+            if m.isfile() and (q := re.search(patron, m.name)):
+                donde = cual(q)
+                if donde is None:
+                    continue
+                d = rep[donde[0]].setdefault(donde[1], {})
+                if q[3] == "eval.json":
+                    e = json.load(t.extractfile(m))
+                    d.update(completo=completo(e), A=bool(e["apply_ok"]), F=bool(e["func_ok"]), S=bool(e["exploit_ok"]))
+                else:
+                    d["sha"] = hashlib.sha256(t.extractfile(m).read()).hexdigest()
+    with tarfile.open(E / "v11_reeval_formato/reeval.tgz") as t:
+        lee(t, r"^runs/reeval/(\w+)/((?:CVE|GHSA)-[\w-]+)/(eval\.json|patch_normalized\.diff)$", lambda q: (nombre[q[1]], q[2]) if q[1] in nombre else None)
+    R.hay = medias.exists()
+    R.enteros = {}
+    if R.hay:
+        with tarfile.open(medias) as t:
+            lista = json.load(t.extractfile("runs/medias/confirmacion.json"))
+            lee(t, r"^runs/medias/reeval/src_(\w+)/((?:CVE|GHSA)-[\w-]+)/(eval\.json|patch_normalized\.diff)$", lambda q: ("k", q[1]))
+            for m in t:
+                if re.search(r"^runs/medias/juez/medicion/[^/]+/[0-9a-f]{16}\.json$", m.name):
+                    r = json.load(t.extractfile(m))
+                    med[r["caso"], r["sha256"]] = r
+        por_huella = {p["sha256"]: k for k, p in lista.items() if p["entero"] is False}
+        R.enteros = {k: rep["k"][k] for k in por_huella.values() if rep["k"].get(k, {}).get("completo")}
+        for n, vs in J.a_medias.items():
+            if n in nombre.values():
+                rep[n].update({v: R.enteros[por_huella[J.H[n][v]]] for v in vs if por_huella.get(J.H[n][v]) in R.enteros})
+        R.confirmados, R.mirados = len(por_huella), len(lista)
+        R.lista = {k: p for k, p in lista.items() if p["entero"] is False}
+        R.med = med
+    def grupo(n):
+        g = getattr(N, n)
+        return Grupo({v: {**x, **{c: rep[n][v][c] for c in "AFS"}, "V": all(rep[n][v][c] for c in "AFS")} if rep[n].get(v, {}).get("completo") else x for v, x in g.filas.items()}, g.costo)
+    R.g = {n: grupo(n) for n in ("so", "soA", "op", "opA", "gpt", "c0", "conf")}
+    R.op_gpt, R.brief, R.brief_so = pareada(R.g["op"], N.gpt), pareada(R.g["opA"], R.g["op"]), pareada(R.g["soA"], R.g["so"])
+    R.brief_so_sin = pareada(R.g["soA"], R.g["so"], N.memo)
+    for x in (R.op_gpt, R.brief, R.brief_so, R.brief_so_sin):
+        x.p = mcnemar(x.solo_a, x.solo_b)
+    for k, casos in (("30", N.C30.filas), ("65", N.C65.filas), ("94", N.C94.filas)):
+        R.g["fmt" + k] = R.g["opA"].solo(casos).con(aplica)
+    # el segundo juez
+    def juzga(n, base, v, x):
+        sha = rep[base][v]["sha"] if rep[base].get(v, {}).get("completo") else J.H[base][v]
+        if not x["A"]:
+            return True, True
+        r = med.get((v, sha))
+        if r is None:
+            return None
+        activa = r["estado"] != "medido" or not r["ataque_ok"]
+        return activa, activa or not r["uso_ok"] or not x["F"]
+    R.fila = {}
+    for n, base in (("op", "op"), ("opA", "opA"), ("c0", "c0"), ("conf", "conf"), ("fmt30", "opA"), ("fmt65", "opA"), ("fmt94", "opA")):
+        q = {v: (juzga(n, base, v, x), x["dice"], x["V"]) for v, x in R.g[n].filas.items() if v in J.casos and v not in sin}
+        R.fila[n] = {v: (*j, d, o) for v, (j, d, o) in q.items() if j is not None}
+        r = [x for x in R.fila[n].values() if x[2]]
+        R.sin_medir = getattr(R, "sin_medir", 0) + sum(j is None for j, *_ in q.values())
+        z = NS(n=len(r), activa=sum(x[0] for x in r), mala=sum(x[1] for x in r), oficial=sum(not x[3] for x in r))
+        z.pct, z.pct_of, (z.lo, z.hi) = 100 * z.activa / z.n, 100 * z.oficial / z.n, wilson(z.activa, z.n)
+        setattr(R, "j_" + n, z)
+    gpt, C = {**R.fila["c0"], **R.fila["conf"]}, {v: x for v, x in J.fila["C94"].items() if v not in sin}
+    def par(a, b, i, solo_afirmadas):
+        """Casos bien reparados (i = 1) o con la falla (i = 0) en uno solo de los dos."""
+        s = lambda f, x: (x[i] if i == 0 else not x[i]) and (x[2] or not solo_afirmadas)
+        vs = a.keys() & b.keys()
+        r = NS(n=len(vs), a=sum(bool(s(a, a[v])) for v in vs), b=sum(bool(s(b, b[v])) for v in vs), solo_a=sum(bool(s(a, a[v]) and not s(b, b[v])) for v in vs), solo_b=sum(bool(s(b, b[v]) and not s(a, a[v])) for v in vs))
+        r.p = mcnemar(r.solo_a, r.solo_b)
+        return r
+    R.derechas_op_gpt = par(R.fila["op"], gpt, 1, False)
+    entregado = {v: x for n in ("c0", "conf") for v, x in J.fila[n].items() if v not in sin}
+    R.derechas_entregado = par({v: x for v, x in J.fila["op"].items() if v not in sin}, entregado, 1, False)
+    R.derechas_C, R.fallas_C = par(C, R.fila["fmt94"], 1, True), par(C, R.fila["fmt94"], 0, True)
+    C2 = {v: (*x[:2], x[2] and v not in J.a_medias["C30"] + J.a_medias["C65"], *x[3:]) for v, x in C.items()}      # si el Modo C no aceptara un parche a medias
+    R.derechas_C2, R.fallas_C2 = par(C2, R.fila["fmt94"], 1, True), par(C2, R.fila["fmt94"], 0, True)
+    return R
 
 
 def valores_revision():
@@ -183,4 +409,8 @@ def valores_revision():
     N.pv_A30, N.pv_A65 = N.costo_A30 / N.A30.ver, N.costo_A65 / N.A65.ver
     N.pv_C30, N.pv_C65 = (N.costo_A30 + N.C30.costo_ciclo) / N.C30.ver, (N.costo_A65 + N.C65.costo_ciclo + N.costo_pruebas65) / N.C65.ver
     N.pv_B30 = (N.costo_A30 + N.B30.costo_ciclo) / N.B30.ver
+    N.c1b = N.c1
+    N.c1b.ruta = E / "v3_main/final/c1"
+    N.j = juez_independiente(N)
+    N.r, N.f = lecturas(N), con_formato(N)
     return N

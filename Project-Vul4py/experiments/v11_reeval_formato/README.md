@@ -1,5 +1,8 @@
 # v11: reevaluación, solo de formato, de los parches congelados que no aplicaron
 
+> **Desde el 27 de diciembre, la columna "formato" que usa el paper es la de la [`v24`](../v24_parches_a_medias/).** Aquí solo se repararon los parches que no
+> aplicaban. La v24 añade los que habían entrado a medias: Sonnet Modo A pasa de 48 a 52 verificados, Opus C0 de 56 a 58 y Opus Modo A de 54 a 57.
+
 Decisiones: `../../prereg/decisiones_reeval_formato.txt`. Sin llamadas a modelos. Cada parche con apply_ok = false se
 normalizó con `code/scripts/patch_fix.py` (bloques reubicados en el archivo real sin usar conteos ni números de línea,
 respetando los saltos de línea; nunca inventa código) y se evaluó con el mismo arnés y oráculo. Registros: `reeval.tgz`.

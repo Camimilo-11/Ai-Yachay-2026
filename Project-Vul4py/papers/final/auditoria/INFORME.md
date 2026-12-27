@@ -186,7 +186,7 @@ Junta H01, H04, H10 y H22, y tiene 200 palabras, el máximo que pide MDPI:
 | ¿El efecto viene de las pruebas generadas o de ejecutar cualquier cosa? | Sobre todo de ejecutar algo: la comprobación simple da 35 % en las dos muestras. Las pruebas generadas añaden una parte menor (H01). |
 | ¿La única hipótesis confirmada depende de cómo se escribió la regla? | De un caso. Con los 65 casos completos se mantiene con las dos lecturas, p = 0.007 y 0.017 (H03). |
 | ¿Comparan igual a GPT y a Claude? | En las tablas no: Sonnet y Opus tuvieron una segunda llamada. Con una sola, los dos verifican menos que GPT-6.2 Sol; en Opus la diferencia es de −10.9 puntos, con un intervalo de −21.6 a +0.2 (H02). |
-| ¿El oráculo rechaza arreglos válidos? | Sí, y está medido: 30 de 94 casos. Sin ellos las conclusiones no cambian de dirección (H05, v22). La v23 lo mide con un juez independiente. |
+| ¿El oráculo rechaza arreglos válidos? | Sí, y está medido: 30 de 94 casos. Sin ellos las conclusiones no cambian de dirección (H05, v22). Con un juez independiente, en 194 de los 295 parches que rechaza solo por sus pruebas de ataque no hay ataque que funcione (v23, sección 9). |
 
 ## 7. Datos de otros papers
 
@@ -209,3 +209,36 @@ python papers/final/auditoria/auditar_paper_final.py --autoprueba
 | `resumen.json` | Los totales y los cálculos de apoyo de H01, H02, H03, H06, H08 y H10 |
 | `paper_marcado.txt` | La cuenta que corresponde a cada cifra |
 | `registros.py`, `valores.py` | Lectura de los registros, estadística y cálculos |
+
+## 9. Lo que se encontró después
+
+Las secciones 1 a 8 son la auditoría del 26 de diciembre, sin cambios. Ese mismo día se midieron los parches con un juez independiente (v23) y se leyeron a mano los
+desacuerdos. Eso respondió H04 y H05 y dio dos hallazgos más.
+
+### H04 y H05, con el juez independiente
+
+La falla seguía de verdad en 2 de 28 (7.1 %) y 11 de 60 (18.3 %) afirmaciones de GPT-6.2 Sol, no en 43 y 66 %. La conclusión principal se mantiene: con el Modo C la
+proporción baja de 41.4 a 0 % y de 29.7 a 5.5 %. **Una conclusión del paper no se mantiene:** la regla de cobertura, la única hipótesis confirmada, deja la misma
+proporción de fallas (4 de 22, 18.2 %, contra 11 de 60). Y la ventaja de Opus sobre GPT-6.2 Sol con el formato arreglado baja de 20 casos a 7. El FAR oficial es un máximo y el del juez independiente, un mínimo.
+
+### H23. El evaluador del benchmark aplicó parches a medias
+
+**Condición.** De los 1367 parches distintos escritos por un modelo que contaban como aplicados, 81 (5.9 %) entraron solo en parte, casi todos con `patch`. En las tablas del paper hay
+4 parches finales de Sonnet C0, 8 de Sonnet con el informe, 6 de Opus C0, 6 de Opus con el informe, 1 de C0g, 8 de Haiku y 2 del Modo C. GPT-6.2 Sol solo y C1 no tienen.
+**Criterio.** Un resultado tiene que ser del parche que escribió el modelo, no de una parte.
+**Causa.** El procedimiento de Vul4Py decide por el código de salida, y nuestro evaluador lo copió. Si el modelo cuenta mal las líneas de un bloque, la herramienta toma lo que sigue por
+texto suelto y termina sin error. El control del oráculo no lo podía ver, porque los arreglos oficiales están bien contados.
+**Efecto.** Tal como se entregó, cuatro filas de la Tabla 9 tienen una reparación de más si se exige el parche entero. Las pruebas generadas ya no se distinguen del azar entre los parches
+que pasan la comprobación simple (p de 0.041 a 0.19). Medidos enteros (v24), las pruebas oficiales aceptan 21 de 50, y la falla sigue en 4 de los 25 que miró el juez independiente, no en 20.
+Con eso el informe del analista sí ayuda a Sonnet: 52 reparaciones contra 41 de 94 (p = 0.007).
+**Recomendación.** Decirlo en el paper con las dos lecturas (hecho). En adelante, comprobar que el parche entró entero antes de juzgarlo (`code/scripts/aplicar_entero.py`). Avisar a los autores de
+Vul4Py.
+
+### H24. Tres ejemplos de la Discusión no son fallas reales
+
+**Condición.** La sección 5 dice: "Some are real: inspecting the oracle's messages, a denial of service still recursed, a connection still timed out and a password was still printed".
+Son CVE-2024-4340, CVE-2023-46446 y CVE-2024-53865. Al ejecutarlos, ninguno deja la falla que describe el aviso.
+**Criterio.** Para decir que una falla sigue hay que ejecutarla.
+**Causa.** Se clasificaron por el mensaje de la prueba que falla. Esta auditoría hizo lo mismo y dio la frase por buena.
+**Efecto.** El paper presenta como fallas reales tres diferencias de forma o de alcance, y no nombra las dos que sí lo son (CVE-2022-2888 y CVE-2024-4941).
+**Recomendación.** Cambiar los ejemplos y contar por qué engañan (hecho). La clasificación de la v15 tenía el mismo problema en 6 de 17 casos y está corregida.

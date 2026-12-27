@@ -37,8 +37,8 @@ Spanish.
 | [`v20_memoria/`](v20_memoria/) | Dec 22 | Traces of the official fix in the answers of six models, and the control with the new cases |
 | [`v21_juez/`](v21_juez/) | Dec 22 | The official fix in disguise and the independent judge on the 24 new cases, with its frozen tests |
 | [`v22_disfraz95/`](v22_disfraz95/) | Dec 23 | The official fix in disguise on the 95 old cases |
-| [`v23_juez_viejos/`](v23_juez_viejos/) | from Dec 24 | The independent judge on the patches of the final paper: frozen tests, measurements and results, provisional until v24 |
-| [`v24_parches_a_medias/`](v24_parches_a_medias/) | from Dec 26 | Patches that the evaluator applied only in part (80 of the 1,355 model patches it counted as applied): scan, rules and analysis ready; the run with the whole patches is pending |
+| [`v23_juez_viejos/`](v23_juez_viejos/) | from Dec 24 | The independent judge on the patches of the final paper: frozen tests, measurements, results and the reading by hand of its disagreements |
+| [`v24_parches_a_medias/`](v24_parches_a_medias/) | from Dec 26 | Patches that the evaluator applied only in part (81 of the 1,367 model patches it counted as applied), measured whole |
 
 The records of v17, `agente_cc.tgz` and `agente_reeval.tgz`, stay at this level because two scripts fixed by hash read them from
 here: `v22_disfraz95/analisis_disfraz95.py` and `v23_juez_viejos/armar_parches.py`.

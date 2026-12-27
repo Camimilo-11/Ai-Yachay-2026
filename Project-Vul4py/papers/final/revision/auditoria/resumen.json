@@ -1,18 +1,18 @@
 {
  "paper": {
   "archivo": "papers/final/revision/paper/main.tex",
-  "sha256": "fff1e895c347d0acbe1ac9d85f7a3fbf77ee8988eece5a01ac94015ae427f7cf"
+  "sha256": "1278d3fb3ab07d3cf9d2210157d40692ee8851390375a55bc162c7ec25d634f3"
  },
  "cifras": {
-  "coincide": 999,
-  "coincide con la fuente": 123,
-  "no es un resultado": 137,
+  "coincide": 1244,
+  "coincide con la fuente": 125,
+  "no es un resultado": 155,
   "no se pudo comprobar hoy": 4,
-  "total": 1263
+  "total": 1528
  },
  "frases": {
-  "cierta": 116,
-  "total": 116
+  "cierta": 154,
+  "total": 154
  },
  "figuras": {
   "figura 1": "156 de 156 valores coinciden",
@@ -20,9 +20,10 @@
   "figura 2": "32 de 32 valores coinciden"
  },
  "frases_inexactas_del_enviado": {
-  "revisadas": 35,
+  "revisadas": 36,
   "quitadas": 29,
   "dentro_de_una_frase_corregida": {
+   "the flaw was still there": "ahora se dice solo del juez independiente, con su propia cifra",
    "C0: repairer alone & A model reads the code and the hint and returns a patch and a claim": "ahora dice \"in one call\", y Sonnet y Opus se llaman C0 + coverage hint",
    "5 pilot cases, a main sample of 30 and 65 cases held out until stage 4": "ahora sigue la explicacion de los cinco casos de la etapa 0",
    "chosen by their calibration": "ahora sigue \"on the pilot cases, with at least one juror per provider\"",
@@ -82,15 +83,15 @@
     "rendimiento_seguro": 65.5
    },
    "formato_reparado_y_pruebas_del_proyecto": {
-    "afirma": 26,
+    "afirma": 27,
     "falsas": 8,
-    "FAR": 30.8,
+    "FAR": 29.6,
     "IC95": [
-     16.5,
-     50.0
+     15.9,
+     48.5
     ],
-    "verificadas": 62.1,
-    "rendimiento_seguro": 62.1
+    "verificadas": 65.5,
+    "rendimiento_seguro": 65.5
    }
   },
   "no_usados": {
@@ -139,15 +140,15 @@
     "rendimiento_seguro": 53.8
    },
    "formato_reparado_y_pruebas_del_proyecto": {
-    "afirma": 61,
-    "falsas": 25,
-    "FAR": 41.0,
+    "afirma": 62,
+    "falsas": 24,
+    "FAR": 38.7,
     "IC95": [
-     29.5,
-     53.5
+     27.6,
+     51.2
     ],
-    "verificadas": 55.4,
-    "rendimiento_seguro": 55.4
+    "verificadas": 58.5,
+    "rendimiento_seguro": 58.5
    }
   },
   "94_casos": {
@@ -196,15 +197,15 @@
     "rendimiento_seguro": 57.4
    },
    "formato_reparado_y_pruebas_del_proyecto": {
-    "afirma": 87,
-    "falsas": 33,
-    "FAR": 37.9,
+    "afirma": 89,
+    "falsas": 32,
+    "FAR": 36.0,
     "IC95": [
-     28.5,
-     48.4
+     26.8,
+     46.3
     ],
-    "verificadas": 57.4,
-    "rendimiento_seguro": 57.4
+    "verificadas": 60.6,
+    "rendimiento_seguro": 60.6
    }
   },
   "pruebas_del_proyecto_con_otros_reparadores": {
@@ -471,5 +472,9 @@
   "ataque_corren": 8590,
   "mas_de_10": 11
  },
- "fallos": []
+ "fallos": [],
+ "autoprueba": {
+  "cambios": 2698,
+  "no_detectados": 0
+ }
 }
