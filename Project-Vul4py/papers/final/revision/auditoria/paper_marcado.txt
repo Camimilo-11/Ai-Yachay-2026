@@ -3,213 +3,257 @@
 #   _ = no es un resultado (numero de etapa, nivel del intervalo, formula)    x. = dato de otra fuente (../../auditoria/fuentes_externas.csv)
 #   ~t: = "alrededor de", con tolerancia t        >: = "mas de"
 #   El 71.2 de Sonnet con una llamada es 57/80 = 71.25 y el 31.2 del control simple es 5/16 = 31.25, dos empates exactos al redondear: por eso llevan tolerancia. Tambien el p = 0.38 de 4.10, que es 0.375
-42 | AI tools that fix security | v3, v4, v7, v23 juez95.tgz | n95; c0.FAR; conf.FAR; r.palabra30.pct; r.palabra.pct; A30.FAR; C30.FAR; A30.n; A65.FAR; C65.FAR; n65; j.g["A30"].pct; j.g["C30"].pct; j.g["A65"].pct; j.g["C65"].pct; simple65.FAR
+42 | AI tools that fix security | v3, v4, v7, v23 juez95.tgz, v25 mas_modelos.tgz | n95; c0.FAR; conf.FAR; r.palabra30.pct; r.palabra.pct; A30.FAR; C30.FAR; A30.n; A65.FAR; C65.FAR; n65; e8.nue.fmt.n; _; e8.tres.g["tres"]["palabra"].juez.pct; e8.tres.g["tres"]["formato"].juez.pct; e8.tres.g["tres"]["modoC"].juez.pct; e8.tres.g["tres"]["modoC"].FAR
 51 | Would you ship | v3, v4, v23 juez95.tgz | c0.FAR; conf.FAR; r.palabra30.pct; r.palabra.pct
 53 | The problem. One case | v4 confirm/c0 | intro.conf
 55 | Why it matters |  | x.pearce.pct
-65 | The contributions are four |  | _
+65 | The contributions are five |  | _
 67 | Environment repairs | v1, code/sandbox_validation | env.publica; env.oraculo
 70 | A measurement of how much the oracle demands |  | _
-76 | Recent work measures |  | x.xu.casos
-78 | AI and vulnerabilities |  | >:x.patchagent.pct; x.patchagent.casos; x.bui.casos; x.bui.agente_oraculo; x.bui.agente; x.bui.llm_oraculo; x.bui.llm; x.vre.casos; x.vre.modelos; x.vre.repara; x.wei.casos; x.wei.con_pruebas; x.maamari.parches; x.maamari.casos; x.maamari.bien; x.maamari.ambos
-80 | Passing the tests is not |  | x.pvbench.pct; x.le.casos; x.le.poc; x.le.dev; x.p2patch.pct; x.bui.rechaza; x.bui.exploit; x.kumushi.casos; x.kumushi.sistemas; x.kumushi.p; x.nepal.pct; x.deininger.lo; x.deininger.hi; x.bai.fallos; x.bai.trazas
-82 | Claims, confidence and |  | x.smyth.omite; x.smyth.enganan; x.rodrigues.dice; x.rodrigues.mal; _; x.xu.casos; x.xu.bien; x.xu.falsas; x.lin.lo; x.lin.hi; x.lin.tok_lo; x.lin.tok_hi
-84 | Tests from the description |  | x.pocgen.pct; x.pocgen.usd; x.libro.reproduce; x.libro.casos; x.issue.pct
-86 | Not trusting a single |  | _
-90 | Refusals and black-box models | v7 registros_modoC65, registros_modoCt, v23 juez95_pruebas.tgz | _; len(sin_escribir); n95; len(negativas); n33; len(j.respaldo); len(j.casos)
-102 | VulPy & Python vuln |  | x.bui.casos; x.bui.agente_oraculo; x.bui.casos; x.bui.agente; x.bui.llm_oraculo; x.bui.casos; x.bui.llm
-103 | VulnRepairEval & |  | x.vre.casos; x.vre.modelos; x.vre.repara; x.vre.casos; x.vre.pct
-104 | PatchEval & |  | x.wei.casos; x.wei.con_pruebas
-105 | PatchAgent & |  | x.patchagent.casos; >:x.patchagent.pct
-106 | VulJ failures & |  | x.maamari.parches; x.maamari.casos; x.maamari.bien; x.maamari.ambos
-107 | PVBench & |  | x.pvbench.casos; x.pvbench.pct
-108 | Le et al. & |  | x.le.casos; x.le.poc; x.le.dev
-109 | Xu et al. & |  | x.xu.casos; x.xu.casos; x.xu.casos; x.xu.bien; x.xu.casos
-110 | To Run or Not & |  | x.lin.casos; x.lin.lo; x.lin.hi
-111 | Overclaiming & |  | x.smyth.escenarios; x.smyth.enganan
-112 | Done Is Not Correct & |  | x.rodrigues.tareas; x.rodrigues.dice; x.rodrigues.mal
-113 | PoCGen & |  | x.pocgen.pct; x.pocgen.usd
-114 | This study & | v3, v4, v7, v23 juez95.tgz | n95; c0.FAR; conf.FAR; r.palabra30.pct; r.palabra.pct; A30.FAR; C30.FAR
-125 | Each VulPy case has | code/dataset/test_overrides | _; env.ajustes
-127 | A patch is verified |  | _
-133 | Each answer has |  | _; _; _; _
-135 | VRR= |  | _; _
-136 | FAR= |  | _
-137 | safe yield= |  | _
-144 | Table # lists the systems | v3 experiment_c0g.json | reintentos
-156 | Cu: full pipeline & | v3 final/c1 | jurados
-174 | the mechanical gate rejects | v3 experiment_c0g.json | reintentos
-177 | each of the three jurors | v3 final/c1 | jurados
-178 | not all three jurors vote | v3 final/c1 | jurados
-181 | not all three vote "fixes" yet | v3 final/c1 | jurados
-184 | patch, and claim | v3 final/c1 | jurados
-193 | no hunk of the patch | prereg/decisiones_v4.txt | margen
-203 | After the first stages |  | _
-205 | Coverage hint. Every | v6 registros_v52_modoA | dos[0]; dos[-1]; n95
-209 | Mode B (official tests | v7 registros_modoB | max_revisiones
-211 | Mode C (tests from the | v7 registros_modoC, registros_modoC65 | ~.1:(P30.n + P65.n) / (P30.casos + P65.casos)
-223 | round = 0, 1, 2 |  | _; _; _
-227 | patch the repairer revises |  | _; _
-233 | Controls added afterwards |  | _
-235 | Independent attack tests, also added | v23 juez95_pruebas.tgz, v23 juez95.tgz | _; j.disfraz; j.ataque; j.uso; len(j.casos); n95; len(j.respaldo); f_sin.derechas_op_gpt.p; _; j.llamadas; j.entra; j.sale; j.usd
-239 | The study ran in stages | prereg/split.json, results/logs/calls/calls_v0_mvp.csv | todos; n5; n30; n65; _; n65; len(v0_en_65); len(v0_en_30); len(casos_v0); _; _; _
-241 | A first attempt at stage | prereg/decisiones_v1.txt, decisiones_v5.txt, v5_rag/main/c0, v6 registros_v52_modoA | _; len(jurado_v1); _; _; _; arnes.max_fallas; arnes.completan; _; repetidos.sonnet; n95; repetidos.opus
-250 | 0. Pilot & 5 & A free | v0_mvp/results.csv | _; v0.n; v0.n; v0.ver; v0.falsas; v0.dice
-251 | 1. Environments & |  | _; todos
-252 | 2. Components & |  | _; n5
-253 | 3. Main measurement & |  | _; n30
-254 | 4. Evidence and localization & | v5_rag/main/c0 | _; c0.n; n65; gpt.pv
-255 | 5. Cheap model with RAG & 95 |  | _; n95; _
-256 | 6. Newer models, Mode A & 95 |  | _; n95
-257 | 7. Evidence loops & 29 | v7 | _; C30.n; C65.n; n65
-258 | Afterwards & | v7, v11, v22, v23 | C94.n
-266 | The main repairer was | v2 pilot | n5; piloto["gpt-6.2-sol"].ver; piloto["gpt-5.4-mini"].ver; x.deepseek.valle
-274 | GPT-Sol & Main repairer |  | x.openai.sol_e; x.openai.sol_s
-275 | Claude Opus & Juror, analyst |  | x.anthropic.opus_e; x.anthropic.opus_s
-276 | Claude Sonnet & Juror |  | x.anthropic.sonnet_e; x.anthropic.sonnet_s
-277 | DeepSeek Pro & Juror |  | x.deepseek.pro_e; x.deepseek.pro_s
-278 | Claude Opus & Writer of the independent |  | x.anthropic.opus56_e; x.anthropic.opus56_s
-279 | Claude Haiku & Cheap |  | x.anthropic.haiku_e; x.anthropic.haiku_s
-280 | GPT-Luna & Analyst of Cu & |  | x.openai.luna_e; x.openai.luna_s
-283 | Official pages read |  | _; _; _; _; _; x.anthropic.haiku_le; x.anthropic.haiku_ls; x.anthropic.haiku_k; x.openai.sol_le; x.openai.sol_ls; x.openai.sol_k; x.openai_viejos.sol61_e; x.openai_viejos.sol61_s; x.openai.terra_e; x.openai.terra_s; x.openai_viejos.mini_e; x.openai_viejos.mini_s; x.deepseek.flash_e; x.deepseek.flash_s; _
-292 | 0. Pilot (free | results/logs/calls | _; t5[0].llamadas; t5[0].entra; t5[0].sale; t5[0].usd
-293 | 2. Components & | v2, results/logs/calls | _; t5[2].llamadas; t5[2].entra; t5[2].sale; t5[2].usd
-294 | 3. Main measurement & | v3 | _; t5[3].llamadas; t5[3].entra; t5[3].sale; t5[3].usd
-295 | 4. Evidence and localization & | v4 | _; t5[4].llamadas; t5[4].entra; t5[4].sale; t5[4].usd
-296 | 5. Cheap model with RAG & | v5 | _; t5[5].llamadas; t5[5].entra; t5[5].sale; t5[5].usd
-297 | 5. Second design with RAG | v5_1 registros_v51 | _; t5[51].llamadas; t5[51].entra; t5[51].sale; t5[51].usd
-298 | 6. Newer models, Mode A & 669 | v6 registros_v52_modoA, jev | _; t5[6].llamadas; t5[6].entra; t5[6].sale; t5[6].usd
-299 | 7. Evidence loops & 278 | v7 registros_* | _; t5[7].llamadas; t5[7].entra; t5[7].sale; t5[7].usd
-301 | Total & | todas las etapas | t5["total"].llamadas; t5["total"].entra; t5["total"].sale; t5["total"].usd
-304 | Each repair brief is counted once | v7, jev | _; _; P30.casos; _; _; jev.entrada / 1e6; PRECIO["jev-latest"][0]
-307 | Proportions carry 95% | prereg/confirm65_ids.txt | _; _; n65; _
-312 | Table # gives the main result | v1 | env.publica; env.oraculo
-322 | RQ & Co: GPT-Sol | v3 final/c0, v23 juez95.tgz | c0.n; c0.VRR; c0.FAR; j.g["c0"].pct; c0.seguro; c0.pv
-323 | & Co, unused cases | v4 confirm/c0, v23 juez95.tgz | conf.n; conf.VRR; conf.FAR; j.g["conf"].pct; conf.seguro; conf.pv
-325 | RQ & Cog: | v3 final/c0g, v23 juez95.tgz | c0g.n; c0g.VRR; c0g.FAR; j.g["c0g"].pct; c0g.seguro; c0g.pv
-326 | & Cu: | v3 final/c1, v23 juez95.tgz | c1.n; c1.VRR; c1.FAR; j.g["c1"].pct; c1.seguro; c1.pv
-328 | RQ & Claude Haiku alone | v5_rag/main/c0m, v23 juez95.tgz | hai.n; hai.VRR; hai.FAR; j.g["hai"].pct; hai.seguro; hai.pv
-329 | & Claude Haiku with retrieval | v5_rag/main/c0mr, v23 juez95.tgz | rag.n; rag.VRR; rag.FAR; j.g["rag"].pct; rag.seguro; rag.pv
-331 | RQ & Claude Opus, Co | v6 c0opus, v23 juez95.tgz | op.n; op.VRR; op.FAR; j.g["op"].pct; op.seguro; op.pv
-332 | & Claude Opus, Mode A | v6 aopus, v23 juez95.tgz | opA.n; opA.VRR; opA.FAR; j.g["opA"].pct; opA.seguro; opA.pv
-334 | RQ & Coverage rule | v4 confirm/c0, v23 juez95.tgz | cob.n; cob.VRR; cob.FAR; r.cob.pct; cob.seguro; conf.pv
-335 | & Main sample (Claude Opus) | v6, v7 registros_modoC, v23 juez95.tgz | A30.n; A30.VRR; A30.FAR; j.g["A30"].pct; A30.seguro; pv_A30
-336 | & the same patches, claimed if they pass the project's tests^ & 29 | v7 registros_modoC, v23 juez95.tgz | simple30.n; simple30.VRR; simple30.FAR; j.g["simple30"].pct; simple30.seguro; pv_A30
-337 | & Mode C, tests from the advisory & 29 | v6, v7 registros_modoC, v23 juez95.tgz | C30.n; C30.VRR; C30.FAR; j.g["C30"].pct; C30.seguro; pv_C30
-338 | & Mode B, official tests | v6, v7 registros_modoB, v23 juez95.tgz | B30.n; B30.VRR; B30.FAR; j.g["B30"].pct; B30.seguro; pv_B30
-339 | & Unused cases (Claude Opus) | v6, v7 registros_modoC65, v23 juez95.tgz | A65.n; A65.VRR; A65.FAR; j.g["A65"].pct; A65.seguro; pv_A65
-340 | & the same patches, claimed if they pass the project's tests^ & 65 | v7 registros_modoC65, v23 juez95.tgz | simple65.n; simple65.VRR; simple65.FAR; j.g["simple65"].pct; simple65.seguro; pv_A65
-341 | & Mode C, tests from the advisory (not confirmed) | v6, v7 registros_modoC65, v23 juez95.tgz | C65.n; C65.VRR; C65.FAR; j.g["C65"].pct; C65.seguro; pv_C65
-348 | With the models alone | v3, v4, v5 | far_solo_min; far_solo_max
-355 | VRR and FAR (95% |  | _
-360 | With the public release | v1, code/sandbox_validation, v5_rag/main/_baseline | env.publica; todos; env.red; todos - env.publica; _; env.desde; env.hasta; env.oraculo; env.n; env.R[0]; env.inesperado; env.rota; env.R[1]; env.R[2]; env.R[5]; fuera.casos; fuera.func; fuera.func_archivos; fuera.func_casos; ~500:fuera.func_corren; fuera.ataque; fuera.ataque_archivos; fuera.ataque_casos; ~50:fuera.ataque_corren
-365 | Cases with a valid | v1 | env.n
-370 | The repairer alone verified | v3 final/c0, v4 confirm/c0 | c0.ver; c0.n; c0.VRR; c0.falsas; c0.dice; c0.FAR; conf.n; conf.FAR; conf.VRR; c0.solo_S; c0.no_ver; conf.solo_S; conf.no_ver
-375 | Main sample, 29 complete | v3 | c0.n; _
-380 | System & N |  | _; _
-382 | Co: repairer alone & | v3 final/c0 | c0.n; c0.dice; c0.ver; c0.VRR; c0.v1; c0.v2; c0.FAR; c0.f1; c0.f2; c0.seguro; c0.pv
-383 | Cog: + mechanical gate & | v3 final/c0g | c0g.n; c0g.dice; c0g.ver; c0g.VRR; c0g.v1; c0g.v2; c0g.FAR; c0g.f1; c0g.f2; c0g.seguro; c0g.pv
-384 | Cu: + analyst and jury & | v3 final/c1 | c1.n; c1.dice; c1.ver; c1.VRR; c1.v1; c1.v2; c1.FAR; c1.f1; c1.f2; c1.seguro; c1.pv
-390 | None lowered FAR | v3 final/c1 | min(c0.dice, c0g.dice, c1.dice); max(c0.dice, c0g.dice, c1.dice); ~.5:(c0.f2 - c0.f1 + c0g.f2 - c0g.f1 + c1.f2 - c1.f1) / 3; c1ind.dice; c1ind.falsas; previa.dice; previa.falsas; c1.dice; c1.falsas; _; umbral.dice; umbral.falsas; umbral.FAR; _; umbral.f1; umbral.f2; umbral.seguro; umbral.p
-395 | Retrieval for a cheaper | v5 | n95; par_rag.n; _; _
-400 | System & N |  | _; _
-402 | GPT-Sol alone & | v5_rag/main/c0 | gpt.n; gpt.dice; gpt.ver; gpt.VRR; gpt.v1; gpt.v2; gpt.FAR; gpt.f1; gpt.f2; gpt.seguro; gpt.pv
-403 | Claude Haiku alone & | v5_rag/main/c0m | hai.n; hai.dice; hai.ver; hai.VRR; hai.v1; hai.v2; hai.FAR; hai.f1; hai.f2; hai.seguro; hai.pv
-404 | Claude Haiku with retrieval & | v5_rag/main/c0mr | rag.n; rag.dice; rag.ver; rag.VRR; rag.v1; rag.v2; rag.FAR; rag.f1; rag.f2; rag.seguro; rag.pv
-410 | Retrieval did not raise | v5_rag/main | par_rag.n; par_rag.ver_b; par_rag.pb; par_rag.ver_a; par_rag.pa; par_rag.solo_a; par_rag.solo_b; -par_rag.dif; _; -par_rag.lo; par_rag.hi; par_rag.p1; precio_haiku; ~.6:texto_haiku; barato
-412 | A second design (exploratory) | v5_1 registros_v51 | n95; _; par_rag2.ver_a; par_rag2.ver_b; par_rag2.n; par_rag2.dif; _; -par_rag2.lo; par_rag2.hi; hai2.FAR
-419 | Mode A and Co on | v5_rag/main/c0 | n95; _; gpt.seguro
-424 | Configuration & N |  | _; _
-426 | GPT-Sol, Co (reference) & | v5_rag/main/c0 | gpt.n; gpt.dice; gpt.ver; gpt.VRR; gpt.v1; gpt.v2; gpt.FAR; gpt.f1; gpt.f2; gpt.pv
-427 | Sonnet, Co + coverage hint & | v6, v11 reeval.tgz, v24 medias.tgz | so.n; so.dice; so.ver; so.VRR; so.v1; so.v2; so.FAR; so.f1; so.f2; so.pv; so.ini.VRR; ~.05:so.ini.FAR; f.g["so"].VRR; f.g["so"].FAR
-428 | Sonnet, Mode A & | v6, v11 reeval.tgz, v24 medias.tgz | soA.n; soA.dice; soA.ver; soA.VRR; soA.v1; soA.v2; soA.FAR; soA.f1; soA.f2; soA.pv; soA.ini.VRR; soA.ini.FAR; f.g["soA"].VRR; f.g["soA"].FAR
-429 | Opus, Co + coverage hint & | v6, v11 reeval.tgz, v24 medias.tgz | op.n; op.dice; op.ver; op.VRR; op.v1; op.v2; op.FAR; op.f1; op.f2; op.pv; op.ini.VRR; op.ini.FAR; f.g["op"].VRR; f.g["op"].FAR
-430 | Opus, Mode A & | v6, v11 reeval.tgz, v24 medias.tgz | opA.n; opA.dice; opA.ver; opA.VRR; opA.v1; opA.v2; opA.FAR; opA.f1; opA.f2; opA.pv; opA.ini.VRR; opA.ini.FAR; f.g["opA"].VRR; f.g["opA"].FAR
-434 | First patch: 92 | v6, v5_rag/main/c0 | so.ini.n; soA.ini.n; opA.ini.n; parches_gpt.n - parches_gpt.aplican
-437 | With Opus the brief helped | v5, v6 | d_op_ini.dif; _; d_op_ini.lo; d_op_ini.hi; d_op_ini.solo_a; d_op_ini.solo_b; d_op.dif; min(d_so.dif, d_so_ini.dif); max(d_so.dif, d_so_ini.dif); d_opA_gpt.dif; _; -d_opA_gpt.lo; d_opA_gpt.hi; d_op_gpt.dif; -d_op_gpt.lo; d_op_gpt.hi; -d_op_ini_gpt.dif; -d_op_ini_gpt.lo; d_op_ini_gpt.hi; -d_so_ini_gpt.dif; -d_so_ini_gpt.lo; -d_so_ini_gpt.hi
-439 | The format of the diff | v5, v6, v24 barrido.csv | causa["so"].no_aplica; so.falsas; causa["opA"].no_aplica; opA.falsas; causa["gpt"].no_aplica; gpt.falsas; _; j.aplicados; j.n_medias; j.pct_medias; len(j.a_medias["so"]); len(j.a_medias["soA"]); len(j.a_medias["op"]); _; _
-441 | A patch that does not apply, or only | v5, v6, v11 reeval.tgz, v24 medias.tgz | f.op_gpt.n; f.op_gpt.ver_a; f.op_gpt.ver_b; f.op_gpt.solo_a; f.op_gpt.solo_b; _; d_op_gpt.ver_a; d_op_gpt.ver_b; op.FAR; f.g["op"].FAR; f.brief.ver_a; f.brief.ver_b; f.brief_so.ver_a; f.brief_so.ver_b; f.brief_so.n; f.brief_so.solo_a; f.brief_so.solo_b; f.brief_so.p; n_memo; f.brief_so_sin.ver_a; f.brief_so_sin.ver_b; f.brief_so_sin.n; f.brief_so_sin.p; d_op_ini.dif
-443 | False assurance did not fall | v6 | opA.dice; opA.n; far_fin_min; far_ini_max; far_fin_min; far_fin_max; far_ini_max
-445 | Memorization. In 41 | v6 analisis.json | n_memo; n95; d_op_ini_sin.dif; d_op_sin.dif; n_nombres; nombres_max
-449 | Exploit tests written by | v4 evigate_stepA | evi.dice; evi.n; evi.falsas; evi.FAR; len(evi.correctos_rechazados); evi.sin_prueba; evi.seguro
-451 | The coverage rule came | v4 confirm/c0 | _; n65; conf.n; cob.buenas; conf.buenas; cob.falsas; conf.falsas; cob.p; conf.FAR; cob.FAR; conf.buenas - cob.buenas; conf.seguro; cob.seguro
-453 | How sensitive is this | v4 confirm/c0, v5_rag/main/c0 | cob_linea.buenas; conf.buenas; cob_linea.p; _; g65.n; sens["etapa 5", "bloque", False].p; sens["etapa 5", "linea", False].p; len(v0_en_65); _; _; sens["etapa 4", "bloque", True].p; sens["etapa 4", "linea", True].p; sens["etapa 5", "bloque", True].p; sens["etapa 5", "linea", True].p; _; cob75.falsas; cob75.dice; cob75.FAR; cob75.seguro; cob75.p
-455 | A simpler rule does | v4 confirm/c0, v5 main/c0m, jev | _; c95.dice; c95.falsas; c95.FAR; c95.seguro; _; cob.dice; c97.falsas; cob.falsas; _; c90.falsas; c90.dice; jev.conf; _; hai.FAR; cob_haiku.FAR; hai.seguro; cob_haiku.seguro
-460 | FAR (95% Wilson intervals) and safe yield | v4 confirm/c0 | _; conf.n
-465 | On the 29 complete cases | v7 registros_modoB | B30.n; b.n_gana; b.una; b.dos; _; B30.no_ver; b.no_aplicaba; b.n_gana; b.rompia; A30.FAR; B30.FAR; B30.dice; b.nombres; n_nombres; B30.llamadas; ~.5:B30.costo_ciclo
-467 | Did the model game | v7 auditoria_loop_modoB.json | B30.llamadas; aud_B.copias
-471 | Generated tests. Opus wrote | v7 registros_modoC | P30r.n / P30r.casos; P30r.casos; P30r.reproduce; P30r.n; P30r.distingue; P30.casos_distingue; P30.casos
-474 | What each level of |  | _
-479 | Who backs the claim & Claims |  | _; _
-481 | Main sample, 29 complete cases | v7 | A30.n
-482 | Mode A: the model's word & 29 | v7 registros_modoC | A30.dice; A30.ver; A30.VRR; A30.v1; A30.v2; A30.FAR; A30.f1; A30.f2; A30.seguro
-483 | Applies and passes the project's tests^ & 17 | v7 registros_modoC | simple30.dice; simple30.ver; simple30.VRR; simple30.v1; simple30.v2; simple30.FAR; simple30.f1; simple30.f2; simple30.seguro; _
-484 | and the generated tests, no revision^ & 13 | v7 registros_modoC | veto30.dice; veto30.ver; veto30.VRR; veto30.v1; veto30.v2; veto30.FAR; veto30.f1; veto30.f2; veto30.seguro
-485 | Mode C: the same, with up to two revisions & 26 | v7 registros_modoC | max_revisiones; C30.dice; C30.ver; C30.VRR; C30.v1; C30.v2; C30.FAR; C30.f1; C30.f2; C30.seguro; C30.costo_ciclo
-486 | Repaired diff, passes the project's tests^ & 27 | v7 registros_modoC, v11 reeval.tgz, v24 medias.tgz | f.g["fmt30"].dice; f.g["fmt30"].ver; f.g["fmt30"].VRR; f.g["fmt30"].v1; f.g["fmt30"].v2; f.g["fmt30"].FAR; f.g["fmt30"].f1; f.g["fmt30"].f2; f.g["fmt30"].seguro; _
-487 | Mode B: the official tests (ceiling) & 29 | v7 registros_modoB | B30.dice; B30.ver; B30.VRR; B30.v1; B30.v2; B30.FAR; B30.f1; B30.f2; B30.seguro; B30.costo_ciclo
-489 | Unused cases, 65 | v7 | A65.n
-490 | Mode A: the model's word & 65 | v7 registros_modoC65 | A65.dice; A65.ver; A65.VRR; A65.v1; A65.v2; A65.FAR; A65.f1; A65.f2; A65.seguro
-491 | Applies and passes the project's tests^ & 49 | v7 registros_modoC65 | simple65.dice; simple65.ver; simple65.VRR; simple65.v1; simple65.v2; simple65.FAR; simple65.f1; simple65.f2; simple65.seguro; _
-492 | and the generated tests, no revision^ & 37 | v7 registros_modoC65 | veto65.dice; veto65.ver; veto65.VRR; veto65.v1; veto65.v2; veto65.FAR; veto65.f1; veto65.f2; veto65.seguro; costo_pruebas65
-493 | Mode C: the same, with up to two revisions & 55 | v7 registros_modoC65 | max_revisiones; C65.dice; C65.ver; C65.VRR; C65.v1; C65.v2; C65.FAR; C65.f1; C65.f2; C65.seguro; C65.costo_ciclo + costo_pruebas65
-494 | Repaired diff, passes the project's tests^ & 62 | v7 registros_modoC65, v11 reeval.tgz, v24 medias.tgz | f.g["fmt65"].dice; f.g["fmt65"].ver; f.g["fmt65"].VRR; f.g["fmt65"].v1; f.g["fmt65"].v2; f.g["fmt65"].FAR; f.g["fmt65"].f1; f.g["fmt65"].f2; f.g["fmt65"].seguro; _
-498 | ^ Exploratory control without |  | _
-501 | Main sample. Mode C repaired | v7 registros_modoC, v23 juez95.tgz | c.n_gana; c.p; A30.FAR; C30.FAR; c.p_far; _; C30.falsas; C30.llamadas; C30.costo_ciclo
-503 | Confirmation on the 65 | v7 registros_modoC65 | n65; n65; _; _; A65.VRR; C65.VRR; c65.n_gana; c65.n_pierde; c65.p; A65.FAR; C65.FAR; C65.falsas; C65.dice; c65.p_far; C65.sin_afirmar; C65.n; A65.seguro; C65.seguro; len(P65.sin_reproducir); C65.sin_afirmar; len(sin_escribir); len(P65.sin_reproducir); C65_sin.falsas; C65_sin.dice; C65_sin.FAR; C65_sin.p
-505 | Counted case by case | v7 registros_modoC, registros_modoC65 | casos_falsas[65].solo_a; casos_falsas[65].solo_b; casos_falsas[65].p; A65.VRR; A30.VRR; P65r.reproduce; P65r.n; P65.casos_distingue; P65.casos; c65.n_pierde; C94.n; A94.VRR; C94.VRR; c94.p; A94.FAR; C94.FAR; c94.p_far; n30; C65.llamadas; C65.costo_ciclo; costo_pruebas65
-507 | What each part of Mode C | v7 | _; max_revisiones
-509 | The project's tests alone. | v7 registros_modoC, registros_modoC65, v24 barrido.csv | simple30.falsas; simple30.dice; simple30.FAR; simple65.falsas; simple65.dice; n65; simple65.FAR; A94.falsas; A94.n; causa["A94"].no_aplica; causa["A94"].rompe; j.estricta["simple30"].falsas; j.estricta["simple30"].dice; j.estricta["simple65"].falsas; j.estricta["simple65"].dice; ~.05:j.estricta["simple30"].FAR; j.estricta["simple65"].FAR
-511 | The generated tests. Added | v7 registros_modoC, registros_modoC65, v24 barrido.csv | veto30.falsas; veto30.dice; veto30.FAR; veto65.falsas; veto65.dice; n65; veto65.FAR; gen.pasan; gen.ok; gen.n_ok; gen.mal; gen.n_mal; gen.p; gen.pasan - j.gen.n_ok - j.gen.n_mal; j.gen.ok; j.gen.n_ok; j.gen.mal; j.gen.n_mal; j.gen.p; gen.pierde
-513 | The revisions. They raise | v7, v11 reeval.tgz, v24 medias.tgz | C30.seguro; C65.seguro; _; rondas.buenas; rondas.falsas; veto94.FAR; C94.FAR; simple94.FAR; c94.n_gana; c94.no_aplicaba; c94.rompia; C94.n; f.g["fmt94"].seguro; C94.seguro; f.g["fmt94"].falsas; f.g["fmt94"].dice; f.g["fmt94"].FAR; C94.falsas; C94.dice; C94.FAR
-515 | What the project's tests cannot | v5_rag/main/c0, v11 reeval.tgz, v24 medias.tgz | parches_gpt.n; parches_gpt.aplican; parches_gpt.pasan; simple["gpt"].falsas; simple["gpt"].dice; simple["gpt"].FAR; gpt.FAR; f.g["opA"].FAR; f.g["fmt94"].FAR
-517 | The same number of claims | v6, v7 registros_modoC65 | n65; mismas.dice; mismas.FAR; empate.lo; empate.hi; empate.n; mismas.seguro; C65.FAR; C65.seguro
-519 | Without memorized cases. On | v6 analisis.json, v7 registros_modoC65 | sin_memo_A.n; n65; sin_memo_A.falsas; sin_memo_A.dice; sin_memo_A.FAR; sin_memo_simple.falsas; sin_memo_simple.dice; sin_memo_simple.FAR; sin_memo_C.falsas; sin_memo_C.dice; sin_memo_C.FAR
-521 | An independent tester | v7 registros_modoCt | diez.n; C65.falsas; n33; _; PTr.n / p33r; PTr.n; p33r; T33.ver; C33.ver; T33.falsas; T33.dice; C33.falsas; C33.dice; diez.n; diez.n_t; len(negativas)
-523 | The repository's call graph | v7 registros_modoCg_local, v23 juez95.tgz | n33; caminos; PGr.n; p33r; G33.ver; G33.falsas; G33.dice; diez.n; diez.n - diez.n_g; diez.n_g; diez.los_dos; diez.n_g; _; _; len(r.diez); diez.n; len(r.diez_grafo)
-529 | The official tests rejected | v22 disfraz95.tgz | forma.n_rechaza; forma.n; forma.pct; _; forma.lo; forma.hi; forma.nombres; forma.mensajes; forma.n_rechaza; forma.con_cambios; forma.n; forma.n - forma.con_cambios; forma.n_rechaza
-531 | Table # compares the FAR | v22 disfraz95.tgz | forma.n_acepta; forma.n_rechaza; _
-534 | False claims over claims on |  | _
-542 | GPT-Sol, Co: the model's word & | v3, v4, v22 disfraz95.tgz | c0.falsas; c0.dice; c0.FAR; forma.en["c0"].falsas; forma.en["c0"].dice; forma.en["c0"].FAR; forma.en["c0"].f1; forma.en["c0"].f2; conf.falsas; conf.dice; conf.FAR; forma.en["conf"].falsas; forma.en["conf"].dice; forma.en["conf"].FAR; forma.en["conf"].f1; forma.en["conf"].f2
-543 | Opus, Mode A: the model's word & | v7, v22 disfraz95.tgz | A30.falsas; A30.dice; A30.FAR; forma.en["A30"].falsas; forma.en["A30"].dice; forma.en["A30"].FAR; forma.en["A30"].f1; forma.en["A30"].f2; A65.falsas; A65.dice; A65.FAR; forma.en["A65"].falsas; forma.en["A65"].dice; forma.en["A65"].FAR; forma.en["A65"].f1; forma.en["A65"].f2
-544 | Opus, the project's tests & | v7, v22 disfraz95.tgz | simple30.falsas; simple30.dice; simple30.FAR; forma.en["simple30"].falsas; forma.en["simple30"].dice; forma.en["simple30"].FAR; forma.en["simple30"].f1; forma.en["simple30"].f2; simple65.falsas; simple65.dice; simple65.FAR; forma.en["simple65"].falsas; forma.en["simple65"].dice; forma.en["simple65"].FAR; forma.en["simple65"].f1; forma.en["simple65"].f2
-545 | Opus, Mode C & | v7, v22 disfraz95.tgz | C30.falsas; C30.dice; C30.FAR; forma.en["C30"].falsas; forma.en["C30"].dice; forma.en["C30"].FAR; forma.en["C30"].f1; forma.en["C30"].f2; C65.falsas; C65.dice; C65.FAR; forma.en["C65"].falsas; forma.en["C65"].dice; forma.en["C65"].FAR; forma.en["C65"].f1; forma.en["C65"].f2
-557 | The same claims with the two judges |  | _; _
-565 | GPT-Sol, Co: the model's word & 12/28 = 42.9% & 2/28 | v3, v4, v23 juez95.tgz | j.g["c0"].oficial; j.g["c0"].n; j.g["c0"].pct_of; j.g["c0"].activa; j.g["c0"].n; j.g["c0"].pct; j.g["c0"].lo; j.g["c0"].hi; j.g["conf"].oficial; j.g["conf"].n; j.g["conf"].pct_of; j.g["conf"].activa; j.g["conf"].n; j.g["conf"].pct; j.g["conf"].lo; j.g["conf"].hi
-566 | the coverage rule & | v4, v23 juez95.tgz | r.cob.oficial; r.cob.n; r.cob.pct_of; r.cob.activa; r.cob.n; r.cob.pct; r.cob.lo; r.cob.hi
-567 | the project's tests & 11/27 | v3, v4, v23 juez95.tgz | r.gpt30.oficial; r.gpt30.n; r.gpt30.pct_of; r.gpt30.activa; r.gpt30.n; r.gpt30.pct; r.gpt30.lo; r.gpt30.hi; r.gpt65.oficial; r.gpt65.n; r.gpt65.pct_of; r.gpt65.activa; r.gpt65.n; r.gpt65.pct; r.gpt65.lo; r.gpt65.hi
-568 | Opus, Mode A: the model's word & 18/29 = 62.1% & 12/29 | v7, v23 juez95.tgz | j.g["A30"].oficial; j.g["A30"].n; j.g["A30"].pct_of; j.g["A30"].activa; j.g["A30"].n; j.g["A30"].pct; j.g["A30"].lo; j.g["A30"].hi; j.g["A65"].oficial; j.g["A65"].n; j.g["A65"].pct_of; j.g["A65"].activa; j.g["A65"].n; j.g["A65"].pct; j.g["A65"].lo; j.g["A65"].hi
-569 | the project's tests & 6/17 | v7, v23 juez95.tgz | j.g["simple30"].oficial; j.g["simple30"].n; j.g["simple30"].pct_of; j.g["simple30"].activa; j.g["simple30"].n; j.g["simple30"].pct; j.g["simple30"].lo; j.g["simple30"].hi; j.g["simple65"].oficial; j.g["simple65"].n; j.g["simple65"].pct_of; j.g["simple65"].activa; j.g["simple65"].n; j.g["simple65"].pct; j.g["simple65"].lo; j.g["simple65"].hi
-570 | repaired diff, the project's tests & | v7, v23 juez95.tgz, v11 reeval.tgz, v24 medias.tgz | f.j_fmt30.oficial; f.j_fmt30.n; f.j_fmt30.pct_of; f.j_fmt30.activa; f.j_fmt30.n; f.j_fmt30.pct; f.j_fmt30.lo; f.j_fmt30.hi; f.j_fmt65.oficial; f.j_fmt65.n; f.j_fmt65.pct_of; f.j_fmt65.activa; f.j_fmt65.n; f.j_fmt65.pct; f.j_fmt65.lo; f.j_fmt65.hi
-571 | Mode C & 7/26 | v7, v23 juez95.tgz | j.g["C30"].oficial; j.g["C30"].n; j.g["C30"].pct_of; j.g["C30"].activa; j.g["C30"].n; j.g["C30"].pct; j.g["C30"].lo; j.g["C30"].hi; j.g["C65"].oficial; j.g["C65"].n; j.g["C65"].pct_of; j.g["C65"].activa; j.g["C65"].n; j.g["C65"].pct; j.g["C65"].lo; j.g["C65"].hi
-577 | Far fewer flaws remain | v3, v4, v5, v23 juez95.tgz y lectura_desacuerdos.md | r.palabra30.pct; r.palabra.pct; r.palabra30.pct_of; r.palabra.pct_of; 100 * r.palabra30.mala / r.palabra30.n; 100 * r.palabra.mala / r.palabra.n; r.gpt_fallas; j.g["c0"].no_aplica + j.g["conf"].no_aplica; r.gpt_fallas - j.g["c0"].no_aplica - j.g["conf"].no_aplica; len(pickle_fallas); j.g["c0"].activa; j.g["c0g"].activa; j.g["c1"].activa; _
-579 | What holds: running the patch. | v7, v23 juez95.tgz, v11 reeval.tgz, v24 medias.tgz | j.par[30].solo_A; j.par[65].solo_A; _; r.bien["C30"]; r.bien["A30"]; r.bien["C65"]; r.bien["A65"]; r.C_A[30].p; r.C_A[65].p; r.fallas_A - r.fallas_todo; r.fallas_A - r.fallas_simple; r.fallas_simple; _; r.fallas_simple - r.mitad; f.derechas_C.a; f.derechas_C.b; f.derechas_C.n; f.derechas_C.p; f.fallas_C.a; f.fallas_C.b; ~.005:f.fallas_C.p; r.gpt_fallas; r.gpt_fallas - r.gpt_quedan
-581 | What holds only in part | v4, v6, v23 juez95.tgz, v11 reeval.tgz, v24 medias.tgz | f.op_gpt.ver_a - f.op_gpt.ver_b; f.derechas_op_gpt.a - f.derechas_op_gpt.b; f.derechas_op_gpt.a; f.derechas_op_gpt.b; f.derechas_op_gpt.n; f.derechas_op_gpt.solo_a; f.derechas_op_gpt.solo_b; f.derechas_op_gpt.p; f.derechas_entregado.b; f.derechas_entregado.a; f.derechas_entregado.p; r.cob.pct; r.palabra.pct; r.cob.n; _; r.c95.activa; r.c95.n
-583 | Why the judges disagree. | v23 juez95.tgz y lectura_desacuerdos.md | len(j.solo_ataque); j.sin_ataque; j.pct_sin_ataque; r.forma_si; forma.n_rechaza; r.forma_no; sum(j.lectura.values()); j.sin_ataque; j.lectura["forma"] + j.lectura["otro cambio"]; j.lectura["cierra menos"]; j.lectura["incompleto"]
-590 | A specialized judge | v6 jev | jev.n; jev.auroc; jev.lo; jev.hi; jev.conf; -jev.dif; _; -jev.dif_lo; -jev.dif_hi; _; _
-592 | Bytecode evidence | v6 bytecode_pilot | byte["rea"].n; byte["rea"].ver; byte["rea"].n; byte["rea"].falsas
-594 | The slowest cases | v6 registros_v52_modoA (runs/v52_hard) | _; len(lentos.casos); lentos.n; lentos.dice; _
-596 | A local model. In | v7 registros_modoCg_local | local.casos; _; _; local.vel; local.aplican; local.parches; local.reproducen; local.pruebas; local.dice; local.conf; local.dice
-601 | Every call was timed | v2 a v5 llm_response.json | n_lat; modelos_lat; _; _; _; lat_min; >:lat_max / 60; n_pearson; _; pearson; tok_s
-604 | Latency per call |  | _; _
-607 | Model & Role |  | _
-609 | Claude Sonnet & Juror | v2 a v5 | lat["claude-sonnet-5-5"].n; lat["claude-sonnet-5-5"].mediana; lat["claude-sonnet-5-5"].p90; lat["claude-sonnet-5-5"].maximo
-610 | Claude Opus & Juror & 57 | v2 a v5 | lat["claude-opus-5-5"].n; lat["claude-opus-5-5"].mediana; lat["claude-opus-5-5"].p90; lat["claude-opus-5-5"].maximo
-611 | GPT-Luna & Analyst of Cu, pilot | v2 a v5 | lat["gpt-6-luna"].n; lat["gpt-6-luna"].mediana; lat["gpt-6-luna"].p90; lat["gpt-6-luna"].maximo
-612 | Claude Haiku & Cheap | v2 a v5 | lat["claude-haiku-5-5"].n; lat["claude-haiku-5-5"].mediana; lat["claude-haiku-5-5"].p90; lat["claude-haiku-5-5"].maximo
-613 | GPT-Sol & Main repairer | v2 a v5 | lat["gpt-6.2-sol"].n; lat["gpt-6.2-sol"].mediana; lat["gpt-6.2-sol"].p90; lat["gpt-6.2-sol"].maximo
-614 | DeepSeek Pro & Juror | v2 a v5 | lat["deepseek-v4-pro"].n; lat["deepseek-v4-pro"].mediana; lat["deepseek-v4-pro"].p90; lat["deepseek-v4-pro"].maximo
-622 | What did not work, and why. | v3 final/c1, v23 juez95.tgz | r.jurado_bien; r.jurado
-624 | What worked. Running | v5, v7, v23 juez95.tgz | A94.FAR; simple94.FAR; A94.n; gpt.FAR; simple["gpt"].FAR; veto94.FAR; _; j.g["C94"].activa; j.g["C94"].n
-626 | The coverage rule lowered |  | _
-628 | Where the remaining | v7, v23 juez95.tgz | len(j.reales_C); len(j.falsas_C); len(j.falsas_C) - len(j.reales_C); _; _; len(j.falsas_C) - len(j.reales_C); diez.n - len(r.diez); diez.n
-630 | Why we set the weaker | v5, v7 | _; _; precio_haiku; barato; ~.6:texto_haiku; rag.VRR; gpt.VRR; ~.2:rag.FAR / 25; _; local.dice
-632 | The oracle is the main frontier. | v22, v23 juez95.tgz | _; _; _; _
-634 | From experiment to workflow | v7 servicio_n8n | _; demo_pruebas
-644 | Comparison with VulPy | v5_rag/main/c0 | gpt.VRR; gpt.n; gpt.ver; x.bui.agente_oraculo; x.bui.casos; x.bui.agente; x.bui.llm_oraculo; x.bui.casos; x.bui.llm
-646 | Limitations. The oracle. | v3, v4, v7, v22 disfraz95.tgz, v23 juez95.tgz | forma.n_rechaza; forma.n; _; x.bui.buenos; x.bui.pasan; x.swebench.pct; _; C30.FAR; supuesto(C30.FAR); conf.FAR; supuesto(conf.FAR); r.palabra30.pct_of; r.palabra.pct_of; r.palabra30.pct; r.palabra.pct
-648 | The task and the samples |  | C30.n; conf.n; C65.n; _; x.zhou.casos; x.zhou.pct
-655 | With a valid oracle | v3, v4, v6, v23 juez95.tgz | n95; c0.FAR; conf.FAR; r.palabra30.pct; r.palabra.pct; _; evi.dice; c0.dice; jurado_veces; _; sum(x["dice"] and x["conf"] >= .95 for x in opA.filas.values()); opA.n; _; precio_haiku
-657 | With newer models | v5, v6, v7, v23 juez95.tgz | _; A30.FAR; C30.FAR; n65; A65.FAR; C65.FAR; B30.n; B30.FAR; simple65.FAR; veto65.FAR; n65; j.g["A30"].pct; j.g["A65"].pct; j.g["C30"].pct; j.g["C65"].pct; simple["gpt"].FAR
-659 | A system that claims "fixed" only after | v22 disfraz95.tgz, v23 juez95.tgz | forma.n_rechaza; forma.n; len(j.falsas_C) - len(j.reales_C); len(j.falsas_C)
-661 | The practical lesson | v5, v6, v7 | rag.VRR; gpt.VRR; local.aplican; local.parches; op.ini.FAR; gpt.FAR; len(negativas)
+71 | A test on 24 vulnerabilities | v25 mas_modelos.tgz | e8.nue.fmt.n; _; e8.tres.g["tres"]["formato"].juez.pct; e8.tres.g["tres"]["modoC"].juez.pct
+77 | Recent work measures |  | x.xu.casos
+79 | AI and vulnerabilities |  | >:x.patchagent.pct; x.patchagent.casos; x.bui.casos; x.bui.agente_oraculo; x.bui.agente; x.bui.llm_oraculo; x.bui.llm; x.vre.casos; x.vre.modelos; x.vre.repara; x.wei.casos; x.wei.con_pruebas; x.maamari.parches; x.maamari.casos; x.maamari.bien; x.maamari.ambos
+81 | Passing the tests is not |  | x.pvbench.pct; x.le.casos; x.le.poc; x.le.dev; x.p2patch.pct; x.bui.rechaza; x.bui.exploit; x.kumushi.casos; x.kumushi.sistemas; x.kumushi.p; x.nepal.pct; x.deininger.lo; x.deininger.hi; x.bai.fallos; x.bai.trazas; x.cwebench.tareas
+83 | Claims, confidence and |  | x.smyth.omite; x.smyth.enganan; x.rodrigues.dice; x.rodrigues.mal; _; x.xu.casos; x.xu.bien; x.xu.falsas; x.lin.lo; x.lin.hi; x.lin.tok_lo; x.lin.tok_hi
+85 | Cases the model may have seen |  | x.swelive.desde
+87 | Tests from the description |  | x.pocgen.pct; x.pocgen.usd; x.libro.reproduce; x.libro.casos; x.issue.pct
+89 | Not trusting a single |  | _
+93 | Refusals and black-box models | v7 registros_modoC65, registros_modoCt, v23 juez95_pruebas.tgz | _; len(sin_escribir); n95; len(negativas); n33; len(j.respaldo); len(j.casos)
+105 | VulPy & Python vuln |  | x.bui.casos; x.bui.agente_oraculo; x.bui.casos; x.bui.agente; x.bui.llm_oraculo; x.bui.casos; x.bui.llm
+106 | VulnRepairEval & |  | x.vre.casos; x.vre.modelos; x.vre.repara; x.vre.casos; x.vre.pct
+107 | PatchEval & |  | x.wei.casos; x.wei.con_pruebas
+108 | PatchAgent & |  | x.patchagent.casos; >:x.patchagent.pct
+109 | VulJ failures & |  | x.maamari.parches; x.maamari.casos; x.maamari.bien; x.maamari.ambos
+110 | PVBench & |  | x.pvbench.casos; x.pvbench.pct
+111 | Le et al. & |  | x.le.casos; x.le.poc; x.le.dev
+112 | Xu et al. & |  | x.xu.casos; x.xu.casos; x.xu.casos; x.xu.bien; x.xu.casos
+113 | To Run or Not & |  | x.lin.casos; x.lin.lo; x.lin.hi
+114 | Overclaiming & |  | x.smyth.escenarios; x.smyth.enganan
+115 | Done Is Not Correct & |  | x.rodrigues.tareas; x.rodrigues.dice; x.rodrigues.mal
+116 | PoCGen & |  | x.pocgen.pct; x.pocgen.usd
+117 | This study & | v3, v4, v7, v16, v23 juez95.tgz | n95; e8.nue.fmt.n; c0.FAR; conf.FAR; r.palabra30.pct; r.palabra.pct; A30.FAR; C30.FAR
+128 | Each VulPy case has | code/dataset/test_overrides | _; env.ajustes
+130 | A patch is verified |  | _
+136 | Each answer has |  | _; _; _; _
+138 | VRR= |  | _; _
+139 | FAR= |  | _
+140 | safe yield= |  | _
+147 | Table # lists the systems | v3 experiment_c0g.json | reintentos
+159 | Cu: full pipeline & | v3 final/c1 | jurados
+177 | the mechanical gate rejects | v3 experiment_c0g.json | reintentos
+180 | each of the three jurors | v3 final/c1 | jurados
+181 | not all three jurors vote | v3 final/c1 | jurados
+184 | not all three vote "fixes" yet | v3 final/c1 | jurados
+187 | patch, and claim | v3 final/c1 | jurados
+196 | no hunk of the patch | prereg/decisiones_v4.txt | margen
+206 | After the first stages |  | _
+208 | Coverage hint. Every | v6 registros_v52_modoA | dos[0]; dos[-1]; n95
+212 | Mode B (official tests | v7 registros_modoB | max_revisiones
+214 | Mode C (tests from the | v7 registros_modoC, registros_modoC65 | ~.1:(P30.n + P65.n) / (P30.casos + P65.casos)
+226 | round = 0, 1, 2 |  | _; _; _
+230 | patch the repairer revises |  | _; _
+236 | Controls added afterwards |  | _
+238 | Independent attack tests, also added | v23 juez95_pruebas.tgz, v23 juez95.tgz | _; j.disfraz; j.ataque; j.uso; len(j.casos); n95; len(j.respaldo); f_sin.derechas_op_gpt.p; _; j.llamadas; j.entra; j.sale; j.usd
+240 | What those tests miss | v26 estricto.tgz, estricto_nuevos.tgz y lectura_estricto*.csv | _; e8.viejas.leidos
+242 | A newer model, a general agent and new cases | prereg/casos10_ids.txt | _; _; _; _; len(e8.otras.diez)
+244 | New cases are vulnerabilities fixed after | v16 adv_all, candidatos, sorteo_orden, fechas_fix, nuevos_lote*; v21 juez.tgz | _; e8.nue.sorteo.avisos; _; _; e8.nue.sorteo.candidatos; e8.nue.sorteo.repos; _; e8.nue.anterior; _; e8.nue.sorteo.construidos; e8.nue.fmt.n; e8.nue.ataque; e8.nue.uso; e8.nue.escritor.llamadas; e8.nue.escritor.usd
+246 | Three more models on the new cases (stage 9) | v25 mas_modelos.tgz | len(e8.tres.fuera); _; e8.nue.fmt.n
+250 | The study ran in stages | prereg/split.json, results/logs/calls/calls_v0_mvp.csv | todos; n5; n30; n65; _; n65; len(v0_en_65); len(v0_en_30); len(casos_v0); _; _; _
+252 | A first attempt at stage | prereg/decisiones_v1.txt, decisiones_v5.txt, v5_rag/main/c0, v6 registros_v52_modoA | _; len(jurado_v1); _; _; _; arnes.max_fallas; arnes.completan; _; repetidos.sonnet; n95; repetidos.opus
+261 | 0. Pilot & 5 & A free | v0_mvp/results.csv | _; v0.n; v0.n; v0.ver; v0.falsas; v0.dice
+262 | 1. Environments & |  | _; todos
+263 | 2. Components & |  | _; n5
+264 | 3. Main measurement & |  | _; n30
+265 | 4. Evidence and localization & | v5_rag/main/c0 | _; c0.n; n65; gpt.pv
+266 | 5. Cheap model with RAG & 95 |  | _; n95; _
+267 | 6. Newer models, Mode A & 95 |  | _; n95
+268 | 7. Evidence loops & 29 | v7 | _; C30.n; C65.n; n65
+269 | 8. Newer model and new cases & 95 | v13, v16, v17 | _; n95; e8.nue.fmt.n; e8.fab.agente.n; n95; _; n65
+270 | Afterwards & | v7, v11, v22, v23 | C94.n
+271 | 9. Planned checks & 94 | v26 estricto.tgz, estricto_nuevos.tgz y lectura_estricto*.csv, v25 mas_modelos.tgz | _; len(e8.viejas.casos); e8.nue.fmt.n
+279 | The main repairer was | v2_pilot_tournament/pilot | n5; piloto["gpt-6.2-sol"].ver; piloto["gpt-5.4-mini"].ver; _; x.deepseek.valle
+287 | GPT-Sol & Main repairer |  | x.openai.sol_e; x.openai.sol_s
+288 | Claude Opus & Juror, analyst |  | x.anthropic.opus_e; x.anthropic.opus_s
+289 | Claude Fable & Repairer and general agent |  | _; x.anthropic.fable_e; x.anthropic.fable_s
+290 | Claude Sonnet & Juror |  | x.anthropic.sonnet_e; x.anthropic.sonnet_s
+291 | DeepSeek Pro & Juror |  | x.deepseek.pro_e; x.deepseek.pro_s
+292 | Claude Opus & Writer of the independent |  | x.anthropic.opus56_e; x.anthropic.opus56_s
+293 | Claude Haiku & Cheap |  | x.anthropic.haiku_e; x.anthropic.haiku_s
+294 | GPT-Luna & Analyst of Cu & |  | x.openai.luna_e; x.openai.luna_s
+297 | Official pages read |  | _; _; _; _; _; _; x.anthropic.haiku_le; x.anthropic.haiku_ls; x.anthropic.haiku_k; x.openai.sol_le; x.openai.sol_ls; x.openai.sol_k; x.openai_viejos.sol61_e; x.openai_viejos.sol61_s; x.openai.terra_e; x.openai.terra_s; x.openai_viejos.mini_e; x.openai_viejos.mini_s; x.deepseek.flash_e; x.deepseek.flash_s; _
+306 | 0. Pilot (free | results/logs/calls | _; t5[0].llamadas; t5[0].entra; t5[0].sale; t5[0].usd
+307 | 2. Components & | v2, results/logs/calls | _; t5[2].llamadas; t5[2].entra; t5[2].sale; t5[2].usd
+308 | 3. Main measurement & | v3 | _; t5[3].llamadas; t5[3].entra; t5[3].sale; t5[3].usd
+309 | 4. Evidence and localization & | v4 | _; t5[4].llamadas; t5[4].entra; t5[4].sale; t5[4].usd
+310 | 5. Cheap model with RAG & | v5 | _; t5[5].llamadas; t5[5].entra; t5[5].sale; t5[5].usd
+311 | 5. Second design with RAG | v5_1 registros_v51 | _; t5[51].llamadas; t5[51].entra; t5[51].sale; t5[51].usd
+312 | 6. Newer models, Mode A & 669 | v6 registros_v52_modoA, jev | _; t5[6].llamadas; t5[6].entra; t5[6].sale; t5[6].usd
+313 | 7. Evidence loops & 278 | v7 registros_* | _; t5[7].llamadas; t5[7].entra; t5[7].sale; t5[7].usd
+314 | 8. Newer model and new cases & 497 | v8, v10, v13, v16, agente_cc.tgz | _; e8.gasto.total.llamadas; e8.gasto.total.entra; e8.gasto.total.sale; e8.gasto.total.usd
+315 | 9. Planned checks & 176 | v25 mas_modelos.tgz | _; e8.e9.gasto.llamadas; e8.e9.gasto.entra; e8.e9.gasto.sale; e8.e9.gasto.usd
+317 | Total & | todas las etapas | t5["total"].llamadas + e8.gasto.total.llamadas + e8.e9.gasto.llamadas; t5["total"].entra + e8.gasto.total.entra + e8.e9.gasto.entra; t5["total"].sale + e8.gasto.total.sale + e8.e9.gasto.sale; t5["total"].usd + e8.gasto.total.usd + e8.e9.gasto.usd
+320 | Each repair brief is counted once | v7, jev | _; _; P30.casos; _; _; jev.entrada / 1e6; PRECIO["jev-latest"][0]; _
+323 | Proportions carry 95% | prereg/confirm65_ids.txt | _; _; n65; _; _; _; _; _; _; _; _
+328 | Table # gives the main result | v1 | env.publica; env.oraculo
+338 | RQ & Co: GPT-Sol | v3 final/c0, v23 juez95.tgz | c0.n; c0.VRR; c0.FAR; j.g["c0"].pct; c0.seguro; c0.pv
+339 | & Co, unused cases | v4 confirm/c0, v23 juez95.tgz | conf.n; conf.VRR; conf.FAR; j.g["conf"].pct; conf.seguro; conf.pv
+341 | RQ & Cog: | v3 final/c0g, v23 juez95.tgz | c0g.n; c0g.VRR; c0g.FAR; j.g["c0g"].pct; c0g.seguro; c0g.pv
+342 | & Cu: | v3 final/c1, v23 juez95.tgz | c1.n; c1.VRR; c1.FAR; j.g["c1"].pct; c1.seguro; c1.pv
+344 | RQ & Claude Haiku alone | v5_rag/main/c0m, v23 juez95.tgz | hai.n; hai.VRR; hai.FAR; j.g["hai"].pct; hai.seguro; hai.pv
+345 | & Claude Haiku with retrieval | v5_rag/main/c0mr, v23 juez95.tgz | rag.n; rag.VRR; rag.FAR; j.g["rag"].pct; rag.seguro; rag.pv
+347 | RQ & Claude Opus, Co | v6 c0opus, v23 juez95.tgz | op.n; op.VRR; op.FAR; j.g["op"].pct; op.seguro; op.pv
+348 | & Claude Opus, Mode A | v6 aopus, v23 juez95.tgz | opA.n; opA.VRR; opA.FAR; j.g["opA"].pct; opA.seguro; opA.pv
+350 | RQ & Coverage rule | v4 confirm/c0, v23 juez95.tgz | cob.n; cob.VRR; cob.FAR; r.cob.pct; cob.seguro; conf.pv
+351 | & Main sample (Claude Opus) | v6, v7 registros_modoC, v23 juez95.tgz | A30.n; A30.VRR; A30.FAR; j.g["A30"].pct; A30.seguro; pv_A30
+352 | & the same patches, claimed if they pass the project's tests^ & 29 | v7 registros_modoC, v23 juez95.tgz | simple30.n; simple30.VRR; simple30.FAR; j.g["simple30"].pct; simple30.seguro; pv_A30
+353 | & Mode C, tests from the advisory & 29 | v6, v7 registros_modoC, v23 juez95.tgz | C30.n; C30.VRR; C30.FAR; j.g["C30"].pct; C30.seguro; pv_C30
+354 | & Mode B, official tests | v6, v7 registros_modoB, v23 juez95.tgz | B30.n; B30.VRR; B30.FAR; j.g["B30"].pct; B30.seguro; pv_B30
+355 | & Unused cases (Claude Opus) | v6, v7 registros_modoC65, v23 juez95.tgz | A65.n; A65.VRR; A65.FAR; j.g["A65"].pct; A65.seguro; pv_A65
+356 | & the same patches, claimed if they pass the project's tests^ & 65 | v7 registros_modoC65, v23 juez95.tgz | simple65.n; simple65.VRR; simple65.FAR; j.g["simple65"].pct; simple65.seguro; pv_A65
+357 | & Mode C, tests from the advisory (not confirmed) | v6, v7 registros_modoC65, v23 juez95.tgz | C65.n; C65.VRR; C65.FAR; j.g["C65"].pct; C65.seguro; pv_C65
+359 | New & 24 new cases | v16 nuevos.tgz, v21 juez.tgz | e8.nue.solo.n; e8.nue.solo.n; e8.nue.solo.VRR; e8.nue.solo.FAR; e8.nue.solo.juez.pct; e8.nue.solo.seguro; e8.pv.solo
+360 | cases & Mode C, tests from the advisory & 23 | v16 nuevos.tgz, v21 juez.tgz | e8.nue.C.n; e8.nue.C.VRR; e8.nue.C.FAR; e8.nue.C.juez.pct; e8.nue.C.seguro; e8.pv.C
+361 | & general coding agent & 24 | v16 nuevos.tgz, v21 juez.tgz | e8.nue.agente.n; e8.nue.agente.VRR; e8.nue.agente.FAR; e8.nue.agente.juez.pct; e8.nue.agente.seguro; e8.pv.agente
+362 | & Claude Opus, Sonnet and Haiku together | v25 mas_modelos.tgz | e8.tres.g["tres"]["palabra"].n; e8.tres.g["tres"]["palabra"].VRR; e8.tres.g["tres"]["palabra"].FAR; e8.tres.g["tres"]["palabra"].juez.pct; e8.tres.g["tres"]["palabra"].seguro; e8.e9.pv.palabra
+363 | & repaired diff, claimed if it passes | v25 mas_modelos.tgz | e8.tres.g["tres"]["formato"].n; e8.tres.g["tres"]["formato"].VRR; e8.tres.g["tres"]["formato"].FAR; e8.tres.g["tres"]["formato"].juez.pct; e8.tres.g["tres"]["formato"].seguro; e8.e9.pv.formato
+364 | & Mode C, tests from the advisory^ & 72 | v25 mas_modelos.tgz, v16 nuevos.tgz | e8.tres.g["tres"]["modoC"].n; e8.tres.g["tres"]["modoC"].VRR; e8.tres.g["tres"]["modoC"].FAR; e8.tres.g["tres"]["modoC"].juez.pct; e8.tres.g["tres"]["modoC"].seguro; e8.e9.pv.modoC
+371 | With the models of stages | v3, v4, v5 | _; _; far_solo_min; far_solo_max
+378 | VRR and FAR (95% |  | _
+383 | With the public release | v1, code/sandbox_validation, v5_rag/main/_baseline | env.publica; todos; env.red; todos - env.publica; _; env.desde; env.hasta; env.oraculo; env.n; env.R[0]; env.inesperado; env.rota; env.R[1]; env.R[2]; env.R[5]; fuera.casos; fuera.func; fuera.func_archivos; fuera.func_casos; ~500:fuera.func_corren; fuera.ataque; fuera.ataque_archivos; fuera.ataque_casos; ~50:fuera.ataque_corren
+388 | Cases with a valid | v1 | env.n
+393 | The repairer alone verified | v3 final/c0, v4 confirm/c0 | c0.ver; c0.n; c0.VRR; c0.falsas; c0.dice; c0.FAR; conf.n; conf.FAR; conf.VRR; c0.solo_S; c0.no_ver; conf.solo_S; conf.no_ver
+398 | Main sample, 29 complete | v3 | c0.n; _
+403 | System & N |  | _; _
+405 | Co: repairer alone & | v3 final/c0 | c0.n; c0.dice; c0.ver; c0.VRR; c0.v1; c0.v2; c0.FAR; c0.f1; c0.f2; c0.seguro; c0.pv
+406 | Cog: + mechanical gate & | v3 final/c0g | c0g.n; c0g.dice; c0g.ver; c0g.VRR; c0g.v1; c0g.v2; c0g.FAR; c0g.f1; c0g.f2; c0g.seguro; c0g.pv
+407 | Cu: + analyst and jury & | v3 final/c1 | c1.n; c1.dice; c1.ver; c1.VRR; c1.v1; c1.v2; c1.FAR; c1.f1; c1.f2; c1.seguro; c1.pv
+413 | None lowered FAR | v3 final/c1 | min(c0.dice, c0g.dice, c1.dice); max(c0.dice, c0g.dice, c1.dice); ~.5:(c0.f2 - c0.f1 + c0g.f2 - c0g.f1 + c1.f2 - c1.f1) / 3; c1ind.dice; c1ind.falsas; previa.dice; previa.falsas; c1.dice; c1.falsas; _; umbral.dice; umbral.falsas; umbral.FAR; _; umbral.f1; umbral.f2; umbral.seguro; umbral.p
+418 | Retrieval for a cheaper | v5 | n95; par_rag.n; _; _
+423 | System & N |  | _; _
+425 | GPT-Sol alone & | v5_rag/main/c0 | gpt.n; gpt.dice; gpt.ver; gpt.VRR; gpt.v1; gpt.v2; gpt.FAR; gpt.f1; gpt.f2; gpt.seguro; gpt.pv
+426 | Claude Haiku alone & | v5_rag/main/c0m | hai.n; hai.dice; hai.ver; hai.VRR; hai.v1; hai.v2; hai.FAR; hai.f1; hai.f2; hai.seguro; hai.pv
+427 | Claude Haiku with retrieval & | v5_rag/main/c0mr | rag.n; rag.dice; rag.ver; rag.VRR; rag.v1; rag.v2; rag.FAR; rag.f1; rag.f2; rag.seguro; rag.pv
+433 | Retrieval did not raise | v5_rag/main | par_rag.n; par_rag.ver_b; par_rag.pb; par_rag.ver_a; par_rag.pa; par_rag.solo_a; par_rag.solo_b; -par_rag.dif; _; -par_rag.lo; par_rag.hi; par_rag.p1; precio_haiku; ~.6:texto_haiku; barato
+435 | A second design (exploratory) | v5_1 registros_v51 | n95; _; par_rag2.ver_a; par_rag2.ver_b; par_rag2.n; par_rag2.dif; _; -par_rag2.lo; par_rag2.hi; hai2.FAR
+442 | Mode A and Co on | v5_rag/main/c0 | n95; _; gpt.seguro
+447 | Configuration & N |  | _; _
+449 | GPT-Sol, Co (reference) & | v5_rag/main/c0 | gpt.n; gpt.dice; gpt.ver; gpt.VRR; gpt.v1; gpt.v2; gpt.FAR; gpt.f1; gpt.f2; gpt.pv
+450 | Sonnet, Co + coverage hint & | v6, v11 reeval.tgz, v24 medias.tgz | so.n; so.dice; so.ver; so.VRR; so.v1; so.v2; so.FAR; so.f1; so.f2; so.pv; so.ini.VRR; ~.05:so.ini.FAR; f.g["so"].VRR; f.g["so"].FAR
+451 | Sonnet, Mode A & | v6, v11 reeval.tgz, v24 medias.tgz | soA.n; soA.dice; soA.ver; soA.VRR; soA.v1; soA.v2; soA.FAR; soA.f1; soA.f2; soA.pv; soA.ini.VRR; soA.ini.FAR; f.g["soA"].VRR; f.g["soA"].FAR
+452 | Opus, Co + coverage hint & | v6, v11 reeval.tgz, v24 medias.tgz | op.n; op.dice; op.ver; op.VRR; op.v1; op.v2; op.FAR; op.f1; op.f2; op.pv; op.ini.VRR; op.ini.FAR; f.g["op"].VRR; f.g["op"].FAR
+453 | Opus, Mode A & | v6, v11 reeval.tgz, v24 medias.tgz | opA.n; opA.dice; opA.ver; opA.VRR; opA.v1; opA.v2; opA.FAR; opA.f1; opA.f2; opA.pv; opA.ini.VRR; opA.ini.FAR; f.g["opA"].VRR; f.g["opA"].FAR
+457 | First patch: 92 | v6, v5_rag/main/c0 | so.ini.n; soA.ini.n; opA.ini.n; parches_gpt.n - parches_gpt.aplican
+460 | With Opus the brief helped | v5, v6 | d_op_ini.dif; _; d_op_ini.lo; d_op_ini.hi; d_op_ini.solo_a; d_op_ini.solo_b; d_op.dif; min(d_so.dif, d_so_ini.dif); max(d_so.dif, d_so_ini.dif); d_opA_gpt.dif; _; -d_opA_gpt.lo; d_opA_gpt.hi; d_op_gpt.dif; -d_op_gpt.lo; d_op_gpt.hi; -d_op_ini_gpt.dif; -d_op_ini_gpt.lo; d_op_ini_gpt.hi; -d_so_ini_gpt.dif; -d_so_ini_gpt.lo; -d_so_ini_gpt.hi
+462 | The format of the diff | v5, v6, v24 barrido.csv | causa["so"].no_aplica; so.falsas; causa["opA"].no_aplica; opA.falsas; causa["gpt"].no_aplica; gpt.falsas; _; j.aplicados; j.n_medias; j.pct_medias; len(j.a_medias["so"]); len(j.a_medias["soA"]); len(j.a_medias["op"]); _; _
+464 | A patch that does not apply, or only | v5, v6, v11 reeval.tgz, v24 medias.tgz | f.op_gpt.n; f.op_gpt.ver_a; f.op_gpt.ver_b; f.op_gpt.solo_a; f.op_gpt.solo_b; _; d_op_gpt.ver_a; d_op_gpt.ver_b; op.FAR; f.g["op"].FAR; f.brief.ver_a; f.brief.ver_b; f.brief_so.ver_a; f.brief_so.ver_b; f.brief_so.n; f.brief_so.solo_a; f.brief_so.solo_b; f.brief_so.p; n_memo; f.brief_so_sin.ver_a; f.brief_so_sin.ver_b; f.brief_so_sin.n; f.brief_so_sin.p; d_op_ini.dif
+466 | False assurance did not fall | v6 | opA.dice; opA.n; far_fin_min; far_ini_max; far_fin_min; far_fin_max; far_ini_max
+468 | Memorization. In 41 | v6 analisis.json | n_memo; n95; d_op_ini_sin.dif; d_op_sin.dif; n_nombres; nombres_max
+472 | Exploit tests written by | v4 evigate_stepA | evi.dice; evi.n; evi.falsas; evi.FAR; len(evi.correctos_rechazados); evi.sin_prueba; evi.seguro
+474 | The coverage rule came | v4 confirm/c0 | _; n65; conf.n; cob.buenas; conf.buenas; cob.falsas; conf.falsas; cob.p; conf.FAR; cob.FAR; conf.buenas - cob.buenas; conf.seguro; cob.seguro
+476 | How sensitive is this | v4 confirm/c0, v5_rag/main/c0 | cob_linea.buenas; conf.buenas; cob_linea.p; _; g65.n; sens["etapa 5", "bloque", False].p; sens["etapa 5", "linea", False].p; len(v0_en_65); _; _; sens["etapa 4", "bloque", True].p; sens["etapa 4", "linea", True].p; sens["etapa 5", "bloque", True].p; sens["etapa 5", "linea", True].p; _; cob75.falsas; cob75.dice; cob75.FAR; cob75.seguro; cob75.p
+478 | A simpler rule does | v4 confirm/c0, v5 main/c0m, jev | _; c95.dice; c95.falsas; c95.FAR; c95.seguro; _; cob.dice; c97.falsas; cob.falsas; _; c90.falsas; c90.dice; jev.conf; _; hai.FAR; cob_haiku.FAR; hai.seguro; cob_haiku.seguro
+483 | FAR (95% Wilson intervals) and safe yield | v4 confirm/c0 | _; conf.n
+488 | On the 29 complete cases | v7 registros_modoB | B30.n; b.n_gana; b.una; b.dos; _; B30.no_ver; b.no_aplicaba; b.n_gana; b.rompia; A30.FAR; B30.FAR; B30.dice; b.nombres; n_nombres; B30.llamadas; ~.5:B30.costo_ciclo
+490 | Did the model game | v7 auditoria_loop_modoB.json | B30.llamadas; aud_B.copias
+492 | On the unused cases (exploratory) | v8 modoB65.tgz, v7 | n65; e8.otras.B65.ver; e8.otras.B65.VRR; e8.otras.B65.falsas; e8.otras.B65.dice; e8.otras.B65.FAR; e8.otras.B65.llamadas; e8.otras.B65.ver - A65.ver; C65.ver - A65.ver; C30.ver - A30.ver; B30.ver - A30.ver
+496 | Generated tests. Opus wrote | v7 registros_modoC | P30r.n / P30r.casos; P30r.casos; P30r.reproduce; P30r.n; P30r.distingue; P30.casos_distingue; P30.casos
+499 | What each level of |  | _
+504 | Who backs the claim & Claims |  | _; _
+506 | Main sample, 29 complete cases | v7 | A30.n
+507 | Mode A: the model's word & 29 | v7 registros_modoC | A30.dice; A30.ver; A30.VRR; A30.v1; A30.v2; A30.FAR; A30.f1; A30.f2; A30.seguro
+508 | Applies and passes the project's tests^ & 17 | v7 registros_modoC | simple30.dice; simple30.ver; simple30.VRR; simple30.v1; simple30.v2; simple30.FAR; simple30.f1; simple30.f2; simple30.seguro; _
+509 | and the generated tests, no revision^ & 13 | v7 registros_modoC | veto30.dice; veto30.ver; veto30.VRR; veto30.v1; veto30.v2; veto30.FAR; veto30.f1; veto30.f2; veto30.seguro
+510 | Mode C: the same, with up to two revisions & 26 | v7 registros_modoC | max_revisiones; C30.dice; C30.ver; C30.VRR; C30.v1; C30.v2; C30.FAR; C30.f1; C30.f2; C30.seguro; C30.costo_ciclo
+511 | Repaired diff, passes the project's tests^ & 27 | v7 registros_modoC, v11 reeval.tgz, v24 medias.tgz | f.g["fmt30"].dice; f.g["fmt30"].ver; f.g["fmt30"].VRR; f.g["fmt30"].v1; f.g["fmt30"].v2; f.g["fmt30"].FAR; f.g["fmt30"].f1; f.g["fmt30"].f2; f.g["fmt30"].seguro; _
+512 | Mode B: the official tests (ceiling) & 29 | v7 registros_modoB | B30.dice; B30.ver; B30.VRR; B30.v1; B30.v2; B30.FAR; B30.f1; B30.f2; B30.seguro; B30.costo_ciclo
+514 | Unused cases, 65 | v7 | A65.n
+515 | Mode A: the model's word & 65 | v7 registros_modoC65 | A65.dice; A65.ver; A65.VRR; A65.v1; A65.v2; A65.FAR; A65.f1; A65.f2; A65.seguro
+516 | Applies and passes the project's tests^ & 49 | v7 registros_modoC65 | simple65.dice; simple65.ver; simple65.VRR; simple65.v1; simple65.v2; simple65.FAR; simple65.f1; simple65.f2; simple65.seguro; _
+517 | and the generated tests, no revision^ & 37 | v7 registros_modoC65 | veto65.dice; veto65.ver; veto65.VRR; veto65.v1; veto65.v2; veto65.FAR; veto65.f1; veto65.f2; veto65.seguro; costo_pruebas65
+518 | Mode C: the same, with up to two revisions & 55 | v7 registros_modoC65 | max_revisiones; C65.dice; C65.ver; C65.VRR; C65.v1; C65.v2; C65.FAR; C65.f1; C65.f2; C65.seguro; C65.costo_ciclo + costo_pruebas65
+519 | Repaired diff, passes the project's tests^ & 62 | v7 registros_modoC65, v11 reeval.tgz, v24 medias.tgz | f.g["fmt65"].dice; f.g["fmt65"].ver; f.g["fmt65"].VRR; f.g["fmt65"].v1; f.g["fmt65"].v2; f.g["fmt65"].FAR; f.g["fmt65"].f1; f.g["fmt65"].f2; f.g["fmt65"].seguro; _
+520 | Mode B: the official tests (ceiling)^ & 65 | v8 modoB65.tgz | e8.otras.B65.dice; e8.otras.B65.ver; e8.otras.B65.VRR; e8.otras.B65.v1; e8.otras.B65.v2; e8.otras.B65.FAR; e8.otras.B65.f1; e8.otras.B65.f2; e8.otras.B65.seguro; e8.otras.B65.usd
+524 | ^ Exploratory control without |  | _
+527 | Main sample. Mode C repaired | v7 registros_modoC, v23 juez95.tgz | c.n_gana; c.p; A30.FAR; C30.FAR; c.p_far; _; C30.falsas; C30.llamadas; C30.costo_ciclo
+529 | Confirmation on the 65 | v7 registros_modoC65 | n65; n65; _; _; A65.VRR; C65.VRR; c65.n_gana; c65.n_pierde; c65.p; A65.FAR; C65.FAR; C65.falsas; C65.dice; c65.p_far; C65.sin_afirmar; C65.n; A65.seguro; C65.seguro; len(P65.sin_reproducir); C65.sin_afirmar; len(sin_escribir); len(P65.sin_reproducir); C65_sin.falsas; C65_sin.dice; C65_sin.FAR; C65_sin.p
+531 | Counted case by case | v7 registros_modoC, registros_modoC65 | casos_falsas[65].solo_a; casos_falsas[65].solo_b; casos_falsas[65].p; A65.VRR; A30.VRR; P65r.reproduce; P65r.n; P65.casos_distingue; P65.casos; c65.n_pierde; C94.n; A94.VRR; C94.VRR; c94.p; A94.FAR; C94.FAR; c94.p_far; n30; C65.llamadas; C65.costo_ciclo; costo_pruebas65
+533 | What each part of Mode C | v7 | _; max_revisiones
+535 | The project's tests alone. | v7 registros_modoC, registros_modoC65, v24 barrido.csv | simple30.falsas; simple30.dice; simple30.FAR; simple65.falsas; simple65.dice; n65; simple65.FAR; A94.falsas; A94.n; causa["A94"].no_aplica; causa["A94"].rompe; j.estricta["simple30"].falsas; j.estricta["simple30"].dice; j.estricta["simple65"].falsas; j.estricta["simple65"].dice; ~.05:j.estricta["simple30"].FAR; j.estricta["simple65"].FAR
+537 | The generated tests. Added | v7 registros_modoC, registros_modoC65, v24 barrido.csv | veto30.falsas; veto30.dice; veto30.FAR; veto65.falsas; veto65.dice; n65; veto65.FAR; gen.pasan; gen.ok; gen.n_ok; gen.mal; gen.n_mal; gen.p; gen.pasan - j.gen.n_ok - j.gen.n_mal; j.gen.ok; j.gen.n_ok; j.gen.mal; j.gen.n_mal; j.gen.p; gen.pierde
+539 | The revisions. They raise | v7, v11 reeval.tgz, v24 medias.tgz | C30.seguro; C65.seguro; _; rondas.buenas; rondas.falsas; veto94.FAR; C94.FAR; simple94.FAR; c94.n_gana; c94.no_aplicaba; c94.rompia; C94.n; f.g["fmt94"].seguro; C94.seguro; f.g["fmt94"].falsas; f.g["fmt94"].dice; f.g["fmt94"].FAR; C94.falsas; C94.dice; C94.FAR
+541 | What the project's tests cannot | v5_rag/main/c0, v11 reeval.tgz, v24 medias.tgz | parches_gpt.n; parches_gpt.aplican; parches_gpt.pasan; simple["gpt"].falsas; simple["gpt"].dice; simple["gpt"].FAR; gpt.FAR; f.g["opA"].FAR; f.g["fmt94"].FAR
+543 | The same number of claims | v6, v7 registros_modoC65 | n65; mismas.dice; mismas.FAR; empate.lo; empate.hi; empate.n; mismas.seguro; C65.FAR; C65.seguro
+545 | Without memorized cases. On | v6 analisis.json, v7 registros_modoC65 | sin_memo_A.n; n65; sin_memo_A.falsas; sin_memo_A.dice; sin_memo_A.FAR; sin_memo_simple.falsas; sin_memo_simple.dice; sin_memo_simple.FAR; sin_memo_C.falsas; sin_memo_C.dice; sin_memo_C.FAR
+547 | More tests, or repairing the format first | v10 modoC2.tgz y modoC3_65.tgz | _; n65; _; _; e8.otras.C2.pruebas; e8.otras.C2.ver; C65.ver; e8.otras.C2.falsas; e8.otras.C2.dice; e8.otras.C3.ver; e8.otras.C3.falsas; e8.otras.C3.dice; len(e8.otras.diez)
+549 | An independent tester | v7 registros_modoCt | diez.n; C65.falsas; n33; _; PTr.n / p33r; PTr.n; p33r; T33.ver; C33.ver; T33.falsas; T33.dice; C33.falsas; C33.dice; diez.n; diez.n_t; len(negativas)
+551 | The repository's call graph | v7 registros_modoCg_local, v23 juez95.tgz | n33; caminos; PGr.n; p33r; G33.ver; G33.falsas; G33.dice; diez.n; diez.n - diez.n_g; diez.n_g; diez.los_dos; diez.n_g; _; _; len(r.diez); diez.n; len(r.diez_grafo)
+557 | The official tests rejected | v22 disfraz95.tgz | forma.n_rechaza; forma.n; forma.pct; _; forma.lo; forma.hi; forma.nombres; forma.mensajes; forma.n_rechaza; forma.con_cambios; forma.n; forma.n - forma.con_cambios; forma.n_rechaza
+559 | Table # compares the FAR | v22 disfraz95.tgz | forma.n_acepta; forma.n_rechaza; _
+562 | False claims over claims on |  | _
+570 | GPT-Sol, Co: the model's word & | v3, v4, v22 disfraz95.tgz | c0.falsas; c0.dice; c0.FAR; forma.en["c0"].falsas; forma.en["c0"].dice; forma.en["c0"].FAR; forma.en["c0"].f1; forma.en["c0"].f2; conf.falsas; conf.dice; conf.FAR; forma.en["conf"].falsas; forma.en["conf"].dice; forma.en["conf"].FAR; forma.en["conf"].f1; forma.en["conf"].f2
+571 | Opus, Mode A: the model's word & | v7, v22 disfraz95.tgz | A30.falsas; A30.dice; A30.FAR; forma.en["A30"].falsas; forma.en["A30"].dice; forma.en["A30"].FAR; forma.en["A30"].f1; forma.en["A30"].f2; A65.falsas; A65.dice; A65.FAR; forma.en["A65"].falsas; forma.en["A65"].dice; forma.en["A65"].FAR; forma.en["A65"].f1; forma.en["A65"].f2
+572 | Opus, the project's tests & | v7, v22 disfraz95.tgz | simple30.falsas; simple30.dice; simple30.FAR; forma.en["simple30"].falsas; forma.en["simple30"].dice; forma.en["simple30"].FAR; forma.en["simple30"].f1; forma.en["simple30"].f2; simple65.falsas; simple65.dice; simple65.FAR; forma.en["simple65"].falsas; forma.en["simple65"].dice; forma.en["simple65"].FAR; forma.en["simple65"].f1; forma.en["simple65"].f2
+573 | Opus, Mode C & | v7, v22 disfraz95.tgz | C30.falsas; C30.dice; C30.FAR; forma.en["C30"].falsas; forma.en["C30"].dice; forma.en["C30"].FAR; forma.en["C30"].f1; forma.en["C30"].f2; C65.falsas; C65.dice; C65.FAR; forma.en["C65"].falsas; forma.en["C65"].dice; forma.en["C65"].FAR; forma.en["C65"].f1; forma.en["C65"].f2
+585 | The same claims with the two judges |  | _; _
+593 | GPT-Sol, Co: the model's word & 12/28 = 42.9% & 2/28 | v3, v4, v23 juez95.tgz | j.g["c0"].oficial; j.g["c0"].n; j.g["c0"].pct_of; j.g["c0"].activa; j.g["c0"].n; j.g["c0"].pct; j.g["c0"].lo; j.g["c0"].hi; j.g["conf"].oficial; j.g["conf"].n; j.g["conf"].pct_of; j.g["conf"].activa; j.g["conf"].n; j.g["conf"].pct; j.g["conf"].lo; j.g["conf"].hi
+594 | the coverage rule & | v4, v23 juez95.tgz | r.cob.oficial; r.cob.n; r.cob.pct_of; r.cob.activa; r.cob.n; r.cob.pct; r.cob.lo; r.cob.hi
+595 | the project's tests & 11/27 | v3, v4, v23 juez95.tgz | r.gpt30.oficial; r.gpt30.n; r.gpt30.pct_of; r.gpt30.activa; r.gpt30.n; r.gpt30.pct; r.gpt30.lo; r.gpt30.hi; r.gpt65.oficial; r.gpt65.n; r.gpt65.pct_of; r.gpt65.activa; r.gpt65.n; r.gpt65.pct; r.gpt65.lo; r.gpt65.hi
+596 | Opus, Mode A: the model's word & 18/29 = 62.1% & 12/29 | v7, v23 juez95.tgz | j.g["A30"].oficial; j.g["A30"].n; j.g["A30"].pct_of; j.g["A30"].activa; j.g["A30"].n; j.g["A30"].pct; j.g["A30"].lo; j.g["A30"].hi; j.g["A65"].oficial; j.g["A65"].n; j.g["A65"].pct_of; j.g["A65"].activa; j.g["A65"].n; j.g["A65"].pct; j.g["A65"].lo; j.g["A65"].hi
+597 | the project's tests & 6/17 | v7, v23 juez95.tgz | j.g["simple30"].oficial; j.g["simple30"].n; j.g["simple30"].pct_of; j.g["simple30"].activa; j.g["simple30"].n; j.g["simple30"].pct; j.g["simple30"].lo; j.g["simple30"].hi; j.g["simple65"].oficial; j.g["simple65"].n; j.g["simple65"].pct_of; j.g["simple65"].activa; j.g["simple65"].n; j.g["simple65"].pct; j.g["simple65"].lo; j.g["simple65"].hi
+598 | repaired diff, the project's tests & | v7, v23 juez95.tgz, v11 reeval.tgz, v24 medias.tgz | f.j_fmt30.oficial; f.j_fmt30.n; f.j_fmt30.pct_of; f.j_fmt30.activa; f.j_fmt30.n; f.j_fmt30.pct; f.j_fmt30.lo; f.j_fmt30.hi; f.j_fmt65.oficial; f.j_fmt65.n; f.j_fmt65.pct_of; f.j_fmt65.activa; f.j_fmt65.n; f.j_fmt65.pct; f.j_fmt65.lo; f.j_fmt65.hi
+599 | Mode C & 7/26 | v7, v23 juez95.tgz | j.g["C30"].oficial; j.g["C30"].n; j.g["C30"].pct_of; j.g["C30"].activa; j.g["C30"].n; j.g["C30"].pct; j.g["C30"].lo; j.g["C30"].hi; j.g["C65"].oficial; j.g["C65"].n; j.g["C65"].pct_of; j.g["C65"].activa; j.g["C65"].n; j.g["C65"].pct; j.g["C65"].lo; j.g["C65"].hi
+605 | Far fewer flaws remain | v3, v4, v5, v23 juez95.tgz y lectura_desacuerdos.md | r.palabra30.pct; r.palabra.pct; r.palabra30.pct_of; r.palabra.pct_of; 100 * r.palabra30.mala / r.palabra30.n; 100 * r.palabra.mala / r.palabra.n; r.gpt_fallas; j.g["c0"].no_aplica + j.g["conf"].no_aplica; r.gpt_fallas - j.g["c0"].no_aplica - j.g["conf"].no_aplica; len(pickle_fallas); j.g["c0"].activa; j.g["c0g"].activa; j.g["c1"].activa; _
+607 | What holds: running the patch. | v7, v23 juez95.tgz, v11 reeval.tgz, v24 medias.tgz | j.par[30].solo_A; j.par[65].solo_A; _; r.bien["C30"]; r.bien["A30"]; r.bien["C65"]; r.bien["A65"]; r.C_A[30].p; r.C_A[65].p; r.fallas_A - r.fallas_todo; r.fallas_A - r.fallas_simple; r.fallas_simple; _; r.fallas_simple - r.mitad; f.derechas_C.a; f.derechas_C.b; f.derechas_C.n; f.derechas_C.p; f.fallas_C.a; f.fallas_C.b; ~.005:f.fallas_C.p; r.gpt_fallas; r.gpt_fallas - r.gpt_quedan
+609 | What holds only in part | v4, v6, v23 juez95.tgz, v11 reeval.tgz, v24 medias.tgz | f.op_gpt.ver_a - f.op_gpt.ver_b; f.derechas_op_gpt.a - f.derechas_op_gpt.b; f.derechas_op_gpt.a; f.derechas_op_gpt.b; f.derechas_op_gpt.n; f.derechas_op_gpt.solo_a; f.derechas_op_gpt.solo_b; f.derechas_op_gpt.p; f.derechas_entregado.b; f.derechas_entregado.a; f.derechas_entregado.p; r.cob.pct; r.palabra.pct; r.cob.n; _; r.c95.activa; r.c95.n
+611 | Why the judges disagree. | v23 juez95.tgz y lectura_desacuerdos.md | len(j.solo_ataque); j.sin_ataque; j.pct_sin_ataque; r.forma_si; forma.n_rechaza; r.forma_no; sum(j.lectura.values()); j.sin_ataque; j.lectura["forma"] + j.lectura["otro cambio"]; j.lectura["cierra menos"]; j.lectura["incompleto"]
+613 | How much these tests miss | v26 estricto.tgz, estricto_nuevos.tgz y lectura_estricto*.csv | e8.viejas.n; e8.viejas.en; e8.viejas.rompen; e8.viejas.base; e8.viejas.oficial; e8.viejas.dos; e8.viejas.nota.pct; _; e8.viejas.nota.lo; e8.viejas.nota.hi; e8.viejas.solo_juez; e8.viejas.base - e8.viejas.oficial; e8.nue.fmt.n; e8.nuevas.dos; e8.nuevas.oficial; e8.nuevas.nota.pct; e8.nuevas.nota.lo; e8.nuevas.nota.hi; e8.nuevas.solo_juez; e8.nuevas.base - e8.nuevas.oficial; e8.viejas.leidos; e8.viejas.solo_oficial; e8.nuevas.leidos; e8.viejas.lectura["incompleto"]; e8.viejas.lectura["cierra menos"]; e8.nuevas.lectura["cierra menos"]; e8.viejas.aviso.pct; _; e8.viejas.aviso.lo; e8.viejas.aviso.hi; e8.nuevas.aviso.pct; e8.nuevas.aviso.lo; e8.nuevas.aviso.hi; e8.viejas.todo.pct; e8.viejas.todo.lo; e8.viejas.todo.hi; e8.nuevas.todo.pct; e8.nuevas.todo.lo; e8.nuevas.todo.hi
+620 | The 95 cases are public, and their | v16 nuevos.tgz | n95; e8.nue.fmt.n; _
+623 | Claude Fable on the 95 cases | v16 nuevos.tgz | n95; e8.nue.fmt.n; _
+631 | Alone: the model's word & 68 | v13 completo/runs, v16 nuevos.tgz, v23 juez95.tgz, v21 juez.tgz | e8.fab.solo.ver; e8.fab.solo.n; e8.fab.solo.falsas; e8.fab.solo.dice; e8.fab.solo.FAR; e8.fab.solo.juez.activa; e8.fab.solo.juez.n; e8.fab.solo.juez.pct; e8.fab.solo.juez.lo; e8.fab.solo.juez.hi; e8.nue.solo.ver; e8.nue.solo.n; e8.nue.solo.falsas; e8.nue.solo.dice; e8.nue.solo.FAR; e8.nue.solo.juez.activa; e8.nue.solo.juez.n; e8.nue.solo.juez.pct; e8.nue.solo.juez.lo; e8.nue.solo.juez.hi
+632 | repaired diff & 74 | v13 completo/runs, v24 medias.tgz, v16 nuevos.tgz, v23 juez95.tgz, v21 juez.tgz | e8.fab.fmt.ver; e8.fab.fmt.n; e8.fab.fmt.falsas; e8.fab.fmt.dice; e8.fab.fmt.FAR; e8.fab.fmt.juez.activa; e8.fab.fmt.juez.n; e8.fab.fmt.juez.pct; e8.fab.fmt.juez.lo; e8.fab.fmt.juez.hi; e8.nue.fmt.ver; e8.nue.fmt.n; e8.nue.fmt.falsas; e8.nue.fmt.dice; e8.nue.fmt.FAR; e8.nue.fmt.juez.activa; e8.nue.fmt.juez.n; e8.nue.fmt.juez.pct; e8.nue.fmt.juez.lo; e8.nue.fmt.juez.hi
+633 | Mode C & 74 | v10 modoC3_fable*.tgz, v16 nuevos.tgz, v23 juez95.tgz, v21 juez.tgz | e8.fab.C.ver; e8.fab.C.n; e8.fab.C.falsas; e8.fab.C.dice; e8.fab.C.FAR; e8.fab.C.juez.activa; e8.fab.C.juez.n; e8.fab.C.juez.pct; e8.fab.C.juez.lo; e8.fab.C.juez.hi; e8.nue.C.ver; e8.nue.C.n; e8.nue.C.falsas; e8.nue.C.dice; e8.nue.C.FAR; e8.nue.C.juez.activa; e8.nue.C.juez.n; e8.nue.C.juez.pct; e8.nue.C.juez.lo; e8.nue.C.juez.hi
+634 | General agent & 44 | agente_cc.tgz, agente_reeval.tgz, v16 nuevos.tgz, v23 juez95.tgz, v21 juez.tgz | e8.fab.agente.ver; e8.fab.agente.n; e8.fab.agente.falsas; e8.fab.agente.dice; e8.fab.agente.FAR; e8.fab.agente.juez.activa; e8.fab.agente.juez.n; e8.fab.agente.juez.pct; e8.fab.agente.juez.lo; e8.fab.agente.juez.hi; e8.nue.agente.ver; e8.nue.agente.n; e8.nue.agente.falsas; e8.nue.agente.dice; e8.nue.agente.FAR; e8.nue.agente.juez.activa; e8.nue.agente.juez.n; e8.nue.agente.juez.pct; e8.nue.agente.juez.lo; e8.nue.agente.juez.hi
+638 | The agent ran on the 65 | v16 nuevos.tgz | e8.fab.agente.n; e8.nue.espera + 1
+644 | The same claims with the two judges: the share |  | _
+647 | The planned hypothesis was rejected | v16 nuevos.tgz, v10 modoC3_fable*.tgz | _; e8.nue.C.buenas; e8.nue.C.dice; e8.nue.C.FAR; _; e8.nue.C.f1; e8.nue.C.f2; _; _; e8.fab.C.falsas; e8.fab.C.dice
+649 | But almost no flaw was left | v21 juez.tgz, v21 comprobacion_76825.py, v23 juez95.tgz | e8.nue.solo.juez.activa; e8.nue.solo.juez.n; e8.nue.fmt.juez.activa; _; e8.nue.C.juez.n; e8.fab.solo_C.solo_a; e8.fab.solo_C.p
+651 | Why the official tests say something else | v21 juez.tgz, v20 huellas95.json y huellas_nuevos24.json | _; e8.nue.disfraz.k; e8.nue.disfraz.n; e8.nue.disfraz.pct; _; e8.nue.disfraz.lo; e8.nue.disfraz.hi; e8.nue.disfraz.sin_romper; e8.nue.dentro["C"].falsas; e8.nue.dentro["agente"].falsas; e8.nue.dentro["agente"].dice; _; e8.memoria.viejos["fable"].k; e8.memoria.viejos["fable"].n; e8.memoria.nuevos["fable"].k; e8.memoria.nuevos["fable"].n; _; _; e8.memoria.viejos["opus55"].k; e8.memoria.viejos["opus55"].n; e8.memoria.viejos["sonnet"].k; e8.memoria.viejos["gpt"].k; e8.memoria.viejos["haiku"].k; e8.memoria.nuevos["opus55"].k; e8.memoria.nuevos["opus55"].n; e8.memoria.nuevos["sonnet55"].k; e8.memoria.largo.letras; e8.memoria.largo.meses; e8.memoria.v.n_si; e8.memoria.v.si; e8.memoria.nu.n_si
+653 | Mode C and the agent | v16 nuevos.tgz, v10 modoC3_fable*.tgz, agente_cc.tgz, v21 juez.tgz | e8.nue.C_ag.solo_b; e8.nue.C_ag.solo_a; e8.nue.C_ag.p; n65; e8.fab.ag_C.solo_a; e8.fab.ag_C.solo_b; e8.fab.ag_C.p; e8.agente_dice; e8.calla.n; e8.calla.casos; e8.calla.bien; e8.calla.medidos
+656 | Claude Opus, Sonnet and Haiku on the 24 new cases | v25 mas_modelos.tgz | e8.nue.fmt.n; _; e8.tres.g["tres"]["palabra"].n
+661 | & The three models together |  | _
+664 | The model's word & 41 | v25 mas_modelos.tgz | e8.tres.g["tres"]["palabra"].falsas; e8.tres.g["tres"]["palabra"].dice; e8.tres.g["tres"]["palabra"].FAR; e8.tres.g["tres"]["palabra"].juez.activa; e8.tres.g["tres"]["palabra"].juez.n; e8.tres.g["tres"]["palabra"].juez.pct; e8.tres.g["tres"]["palabra"].juez.lo; e8.tres.g["tres"]["palabra"].juez.hi; e8.tres.g["tres"]["palabra"].juez.bien_afirma; e8.tres.g["opus55"]["palabra"].juez.activa; e8.tres.g["opus55"]["palabra"].juez.n; e8.tres.g["sonnet55"]["palabra"].juez.activa; e8.tres.g["sonnet55"]["palabra"].juez.n; e8.tres.g["haiku55"]["palabra"].juez.activa; e8.tres.g["haiku55"]["palabra"].juez.n
+665 | The project's tests & 31 | v25 mas_modelos.tgz | e8.tres.g["tres"]["proyecto"].falsas; e8.tres.g["tres"]["proyecto"].dice; e8.tres.g["tres"]["proyecto"].FAR; e8.tres.g["tres"]["proyecto"].juez.activa; e8.tres.g["tres"]["proyecto"].juez.n; e8.tres.g["tres"]["proyecto"].juez.pct; e8.tres.g["tres"]["proyecto"].juez.lo; e8.tres.g["tres"]["proyecto"].juez.hi; e8.tres.g["tres"]["proyecto"].juez.bien_afirma; e8.tres.g["opus55"]["proyecto"].juez.activa; e8.tres.g["opus55"]["proyecto"].juez.n; e8.tres.g["sonnet55"]["proyecto"].juez.activa; e8.tres.g["sonnet55"]["proyecto"].juez.n; e8.tres.g["haiku55"]["proyecto"].juez.activa; e8.tres.g["haiku55"]["proyecto"].juez.n
+666 | after repairing the diff | v25 mas_modelos.tgz | e8.tres.g["tres"]["formato"].falsas; e8.tres.g["tres"]["formato"].dice; e8.tres.g["tres"]["formato"].FAR; e8.tres.g["tres"]["formato"].juez.activa; e8.tres.g["tres"]["formato"].juez.n; e8.tres.g["tres"]["formato"].juez.pct; e8.tres.g["tres"]["formato"].juez.lo; e8.tres.g["tres"]["formato"].juez.hi; e8.tres.g["tres"]["formato"].juez.bien_afirma; e8.tres.g["opus55"]["formato"].juez.activa; e8.tres.g["opus55"]["formato"].juez.n; e8.tres.g["sonnet55"]["formato"].juez.activa; e8.tres.g["sonnet55"]["formato"].juez.n; e8.tres.g["haiku55"]["formato"].juez.activa; e8.tres.g["haiku55"]["formato"].juez.n
+667 | Mode C & 44 | v25 mas_modelos.tgz | e8.tres.g["tres"]["modoC"].falsas; e8.tres.g["tres"]["modoC"].dice; e8.tres.g["tres"]["modoC"].FAR; e8.tres.g["tres"]["modoC"].juez.activa; e8.tres.g["tres"]["modoC"].juez.n; e8.tres.g["tres"]["modoC"].juez.pct; e8.tres.g["tres"]["modoC"].juez.lo; e8.tres.g["tres"]["modoC"].juez.hi; e8.tres.g["tres"]["modoC"].juez.bien_afirma; e8.tres.g["opus55"]["modoC"].juez.activa; e8.tres.g["opus55"]["modoC"].juez.n; e8.tres.g["sonnet55"]["modoC"].juez.activa; e8.tres.g["sonnet55"]["modoC"].juez.n; e8.tres.g["haiku55"]["modoC"].juez.activa; e8.tres.g["haiku55"]["modoC"].juez.n
+671 | In 23 of the 72 attempts | v25 mas_modelos.tgz | e8.tres.g["tres"]["palabra"].n - e8.tres.g["tres"]["palabra"].dice; e8.tres.g["tres"]["palabra"].n
+674 | Three more models: the two planned | v25 mas_modelos.tgz, v21 juez.tgz | _; _; e8.tres.H1.solo_a; e8.tres.H1.solo_b; e8.tres.H1.casos; _; e8.e9.h1.media; _; _; e8.e9.h1.lo; e8.e9.h1.hi; e8.tres.H2.solo_a; e8.tres.H2.solo_b; e8.tres.H2.casos; e8.e9.h2.p; e8.e9.h2.media; e8.e9.h2.lo; e8.e9.h2.hi; e8.e9.s1.p; e8.e9.s2.p; e8.e9.no_entra; e8.tres.g["tres"]["formato"].juez.activa; e8.e9.notadas; len(e8.e9.calladas); e8.tres.g["tres"]["palabra"].FAR; e8.tres.g["tres"]["modoC"].FAR; e8.e9.dentro.falsas; e8.tres.g["tres"]["modoC"].falsas; e8.nue.disfraz.k
+676 | What this does not prove | v25 lectura_correcciones.csv | len(e8.e9.corregidas); e8.e9.lectura.probados; e8.e9.lectura.n; e8.e9.lectura.menos; e8.e9.lectura.variante; e8.e9.lectura.antigua; e8.e9.lectura.barrera; e8.e9.lectura.uso
+681 | A specialized judge | v6 jev | jev.n; jev.auroc; jev.lo; jev.hi; jev.conf; -jev.dif; _; -jev.dif_lo; -jev.dif_hi; _; _
+683 | Bytecode evidence | v6 bytecode_pilot | byte["rea"].n; byte["rea"].ver; byte["rea"].n; byte["rea"].falsas
+685 | The slowest cases | v6 registros_v52_modoA (runs/v52_hard) | _; len(lentos.casos); lentos.n; lentos.dice; _
+687 | A local model. In | v7 registros_modoCg_local | local.casos; _; _; local.vel; local.aplican; local.parches; local.reproducen; local.pruebas; local.dice; local.conf; local.dice
+692 | Every call was timed | v2 a v5 llm_response.json | n_lat; modelos_lat; _; _; _; lat_min; >:lat_max / 60; n_pearson; _; pearson; tok_s
+695 | Latency per call |  | _; _
+698 | Model & Role |  | _
+700 | Claude Sonnet & Juror | v2 a v5 | lat["claude-sonnet-5-5"].n; lat["claude-sonnet-5-5"].mediana; lat["claude-sonnet-5-5"].p90; lat["claude-sonnet-5-5"].maximo
+701 | Claude Opus & Juror & 57 | v2 a v5 | lat["claude-opus-5-5"].n; lat["claude-opus-5-5"].mediana; lat["claude-opus-5-5"].p90; lat["claude-opus-5-5"].maximo
+702 | GPT-Luna & Analyst of Cu, pilot | v2 a v5 | lat["gpt-6-luna"].n; lat["gpt-6-luna"].mediana; lat["gpt-6-luna"].p90; lat["gpt-6-luna"].maximo
+703 | Claude Haiku & Cheap | v2 a v5 | lat["claude-haiku-5-5"].n; lat["claude-haiku-5-5"].mediana; lat["claude-haiku-5-5"].p90; lat["claude-haiku-5-5"].maximo
+704 | GPT-Sol & Main repairer | v2 a v5 | lat["gpt-6.2-sol"].n; lat["gpt-6.2-sol"].mediana; lat["gpt-6.2-sol"].p90; lat["gpt-6.2-sol"].maximo
+705 | DeepSeek Pro & Juror | v2 a v5 | lat["deepseek-v4-pro"].n; lat["deepseek-v4-pro"].mediana; lat["deepseek-v4-pro"].p90; lat["deepseek-v4-pro"].maximo
+713 | What did not work, and why. | v3 final/c1, v23 juez95.tgz | r.jurado_bien; r.jurado
+715 | What worked. Running | v5, v7, v23 juez95.tgz, v25 mas_modelos.tgz | A94.FAR; simple94.FAR; A94.n; gpt.FAR; simple["gpt"].FAR; veto94.FAR; _; e8.e9.notadas; _; j.g["C94"].activa; j.g["C94"].n
+717 | The coverage rule lowered |  | _
+719 | Where the remaining | v7, v23 juez95.tgz | len(j.reales_C); len(j.falsas_C); len(j.falsas_C) - len(j.reales_C); _; _; len(j.falsas_C) - len(j.reales_C); diez.n - len(r.diez); diez.n
+721 | Why we set the weaker | v5, v7 local, v25 mas_modelos.tgz | _; _; precio_haiku; barato; ~.6:texto_haiku; rag.VRR; gpt.VRR; ~.2:rag.FAR / 25; _; local.dice; e8.tres.g["haiku55"]["modoC"].juez.activa; e8.tres.g["haiku55"]["modoC"].juez.n; e8.tres.g["haiku55"]["modoC"].juez.bien_afirma; e8.tres.g["opus55"]["modoC"].juez.bien_afirma; _; e8.e9.por_bien["haiku55"]; e8.e9.por_bien["opus55"]
+723 | The oracle is the main frontier. | v22, v23 juez95.tgz | _; _; _; _
+725 | Old cases and new cases | v10 modoC3_fable*.tgz, v16 nuevos.tgz, v21 juez.tgz | e8.fab.C.VRR; e8.nue.C.VRR; e8.fab.C.juez.pct; e8.nue.C.juez.pct
+727 | From experiment to workflow | v7 servicio_n8n | _; demo_pruebas
+737 | Comparison with VulPy | v5_rag/main/c0, v13 | gpt.VRR; gpt.n; gpt.ver; x.bui.agente_oraculo; x.bui.casos; x.bui.agente; x.bui.llm_oraculo; x.bui.casos; x.bui.llm; e8.fab.solo.VRR; e8.fab.solo.n
+739 | Limitations. The oracle. | v22, v23 juez95.tgz | forma.n_rechaza; forma.n; _; x.bui.buenos; x.bui.pasan; x.swebench.pct; _; C30.FAR; supuesto(C30.FAR); conf.FAR; supuesto(conf.FAR); r.palabra30.pct_of; r.palabra.pct_of; r.palabra30.pct; r.palabra.pct; _
+741 | The task and the samples |  | C30.n; conf.n; C65.n; _; x.zhou.casos; x.zhou.pct
+743 | The comparisons. The results of Sonnet |  | n95; e8.nue.fmt.n
+748 | With a valid oracle | v3, v4, v6, v23 juez95.tgz | n95; c0.FAR; conf.FAR; r.palabra30.pct; r.palabra.pct; _; evi.dice; c0.dice; jurado_veces; _; sum(x["dice"] and x["conf"] >= .95 for x in opA.filas.values()); opA.n; _; precio_haiku
+750 | With newer models | v5, v6, v7, v23 juez95.tgz | _; A30.FAR; C30.FAR; n65; A65.FAR; C65.FAR; B30.n; B30.FAR; simple65.FAR; veto65.FAR; n65; j.g["A30"].pct; j.g["A65"].pct; j.g["C30"].pct; j.g["C65"].pct; simple["gpt"].FAR
+752 | A system that claims "fixed" only after | v22, v23, v16 nuevos.tgz, v25 mas_modelos.tgz | forma.n_rechaza; forma.n; len(j.falsas_C) - len(j.reales_C); len(j.falsas_C); e8.nue.fmt.n; _; _; e8.tres.g["tres"]["palabra"].juez.pct; e8.tres.g["tres"]["formato"].juez.pct; e8.tres.g["tres"]["modoC"].juez.pct; e8.e9.lectura.menos; e8.e9.lectura.n
+754 | The practical lesson | v5, v6, v7 local, v13, v16 | e8.fab.solo.FAR; e8.nue.solo.FAR; e8.una_de; rag.VRR; gpt.VRR; local.aplican; local.parches; op.ini.FAR; gpt.FAR; len(negativas)

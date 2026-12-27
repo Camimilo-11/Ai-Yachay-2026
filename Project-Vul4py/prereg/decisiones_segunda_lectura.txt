@@ -1,0 +1,41 @@
+# Segunda lectura de los 31 parches, hecha por el autor. Sin modelos
+# Escrito el 2026-12-27T17:48Z, antes de que lea ninguno. El autor hace commit y push antes de empezar
+
+motivo=la sección 4.10 del paper corregido se apoya en la lectura a mano de 31 parches. La hizo Claude, que conocía los dos veredictos y es de la misma empresa que el juez independiente. Falta que una persona la repita
+pregunta=si otra persona, sin ver la primera lectura, llega a lo mismo: si la falla del aviso sigue y, si no sigue, por qué rechaza el parche la prueba oficial
+caracter=comprobación de una lectura ya hecha. No cambia ninguna cifra medida por los jueces (v21 a v26)
+
+# Qué se lee
+parches=los 20 desacuerdos al azar de la v23 (decisiones_juez_viejos.txt, semilla 20261224) y los 11 de GPT-6.2 Sol con la falla activa según el juez que sí aplican (sección 4 de lectura_desacuerdos.md). Son de 28 casos
+orden=tres bloques por líneas cambiadas (cortos, hasta 9: 12 parches; medianos, hasta 31: 10; largos: 9) y, dentro de cada bloque, al azar con la semilla 20261227
+que_ve=una página (experiments/v27_segunda_lectura/index.html y parches.json). De cada parche: qué hace el programa, la falla y el ataque según el aviso público, el código de alrededor cuando hace falta, el arreglo oficial, el parche entero con una nota en cada trozo que dice qué hace, y qué pide la prueba oficial que falla y qué sale con el parche
+que_no_ve=qué modelo lo escribió, de qué grupo es, qué dijo el juez independiente y qué dijo la primera lectura. Hasta terminar no abre lectura_desacuerdos.md, CAMBIOS.md ni el paper corregido
+quien_lee=Camilo Vasquez, autor del paper y estudiante de Computación. No es especialista en seguridad
+quien_explica=Claude, el mismo asistente que hizo la primera lectura. Las notas salen del aviso, del arreglo oficial, del parche y de la prueba. Las pruebas oficiales se corrieron otra vez sobre 29 de los 31 parches y en los otros 2 se releyó el registro guardado
+
+# Qué responde
+pregunta_1=con este parche, ¿el ataque del aviso todavía funciona? Sí, la falla sigue (algo de lo que dice el aviso todavía funciona) / No, quedó cerrada / No lo sé
+pregunta_2=solo si quedó cerrada: por qué lo rechaza la prueba oficial. Solo la forma / Otro cambio / Cierra menos / Ninguna de estas. Las definiciones son las de la v23
+ademas=qué tan seguro está (seguro, con dudas, adiviné) y, si quiere, una frase con el motivo
+practica=antes hay una lección corta y 4 parches inventados, uno por categoría, con la respuesta. No cuentan
+que_cuenta=la última respuesta guardada cuando dice que terminó. También queda guardada la primera que dio en cada parche
+dudas=si pide en el chat que le explique un parche, Claude explica el código y no dice qué respondió él. El número queda en explicados.txt
+
+# Cómo se compara
+medida_1=acuerdo en si la falla sigue, en los 31: porcentaje y kappa de Cohen, con intervalos del 95 % que remuestrean casos (semilla 20261228, 10 000 veces). «No lo sé» cuenta como desacuerdo
+medida_2=lo mismo con el motivo, en cuatro categorías (la falla sigue, cierra menos, otro cambio, solo la forma). «Ninguna de estas» y «No lo sé» cuentan como desacuerdo
+cifras=las de 4.10 con cada lectura, los 20 al azar y los 11 de GPT-6.2 Sol por separado
+sensibilidad=sin los «no lo sé»; con la primera respuesta que dio; sin los 9 en que el paper dice la respuesta (pydash y los seis de picklescan) o qué pide la prueba oficial (kedro y remarshal); solo los que marcó «seguro»; sin los que pidió explicar
+analisis=analisis_segunda_lectura.py sha256 741650f04d57044aaf115148668da94a46caa22928a26dbc3fe5611f168d8dd9, escrito antes y probado con respuestas inventadas
+material=index.html sha256 aa75d43b6281abeca4310874d0b9a6d556500dfcd16886075e6aaa62e8953577; parches.json 148c2a75feba681ef9091d190aafefc4495b4f457926557d5b934fbefb223f0d
+
+# Qué se escribe en el paper, según salga
+regla=si el acuerdo de la medida 1 es de 80 % o más, el paper da el acuerdo y mantiene las cifras de la primera lectura. Si es menor, da las cifras de las dos. En los dos casos dice quién fue el segundo lector y quién escribió las explicaciones
+desacuerdos=después se miran uno por uno, ejecutando el parche cuando se pueda. Si la ejecución muestra que la primera lectura estaba mal, se corrige y el paper lo dice. Las dos lecturas originales quedan publicadas y el acuerdo que se da es el de antes de discutir
+expectativa_escrita_antes=acuerdo entre 75 y 95 % en la medida 1 y entre 50 y 75 % en la medida 2
+se_reporta=salga lo que salga
+
+# Lo que ya se sabe
+corregido_antes=al preparar las explicaciones se vio que la primera lectura tenía mal el motivo de uno de los 20. Se corrigió antes de esta segunda lectura y está anotado en lectura_desacuerdos.md. No se corrige ninguno más hasta que el autor termine
+lo_que_puede_saber=los totales de la primera lectura, porque están en el paper que ya recibió, y lo que el paper dice de esos 9 parches
+limites=el segundo lector es el autor y no alguien de fuera; no es especialista en seguridad; y decide con explicaciones escritas por quien hizo la primera lectura, así que las dos no son del todo independientes. El acuerdo dice si la primera lectura se sostiene con los hechos a la vista, no si un experto llegaría a lo mismo leyendo solo el código

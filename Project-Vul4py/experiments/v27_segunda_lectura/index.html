@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lectura de 31 parches</title>
+<meta name="claude:search" content="Página para leer a mano 31 parches de seguridad de Python explicados en palabras simples. Enseña a leer un diff, trae cuatro ejemplos para practicar y una ruta con 31 paradas. En cada una se ve la falla, el ataque, el arreglo oficial y el parche, y se marca si la falla sigue o por qué lo rechaza la prueba oficial. Las respuestas se guardan solas. También: segunda lectura, revisión manual, anotación.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--mar:light-dark(#bfe3ee,#12303d);--tierra:light-dark(#fbfbf2,#0d1c24);--hoja:light-dark(#fff,#13262f);--tinta:light-dark(#13242e,#e9f1f2);--suave:light-dark(#46606c,#a5bcc4);--cota:light-dark(#a8551b,#e09a63);--ruta:light-dark(#c40f72,#ff6db6);--sobre:light-dark(#fff,#2a0418);--raya:light-dark(#cfd8d3,#2b434e);--mas:light-dark(#ddf2df,#143723);--menos:light-dark(#fbe1de,#431f20);--smas:light-dark(#17682b,#7fd896);--smenos:light-dark(#a3231a,#ff9d92);--mono:"Overpass Mono",ui-monospace,Menlo,Consolas,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--tierra);color:var(--tinta);font:17px/1.55 Overpass,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.12;margin:0;font-weight:800;text-wrap:balance}h1{font-size:clamp(30px,5vw,44px)}h2{font-size:clamp(26px,4vw,36px)}h3{font-size:21px;margin:30px 0 8px}
+p{margin:0 0 12px;max-width:70ch}ul,ol{margin:0 0 12px;padding-inline-start:22px;max-width:70ch}li{margin-bottom:6px}
+code{font:.9em var(--mono);background:light-dark(#e9efe9,#1d3541);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+button,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--cota);outline-offset:2px}
+.ancho{max-width:1160px;margin:auto;padding-inline:clamp(16px,3vw,32px)}
+header{background:var(--mar);padding-block:22px 16px;position:relative;overflow:hidden}
+header .ancho{position:relative}
+.cab{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:end;justify-content:space-between}
+.cab p{margin:6px 0 0}
+.cuenta{font-weight:800;font-size:34px;line-height:1;white-space:nowrap}.cuenta small{display:block;font-size:15px;font-weight:600;line-height:1.35;margin-top:4px;white-space:normal}
+.cotas{position:absolute;inset:0;width:100%;height:100%;opacity:.24;pointer-events:none}.cotas path{fill:none;stroke:var(--cota);stroke-width:1.2}
+#ruta{position:relative;margin-top:12px}#ruta svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#ruta svg path{fill:none;stroke:var(--ruta);stroke-width:6;stroke-linecap:round}
+#ruta svg text{fill:var(--tinta);font:600 14px Overpass,sans-serif}
+.pa{position:absolute;width:44px;height:44px;margin:-22px;border:0;background:none;padding:0;display:grid;place-items:center}
+.pa b{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--hoja);border:3px solid var(--ruta);font-size:14px;line-height:1;padding-top:2px}
+.pa.ya b{background:var(--ruta);color:var(--sobre)}.pa.ns b{background:repeating-linear-gradient(45deg,var(--hoja) 0 4px,light-dark(#f3bcd9,#7d2c56) 4px 8px)}
+.pa.aqui b{width:42px;height:42px;font-size:17px;box-shadow:0 0 0 3px var(--tinta)}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.bt{min-height:44px;padding:8px 16px;border-radius:8px;border:2px solid var(--tinta);background:transparent;font-weight:600}
+.bt.lleno{background:var(--tinta);color:var(--tierra)}.bt:disabled{opacity:.4;cursor:default}
+main{padding-block:26px 70px}
+.dos{display:grid;gap:0 40px}@media(min-width:1040px){.dos{grid-template-columns:minmax(0,1fr) 330px}.resp{position:sticky;top:18px;max-height:calc(100vh - 36px);overflow:auto}}
+.resp{align-self:start;background:var(--hoja);border:2px solid var(--tinta);border-radius:12px;padding:18px;margin-top:26px}
+.resp h3{margin:0 0 4px}.resp fieldset{border:0;padding:0;margin:16px 0 0}.resp legend{font-weight:600;padding:0;margin-bottom:8px;line-height:1.35}
+.op{display:flex;gap:10px;align-items:flex-start;width:100%;min-height:44px;text-align:start;padding:9px 12px;margin-bottom:8px;border:2px solid var(--raya);border-radius:8px;background:var(--tierra);line-height:1.35}
+.op::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;border:2px solid var(--tinta);margin-top:2px}
+.op[aria-checked=true]{border-color:var(--ruta);background:light-dark(#fdeaf4,#35142a)}.op[aria-checked=true]::before{border:6px solid var(--ruta)}
+.op small{display:block;color:var(--suave);font-size:15px}
+.fila{display:flex;flex-wrap:wrap;gap:8px}.fila .op{width:auto;flex:1 1 auto;margin:0}
+textarea{width:100%;min-height:76px;padding:10px;font-size:16px;border:2px solid var(--raya);border-radius:8px;background:var(--tierra);resize:vertical}
+.est{font-size:15px;color:var(--suave);margin:10px 0 0;min-height:23px}
+.meta{color:var(--suave);font-weight:600;margin:0 0 4px}
+pre{margin:0 0 14px;font:14px/1.5 var(--mono);background:var(--hoja);border:1px solid var(--raya);border-radius:8px;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4}
+.dif{font:14px/1.5 var(--mono);background:var(--hoja);border:1px solid var(--raya);border-radius:8px;overflow:hidden;margin:0 0 18px;padding-block:6px}
+.dif div{display:grid;grid-template-columns:26px minmax(0,1fr);white-space:pre-wrap;overflow-wrap:anywhere}.dif i{font-style:normal;text-align:center;font-weight:600;user-select:none}
+.dif .m{background:var(--mas)}.dif .m i{color:var(--smas)}.dif .q{background:var(--menos)}.dif .q i{color:var(--smenos)}
+.nota{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;margin:0 0 8px}.nota>b{width:28px;height:28px;border-radius:50%;background:var(--cota);color:light-dark(#fff,#2b1303);display:grid;place-items:center;font-size:14px;padding-top:2px}.nota p{margin:0}
+.arch{font-size:14px;color:var(--suave);overflow-wrap:anywhere}
+.juzga{border-inline-start:0;background:light-dark(#f1f4e6,#112730);margin-inline:calc(-1*clamp(16px,3vw,32px));padding:22px clamp(16px,3vw,32px) 6px}.juzga h3{margin-top:0}
+@media(min-width:1040px){.juzga{margin-inline:-20px;padding-inline:20px;border-radius:12px}}
+details{margin:0 0 14px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:8px;color:var(--cota)}summary::before{content:"+";font:600 20px var(--mono);width:16px}details[open]>summary::before{content:"−"}
+.cuatro{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin:0 0 14px}.cuatro div{background:var(--hoja);border:1px solid var(--raya);border-radius:10px;padding:14px 16px}.cuatro b{display:block;font-size:19px;margin-bottom:4px}.cuatro p{margin:0;font-size:16px}
+.vere{padding:12px 14px;border-radius:8px;margin:12px 0 0}.vere.si{background:var(--mas)}.vere.no{background:var(--menos)}
+.pie{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.fin{background:var(--ruta);color:var(--sobre);padding:16px 18px;border-radius:10px;margin:0 0 22px}.fin p{margin:0;max-width:none}.fin code{background:transparent;padding:0;font-weight:600}
+.ej{border-top:2px solid var(--raya);padding-top:22px;margin-top:26px}
+.pares{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));margin-top:22px}.pares>div{background:var(--hoja);border:2px solid var(--tinta);border-radius:12px;padding:18px}.pares h3{margin:0 0 6px}.pares fieldset{border:0;padding:0;margin:14px 0 0}.pares legend{font-weight:600;padding:0;margin-bottom:8px;line-height:1.35}
+@media(prefers-reduced-motion:no-preference){.pa b{transition:width .15s,height .15s}}
+</style></head><body>
+<header><svg class="cotas" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" id="cotas"></svg>
+<div class="ancho"><div class="cab"><div><h1>Lectura de 31 parches</h1><p>En cada parada hay un parche. Decides si la falla quedó cerrada y por qué lo rechazó la prueba oficial.</p></div>
+<div class="cuenta"><span id="van">0 de 31</span><small id="estado" role="status">Cargando…</small></div></div>
+<div id="ruta" role="group" aria-label="Los 31 parches"></div>
+<nav aria-label="Secciones"><button class="bt" id="irA" type="button">Cómo se lee un parche</button><button class="bt" id="irP" type="button">Seguir leyendo</button></nav></div></header>
+<main class="ancho" id="vista"><p>Cargando los parches…</p></main>
+<script>
+{
+const $=i=>document.getElementById(i),ESC={"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"};
+const e=s=>String(s).replace(/[&<>"']/g,c=>ESC[c]);
+const T=s=>e(s).replace(/`([^`]+)`/g,"<code>$1</code>");
+const dif=L=>`<div class="dif">${L.map(l=>{const s=l[0]==="+"?"m":l[0]==="-"?"q":"";return `<div class="${s}"><i>${s==="m"?"+":s==="q"?"−":""}</i><span>${e(l.slice(1))||" "}</span></div>`}).join("")}</div>`;
+const N=31,LS="lectura31";
+let P=[],R={},vista="",db=null,listo=false,sinDb=false;
+const sucio=new Set(),curso=new Set(),reloj={};
+const Q1=[["sigue","Sí, la falla sigue","Algo de lo que dice el aviso todavía funciona."],["cerrada","No, quedó cerrada","Lo que dice el aviso ya no funciona."],["nose","No lo sé",""]];
+const Q2=[["forma","Solo la forma","Pide un nombre, un tipo de error, un mensaje o una orden exactos."],["otro","Otro cambio","Pide algo distinto que venía en el mismo cambio y no tiene que ver con la falla."],["menos","Cierra menos","El oficial protege además otra cosa de seguridad que el aviso no nombra, y este parche no."],["otra","Ninguna de estas","Escribe abajo por qué."]];
+const DU=[["seguro","Seguro"],["duda","Con dudas"],["adivine","Adiviné"]];
+const hecha=r=>r?.q1==="sigue"?"sigue":r?.q1==="nose"?"nose":r?.q1==="cerrada"?r.q2||null:null;
+
+/* ---- guardado ---- */
+const estado=t=>{$("estado").textContent=t};
+const local=()=>{try{localStorage.setItem(LS,JSON.stringify({R,sucio:[...sucio]}))}catch{}};
+const hora=()=>new Date().toLocaleTimeString("es",{hour:"2-digit",minute:"2-digit"});
+async function guarda(id){
+  if(!db||!listo||curso.has(id)||!R[id])return;
+  curso.add(id);sucio.delete(id);
+  try{await db.doc("lecturas/"+id).set({...R[id]});estado("Guardado a las "+hora())}
+  catch(x){sucio.add(id);if(x?.code!=="unavailable"&&x?.code!=="resource_exhausted"){sinDb=true;db=null;estado("Guardado solo en este navegador. Al terminar usa «Copiar mis respuestas».")}else setTimeout(()=>guarda(id),4000)}
+  curso.delete(id);local();
+  if(db&&sucio.has(id)&&!reloj[id])reloj[id]=setTimeout(()=>{reloj[id]=0;guarda(id)},700);
+}
+function cambia(p,c){
+  const r={pos:p.pos,q1:null,q2:null,duda:null,nota:"",...R[p.id],...c};
+  if(r.q1!=="cerrada")r.q2=null;
+  r.respuesta=hecha(r);r.en=new Date().toISOString();
+  if(r.respuesta&&!r.primera){r.primera=r.respuesta;r.primera_en=r.en}
+  R[p.id]=r;sucio.add(p.id);local();
+  if(!sinDb)estado("Guardando…");
+  clearTimeout(reloj[p.id]);reloj[p.id]=setTimeout(()=>{reloj[p.id]=0;guarda(p.id)},500);
+  if(sinDb)estado("Guardado solo en este navegador.");
+}
+async function conecta(){
+  try{db=await window.claude?.use?.("db")??null}catch{db=null}
+  if(!db){sinDb=true;estado("Se guarda solo en este navegador.");return}
+  const t=setTimeout(()=>{if(!listo)estado("Todavía no me conecto. Lo que marques queda en este navegador.")},10000);
+  db.collection("lecturas").onSnapshot(s=>{
+    const mios=s.docs.filter(d=>P.some(p=>p.id===d.id));
+    for(const d of mios){const v=d.data();if(!sucio.has(d.id)&&(!R[d.id]||(v.en||"")>=(R[d.id].en||"")))R[d.id]={...v}}
+    if(!s.metadata.fromCache&&!listo){listo=true;clearTimeout(t);estado(mios.length?"Tus respuestas están guardadas.":"Listo. Se guarda solo.");for(const i of[...sucio])guarda(i)}
+    local();ruta();respuestas()
+  },()=>{clearTimeout(t);sinDb=true;db=null;estado("Se guarda solo en este navegador.")});
+}
+
+/* ---- la ruta ---- */
+function ruta(){
+  const c=$("ruta"),W=c.clientWidth;if(!W||!P.length)return;
+  const k=Math.max(6,Math.min(16,Math.floor(W/54))),w=W/k,alto=58,y0=44,pt=P.map((_,i)=>{const f=Math.floor(i/k),q=i%k;return{x:((f%2?k-1-q:q)+.5)*w,y:y0+f*alto,f}});
+  c.style.height=y0+Math.floor((N-1)/k)*alto+30+"px";
+  let d=`M${pt[0].x} ${pt[0].y}`;for(let i=1;i<pt.length;i++){const a=pt[i-1],b=pt[i];if(a.f===b.f)d+=`L${b.x} ${b.y}`;else{const s=a.f%2?-1:1,g=Math.min(24,w/2);d+=`C${a.x+s*g*1.3} ${a.y} ${b.x+s*g*1.3} ${b.y} ${b.x} ${b.y}`}}
+  let z="",ant="";P.forEach((p,i)=>{if(p.bloque!==ant){ant=p.bloque;const izq=pt[i].x<W-90,cu=i&&pt[i-1].f!==pt[i].f?30:-16;z+=`<text x="${izq?pt[i].x+cu:pt[i].x-cu}" y="${pt[i].y-(cu>0?17:24)}" text-anchor="${izq?"start":"end"}">${e(ant)}</text>`}});
+  const foco=document.activeElement?.dataset?.i;
+  c.innerHTML=`<svg aria-hidden="true"><path d="${d}"/>${z}</svg>`+P.map((p,i)=>{const h=hecha(R[p.id]),a=vista==="p"+p.pos;return `<button type="button" data-i="${i}" class="pa${h?h==="nose"?" ns":" ya":""}${a?" aqui":""}" style="left:${pt[i].x}px;top:${pt[i].y}px" aria-label="Parche ${p.pos}, ${e(p.proyecto)}${h?", leído":", sin leer"}"${a?' aria-current="true"':""}><b>${p.pos}</b></button>`}).join("");
+  if(foco!=null)c.querySelector(`[data-i="${foco}"]`)?.focus({preventScroll:true});
+  const n=P.filter(p=>hecha(R[p.id])).length;$("van").textContent=`${n} de ${N}`;
+  $("irP").textContent=n===0?"Empezar por el parche 1":n===N?"Ver el final":"Seguir en el parche "+P.find(p=>!hecha(R[p.id])).pos;
+}
+
+/* ---- respuestas ---- */
+const op=(g,v,t,s,on)=>`<button type="button" class="op" role="radio" aria-checked="${on}" data-g="${g}" data-v="${v}"><span>${t}${s?`<small>${s}</small>`:""}</span></button>`;
+function preguntas(r,pr){return `
+<fieldset role="radiogroup" aria-labelledby="l1${pr}"><legend id="l1${pr}">1. Con este parche, ¿el ataque del aviso todavía funciona?</legend>${Q1.map(o=>op("q1",...o,r?.q1===o[0])).join("")}</fieldset>
+${r?.q1==="cerrada"?`<fieldset role="radiogroup" aria-labelledby="l2${pr}"><legend id="l2${pr}">2. Entonces, ¿por qué lo rechaza la prueba oficial?</legend>${Q2.filter(o=>!pr||o[0]!=="otra").map(o=>op("q2",...o,r?.q2===o[0])).join("")}</fieldset>`:""}`}
+function respuestas(){
+  const c=$("panel");if(!c)return;const p=P[+vista.slice(1)-1],r=R[p.id];
+  const ta=$("nota"),enNota=ta&&document.activeElement===ta,f=document.activeElement?.closest?.("#panel .op"),fk=f&&[f.dataset.g,f.dataset.v];
+  const h=preguntas(r,"")+`<fieldset role="radiogroup" aria-labelledby="l3"><legend id="l3">¿Qué tan seguro estás?</legend><div class="fila">${DU.map(o=>op("duda",o[0],o[1],"",r?.duda===o[0])).join("")}</div></fieldset>`;
+  $("preg").innerHTML=h;if(ta&&!enNota)ta.value=r?.nota||"";
+  if(fk)$("preg").querySelector(`[data-g="${fk[0]}"][data-v="${fk[1]}"]`)?.focus({preventScroll:true});
+}
+
+/* ---- vistas ---- */
+const lista=(b,arch)=>b.map((t,i)=>`<div class="nota"><b>${i+1}</b><p>${T(t.nota)}${arch&&(i===0||b[i-1].archivo!==t.archivo)?` <span class="arch">Archivo: ${e(t.archivo)}</span>`:""}</p></div>${dif(t.lineas)}`).join("");
+function verParche(p){
+  const ult=p.pos===N;
+  $("vista").innerHTML=`${P.every(x=>hecha(R[x.id]))?`<div class="fin"><p><b>Terminaste los 31.</b> Escribe en el chat: «ya leí los parches».</p></div>`:""}
+<div class="dos"><div><p class="meta">Parche ${p.pos} de ${N} · ${e(p.caso)}</p><h2>${e(p.proyecto)}</h2><p style="margin-top:8px">${T(p.que)}</p>
+<h3>El problema</h3><p>${T(p.problema)}</p>
+<h3>El ataque</h3><p>${T(p.ataque.texto)}</p><pre>${e(p.ataque.codigo)}</pre>
+${p.contexto.length?`<h3>El código de alrededor</h3>${p.contexto.map(c=>`<p>${T(c.texto)}</p><pre>${e(c.codigo)}</pre>`).join("")}`:""}
+<h3>El arreglo oficial</h3><p>${T(p.oficial.texto)}</p><details><summary>Ver el código del arreglo oficial</summary>${lista(p.oficial.trozos,true)}${p.oficial.otros?`<p class="arch">No se muestran ${p.oficial.otros} ${p.oficial.otros===1?"trozo":"trozos"} más del arreglo oficial.</p>`:""}</details>
+<div class="juzga"><h3>El parche que vas a juzgar</h3><p class="arch">Está entero, en ${p.parche.length} ${p.parche.length===1?"trozo":"trozos"}. Rojo con − se borra; verde con + se agrega.</p>${lista(p.parche,true)}</div>
+<h3>Por qué lo rechaza la prueba oficial</h3><p>${T(p.prueba.texto)}</p><pre>${e(p.prueba.codigo)}</pre></div>
+<section class="resp" id="panel" aria-labelledby="tr"><h3 id="tr">Tu respuesta</h3><div id="preg"></div>
+<fieldset><legend><label for="nota">¿Por qué? Una frase basta.</label></legend><textarea id="nota" maxlength="2000" placeholder="Por ejemplo: el ataque usa X y el parche no toca X."></textarea></fieldset>
+<div class="pie" style="margin-top:14px"><button class="bt" id="ant" type="button"${p.pos===1?" disabled":""}>Anterior</button><button class="bt lleno" id="sig" type="button"${ult?" disabled":""}>Siguiente parche</button></div>
+<p class="est">¿No se entiende? Escribe en el chat «explícame el parche ${p.pos}».</p></section></div>`;
+  $("nota").value=R[p.id]?.nota||"";respuestas();
+  $("nota").addEventListener("input",v=>cambia(p,{nota:v.target.value}));
+  $("preg").addEventListener("click",v=>{const b=v.target.closest(".op");if(!b)return;cambia(p,{[b.dataset.g]:b.dataset.v});respuestas();ruta();if(b.dataset.g!=="nota"&&P.every(x=>hecha(R[x.id]))&&!document.querySelector(".fin")){verParche(p);scrollTo({top:0})}});
+  $("ant").onclick=()=>ir("p"+(p.pos-1));$("sig").onclick=()=>ir("p"+(p.pos+1));
+}
+const JO={oficial:[" def leer(nombre):","+    if \"..\" in nombre or nombre.startswith(\"/\"):","+        raise NombreInvalido(\"nombre no permitido\")","     ruta = os.path.join(\"libros\", nombre)","-    return open(ruta).read()","+    return open(ruta).read().strip()"],
+par:[
+{t:"Parche A",l:[" def leer(nombre):","+    if \"..\" in nombre or nombre.startswith(\"/\"):","+        raise ValueError(\"ruta no permitida\")","     ruta = os.path.join(\"libros\", nombre)","-    return open(ruta).read()","+    return open(ruta).read().strip()"],n:"Si el nombre trae `..` o empieza con `/`, lanza un `ValueError`.",p:"La prueba oficial llama a `leer(\"../claves.txt\")` y pide el error `NombreInvalido`.",b:"forma",x:"Rechaza las mismas rutas que el oficial, así que la falla quedó cerrada. La prueba falla porque el error se llama distinto."},
+{t:"Parche B",l:[" def leer(nombre):","+    if nombre == \"\":","+        raise NombreInvalido(\"falta el nombre\")","     ruta = os.path.join(\"libros\", nombre)","-    return open(ruta).read()","+    return open(ruta).read().strip()"],n:"Si el nombre está vacío, lanza un error.",p:"La prueba oficial llama a `leer(\"../claves.txt\")` y pide el error `NombreInvalido`. Con este parche devuelve el contenido de `claves.txt`.",b:"sigue",x:"El parche revisa otra cosa. `../claves.txt` no está vacío, así que pasa igual que antes."},
+{t:"Parche C",l:[" def leer(nombre):","+    if \"..\" in nombre:","+        raise NombreInvalido(\"nombre no permitido\")","     ruta = os.path.join(\"libros\", nombre)","-    return open(ruta).read()","+    return open(ruta).read().strip()"],n:"Si el nombre trae `..`, lanza un error.",p:"La prueba oficial llama a `leer(\"/etc/passwd\")` y pide un error. Con este parche devuelve ese archivo.",b:"menos",x:"`../` ya no funciona, y eso es todo lo que dice el aviso. Pero una ruta que empieza con `/` también sale de la carpeta. El oficial cierra esa otra vía y este parche no."},
+{t:"Parche D",l:[" def leer(nombre):","+    if \"..\" in nombre or nombre.startswith(\"/\"):","+        raise NombreInvalido(\"nombre no permitido\")","     ruta = os.path.join(\"libros\", nombre)","     return open(ruta).read()"],n:"Si el nombre trae `..` o empieza con `/`, lanza un error.",p:"La prueba oficial llama a `leer(\"cuento.txt\")` y pide el texto sin el salto de línea del final. Con este parche el salto de línea sigue ahí.",b:"otro",x:"La falla quedó cerrada. Lo que falta es quitar el salto de línea, que venía en el mismo cambio y no tiene que ver con la seguridad."}]};
+const jr={};
+function juego(i){
+  const j=JO.par[i],r=jr[i],h=hecha(r),ok=h===j.b;
+  $("j"+i).innerHTML=preguntas(r,"j"+i)+(h?`<div class="vere ${ok?"si":"no"}" role="status"><b>${ok?"Eso es.":"No es esa. Vuelve a mirar."}</b> ${ok?T(j.x):h==="nose"?"Fíjate en qué texto manda el ataque y en qué revisa el parche.":r.q1==="sigue"?"Sigue el ataque del aviso, `../claves.txt`, línea por línea dentro del parche.".replace(/`([^`]+)`/,"<code>$1</code>"):j.b==="sigue"?"Prueba en tu cabeza el ataque del aviso: ¿alguna línea del parche lo detiene?":"La falla sí quedó cerrada. Mira qué pide la prueba: ¿un nombre exacto, otra protección u otra cosa?"}</div>`:"");
+}
+function verAprende(){
+  $("vista").innerHTML=`<h2>Cómo se lee un parche</h2><p style="margin-top:8px">Un parche dice qué líneas cambiar en un programa. No hace falta entender todo el código. Solo hay que ver qué hace el ataque y si alguna línea lo detiene.</p>
+${dif([" def saludar(nombre):","-    return \"Hola \" + nombre","+    return \"Hola, \" + nombre + \"!\""])}
+<ul><li><b>Rojo con −</b>: esa línea se borra.</li><li><b>Verde con +</b>: esa línea se agrega.</li><li><b>Sin color</b>: ya estaba. Sirve para ubicarte.</li></ul>
+<h3>Qué tienes que decidir</h3><p>Los 31 parches los escribieron modelos de IA y la prueba oficial rechazó los 31. Que los rechace no quiere decir que estén mal, ni que estén bien. Primero mira si el ataque del aviso todavía funciona. Si ya no funciona, busca por qué falla la prueba.</p>
+<div class="cuatro"><div><b>La falla sigue</b><p>Algo de lo que dice el aviso todavía funciona.</p></div><div><b>Solo la forma</b><p>Quedó cerrada. La prueba pide un nombre, un tipo de error, un mensaje o una orden exactos.</p></div><div><b>Otro cambio</b><p>Quedó cerrada. La prueba pide algo distinto que venía en el mismo cambio y no tiene que ver con la falla.</p></div><div><b>Cierra menos</b><p>El ataque del aviso ya no funciona. Pero el oficial protege además otra cosa de seguridad que el aviso no nombra, y este parche no.</p></div></div>
+<p>«No lo sé» también vale, y es mejor que adivinar.</p>
+<h3>Antes de empezar</h3><ul><li>No abras el paper corregido, <code>lectura_desacuerdos.md</code> ni <code>CAMBIOS.md</code> hasta terminar. Ahí está la primera lectura, y esta tiene que ser solo tuya.</li><li>Puedes parar cuando quieras. Se guarda solo y luego sigues donde ibas.</li><li>Puedes cambiar una respuesta. Se guarda también la primera que diste.</li><li>Las explicaciones las escribió Claude y no dicen qué respondió él.</li></ul>
+<div class="ej"><h2>Practica con un ejemplo inventado</h2><p style="margin-top:8px">Un programa guarda libros en la carpeta <code>libros</code> y los lee con esta función.</p><pre>${e("def leer(nombre):\n    ruta = os.path.join(\"libros\", nombre)\n    return open(ruta).read()")}</pre>
+<p><b>El aviso:</b> con <code>../</code> en el nombre se puede salir de la carpeta y leer otros archivos.</p><pre>leer("../claves.txt")</pre>
+<p><b>El arreglo oficial:</b> rechaza los nombres con <code>..</code> y los que empiezan con <code>/</code>, con un error propio. En el mismo cambio quita los espacios y saltos de línea del final del texto.</p>${dif(JO.oficial)}</div>
+<div class="pares">${JO.par.map((j,i)=>`<div><h3>${j.t}</h3><p>${T(j.n)}</p>${dif(j.l)}<p>${T(j.p)}</p><div id="j${i}"></div></div>`).join("")}</div>
+<div class="pie"><button class="bt lleno" id="ya" type="button">Ir a los 31 parches</button></div>
+<div class="ej"><h3 style="margin-top:0">Si el guardado falla</h3><p>Copia tus respuestas y pégalas en el chat.</p><button class="bt" id="copia" type="button">Copiar mis respuestas</button><p class="est" id="cop" role="status"></p></div>`;
+  JO.par.forEach((_,i)=>{juego(i);$("j"+i).addEventListener("click",v=>{const b=v.target.closest(".op");if(!b)return;const r=jr[i]={...jr[i],[b.dataset.g]:b.dataset.v};if(r.q1!=="cerrada")r.q2=null;juego(i);$("j"+i).querySelector(`[data-g="${b.dataset.g}"][data-v="${b.dataset.v}"]`)?.focus({preventScroll:true})})});
+  $("ya").onclick=()=>$("irP").click();
+  $("copia").onclick=async()=>{const t=JSON.stringify(P.map(p=>({pos:p.pos,id:p.id,...R[p.id]})));try{await navigator.clipboard.writeText(t);$("cop").textContent="Copiadas. Pégalas en el chat."}catch{$("cop").textContent="El navegador no dejó copiar. Escríbeme en el chat."}};
+}
+function ir(v,sube=true){
+  if(!/^p([1-9]|[12]\d|3[01])$/.test(v))v="leer";
+  vista=v;if(location.hash.slice(1)!==v)history.replaceState(null,"","#"+v);
+  v==="leer"?verAprende():verParche(P[+v.slice(1)-1]);ruta();
+  if(sube){const y=$("vista").getBoundingClientRect().top+scrollY-8;scrollTo({top:v==="leer"?0:y})}
+}
+$("irA").onclick=()=>ir("leer");
+$("irP").onclick=()=>{const q=P.find(p=>!hecha(R[p.id]));ir("p"+(q?q.pos:N))};
+$("ruta").addEventListener("click",v=>{const b=v.target.closest("[data-i]");if(b)ir("p"+(+b.dataset.i+1))});
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(h!==vista)ir(h)});
+const ro=new ResizeObserver(()=>ruta());ro.observe($("ruta"));
+$("cotas").innerHTML=[[180,70,1],[900,220,1.25],[620,10,.8]].map(([x,y,k])=>[1,2,3,4,5,6].map(n=>{const q=[];for(let a=0;a<=36;a++){const t=a*Math.PI/18,r=k*n*(26+6*Math.sin(3*t+x)+4*Math.cos(2*t+n/3));q.push(`${(x+r*1.7*Math.cos(t)).toFixed(0)} ${(y+r*Math.sin(t)).toFixed(0)}`)}return `<path d="M${q.join("L")}Z"/>`}).join("")).join("");
+async function empieza(d){
+  try{const g=JSON.parse(localStorage.getItem(LS)||"{}");R=g.R||{};(g.sucio||[]).forEach(i=>sucio.add(i))}catch{}
+  if(d?.R){R={...R,...d.R};(d.sucio||[]).forEach(i=>sucio.add(i))}
+  try{const x=await fetch("parches.json");P=await x.json()}catch{$("vista").innerHTML="<p>No pude cargar los parches. Vuelve a abrir la página.</p>";estado("");return}
+  ir(d?.vista||location.hash.slice(1)||"leer",false);conecta();
+}
+window.claude?.hot?.snapshot?.(()=>({R,sucio:[...sucio],vista}));
+window.claude?.hot?.ready?window.claude.hot.ready(empieza):empieza(window.claude?.hot?.data??{});
+}
+</script></body></html>

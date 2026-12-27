@@ -5,6 +5,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "auditoria"))
 from valores import *
+from valores_nuevos import nuevos
 
 aplica = lambda v, x: x["dice"] and x["A"] and x["F"]      # el modelo afirma, el parche aplica y pasan las pruebas del proyecto
 solo_en = lambda a, b: len(a - b)
@@ -413,4 +414,5 @@ def valores_revision():
     N.c1b.ruta = E / "v3_main/final/c1"
     N.j = juez_independiente(N)
     N.r, N.f = lecturas(N), con_formato(N)
+    N.e8 = nuevos(N)      # etapa 8: Fable 5.2, el agente y los casos nuevos
     return N

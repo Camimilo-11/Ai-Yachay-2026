@@ -94,3 +94,18 @@ que no estaban en v12_far2, bajados de GitHub.
 - Casos con frases copiadas: 78 % y 32 % (p = 0.0001).
 - El juez exige un nombre que no se le dio al modelo en 5 de los 24 (CVE-2026-119283, 140095, 141546, 64855 y 85725). C0 no verifica ninguno; en los viejos verificaba 12 de 20.
 - Lo que no separa: en los demas casos C0 tambien baja, de 61/75 a 6/19. Puede ser la memoria que esta medida no ve o que las pruebas de los casos nuevos sean mas estrictas.
+
+## Tres modelos más en los casos nuevos (2026-12-27, v25)
+
+La misma medida en los parches de Opus 5.5, Sonnet 5.5 y Haiku 5.5 sobre los 24 casos nuevos. Los registros de los cinco sistemas (con Fable y el agente) están en
+`huellas_nuevos24.json`.
+
+| Modelo | Casos viejos en que escribe una huella | Casos nuevos |
+|---|---|---|
+| Opus 5.5 | 40/47 = 85 % | 4/16 = 25 % |
+| Fable 5.2 | 39/47 = 83 % | 3/16 = 19 % |
+| Sonnet 5.5 | 23/47 = 49 % | 2/16 = 12 % |
+| Haiku 5.5 | 3/47 = 6 % | 0/16 |
+
+Una coincidencia suelta no prueba memoria: en CVE-2026-107728 Opus 5.5 escribió `PermissionReturnedAwaitableInSyncContextError`, el mismo nombre de 45 letras que el arreglo oficial, hecho el
+31 de agosto de 2026, dos meses después del corte.

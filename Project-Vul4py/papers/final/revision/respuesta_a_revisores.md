@@ -13,7 +13,7 @@
 Dear Editor and Reviewers,
 
 Thank you for the time spent on the manuscript *A Claim Is Not Evidence: False Assurance in LLM-Based Vulnerability Repair*. The revised version is attached,
-with a copy that marks every change. Part A lists the corrections we found ourselves while preparing the revision. Part B answers each comment.
+with a copy that marks every change. Part A lists the corrections we found ourselves while preparing the revision, and the material we added (A11). Part B answers each comment.
 
 ## Part A. Corrections we found ourselves
 
@@ -27,7 +27,7 @@ only that the patch applies and passes the project's own tests. That control nee
 34.7% on the unused cases (17 of 49), against 62.1% and 50.8% on the model's word. Most of the fall comes from running the patch at all. The generated tests lower the
 rate a little more (30.8% and 27.0%; but see A3), and the revisions add correct and false claims in similar numbers (18 and 13). The paper now reports each part separately,
 says that the check barely helps with GPT-6.2 Sol (59.3% to 55.4%), and reports what happens when only the format of the diff is repaired. We computed these controls
-after seeing the results, and the paper marks them as exploratory.
+after seeing the results, and the paper marks them as exploratory. A comparison planned in advance on new cases gives the generated tests a larger part (A11).
 
 **A2. What a "false" claim means (Abstract, Sections 1, 3.2, 3.4, 4.9 and 4.10; Tables 6, 11 and 12).**
 The first version said that "the flaw was still there". What we measured is that the security tests of the official fix still failed. The two are not the same, because
@@ -62,7 +62,7 @@ With the independent attack tests of A2 the rule does not reduce the flaws, and 
 
 **A7. Results that we had not reported.**
 Section 4.4 adds a second design of the retrieval experiment, which the first version listed only in the cost table. It changed nothing (17 against 16 repairs on 93 cases).
-Section 4.3 adds two other readings of the jury (its verdict before the revision, and a rule with a confidence threshold fixed before the run), Section 4.6 the looser version of the coverage rule, and Section 4.11 a small trial on the five slowest cases.
+Section 4.3 adds two other readings of the jury (its verdict before the revision, and a rule with a confidence threshold fixed before the run), Section 4.6 the looser version of the coverage rule, and Section 4.12 a small trial on the five slowest cases.
 Section 3.5 reports an interrupted first attempt at stage 3, whose outputs were set aside, the second evaluation of the GPT-6.2 Sol patches, and the calls of stage 6 that a usage
 limit stopped and that were run again.
 
@@ -78,7 +78,14 @@ false claim (21 of 56 instead of 20 of 55). The paper keeps the numbers of the r
 The study measured claims on 95 cases, not 100. The comparison with Vul4Py now uses the patches that pass its oracle (43 and 5 of 100) next to those confirmed by hand (41 and 4).
 The analyst of C1 is named (GPT-6 Luna). Figure 1 now has 26 configurations and does not rely on colour alone. Two statements whose logs we could not find were removed.
 
-> **Notas.** A1 y A2 son las que cambian el mensaje: cuéntalas primero y sin suavizarlas. Si el editor pide una carta corta, deja A1 a A6 y resume el resto en una frase. A3 y A4 son
+**A11. New material (Sections 3.4 to 3.6, 4.7, 4.8, 4.10 and 4.11; Tables 6, 13 and 14; Figure 4).**
+Some questions could not be answered with the 95 public cases, whose fixes the models may remember, so we added 24 vulnerabilities fixed after the training cutoff. The rules to choose them were written before building any.
+(a) With a newer model (Claude Fable 5.2), the official tests reject 14 of the 21 claims of Mode C, against the hypothesis that we had written, and the independent tests find no working attack against any of them.
+(b) With three more models and two hypotheses written before the run, Mode C leaves the flaw in 1 of 55 claims, against 21 of 49 on the model's word (*p* < 0.001) and 13 of 48 with the project's tests alone once the format of the diff
+is repaired (*p* = 0.020). (c) We measured what the independent tests miss, by removing one block at a time from the official fixes: they notice an estimated 96% of what the advisory names and 66% of what the official fix closes.
+The paper gives the limits next to each result: the generated tests and the independent ones come from the same advisory, and 9 of the 13 patches that Mode C corrected still do less than the official fix.
+
+> **Notas.** A1 y A2 son las que cambian el mensaje: cuéntalas primero y sin suavizarlas. Si el editor pide una carta corta, deja A1 a A6 y A11 y resume el resto en una frase. A11 es trabajo nuevo, no una corrección: dilo así, y pregunta al editor si prefiere que vaya como material suplementario. A3 y A4 son
 > errores nuestros que nadie vio: contarlos así da más confianza que esperar a que los encuentren.
 > La lista completa, con el texto de antes y de ahora, está en `CAMBIOS.md`.
 
@@ -99,20 +106,21 @@ The analyst of C1 is named (GPT-6 Luna). Figure 1 now has 26 configurations and 
 **B1. Does the effect come from the generated tests, or from running anything at all?**
 Mostly from running the patch. Requiring only that the patch applies and passes the project's tests leaves 35% false claims in both samples. The generated tests add a smaller part: among
 the 66 patches that pass that check, they accept 36 of the 43 correct ones and 14 of the 23 wrong ones (one-sided Fisher, *p* = 0.041, exploratory), but without four patches that had been applied only in
-part the difference is no longer clear (*p* = 0.19). Sections 4.8, 4.10 and 5 say so.
+part the difference is no longer clear (*p* = 0.19). Sections 4.8, 4.10 and 5 say so. On 24 new cases, with three models and a plan written before the run, the generated tests do make a clear difference: 13 of 48 claims
+that pass the project's tests leave the flaw, against 1 of 55 with Mode C (*p* = 0.020, Section 4.11).
 
 **B2. Then what is Mode C for?**
 As a filter, the generated tests alone, without revisions, left the lowest rate on the unused cases (27.0%), at the cost of 7 correct claims over the two samples. They are also the only
-part that looks at the attack, and that matters when patches already apply: with GPT-6.2 Sol the project's tests alone leave 55.4%. We did not run Mode C with GPT-6.2 Sol, and the paper
-asks for a comparison planned in advance, on new cases and with more repairers. As a way to get more repairs, Mode C is not clearly better than a program that repairs the format of the diff and runs the
+part that looks at the attack, and that matters when patches already apply: with GPT-6.2 Sol the project's tests alone leave 55.4%. On the new cases, where the comparison was planned, the generated tests
+noticed the 13 flaws that the project's tests had let through with three Claude models, and one correction fixed each of them. We did not run Mode C with GPT-6.2 Sol. As a way to get more repairs, Mode C is not clearly better than a program that repairs the format of the diff and runs the
 project's tests without any model (78 right repairs against 82 of 93 by the independent attack tests), and Sections 4.8 and 4.10 say so.
 
-> **Nota.** No digas que el Modo C es más fiable que la comprobación simple: 33.3 contra 34.8 % en los 94 casos. Con el juez independiente son 3 de 81 contra 8 de 66, pero 4 de
-> esas 8 son parches aplicados a medias, así que tampoco se puede decir. Lo que sí se puede decir es que entrega más arreglos bien hechos (25 casos contra 5).
+> **Nota.** En los 94 casos viejos no digas que el Modo C es más fiable que la comprobación simple: 33.3 contra 34.8 %, y con el juez independiente 3 de 81 contra 8 de 66, pero 4 de
+> esas 8 son parches aplicados a medias. En los 24 nuevos sí se puede decir, con el juez independiente (1 de 55 contra 13 de 48, planeado). Con las pruebas oficiales, no: 80.0 contra 81.2 %.
 
 **B3. Does the oracle reject valid fixes?**
 Yes, and Sections 4.9 and 4.10 measure it. The official tests reject the official fix itself, with other names or messages, in 30 of 94 cases (31.9%, 95% CI 23.4–41.9). Of the 295 different patches that they
-reject only for their exploit tests, independent attack tests find no working attack in 194 (65.8%). We read 20 of those at random: in 14 the official test asks for something that is not the flaw, in 5 the official
+reject only for their exploit tests, independent attack tests find no working attack in 194 (65.8%). We read 20 of those at random: in 13 the official test asks for something that is not the flaw, in 6 the official
 fix also closes something that the advisory does not mention, and in 1 the repair is incomplete. So the official rate is probably too high and the independent one too low, and the paper gives both.
 
 **B4. Is the comparison between GPT-6.2 Sol and the Claude models fair?**
@@ -126,16 +134,20 @@ repairer's own confidence does at least as well, and that with independent attac
 
 **B6. Why should we believe that the plans were written before the runs?**
 The record has no external timestamp, and Section 3.6 says so. The repository keeps the plans, their later addenda and the results that went against us, such as the retrieval test and the
-confirmation of Mode C, which failed. In future work we will register the plan with a third party before running.
+confirmation of Mode C, which failed. For the last stage (three more models and the check of the
+independent tests) the plans were on GitHub before the runs started. In future work we will register the plan with a third party before running.
 
-> **Nota.** Si preguntan por el historial de Git: varios planes se subieron después de correr. No digas que se subieron antes. La última frase es una promesa tuya: déjala solo si lo vas a hacer.
+> **Nota.** Si preguntan por el historial de Git: varios planes se subieron después de correr. No digas que se subieron antes. Los de la etapa 9 sí: el commit 4b647777 llegó a GitHub unos minutos antes de lanzar. La última frase es una promesa tuya: déjala solo si lo vas a hacer.
 
 **B7. The models may have seen these vulnerabilities in training.**
 They may have. In 41 of the 95 briefs the analyst wrote lines or messages of the official fix that it had not been shown. Without those cases the advantage of the brief remained (+15.4 points on the first
-patch), and on the unused cases false claims were 40.0% on the model's word, 22.2% with the project's tests and 17.2% with Mode C. This does not rule out memory in the repairer, and it is listed as a limitation.
+patch), and on the unused cases false claims were 40.0% on the model's word, 22.2% with the project's tests and 17.2% with Mode C. This does not rule out memory in the repairer. That is why
+we added 24 vulnerabilities fixed after the training cutoff (Section 4.11). There, names that only the official fix defines, which a newer model had written in 39 of 47 old cases, appear in 3 of 16, and the official tests reject
+many more claims, but the independent tests find almost no flaw left with Mode C.
 
 **B8. The samples are small and each configuration ran once.**
-Yes. Every rate carries its interval, and we avoid claims that the intervals do not support: the jury and the gate "did not detectably lower" the rate, and the confirmation of Mode C failed. More cases would
+Yes. Every rate carries its interval, and we avoid claims that the intervals do not support: the jury and the gate "did not detectably lower" the rate, and the confirmation of Mode C on the 65 cases failed. On the new cases the two
+planned comparisons held, with 24 cases and three models, tested case by case because the three models repair the same ones. More cases would
 help more than more runs, but we have no estimate of the variation of Mode C from run to run.
 
 **B9. The hint comes from the official fix, so the setting is not realistic.**
@@ -144,7 +156,7 @@ advisory or a scanner.
 
 **B10. The same model wrote the brief, the tests and the patches.**
 In Mode C, yes, and it is a limitation. We tried another model as the test writer, with real security tests as examples, on the 33 unused cases that Mode A did not repair. The result did not change: 18
-false claims of 23, against 19 of 26 (Section 4.8).
+false claims of 23, against 19 of 26 (Section 4.8). On the new cases Opus wrote the tests and three models repaired; without the patches of Opus the result also holds (*p* = 0.002 and 0.047, Section 4.11).
 
 **B11. How were tests left out of the oracle?**
 Nearly all of them fail even with the official fix. In the 95 cases the oracle leaves out 2,018 functional tests and 65 test files, against about 71,000 tests that run, and 81 exploit tests and 3 files,
@@ -164,7 +176,19 @@ Yes. One command recomputes them from the raw records in seconds, with Python an
 
 **B14. Why should we trust attack tests written by a model?**
 Each test had to fail on the vulnerable code and pass with the official fix, also under other names and messages, in three runs, and all were frozen before measuring. The writer saw no patch and no verdict. We read the 11 patches of
-GPT-6.2 Sol that apply and in which these tests still find the flaw, and in all of them the flaw is real. They also miss some gaps (one in the 20 disagreements that we read), so passing them does not prove that a patch is safe. The
+GPT-6.2 Sol that apply and in which these tests still find the flaw, and in all of them the flaw is real. They also miss some gaps (one in the 20 disagreements that we read), so passing them does not prove that a patch is safe.
+We measured how much they miss with official fixes from which we had removed one block (Section 4.10): they notice an estimated 96% of what the advisory names (95% CI 83–99) and 66% of everything that the official fix closes (58–75). The
 paper treats their rate as a lower bound and the official one as an upper bound.
 
 > **Nota.** El único rechazo equivocado que encontramos fue en una prueba de uso normal (CVE-2024-22190). No cambia ninguna cifra de "la falla sigue ahí".
+
+**B15. The generated tests of Mode C and the independent tests come from the same advisory. Is the result circular?**
+In part, and Section 4.11 says so. A patch could pass both without being a good fix. We therefore read the 13 patches that Mode C corrected and ran variants of the attack or of normal use on 11. All of them close the flaw that the advisory
+describes with a general change, and none is fitted to the input of a test. But 9 do less than the official fix: 6 leave a variant of the attack, 2 lack a second barrier and 2 refuse a legitimate address (one is in two groups). The official
+tests reject the 13. The result is that Mode C fixes what the advisory names, not that it closes every variant.
+
+**B16. The planned comparison used cases that had already been used with another model.**
+Yes. The 24 cases had been measured with Claude Fable 5.2, and the plan says it. No prompt, test, judge or rule was changed after seeing those results, and no patch of the three new models existed. So the result extends to other models, not to
+other cases, and the paper lists it as a limitation.
+
+> **Nota.** B15 es la crítica más probable a lo nuevo. No la suavices: el propio texto la dice primero.

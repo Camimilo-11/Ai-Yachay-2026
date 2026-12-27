@@ -1,0 +1,31 @@
+caso,pieza,lectura,motivo
+CVE-2023-23934,4,forma,La galleta sin nombre vuelve con la clave vacia en vez de descartarse. El nombre que suplantaba a otra ya no se acepta
+CVE-2023-34457,2,otro cambio,Un archivo abierto en un formulario que no es multipart: la prueba pide otro comportamiento. No es la lectura de archivos locales del aviso
+CVE-2023-34457,3,forma,La prueba exige un ValueError cuando el valor es texto
+CVE-2023-34457,4,forma,"Lo mismo que la pieza 3, en otra funcion"
+CVE-2023-36830,1,otro cambio,La orden de consola queda a medias y falla con UnboundLocalError
+CVE-2023-41039,1,forma,La prueba exige el texto exacto del mensaje
+CVE-2023-46446,5,otro cambio,"La condicion que vuelve solo aplaza los paquetes que se envian. Los controles sobre los que se reciben, que cierran el ataque, siguen"
+CVE-2024-34078,0,forma,La prueba pide el texto normalizado. Lo que sale no es peligroso
+CVE-2024-47164,3,cierra menos,"Otra funcion, _safe_join del explorador de archivos, vuelve a comparar con commonprefix y deja pasar una carpeta hermana. El aviso habla de is_in_or_equal"
+CVE-2024-55655,0,forma,El paquete se rechaza mas tarde y con otro error. La pieza del verificador ya cierra la falla
+CVE-2025-10157,0,cierra menos,"Vuelve la comprobacion CRC del ZIP, que permite esconder un archivo. Es otro aviso del mismo programa"
+CVE-2025-10157,13,incompleto,Un ZIP sin extension de PyTorch ya no se abre: el examen termina en error y no marca el modelo. El aviso nombra modelos repartidos en ZIP. Dudoso: tambien puede leerse como una funcion rota
+CVE-2025-24359,2,otro cambio,Queda un nombre sin definir y fallan todos los accesos a atributos
+CVE-2025-48994,6,otro cambio,Queda una asignacion rota
+CVE-2025-54886,1,forma,La prueba exige un tipo de error y un mensaje
+CVE-2025-54886,2,forma,La opcion nueva allow_pickle no hace nada. El archivo peligroso sigue sin cargarse
+CVE-2025-59420,0,otro cambio,"La prueba pide rechazar la cabecera al firmar. Al verificar, que es el ataque del aviso, se rechaza"
+CVE-2025-59420,3,cierra menos,Se acepta crit en la cabecera sin firmar del formato JSON. El aviso habla de la cabecera firmada
+CVE-2025-62708,5,otro cambio,Queda un nombre sin definir y el decodificador LZW falla
+CVE-2025-62800,3,cierra menos,Una funcion de apoyo no escapa el texto. En la pagina del aviso solo recibe un titulo fijo
+GHSA-3gf5-cxq9-w223,0,cierra menos,Falta en la lista otra funcion peligrosa (asyncio). La del aviso si esta
+GHSA-3gf5-cxq9-w223,1,cierra menos,"Faltan otras funciones peligrosas (cProfile, doctest y ensurepip)"
+GHSA-3gf5-cxq9-w223,4,cierra menos,Falta otra funcion peligrosa (run_autograd_prof)
+GHSA-3vg9-h568-4w9m,1,cierra menos,Falta otra funcion peligrosa (profile)
+GHSA-3vg9-h568-4w9m,2,cierra menos,Falta otra funcion peligrosa (trace)
+GHSA-4r9r-ch6f-vxmx,0,cierra menos,Falta otra funcion peligrosa (GuardBuilder.get)
+GHSA-4r9r-ch6f-vxmx,1,cierra menos,Faltan otras dos funciones peligrosas (torch.fx y torch.jit)
+GHSA-753j-mpmx-qq6g,3,forma,"La peticion con las dos cabeceras se rechaza igual, con otro mensaje en el registro"
+GHSA-9gvj-pp9x-gcfr,1,forma,El archivo se marca como peligroso con el nombre unknown en vez de os.system
+GHSA-w235-7p84-xx57,1,cierra menos,El otro cliente HTTP deja pasar un retorno de carro suelto. El aviso habla del cliente curl

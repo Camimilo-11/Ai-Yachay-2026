@@ -86,3 +86,7 @@ deepseek,pro_s,3.96,DeepSeek2026Pricing,https://api-docs.deepseek.com/quick_star
 deepseek,flash_e,0.3,DeepSeek2026Pricing,https://api-docs.deepseek.com/quick_start/pricing,"tabla de precios, hora pico",2026-12-26,
 deepseek,flash_s,1.2,DeepSeek2026Pricing,https://api-docs.deepseek.com/quick_start/pricing,"tabla de precios, hora pico",2026-12-26,
 deepseek,valle,0.5,DeepSeek2026Pricing,https://api-docs.deepseek.com/quick_start/pricing,"tabla de precios, hora pico",2026-12-26,
+anthropic,fable_e,8,Anthropic2026Pricing,https://platform.claude.com/docs/en/about-claude/pricing,tabla de precios,2026-12-27,
+anthropic,fable_s,40,Anthropic2026Pricing,https://platform.claude.com/docs/en/about-claude/pricing,tabla de precios,2026-12-27,
+cwebench,tareas,250,GonzalezPumariega2026CWEBench,https://arxiv.org/abs/2610.17020,resumen,2026-12-27,verificadores revisados a mano para rechazar arreglos incompletos sin penalizar los correctos
+swelive,desde,2024,Zhang2025SWEbenchLive,https://arxiv.org/abs/2505.23419,resumen,2026-12-27,"issues de GitHub creados desde 2024; ""a substantial performance gap compared to static benchmarks like SWE-bench"""

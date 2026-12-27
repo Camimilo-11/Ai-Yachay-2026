@@ -5,9 +5,9 @@ claim false when executable tests check the patch, and which verification steps 
 losing correct repairs?
 
 **Status (December 27, 2026).** The final paper, *A Claim Is Not Evidence: False Assurance in LLM-Based Vulnerability
-Repair*, covers v0-v7 and is under review. v8-v24 are the follow-up: newer models, 24 vulnerabilities fixed after the
-models' training cutoff, and a check of the tests that judge the patches (v21-v24). That check changes how some results of the
-paper read, and the corrected version, ready for when the reviews arrive, already includes it.
+Repair*, covers v0-v7 and is under review. v8-v27 are the follow-up: newer models, 24 vulnerabilities fixed after the
+models' training cutoff, and a check of the tests that judge the patches (v21-v24, v26). There will be a single paper: the corrected
+version, ready for when the reviews arrive, already includes everything that changes its conclusions.
 
 ## Start here
 
@@ -15,15 +15,15 @@ paper read, and the corrected version, ready for when the reviews arrive, alread
 |---|---|
 | **read the final paper (v0-v7)** | [`papers/final/A_Claim_Is_Not_Evidence.pdf`](papers/final/A_Claim_Is_Not_Evidence.pdf). [`papers/final/`](papers/final/) has its LaTeX source, its reviews and the [evidence of each table and figure](papers/final/paper/README.md) |
 | see what an audit of the final paper found | [`papers/final/auditoria/INFORME.md`](papers/final/auditoria/INFORME.md) (December 26, in Spanish): every number recomputed from the raw records, and the corrections for the revision |
-| see the corrected version, not submitted yet | [`papers/final/revision/`](papers/final/revision/): the paper with every correction applied, the list of changes and a draft answer to the reviewers |
+| see the corrected version, not submitted yet | [`papers/final/revision/`](papers/final/revision/): the paper with every correction and the follow-up, the list of changes and a draft answer to the reviewers |
 | read the proposal and the five-case pilot (v0) | [`papers/v0_proposal/paper/main.pdf`](papers/v0_proposal/paper/main.pdf) |
 | see what each version ran and found | [Versions](#versions) below and [`experiments/`](experiments/), one folder per version |
-| see the latest results | [independent judge on the paper's patches (v23)](experiments/v23_juez_viejos/), [patches measured whole (v24)](experiments/v24_parches_a_medias/), [new cases (v16)](experiments/v16_casos_nuevos/) and [their independent judge (v21)](experiments/v21_juez/) |
+| see the latest results | [three more models on the new cases (v25)](experiments/v25_mas_modelos/), [what the independent judge misses (v26)](experiments/v26_juez_estricto/), [that judge on the paper's patches (v23)](experiments/v23_juez_viejos/) and [the new cases (v16)](experiments/v16_casos_nuevos/) |
 | check what was fixed before each run | [`prereg/`](prereg/) |
 | see the figures, the costs and the model calls | [`results/`](results/) |
 | run the code | [`code/`](code/) and its [pipeline README](code/docs/README_multiagent.md) |
 
-The decisions files and the notes of v8-v24 are in Spanish.
+The decisions files and the notes of v8-v27 are in Spanish.
 
 ## Terms
 
@@ -61,7 +61,7 @@ points 6 to 9 below.
 | v7: Mode C on 65 unused cases (preregistered confirmation) | FAR 50.8% -> 36.4% (p = 0.081): same direction, not confirmed |
 | v7: official tests as feedback (Mode B, upper bound, 29 cases) | FAR 6.9%, VRR 93.1% |
 
-### Follow-up (v8-v24)
+### Follow-up (v8-v27)
 
 1. **The 90% hypothesis is rejected.** The hypothesis fixed before the run was that at least 90% of the pipeline's claims
    would be correct. On 24 vulnerabilities fixed after the models' training cutoff, 14 of its 21 claims fail the official
@@ -96,8 +96,18 @@ points 6 to 9 below.
    can apply half of the patch and count it as applied. It happened to 81 of 1,367 model patches, all but one from the Claude models.
    Measured whole, the official tests accept 21 of 50 ([v24](experiments/v24_parches_a_medias/)).
 
-**Next.** A second person has to read the [disagreements between the two judges](experiments/v23_juez_viejos/lectura_desacuerdos.md).
-Whether at least 90% of the pipeline's claims leave no flaw needs new cases: 35 claims without a false one, or 53 with one.
+10. **On new cases the generated tests do matter, and this comparison was planned.** With Opus 5.5, Sonnet 5.5 and Haiku 5.5 on the 24 new cases, the flaw
+   is left in 21 of 49 claims on the model's word, in 13 of 48 with the project's tests after repairing the diff, and in 1 of 55 with Mode C
+   (one-sided exact tests by case, p = 0.0003 and p = 0.020). The official tests hardly see it: they reject 83.7%, 81.2% and 80.0% of those claims.
+   Mode C fixes what the advisory names and not every variant: 9 of the 13 patches that it corrected still do less than the official fix
+   ([v25](experiments/v25_mas_modelos/)).
+11. **The independent judge notices nearly all of what the advisory names, and about two thirds of what the official fix closes.** Given official
+   fixes with one piece removed, it finds an attack in 34 of the 75 that the official tests reject and in 15 of the 92 that they accept. After reading by hand,
+   its estimated sensitivity is 96% (83-99) for what the advisory names and 66% (58-75) for everything the fix closes ([v26](experiments/v26_juez_estricto/)).
+
+**Next.** The author is going to read the 31 patches that Section 4.10 relies on, without seeing the first reading, with
+[rules written before](prereg/decisiones_segunda_lectura.txt) ([v27](experiments/v27_segunda_lectura/)). The [incomplete fixes](experiments/v26_juez_estricto/)
+and the [corrected patches](experiments/v25_mas_modelos/lectura_correcciones.md) also need a second reader.
 
 ## Benchmark
 
@@ -140,8 +150,9 @@ Project-Vul4py/
 ## Versions
 
 Each run follows a decisions file in [`prereg/`](prereg/); later changes only enter as dated addenda. v8-v24 are exploratory
-except v16, which is confirmatory; v21-v24 were designed after seeing the results with the official tests. v25 tests two hypotheses
-written before any of its models ran, on the cases that v16 had already used.
+except v16, which is confirmatory; v21-v24 were designed after seeing the results with the official tests. v25 is confirmatory: its two hypotheses were
+written before any of its models ran, on the cases that v16 had already used. v26 is descriptive, with its rules written before measuring,
+and v27 repeats a reading by hand, also with rules written before.
 
 | Version | Dates (2026) | What changed | Main result |
 |---|---|---|---|
@@ -171,8 +182,9 @@ written before any of its models ran, on the cases that v16 had already used.
 | [**v22**](experiments/v22_disfraz95/) | Dec 23 | The official fix in disguise on the old cases (no model calls) | Rejected in 30 of 94 |
 | [**v23**](experiments/v23_juez_viejos/) | from Dec 24 | The independent judge on the patches of the final paper | Flaw still there in 7.1% and 18.3% of the claims of GPT-6.2 Sol (official FAR 42.9% and 65.0%), and in 0% and 5.5% of those of Mode C |
 | [**v24**](experiments/v24_parches_a_medias/) | from Dec 26 | Patches that the evaluator applied only in part, measured whole (no model calls) | 81 of the 1,367 model patches counted as applied. Whole, the official tests accept 21 of 50, and the flaw remains in 4 of the 20 where it did |
-| [**v25**](experiments/v25_mas_modelos/) | from Dec 27 | Opus 5.5, Sonnet 5.5 and Haiku 5.5 on the 24 new cases, alone and with Mode C | Rules written; not run yet |
-| [**v26**](experiments/v26_juez_estricto/) | from Dec 27 | How much the independent judge misses: official fixes with one piece removed (no model calls) | Rules written; not run yet |
+| [**v25**](experiments/v25_mas_modelos/) | Dec 27 | Opus 5.5, Sonnet 5.5 and Haiku 5.5 on the 24 new cases, alone and with Mode C | Both hypotheses hold. Flaw left: 42.9% of the claims on the model's word, 27.1% with the project's tests, 1.8% with Mode C |
+| [**v26**](experiments/v26_juez_estricto/) | Dec 27 | What the independent judge misses: official fixes with one piece removed (no model calls) | It notices 45.3% of those that the official tests reject, and an estimated 96% of what the advisory names |
+| [**v27**](experiments/v27_segunda_lectura/) | Dec 27 | Second reading, by the author, of the 31 patches that the paper reads by hand (no model calls) | Rules, page and analysis ready; the reading is pending |
 
 ## Reproducing
 
@@ -217,14 +229,14 @@ cost is what the API would have charged.
 
 From v8 on, the model calls used the Claude plan, except those of v14 (DeepSeek, about 2.5 USD). At API prices the largest runs
 would have cost: v13, Fable 5.2 alone, 154.40 USD; v16, 73.00 (pipeline 46.75, agent 26.25); v19, 70.31; v17, 59.41; v13,
-Mode B, 26.62; v8, 23.4.
+Mode B, 26.62; v8, 23.4; v25, 22.35.
 
 ## Use of AI tools
 
 Large language models are the object of study: their answers and the tokens, time and cost of their calls are in the version
 folders and in `results/`. The code, the decisions files, the analyses and this guide were written with the help of an AI
 assistant (Claude, Anthropic), which belongs to the same family as several of the models under study. The readings by
-hand in v8, v9, v15, v16, v20, v22 and v23 were also made by the assistant and still need a human reviewer.
+hand in v8, v9, v15, v16, v20, v22, v23, v25 and v26 were also made by the assistant and still need a human reviewer.
 
 ## Networks course: where each requirement is
 

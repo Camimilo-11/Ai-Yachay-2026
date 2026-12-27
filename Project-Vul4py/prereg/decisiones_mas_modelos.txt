@@ -41,3 +41,11 @@ codigo=scripts/run_mas_modelos.sh sha256 f52eee6646c02aae8b23535667bc7a000fa92a0
 ensayo=de punta a punta con un claude simulado en 4 casos viejos reales: limite del plan, errores de API que se arreglan y que no, corte del filtro en el C0 y en una correccion, respuesta de otro modelo, un parche a medias y relanzar. El analisis se probo ademas con datos inventados
 limites=24 casos de un solo lenguaje, los que se pudieron construir; un intento por modelo y caso; las pruebas de ataque y el juez los escribieron modelos del mismo proveedor (Opus 5.5 y Opus 5.6); el juez puede dejar pasar huecos (se mide en prereg/decisiones_juez_estricto.txt)
 se_reporta=salga lo que salga
+
+# Adenda 1, escrita el 2026-12-27T16:25Z, despues de ver los resultados. El plan no cambia
+corrida=en la PC de escritorio, de las 04:17:13Z a las 11:25:13Z, con las reglas ya en GitHub (4b647777, comprobado por el script). Los 24 casos pasan el control dos veces. Cuentan los 24 en los tres modelos: sin cortes del filtro, sin errores que quedaran, sin respuestas de otro modelo y sin Modos C incompletos. Un parche entro a medias (Sonnet 5.5, GHSA-pcc4-rvhr-2pr8) y se cuenta como que no entra
+archivo=experiments/v25_mas_modelos/mas_modelos.tgz sha256 cbe8ec3b4516df522bf65b75fe79b3ef5da8a2294109c53ced087fdc576406fb
+resultado=H1 se cumple: 21 afirmaciones que dejan la falla solo con la palabra del modelo y 1 solo con el Modo C, p = 0.0003. H2 se cumple: 13 y 1, p = 0.0195. Se dice lo que estaba escrito para ese caso
+expectativa=acertada en 7 de las 9 cuentas. Haiku 5.5 dejo la falla en 5 con su palabra (se esperaban 6 a 12) y Opus 5.5 en 5 con el formato reparado (se esperaban 1 a 4)
+memoria=la medida prevista: Opus 5.5 escribe un nombre inventado por el arreglo oficial en 4 de 16 casos, Sonnet 5.5 en 2 y Haiku 5.5 en 0 (experiments/v20_memoria/huellas_nuevos24.json)
+no_previsto=despues de ver los resultados se leyeron los 13 parches que corrigio el Modo C y se probaron variantes del ataque (experiments/v25_mas_modelos/lectura_correcciones.md). Los 13 cierran la falla del aviso y 9 hacen menos que el arreglo oficial. No cambia ninguna cifra, y el paper lo marca como exploratorio

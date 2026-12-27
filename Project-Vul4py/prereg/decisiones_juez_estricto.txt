@@ -35,3 +35,12 @@ limites=quitar una pieza de un arreglo bueno no es lo mismo que el error de un m
 maquinas=los 94 casos viejos en la instancia de AWS (scripts/run_estricto.sh); los 24 nuevos en la PC de escritorio, al final de run_mas_modelos.sh. Nunca dos corridas que aplican parches a la vez en una maquina: se usa el mismo candado de siempre
 codigo=scripts/juez_estricto.py sha256 1ee63718eefa27d1c722dd64abed7699320330f056a2da7ca813991254bb911a; scripts/run_estricto.sh 75b896caf691e78c13fcbd4baab4e7ef1ee18a5dd06994d7e13a16617128ec4b. El script comprueba el hash de cada pieza que usa
 se_reporta=salga lo que salga
+
+# Adenda 1, escrita el 2026-12-27T16:25Z, despues de medir y de leer. El plan no cambia
+corrida=los 94 casos viejos en la instancia, de las 04:11:33Z a las 07:29:05Z; los 24 nuevos en la PC, de las 11:25:15Z a las 12:34:21Z. 228 y 54 arreglos incompletos, todos medidos por los dos. Todos los controles pasan
+archivos=estricto.tgz sha256 8a8de2cf6f51a780320cac68935c1eb5a05ee889a299a828416216cad000aa33; estricto_nuevos.tgz 2f0819f045a4f28366bb88b07edab69106da955dfee367b4fb05d5247f110931
+lectura=30 al azar de los 41 viejos y los 11 nuevos, por Claude, que conocia los dos veredictos. En caso de duda se eligio la lectura que mas perjudica al juez; paso una vez (CVE-2025-10157, pieza 13). lectura_estricto.csv y lectura_estricto_nuevos.csv tienen el motivo de cada una
+resultado=casos viejos: el juez nota 34 de los 75 que rechaza el oficial (45.3 %) y 15 de los 92 que acepta. Casos nuevos: 18 de 29 (62.1 %) y 2 de 20. Sensibilidad para lo que el aviso nombra: 96 % (83-99) y 95 % (81-99). Contando lo que el arreglo cierra y el aviso no nombra: 66 % (58-75) y 86 % (74-94)
+regla_aplicada=80 % o mas: el paper dice que las pruebas notan casi todo lo que el aviso nombra, y da al lado las otras cifras. El resumen y las conclusiones no cambian por esto
+expectativa=fallo en los casos viejos: la medida 1 quedo por debajo (45.3 %, se esperaba 50 a 75) y el juez noto 15 que el oficial acepta (se esperaban 0 a 10). La sensibilidad salio por encima de lo esperado en los dos grupos (75 a 92)
+no_previsto=se miraron los mensajes de los 17 que solo nota el juez: en todos funciona el ataque del aviso o una variante suya

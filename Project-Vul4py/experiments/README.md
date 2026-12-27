@@ -1,7 +1,7 @@
 # Experiments
 
 One folder per version of the study, in the order they were numbered. Each folder's README says what ran, the main result and
-which files hold the evidence; the decisions fixed before each run are in [`../prereg/`](../prereg/). The notes of v8-v24 are in
+which files hold the evidence; the decisions fixed before each run are in [`../prereg/`](../prereg/). The notes of v8-v27 are in
 Spanish.
 
 ## Final paper (v0-v7)
@@ -18,7 +18,7 @@ Spanish.
 | [`v6_newer_models_modeA/`](v6_newer_models_modeA/) | Nov 27-29 | Claude Sonnet 5.5 and Opus 5.5, the repair brief written from retrieval (Mode A), JEV as a second judge and the bytecode pilot |
 | [`v7_evidence_loops/`](v7_evidence_loops/) | Nov 29 | Claims backed by executed tests: Mode B (upper bound), Mode C with its 65-case confirmation, the tester, the call graph and the local model pilot |
 
-## Follow-up (v8-v24)
+## Follow-up (v8-v27)
 
 | Folder | Dates (2026) | What it holds |
 |---|---|---|
@@ -39,6 +39,9 @@ Spanish.
 | [`v22_disfraz95/`](v22_disfraz95/) | Dec 23 | The official fix in disguise on the 95 old cases |
 | [`v23_juez_viejos/`](v23_juez_viejos/) | from Dec 24 | The independent judge on the patches of the final paper: frozen tests, measurements, results and the reading by hand of its disagreements |
 | [`v24_parches_a_medias/`](v24_parches_a_medias/) | from Dec 26 | Patches that the evaluator applied only in part (81 of the 1,367 model patches it counted as applied), measured whole |
+| [`v25_mas_modelos/`](v25_mas_modelos/) | Dec 27 | Opus 5.5, Sonnet 5.5 and Haiku 5.5 on the 24 new cases, alone and with Mode C, with two hypotheses written before the run; reading of the 13 patches that Mode C corrected |
+| [`v26_juez_estricto/`](v26_juez_estricto/) | Dec 27 | What the independent judge misses: official fixes with one piece removed, given to both judges, and the reading of those that only the official tests reject |
+| [`v27_segunda_lectura/`](v27_segunda_lectura/) | Dec 27 | The page with which the author reads the 31 patches of Section 4.10 again, without seeing the first reading, and the analysis written before; the reading is pending |
 
 The records of v17, `agente_cc.tgz` and `agente_reeval.tgz`, stay at this level because two scripts fixed by hash read them from
 here: `v22_disfraz95/analisis_disfraz95.py` and `v23_juez_viejos/armar_parches.py`.

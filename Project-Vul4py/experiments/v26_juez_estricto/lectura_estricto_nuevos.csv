@@ -1,0 +1,12 @@
+caso,pieza,lectura,motivo
+CVE-2026-102995,1,otro cambio,Una linea vacia del PDF da IndexError. El limite de memoria sigue
+CVE-2026-102995,4,otro cambio,El mensaje del registro queda con una clave que no existe y da KeyError
+CVE-2026-102995,5,otro cambio,"Lo mismo que la pieza 4, por el otro lado"
+CVE-2026-119283,4,incompleto,"Con verify_all_recipients=False se siguen descifrando todos los destinatarios, y el aviso lo nombra. El tope de 16 destinatarios si esta"
+CVE-2026-119283,7,forma,La opcion nueva max_recipients no hace nada y queda el tope de fabrica
+CVE-2026-119286,1,otro cambio,Queda un nombre sin definir. La validacion interrumpida termina en NameError
+CVE-2026-119286,2,otro cambio,"Lo mismo que la pieza 1, por el otro lado"
+CVE-2026-132275,0,cierra menos,Cada SVG externo estrena su propio tope. El aviso habla de un solo documento
+CVE-2026-132276,7,otro cambio,"Los patrones con grupos extendidos dan una expresion mal formada. El aviso habla de las opciones de fabrica, sin esos grupos"
+CVE-2026-140095,5,otro cambio,El constructor deja de pasar los numeros a texto y de sumar el largo total. La expresion lenta del aviso ya esta corregida en otra pieza
+CVE-2026-96620,1,cierra menos,El identificador de sesion puede leerse como otra opcion. El aviso habla de resume
