@@ -45,6 +45,8 @@ Many scripts are fixed by hash in the decisions files (`../prereg/`), so they ar
 | v22, disguise on the old cases | `disfraz_viejos.py`, `run_disfraz95.sh` |
 | v23, judge on the final paper's patches | `juez_viejos.py`, `run_juez95.sh`; `revisar_juez95.py` checks the instance before launching (read only) |
 | v24, patches applied only in part | `aplicar_entero.py` (checks that the whole patch went in), `run_medias.sh` |
+| v25, three more models on the new cases | `mas_modelos.py`, `run_mas_modelos.sh` |
+| v26, how strict the independent judge is | `juez_estricto.py`, `run_estricto.sh` |
 | Networks course | `net_timing.sh` |
 
-The analysis scripts of v10-v24 are in their version folders in `../experiments/`.
+The analysis scripts of v10-v26 are in their version folders in `../experiments/`.

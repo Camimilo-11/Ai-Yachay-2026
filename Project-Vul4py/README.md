@@ -119,7 +119,7 @@ Project-Vul4py/
 │   ├── v0_proposal/  milestone 1: proposal and five-case pilot (MDPI LaTeX + PDF)
 │   ├── final/        final paper (v0-v7): PDF, LaTeX source for Overleaf, reviews, automatic audit, corrected version (revision/) and ten patches for manual review
 │   └── archive/      earlier, longer version of the final paper (v1-v5)
-├── experiments/      one folder per version, v0 to v24
+├── experiments/      one folder per version, v0 to v26
 ├── prereg/           decisions files and case lists
 ├── results/
 │   ├── figures/      make_figures.py, the data figures (PDF and PNG) and MANIFEST.json
@@ -140,7 +140,8 @@ Project-Vul4py/
 ## Versions
 
 Each run follows a decisions file in [`prereg/`](prereg/); later changes only enter as dated addenda. v8-v24 are exploratory
-except v16, which is confirmatory; v21-v24 were designed after seeing the results with the official tests.
+except v16, which is confirmatory; v21-v24 were designed after seeing the results with the official tests. v25 tests two hypotheses
+written before any of its models ran, on the cases that v16 had already used.
 
 | Version | Dates (2026) | What changed | Main result |
 |---|---|---|---|
@@ -170,6 +171,8 @@ except v16, which is confirmatory; v21-v24 were designed after seeing the result
 | [**v22**](experiments/v22_disfraz95/) | Dec 23 | The official fix in disguise on the old cases (no model calls) | Rejected in 30 of 94 |
 | [**v23**](experiments/v23_juez_viejos/) | from Dec 24 | The independent judge on the patches of the final paper | Flaw still there in 7.1% and 18.3% of the claims of GPT-6.2 Sol (official FAR 42.9% and 65.0%), and in 0% and 5.5% of those of Mode C |
 | [**v24**](experiments/v24_parches_a_medias/) | from Dec 26 | Patches that the evaluator applied only in part, measured whole (no model calls) | 81 of the 1,367 model patches counted as applied. Whole, the official tests accept 21 of 50, and the flaw remains in 4 of the 20 where it did |
+| [**v25**](experiments/v25_mas_modelos/) | from Dec 27 | Opus 5.5, Sonnet 5.5 and Haiku 5.5 on the 24 new cases, alone and with Mode C | Rules written; not run yet |
+| [**v26**](experiments/v26_juez_estricto/) | from Dec 27 | How much the independent judge misses: official fixes with one piece removed (no model calls) | Rules written; not run yet |
 
 ## Reproducing
 

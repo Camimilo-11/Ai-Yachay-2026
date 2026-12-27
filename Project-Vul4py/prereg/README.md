@@ -58,6 +58,8 @@ endings.
 | `decisiones_juez.txt` | Post hoc: the official fix in disguise and the independent judge on the 24 new cases; addenda 1-2 repeat the disguise on the old cases | v21, v22 |
 | `decisiones_juez_viejos.txt` | Post hoc: the independent judge on the patches of the final paper (v0-v7); addendum 1 fixes how to read the control that uses no generated test, addendum 2, written after reading the frozen tests, the count without the 11 cases that a fallback model wrote, and addendum 3 records the timing and a defect found after measuring | v23 |
 | `decisiones_parches_a_medias.txt` | Post hoc: the evaluator had applied some patches only in part; the same patches measured whole (no model calls); addendum 1 records the timing and what came out | v24 |
+| `decisiones_mas_modelos.txt` | Two hypotheses: with Opus 5.5, Sonnet 5.5 and Haiku 5.5 on the 24 new cases, Mode C's claims leave the flaw less often than the model's word, and less often than the project's tests after repairing the diff format | v25 |
+| `decisiones_juez_estricto.txt` | Descriptive: how many incomplete fixes the independent judge notices, against the official tests (no model calls) | v26 |
 
 v9 and v15 are readings of existing records and have no decisions file.
 

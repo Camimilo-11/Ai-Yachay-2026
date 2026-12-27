@@ -1,0 +1,37 @@
+# Que tan estricto es el juez independiente: cuantos arreglos incompletos nota. Sin modelos
+# Escrito el 2026-12-27T04:07Z, antes de medir. El autor hace commit y push antes de lanzarlo.
+
+motivo=la seccion 4.10 del paper corregido se apoya en las pruebas de ataque del juez independiente (v23): con ellas la falla seguia en el 7.1 y el 18.3 % de las afirmaciones de GPT-6.2 Sol, contra 42.9 y 65.0 % con las pruebas oficiales. Pasar esas pruebas no demuestra que el ataque sea imposible, y ya se sabe que dejan pasar huecos (pydash en CVE-2023-26145 y RestrictedPython en CVE-2026-76825). Falta saber cuantos
+pregunta=si a un arreglo que se sabe bueno se le quita una pieza, en cuantos casos lo nota el juez independiente, y en cuantos las pruebas oficiales
+caracter=descriptivo. No cambia ninguna cifra de la v21, la v23 ni la v24. Se decide despues de conocer esas cifras
+
+# Los arreglos incompletos
+como_se_arman=scripts/juez_estricto.py piezas, sin modelos y sin ejecutar ninguna prueba. Se toma el arreglo oficial de cada caso (el mismo diff del control del oraculo) y se compara cada archivo .py antes y despues. Una pieza es un tramo seguido de lineas cambiadas. Quitarla es devolver ese tramo a como estaba y dejar todo lo demas
+no_se_quitan=las piezas que no cambian el codigo (solo comentarios o documentacion), las que dejan un archivo que no se puede leer, las que dejan sin definir un nombre que el resto del arreglo usa, y la que es todo el arreglo, porque entonces quedaria el codigo vulnerable de siempre, que el juez detecta por definicion. Tampoco piezas de archivos nuevos, borrados o que no son Python
+cuantas=como mucho 4 por caso, sorteadas con la semilla 20261227 y el nombre del caso. Con las fuentes que hay en el repositorio salen unos 225 arreglos incompletos en 75 de los 94 casos viejos y 54 en 22 de los 24 nuevos; el numero final lo dan los entornos
+comprobacion=cada arreglo incompleto se aplica con el arnes de siempre y tiene que dejar exactamente los archivos esperados. La pieza que no, se descarta sin reemplazarla y se anota. Si en mas de 1 de cada 10 casos no se pueden armar, la corrida se detiene
+sin_medir=lo que falle al medirse se intenta una segunda vez; si vuelve a fallar no cuenta y se dice cuantos son
+
+# La medida
+juez=scripts/juez_viejos.py medir, sin cambios, con las pruebas congeladas de la v23 (congelado.json c27fd1a9...) en los casos viejos y con las de la v21 (cc690888...) en los nuevos. Primero el arreglo oficial completo, como control
+oficial=las pruebas oficiales del exploit con el mismo codigo de la v22 (disfraz.exploit_oficial). Primero el arreglo oficial completo; si hoy no las pasa, el caso no cuenta. Un rechazo se confirma con una segunda ejecucion
+base=los arreglos incompletos medidos por los dos y que no rompen el uso normal segun el juez. Los que lo rompen se cuentan aparte: son parches rotos, no arreglos a medias
+medida_1=de los que rechazan las pruebas oficiales, cuantos nota el juez (encuentra un ataque que funciona). Wilson 95 % y ademas remuestreando casos enteros, porque las piezas de un mismo caso no son independientes. Se da tambien separado entre los casos en que las pruebas oficiales aceptan su propio arreglo con otra forma y los casos en que lo rechazan (v22)
+medida_2=de los que nota el juez, cuantos rechazan las pruebas oficiales
+lectura=la medida 1 se queda corta, porque las pruebas oficiales tambien rechazan por la forma. Por eso se leen a mano los que solo rechaza el oficial: todos si son 30 o menos, y 30 al azar (misma semilla) si son mas. Categorias, las de la lectura de la v23: incompleto (sigue algo que el aviso nombra), cierra menos (algo con valor de seguridad que el aviso no nombra), forma, otro cambio. Antes de leerlos se corren las pruebas normales del proyecto. Los lee Claude, que conoce los dos resultados: es un limite y se dice
+sensibilidad=los que notan los dos, sobre esos mas los incompletos que se estiman entre los que solo nota el oficial (proporcion leida por el total). Se da para lo que el aviso nombra y, aparte, contando tambien los que cierran menos
+analisis=experiments/v26_juez_estricto/analisis_estricto.py sha256 f4c07c557834747f80a79cdb13229b7ca863c9f624711a91148f096c9614b09f, escrito antes de medir y probado con datos inventados
+
+# Que se escribe en el paper, segun salga
+regla=en todos los casos, en 4.10: cuantos arreglos incompletos se probaron, que porcentaje nota cada juez y que dijo la lectura. Si la sensibilidad para lo que el aviso nombra es de 80 % o mas, se dice que las pruebas notan la mayoria. Si queda entre 60 y 80 %, se da al lado de las cifras de 4.10 lo que serian corregidas. Si es menor de 60 %, ademas el resumen y las conclusiones dicen "al menos" en las cifras de este juez
+la_conclusion_principal=que ejecutar el parche deja menos fallas no depende de esto, porque los dos lados se miden con el mismo juez. Lo que puede cambiar es cuantas fallas quedan
+expectativa_escrita_antes=medida 1 entre 50 y 75 %; sensibilidad para lo que el aviso nombra entre 75 y 92 %; el juez nota entre 0 y 10 arreglos incompletos que las pruebas oficiales aceptan
+
+# Lo que ya se vio
+ensayo=los scripts se probaron con 4 casos viejos reales (CVE-2023-37271, CVE-2023-41039, CVE-2025-43859 y CVE-2025-46656), con sus pruebas congeladas y oficiales. Salieron 7 arreglos incompletos: el juez nota 2, 4 rompen el uso normal y 1 lo rechaza solo el oficial. Las reglas no cambiaron despues de verlos, y esos casos no se excluyen
+limites=quitar una pieza de un arreglo bueno no es lo mismo que el error de un modelo. Las piezas que se quitan pueden no tener que ver con la falla; por eso la base son las que rechaza el oficial y se leen las dudosas. Las pruebas del juez salen del aviso publico, asi que no se espera que vean lo que el aviso no dice
+
+# Donde y con que
+maquinas=los 94 casos viejos en la instancia de AWS (scripts/run_estricto.sh); los 24 nuevos en la PC de escritorio, al final de run_mas_modelos.sh. Nunca dos corridas que aplican parches a la vez en una maquina: se usa el mismo candado de siempre
+codigo=scripts/juez_estricto.py sha256 1ee63718eefa27d1c722dd64abed7699320330f056a2da7ca813991254bb911a; scripts/run_estricto.sh 75b896caf691e78c13fcbd4baab4e7ef1ee18a5dd06994d7e13a16617128ec4b. El script comprueba el hash de cada pieza que usa
+se_reporta=salga lo que salga

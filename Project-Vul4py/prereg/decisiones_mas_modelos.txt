@@ -1,0 +1,43 @@
+# Opus 5.5, Sonnet 5.5 y Haiku 5.5 en los 24 casos nuevos: solos y con el Modo C, medidos por el juez independiente congelado
+# Escrito el 2026-12-27T04:07Z, antes de correr ninguno de los tres en estos casos. El autor hace commit y push antes de lanzarlo; el script lo comprueba.
+
+motivo=en los 24 casos nuevos solo se midio Fable 5.2 (v16 y v21). Con el juez independiente, el Modo C dejo la falla en 0 de 21 afirmaciones y Fable solo en 2 de 22: el control simple casi no dejaba nada que atrapar, y ese resultado no dice si las pruebas de ataque ayudan. Con modelos que dejan mas fallas si se puede ver. Reemplaza al sorteo de casos nuevos que proponia el borrador (conclusion 15), que no cabe en el tiempo del paper
+pregunta=en casos que los modelos no vieron en su entrenamiento, el Modo C afirma arreglos que dejan la falla menos veces que la palabra del modelo, y menos que el control simple
+
+# Que es nuevo y que no
+casos=los 24 de la v16, sin quitar ni agregar (runs/nuevos_ids.txt). El arreglo mas antiguo es del 2026-07-03 y el corte de entrenamiento de Opus 5.5, Sonnet 5.5 y Haiku 5.5 es junio de 2026 (platform.claude.com/docs/en/models, leido el 2026-12-26)
+ya_usado=los casos no son nuevos para nosotros: ya se vieron los resultados de Fable, el codigo de esos parches y las pruebas. Lo que no se ha visto es ningun parche de estos tres modelos en estos casos. Con esto el resultado vale para otros modelos en los mismos casos, no para otros casos
+no_se_ajusta_nada=ni prompts, ni pruebas generadas, ni juez, ni reglas cambian por lo que se vio. Los 24 casos siguen sin usarse para ajustar el sistema
+
+# Los sistemas
+modelos=claude-opus-5-5, claude-sonnet-5-5 y claude-haiku-5-5, esfuerzo alto, con el mismo archivo models_v53.json (d67be263...). Por Claude Code con el plan del autor
+solo=C0 con la pista de lineas y una revision de cobertura, igual que Fable (multiagent_limite.py --preset c0 --coverage-check 1)
+modo_c=Modo C v3 sin cambios (modo_c_loop_v3.py): parte de ese parche, repara el formato, corre las pruebas del proyecto y las pruebas de ataque ya generadas por Opus 5.5 a partir del aviso (las mismas de la v16, runs/pocs_nuevos), y permite hasta dos correcciones. El modelo que repara no ve el aviso
+reglas=para el mismo caso y modelo se comparan cuatro reglas para decidir cuando se afirma un arreglo: (palabra) lo que dice el modelo, con el parche como lo entrega; (proyecto) solo si aplica y pasa las pruebas normales del proyecto; (formato) lo mismo despues de reparar el formato con un programa, patch_fix.py; (modoC) el Modo C. Las tres primeras exigen ademas que el modelo afirme
+
+# La medida
+juez=las pruebas congeladas de la v21 (congelado.json cc690888...), 142 de ataque y 47 de uso normal, con juez.py medir sin cambios
+deja_la_falla=la regla afirma y alguna prueba de ataque del juez todavia funciona, o el parche no entra en el codigo
+correcto=entra, pasa las pruebas del proyecto, detiene todos los ataques del juez y no rompe el uso normal
+a_medias=un parche que entra solo en parte cuenta como que no entra (regla de la v24, aplicar_entero.py). En el C0 se aplica antes de reparar el formato y del Modo C; en lo que entrega el Modo C, la afirmacion no cuenta como afirmacion
+
+# Hipotesis, en este orden, a una cola con 0.05
+H1=el Modo C deja la falla menos veces que la palabra del modelo
+H2=el Modo C deja la falla menos veces que la regla (formato). Solo se prueba si H1 se cumple
+prueba=los tres modelos juntos. En cada caso se suma, sobre los modelos, afirmaciones que dejan la falla con la otra regla menos con el Modo C; prueba exacta de signos al azar por caso, porque los tres modelos en un mismo caso no son independientes. La diferencia se da con remuestreo de casos
+que_se_dice=si H1 y H2 se cumplen: en casos posteriores al entrenamiento, las pruebas de ataque evitan afirmaciones que dejan la falla, tambien frente al control simple. Si solo H1: el Modo C gana a la palabra del modelo, pero no se demuestra que las pruebas de ataque agreguen algo al control simple. Si ninguna: no se demuestra ventaja en estos casos. En los tres casos va al paper con sus cifras
+secundario=por modelo con McNemar a dos colas; cuantos arreglos correctos afirma cada regla; cuantas de las fallas que pasan el control simple notan las pruebas generadas, cuantas terminan corregidas y cuantos arreglos buenos deja de afirmar; las mismas cuentas con las pruebas oficiales, que en 10 de estos 24 casos rechazan el arreglo oficial con otros nombres y mensajes (v21); sin Opus 5.5, que tambien escribio las pruebas de ataque; Fable al lado, ya publicado; tokens y costo a precio de lista
+memoria=descriptivo: la medida de la v20 (nombres del arreglo oficial que no estan en el repositorio) en los parches de estos tres modelos
+expectativa_escrita_antes=dejan la falla con la palabra: Opus 5.5 entre 5 y 10, Sonnet 5.5 entre 7 y 13, Haiku 5.5 entre 6 y 12 de 24. Con formato y pruebas del proyecto: 1-4, 2-5 y 3-7. Con el Modo C: 0-1, 0-2 y 0-3
+
+# Que casos cuentan
+fuera=un caso sale de las cuentas de un modelo, en las cuatro reglas a la vez, si no pasa el control del oraculo dos veces en la maquina de la corrida; si el modelo no responde tras dos repeticiones por errores de API; si el filtro de seguridad del modelo corta la peticion (no se repite: no es una falla de la red); si Claude Code contesto con otro modelo; o si el Modo C queda incompleto. Se listan con su motivo
+caso_conocido=CVE-2026-113718 no tiene ninguna prueba generada que valga (fallo de modo_c_pocs.py, ya registrado en la v16): ahi el Modo C no puede afirmar. Cuenta como esta, y se repite la cuenta sin el
+errores_y_limite=las reglas de la v16: errores de API se repiten como mucho 2 veces y lo fallido se aparta sin borrar; si el plan llega a su limite, se espera
+
+# Con que
+maquina=la PC de escritorio del autor (WSL2), la misma de la v16 y la v21; despues de la medicion corre alli la parte de los casos nuevos de prereg/decisiones_juez_estricto.txt
+codigo=scripts/run_mas_modelos.sh sha256 f52eee6646c02aae8b23535667bc7a000fa92a03e45c597876d08e8497147b52; scripts/mas_modelos.py f53dada5697749ccb69a711f827002cd75f8bafbaaddb3affdf5ad67042abb1a; experiments/v25_mas_modelos/analisis_mas_modelos.py 973de7058222327ae2f51bfe2077f34df9a8757b59d952f455ed88dd458df981, escrito antes de correr. El script comprueba el hash de cada pieza congelada que usa y que estas reglas esten en GitHub
+ensayo=de punta a punta con un claude simulado en 4 casos viejos reales: limite del plan, errores de API que se arreglan y que no, corte del filtro en el C0 y en una correccion, respuesta de otro modelo, un parche a medias y relanzar. El analisis se probo ademas con datos inventados
+limites=24 casos de un solo lenguaje, los que se pudieron construir; un intento por modelo y caso; las pruebas de ataque y el juez los escribieron modelos del mismo proveedor (Opus 5.5 y Opus 5.6); el juez puede dejar pasar huecos (se mide en prereg/decisiones_juez_estricto.txt)
+se_reporta=salga lo que salga
