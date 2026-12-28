@@ -63,6 +63,7 @@ endings.
 | `decisiones_segunda_lectura.txt` | How the author reads again the 31 patches of Section 4.10, and what the paper says depending on the agreement (no model calls) | v27 |
 | `decisiones_entorno.txt` | Part 1: how the ten new cases are chosen, built and discarded, written before building them. Part 2: the same model with four levels of environment, three hypotheses, written before any patch | v28 |
 | `decisiones_entorno_adenda2.txt` | Second addendum, written while the run was going and before any result: file permissions of the frozen patches, two attack tests partly written by another model, and one case that failed the control | v28 |
+| `decisiones_entorno_adenda3.txt` | Third addendum, written while the run was going: our script crashed in one case while the system was building its own environment; how that case is finished without asking again for what the model had already answered | v28 |
 
 v9 and v15 are readings of existing records and have no decisions file.
 
