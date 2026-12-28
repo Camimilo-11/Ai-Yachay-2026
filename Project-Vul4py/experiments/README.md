@@ -1,7 +1,7 @@
 # Experiments
 
 One folder per version of the study, in the order they were numbered. Each folder's README says what ran, the main result and
-which files hold the evidence; the decisions fixed before each run are in [`../prereg/`](../prereg/). The notes of v8-v27 are in
+which files hold the evidence; the decisions fixed before each run are in [`../prereg/`](../prereg/). The notes of v8-v28 are in
 Spanish.
 
 ## Final paper (v0-v7)
@@ -18,7 +18,7 @@ Spanish.
 | [`v6_newer_models_modeA/`](v6_newer_models_modeA/) | Nov 27-29 | Claude Sonnet 5.5 and Opus 5.5, the repair brief written from retrieval (Mode A), JEV as a second judge and the bytecode pilot |
 | [`v7_evidence_loops/`](v7_evidence_loops/) | Nov 29 | Claims backed by executed tests: Mode B (upper bound), Mode C with its 65-case confirmation, the tester, the call graph and the local model pilot |
 
-## Follow-up (v8-v27)
+## Follow-up (v8-v28)
 
 | Folder | Dates (2026) | What it holds |
 |---|---|---|
@@ -32,7 +32,7 @@ Spanish.
 | [`v15_revision_falsas/`](v15_revision_falsas/) | Dec 19 | Reading of the 17 false claims of Mode C with Fable 5.2, and its correction of Dec 26 |
 | [`v16_casos_nuevos/`](v16_casos_nuevos/) | Dec 19-22 | The new cases: draw, builds, run of the three systems and reading of the false claims. `tareas/` has the instructions given to Claude Code for the builds |
 | [`v17_agente_cc/`](v17_agente_cc/) | Dec 20 | Baseline: Claude Code as a general agent with Fable 5.2 on the 65 cases |
-| [`v18_pipeline_completo/`](v18_pipeline_completo/DISENO.md) | Dec 21 | Design of the pipeline that also prepares the project's environment; not run |
+| [`v18_pipeline_completo/`](v18_pipeline_completo/DISENO.md) | Dec 21 | Design of the pipeline that also prepares the project's environment; not run on its own, it is level 3 of v28 |
 | [`v19_opus56/`](v19_opus56/) | Dec 21-22 | Opus 5.6 as repairer, alone and in Mode C v3, on the 95 cases |
 | [`v20_memoria/`](v20_memoria/) | Dec 22 | Traces of the official fix in the answers of six models, and the control with the new cases |
 | [`v21_juez/`](v21_juez/) | Dec 22 | The official fix in disguise and the independent judge on the 24 new cases, with its frozen tests |
@@ -42,6 +42,7 @@ Spanish.
 | [`v25_mas_modelos/`](v25_mas_modelos/) | Dec 27 | Opus 5.5, Sonnet 5.5 and Haiku 5.5 on the 24 new cases, alone and with Mode C, with two hypotheses written before the run; reading of the 13 patches that Mode C corrected |
 | [`v26_juez_estricto/`](v26_juez_estricto/) | Dec 27 | What the independent judge misses: official fixes with one piece removed, given to both judges, and the reading of those that only the official tests reject |
 | [`v27_segunda_lectura/`](v27_segunda_lectura/) | Dec 27 | The page with which the author reads the 31 patches of Section 4.10 again, without seeing the first reading, and the analysis written before; the reading is pending |
+| [`v28_entorno/`](v28_entorno/) | from Dec 27 | The same model with more and more environment: alone, asked again, with a pipeline that sets up its own environment, and with the official tests until they pass. Ten new cases built by hand, one by one, with their recipes and the ones discarded; not run yet |
 
 The records of v17, `agente_cc.tgz` and `agente_reeval.tgz`, stay at this level because two scripts fixed by hash read them from
 here: `v22_disfraz95/analisis_disfraz95.py` and `v23_juez_viejos/armar_parches.py`.

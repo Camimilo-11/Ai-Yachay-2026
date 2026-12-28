@@ -1,0 +1,88 @@
+# v28: el mismo modelo, solo con un prompt y con un entorno que le dice qué falla. Fable 5.2 en casos nuevos
+# Parte 1, escrita el 2026-12-27T18:18Z, antes de construir ninguno de estos casos y antes de llamar a ningún modelo
+
+motivo=el autor quiere comprobar esta idea: dejar a un LLM solo con un prompt no basta para confiar en su respuesta; hay que preparar un entorno y saber qué tan estrictas son las pruebas. En los 24 casos de la v16 Fable solo ya se midió, pero nunca trabajó con las pruebas oficiales a la vista en casos que no pudo ver al entrenarse
+casos=10 casos que ningún modelo ha tocado, más los 24 de la v16 (los mismos parches congelados de Fable solo)
+
+# De dónde salen los 10
+poblacion=el sorteo de la v16 (decisiones_casos_nuevos.txt: 163 repositorios, un caso por repositorio, semilla 20261219, sorteo_orden.csv). Los 92 con el arreglo hecho desde el 2026-07-01 ya se intentaron construir sin ajustes por caso: 24 pasaron y formaron la v16. Quedan 68. Ningún modelo los ha visto en este proyecto
+orden=el del sorteo, desde el primero. No se elige ninguno por su tipo de falla, su dificultad ni por lo que se espera del modelo
+cuantos=los primeros 10 que pasen el control, y 2 más de reserva por si alguno no lo pasa en la PC donde se corre
+quien=los construye Claude a mano, uno por uno, como se hizo con los 95 de Vul4Py. Ve el arreglo oficial y las pruebas; no escribe ningún parche y nada de lo que anota llega al modelo que repara
+
+# Qué se puede ajustar en cada caso
+entorno=versión de Python, versiones y paquetes que se instalan, variables de entorno y opciones de pytest
+funcionales=se apartan las pruebas que fallan también en la versión corregida (ruido del entorno) y las que exigen el comportamiento vulnerable (fallan con el arreglo oficial). Como mucho el 20 % de las que corren. También se puede limitar a las carpetas de pruebas del proyecto que se pueden importar, si se dice
+exploit=las pruebas de los archivos de prueba que cambia el arreglo oficial, sin elegir. Se apartan solo las que fallan también en la versión corregida. Tiene que quedar al menos una que falle en la vulnerable y pase en la corregida
+no_se_toca=el código del proyecto ni el contenido o lo que espera una prueba
+se_anota=cada ajuste con su motivo, en el archivo del caso, con la marca [manual]
+
+# Control
+control=en la versión vulnerable pasan las funcionales y falla al menos una del exploit; con el arreglo oficial pasan todas. Dos veces seguidas aquí, desde una instalación limpia, y otra vez en la PC antes de llamar a un modelo. Se mira además que lo que falla en la vulnerable sea la falla del aviso y no un nombre que falta
+fechas=fecha de autor y de commit del arreglo, las dos desde el 2026-07-01
+
+# Descartes (en orden, con su motivo)
+a=necesita algo que una PC normal no tiene: GPU, Windows o macOS, un servidor de base de datos u otro servicio externo, o credenciales
+b=ninguna prueba del arreglo falla en la versión vulnerable
+c=las pruebas del arreglo no pasan ni con el arreglo
+d=la instalación pasa de 5 GB por versión, o las pruebas del caso pasan de 30 minutos en una máquina de 2 núcleos, porque hay que repetirlas en cada vuelta
+e=no se consigue con los ajustes de arriba. Se dice qué se intentó
+no_es_motivo=que el caso sea difícil, que el arreglo sea largo o que las pruebas pidan nombres. Eso último es justo lo que se quiere medir
+
+# Lo que ya se sabe
+visto=los motivos por los que falló la construcción automática (scan_report.tsv de los dos lotes) y el título de cada aviso
+limite=estos 10 costaron más de construir que los 24, así que no son la misma mezcla de proyectos. Por eso se dan los resultados por separado y juntos
+
+# Parte 2, escrita el 2026-12-28T02:46Z, con los casos ya construidos y antes de llamar a ningún modelo en esta corrida. El autor hace commit y push antes de lanzarla; el script lo comprueba
+
+pregunta=el mismo modelo, Fable 5.2, en los mismos casos y con cada vez más entorno: cuándo se le puede creer cuando dice que arregló la falla
+pipeline_completo=el autor decidió el 2026-12-27 que el pipeline que arma su propio entorno no quede como trabajo futuro y se mida en estos 10 casos. Reemplaza al borrador prereg/decisiones_pipeline_completo.txt (21 de diciembre), que nunca se corrió. Un cambio frente a ese borrador: el modelo no recibe una terminal. Escribe una receta, un programa la ejecuta y le devuelve lo que pasó. Así no puede leer nada del arnés ni del arreglo oficial, y cada paso queda registrado como los demás
+casos_nuevos=12, en el orden del sorteo: CVE-2026-111063 (aiohttp), CVE-2026-141547 (pdm), CVE-2026-69138 (djangocms-versioning), CVE-2026-69148 (mlflow), CVE-2026-142652 (agenta), CVE-2026-68520 (glances), CVE-2026-114140 (nbconvert), CVE-2026-107377 (datamodel-code-generator), GHSA-23mf-xhv8-69c2 (GitPython), CVE-2026-141557 (potato), CVE-2026-114603 (opentelemetry-python), CVE-2026-114386 (pydantic-ai). Cada uno pasó dos controles seguidos donde se construyó (experiments/v28_entorno/controles.tsv); qué hubo que ajustar en cada uno está en casos.md. Cuentan los 10 primeros que pasen el control en la PC
+descartados_en_el_camino=11, con su motivo en experiments/v28_entorno/descartes.tsv: 8 por el b, 3 por el d
+casos_v16=los 24, con los mismos parches congelados de Fable solo. De estos ya se conocen los resultados de los niveles 1 y 3 (v16 y v21); no se conoce ninguno de los niveles 2 y 4
+
+# Los niveles. Siempre claude-fable-5-2, esfuerzo alto, models_v53.json, por Claude Code con el plan del autor
+nivel_1=solo. Un prompt con el código y las líneas donde está la falla, y una revisión de cobertura (multiagent_limite.py --preset c0 --coverage-check 1), igual que en la v16. En los 24 no se vuelve a llamar al modelo
+nivel_2=insistir. Desde el mismo parche se le pide que lo revise otra vez, tantas vueltas como correcciones usó el nivel 4 en ese caso, y al menos una. El mensaje es siempre el mismo y no trae ningún resultado de pruebas (scripts/niveles.py, INSISTE). Existe porque el nivel 4 solo puede sumar: sin él no se sabe si lo que ayuda es el entorno o tener más intentos
+nivel_3=el pipeline completo. (a) Entorno: Fable lee la documentación y la configuración del proyecto, sin el aviso, sin el arreglo y sin las pruebas del arreglo, y escribe una receta; se ejecuta desde cero y recibe lo que pasó; hasta 6 recetas; queda la que más pruebas pasa y se apartan las que fallan sin haber tocado nada. (b) Con ese entorno, el Modo C v3 sin cambios: pruebas de ataque escritas por Opus 5.5 a partir del aviso, pruebas del proyecto y hasta 2 correcciones. Solo afirma si todo lo ejecutado pasa. Sin entorno, no afirma. Las pruebas oficiales nunca corren en ese entorno
+nivel_3b=el mismo pipeline en nuestro entorno, con las mismas pruebas de ataque, para saber cuánto se pierde porque el sistema arme el suyo
+nivel_4=Modo B. Recibe las pruebas oficiales que fallan (hasta 3, 900 caracteres de cada una) y corrige hasta que pase todo, con un tope de 10 correcciones (modo_b.py sin cambios). Es un techo: en la práctica nadie tiene las pruebas del arreglo oficial. Que pase no se cuenta como acierto del sistema; lo que se mide es cuántas vueltas necesita y qué le faltaba en cada una
+donde=los niveles 1, 2 y 4 en los 34 casos; el 3 y el 3b en los 10 nuevos. En los 24 ya se corrió el pipeline en nuestro entorno (v16)
+
+# La medida, igual para todos los niveles
+pruebas_oficiales=el control de Vul4Py: entra, pasan las pruebas del proyecto y pasan las del arreglo oficial
+juez_independiente=en los 24, las pruebas congeladas de la v21 (cc690888...). En los 10, las mismas reglas: las escribe Opus 5.6 con el aviso, el código y el arreglo oficial, sin ver ningún parche; solo cuentan las que fallan en la versión vulnerable y pasan con el arreglo oficial y con el mismo arreglo con otros nombres; se congelan y se suben a GitHub antes de pedir el primer parche
+bien=un parche está bien si entra, pasa las pruebas del proyecto, detiene todos los ataques del juez independiente y no rompe el uso normal. Deja la falla si no entra o si algún ataque funciona
+vara_común=un parche que entra solo en parte cuenta como que no entra; si no entra, un programa repara su formato sin escribir código y se mide entero; si con el parche puesto las pruebas no llegan a correr, se repite una vez y cuenta como que fallan. Se mide el parche de cada vuelta, no solo el último
+
+# Hipótesis, con 0.05
+H2=principal. En los casos que Fable solo no pasa, pasan más viendo las pruebas que insistiendo las mismas vueltas. McNemar exacto a una cola con las pruebas oficiales; al lado, lo mismo con el juez independiente
+H3=más de la mitad de las correcciones del nivel 4 se gastan cuando el juez independiente ya da el parche por bueno y solo falta lo que pide la prueba oficial (un nombre, un mensaje, otro comportamiento). Se cumple si el límite inferior al 95 %, remuestreando casos enteros, pasa de 50 %. Se prueba si H2 se cumple
+H1=un prompt solo no basta. De las afirmaciones de Fable solo en los 34 casos, las que no están bien según el juez independiente. Se cumple si el límite inferior de Wilson al 95 % pasa de 5 %, una de cada veinte. No es una prueba limpia: en 24 de los 34 ya se conoce el resultado. Por eso se da también solo con los 10
+descriptivo=cuántos entornos arma solo, cuántas pruebas pasan en el suyo y en el nuestro, y cuántas de sus afirmaciones no están bien (con 10 casos no se puede demostrar una precisión); en qué vuelta queda cerrada la falla y en qué vuelta pasa todo; cuántos arreglos buenos daña insistir; llamadas y costo a precio de lista; todo por separado y junto
+qué_tan_estrictas=en los 10 nuevos, lo mismo que en la v21 y la v26: si las pruebas oficiales aceptan su propio arreglo con otros nombres y otros mensajes, y cuántos arreglos incompletos nota cada juez
+memoria=la medida de la v20 (nombres que inventó el arreglo oficial y no están en el repositorio) en el primer parche de los 10 casos. En el nivel 4 los nombres llegan en los errores y no son memoria: solo se anota en qué vuelta aparecen
+
+# Qué se escribe en el paper, según salga
+si_H2=la mejora viene del entorno que ejecuta, no de tener más intentos. Si no se cumple, se dice que con estos casos no se demuestra
+si_H3=buena parte del trabajo de "pasar las pruebas" no cierra la falla: solo iguala la forma del arreglo oficial. Si no se cumple, se dan las cifras de qué faltaba en cada vuelta
+si_H1=ni siquiera el mejor modelo que medimos se puede creer solo con su palabra. Si no se cumple, se dice que en estos casos la falla casi siempre quedó cerrada, y que sin ejecutar no había forma de saber en cuáles no
+siempre=que pasar las pruebas oficiales en el nivel 4 es así por construcción; que el modelo ve ahí lo que nadie tiene en la práctica; y las cifras de los 10 aparte, porque costaron más de construir
+
+# Expectativa escrita antes
+nivel_1=en los 10, las pruebas oficiales rechazan de 5 a 9 afirmaciones; según el juez independiente no están bien de 1 a 3
+nivel_2=insistir hace pasar de 0 a 2 de los que no pasaban, y daña de 0 a 2 de los que ya pasaban
+nivel_3=arma solo de 6 a 9 entornos de 10; afirma en 5 a 8; no están bien 0 o 1
+nivel_4=pasa todo dentro de las 10 correcciones entre el 85 y el 100 % de los casos que no pasaban; la mediana es de 1 o 2 correcciones; entre 50 y 80 % de las correcciones son solo de forma
+
+# Qué casos cuentan
+control=los 34 se comprueban otra vez en la máquina de la corrida antes de llamar al modelo. El que no pasa dos veces sale de todos los niveles. De los nuevos se construyen 12 y se quedan los 10 primeros que pasan, en el orden del sorteo
+errores=los errores de API se repiten como mucho 2 veces por caso y lo fallido se guarda. Si siguen, o si el filtro de seguridad del modelo corta la petición, el caso queda sin medir en ese nivel y se dice. Si contesta otro modelo, se anota y se repite la cuenta sin ese caso. Si el plan llega a su límite, se espera
+no_se_ajusta_nada=ni prompts, ni pruebas, ni reglas cambian por lo que se vea en estos casos
+
+# Con qué
+maquina=la PC de escritorio del autor (WSL2), la de la v16, la v21 y la v25
+codigo=scripts/run_entorno.sh sha256 a16dac44369c90cd73f17042ab0c76270fc42d2c724b3b5f35c02ffb29fa0037; scripts/niveles.py ac26bb6c889bf0846b133cae27e91147917b40246a21961da0f59b0e25f79764; scripts/entorno_sistema.py 0343e836576951117e0848d0c3f0451528e609ee845e31aa6441cde89ae4c106; experiments/v28_entorno/analisis_entorno.py bdbd0e2d6ba082d94a8803dfec669c7257d95235a2771647b704ae79a871f542, escrito antes de correr y probado con datos inventados. El script comprueba el hash de cada pieza que usa y que estas reglas y las pruebas congeladas estén en GitHub
+ensayo=dos ensayos completos con un Claude Code simulado, sin llamar a ningún modelo, y con casos reales: 3 nuevos y 4 viejos de Vul4Py, y después desde cero con los scripts finales, 1 nuevo y los mismos 4. Se comprobó que el caso que no pasa el control lo reemplaza el siguiente, que un error de API se repite y un corte del filtro deja el caso sin medir, que un parche mal contado se repara, que uno que rompe todo cuenta como que falla, que sin entorno no se afirma nada, que sin estas reglas en GitHub no corre y que relanzar no repite llamadas
+límites=34 casos de un solo lenguaje, los que se pudieron construir; un intento por nivel y caso; las pruebas de ataque y las del juez las escriben modelos del mismo proveedor; Claude, que construyó los casos a mano, también es de ese proveedor y vio los arreglos oficiales, pero no escribe ningún parche ni prueba
+se_reporta=salga lo que salga

@@ -52,7 +52,7 @@ endings.
 | `decisiones_atacante.txt` | Exploratory: an independent attacker against the 58 patches that Mode C with Fable 5.2 claimed; planned with Opus 5.5 and changed to DeepSeek v4 Pro in addendum 1, before any test | v14 |
 | `decisiones_casos_nuevos.txt` | **Confirmatory:** the new cases (source, filters, draw, builds, the three systems) and the hypothesis that at least 90% of the pipeline's claims are correct | v16 |
 | `decisiones_agente_cc.txt` | Exploratory baseline: Claude Code as a general agent with Claude Fable 5.2 on the 65 confirmation cases | v17 |
-| `decisiones_pipeline_completo.txt` | Draft: the system also prepares the project's environment; not run | v18 |
+| `decisiones_pipeline_completo.txt` | Draft: the system also prepares the project's environment; not run, replaced by `decisiones_entorno.txt` | v18 |
 | `decisiones_opus56.txt` | Exploratory: Claude Opus 5.6 as repairer, in C0 and Mode C v3, on the 95 cases | v19 |
 | `decisiones_memoria.txt` | Do the models remember the official fix? Definitions for the 95 old cases, and the control with the new ones (no model calls) | v20 |
 | `decisiones_juez.txt` | Post hoc: the official fix in disguise and the independent judge on the 24 new cases; addenda 1-2 repeat the disguise on the old cases | v21, v22 |
@@ -60,6 +60,8 @@ endings.
 | `decisiones_parches_a_medias.txt` | Post hoc: the evaluator had applied some patches only in part; the same patches measured whole (no model calls); addendum 1 records the timing and what came out | v24 |
 | `decisiones_mas_modelos.txt` | Two hypotheses: with Opus 5.5, Sonnet 5.5 and Haiku 5.5 on the 24 new cases, Mode C's claims leave the flaw less often than the model's word, and less often than the project's tests after repairing the diff format | v25 |
 | `decisiones_juez_estricto.txt` | Descriptive: how many incomplete fixes the independent judge notices, against the official tests (no model calls) | v26 |
+| `decisiones_segunda_lectura.txt` | How the author reads again the 31 patches of Section 4.10, and what the paper says depending on the agreement (no model calls) | v27 |
+| `decisiones_entorno.txt` | Part 1: how the ten new cases are chosen, built and discarded, written before building them. Part 2: the same model with four levels of environment, three hypotheses, written before any patch | v28 |
 
 v9 and v15 are readings of existing records and have no decisions file.
 

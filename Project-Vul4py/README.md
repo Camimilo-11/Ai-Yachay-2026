@@ -5,9 +5,9 @@ claim false when executable tests check the patch, and which verification steps 
 losing correct repairs?
 
 **Status (December 27, 2026).** The final paper, *A Claim Is Not Evidence: False Assurance in LLM-Based Vulnerability
-Repair*, covers v0-v7 and is under review. v8-v27 are the follow-up: newer models, 24 vulnerabilities fixed after the
-models' training cutoff, and a check of the tests that judge the patches (v21-v24, v26). There will be a single paper: the corrected
-version, ready for when the reviews arrive, already includes everything that changes its conclusions.
+Repair*, covers v0-v7 and is under review. v8-v28 are the follow-up: newer models, vulnerabilities fixed after the
+models' training cutoff, and a check of the tests that judge the patches (v21-v24, v26). v28 is the last experiment planned; after it,
+everything is unified in one story. The corrected version of the paper, ready for when the reviews arrive, already includes what changes its conclusions.
 
 ## Start here
 
@@ -19,11 +19,12 @@ version, ready for when the reviews arrive, already includes everything that cha
 | read the proposal and the five-case pilot (v0) | [`papers/v0_proposal/paper/main.pdf`](papers/v0_proposal/paper/main.pdf) |
 | see what each version ran and found | [Versions](#versions) below and [`experiments/`](experiments/), one folder per version |
 | see the latest results | [three more models on the new cases (v25)](experiments/v25_mas_modelos/), [what the independent judge misses (v26)](experiments/v26_juez_estricto/), [that judge on the paper's patches (v23)](experiments/v23_juez_viejos/) and [the new cases (v16)](experiments/v16_casos_nuevos/) |
+| see the run in preparation | [the same model with more and more environment (v28)](experiments/v28_entorno/) |
 | check what was fixed before each run | [`prereg/`](prereg/) |
 | see the figures, the costs and the model calls | [`results/`](results/) |
 | run the code | [`code/`](code/) and its [pipeline README](code/docs/README_multiagent.md) |
 
-The decisions files and the notes of v8-v27 are in Spanish.
+The decisions files and the notes of v8-v28 are in Spanish.
 
 ## Terms
 
@@ -107,7 +108,9 @@ points 6 to 9 below.
 
 **Next.** The author is going to read the 31 patches that Section 4.10 relies on, without seeing the first reading, with
 [rules written before](prereg/decisiones_segunda_lectura.txt) ([v27](experiments/v27_segunda_lectura/)). The [incomplete fixes](experiments/v26_juez_estricto/)
-and the [corrected patches](experiments/v25_mas_modelos/lectura_correcciones.md) also need a second reader.
+and the [corrected patches](experiments/v25_mas_modelos/lectura_correcciones.md) also need a second reader. The last experiment, [v28](experiments/v28_entorno/),
+gives the same model more and more environment on ten unused cases and on the 24 of v16: alone, asked again without results, with a pipeline that
+sets up its own environment, and with the official tests as feedback until they pass.
 
 ## Benchmark
 
@@ -129,7 +132,7 @@ Project-Vul4py/
 │   ├── v0_proposal/  milestone 1: proposal and five-case pilot (MDPI LaTeX + PDF)
 │   ├── final/        final paper (v0-v7): PDF, LaTeX source for Overleaf, reviews, automatic audit, corrected version (revision/) and ten patches for manual review
 │   └── archive/      earlier, longer version of the final paper (v1-v5)
-├── experiments/      one folder per version, v0 to v26
+├── experiments/      one folder per version, v0 to v28
 ├── prereg/           decisions files and case lists
 ├── results/
 │   ├── figures/      make_figures.py, the data figures (PDF and PNG) and MANIFEST.json
@@ -152,7 +155,7 @@ Project-Vul4py/
 Each run follows a decisions file in [`prereg/`](prereg/); later changes only enter as dated addenda. v8-v24 are exploratory
 except v16, which is confirmatory; v21-v24 were designed after seeing the results with the official tests. v25 is confirmatory: its two hypotheses were
 written before any of its models ran, on the cases that v16 had already used. v26 is descriptive, with its rules written before measuring,
-and v27 repeats a reading by hand, also with rules written before.
+and v27 repeats a reading by hand, also with rules written before. v28 has its hypotheses and its analysis written before any patch.
 
 | Version | Dates (2026) | What changed | Main result |
 |---|---|---|---|
@@ -175,7 +178,7 @@ and v27 repeats a reading by hand, also with rules written before.
 | [**v15**](experiments/v15_revision_falsas/) | Dec 19 | Reading of the 17 false claims of the pipeline with Fable 5.2 | Corrected on Dec 26: 1 incomplete repair, 2 that close less than the official fix, 13 that differ from it in form or design, 1 undecidable ([why](experiments/v15_revision_falsas/correccion.md)) |
 | [**v16**](experiments/v16_casos_nuevos/) | Dec 19-22 | 24 new cases, fixed after the models' training cutoff | FAR: pipeline 66.7%, agent 50.0%, model alone 72.7%; hypothesis of 90% precision rejected |
 | [**v17**](experiments/v17_agente_cc/) | Dec 20 | Baseline: Claude Code as a general agent with Fable 5.2, 65 cases | FAR 32.3% vs. 22.4% of the pipeline (p = 0.096); the advantage does not appear in v16 |
-| [**v18**](experiments/v18_pipeline_completo/DISENO.md) | Dec 21 | Design of a pipeline that also prepares the project's environment | Not run |
+| [**v18**](experiments/v18_pipeline_completo/DISENO.md) | Dec 21 | Design of a pipeline that also prepares the project's environment | Not run on its own; it is level 3 of v28 |
 | [**v19**](experiments/v19_opus56/) | Dec 21-22 | Claude Opus 5.6 as repairer, 95 cases | Pipeline: VRR 67.4%, FAR 31.4%, below Fable 5.2 |
 | [**v20**](experiments/v20_memoria/) | Dec 22 | Do the models remember the official fix? (no model calls) | Fable 5.2 writes names of the official fix in 39 of 47 old cases and 3 of 16 new ones |
 | [**v21**](experiments/v21_juez/) | Dec 22 | The official fix in disguise, and an independent judge, on the 24 new cases | Official tests reject the disguised fix in 10 of 24. False claims with the independent judge: pipeline 0 of 21, agent 0 of 24, model alone 2 of 22 |
@@ -185,6 +188,7 @@ and v27 repeats a reading by hand, also with rules written before.
 | [**v25**](experiments/v25_mas_modelos/) | Dec 27 | Opus 5.5, Sonnet 5.5 and Haiku 5.5 on the 24 new cases, alone and with Mode C | Both hypotheses hold. Flaw left: 42.9% of the claims on the model's word, 27.1% with the project's tests, 1.8% with Mode C |
 | [**v26**](experiments/v26_juez_estricto/) | Dec 27 | What the independent judge misses: official fixes with one piece removed (no model calls) | It notices 45.3% of those that the official tests reject, and an estimated 96% of what the advisory names |
 | [**v27**](experiments/v27_segunda_lectura/) | Dec 27 | Second reading, by the author, of the 31 patches that the paper reads by hand (no model calls) | Rules, page and analysis ready; the reading is pending |
+| [**v28**](experiments/v28_entorno/) | from Dec 27 | The same model, Fable 5.2, with more and more environment on 10 unused cases and the 24 of v16 | Cases built, rules and analysis written; not run yet |
 
 ## Reproducing
 

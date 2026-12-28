@@ -1,0 +1,12 @@
+orden	caso	proyecto	motivo	detalle
+1	CVE-2026-48705	MONAI	d	necesita torch; desde PyPI trae CUDA y pasa de 5 GB por versión, y la versión solo CPU no está en PyPI
+7	CVE-2026-73262	prowler	d	sus 16 mil pruebas no terminan en 30 minutos en 2 núcleos: iban por el 63 %, corriendo solas y en 2 procesos
+15	CVE-2026-59885	pyasn1	b	el arreglo quita un costo cuadrático y sus pruebas pasan también en la versión vulnerable (462 de 462)
+19	CVE-2026-58659	pytorch-lightning	d	necesita torch, como el 1
+27	CVE-2026-108258	py-shiny	b	en la versión vulnerable la prueba no se puede importar: pide validate_bookmark_id, que solo existe en el arreglo. Las otras 6 necesitan un navegador
+28	CVE-2026-116579	autobahn-python	b	la prueba principal no se puede importar en la versión vulnerable: pide PayloadCorruptError, que solo existe en el arreglo; el arreglo además viene repartido en varios commits
+34	CVE-2026-67424	flyto-core	b	la única prueba que cambia el arreglo revisa otra falla del mismo commit (la clave de /run, GHSA-jx74-cqjv-2c67), no la redirección del aviso
+39	CVE-2026-117601	electrum	b	las dos pruebas piden InvalidTxSignature, que solo existe en el arreglo, y no se pueden importar en la versión vulnerable
+40	CVE-2026-67435	Linuxfabrik lib	b	sus pruebas son guiones sin extensión .py (tests/url/unit-test/run) y el arnés no las ve
+45	CVE-2026-114610	fpdf2	b	la única prueba del arreglo (test/svg/test_svg_limits.py) importa SVGLimits y FPDFSvgLimitExceeded, que solo existen en el arreglo, y no se puede importar en la versión vulnerable
+51	CVE-2026-71428	unstructured	b	se miró por si hacía falta otra reserva. Ninguna prueba intenta la petición a una dirección interna sobre el código que ya existe: todas piden safe_get, del módulo nuevo safe_http, y en la versión vulnerable fallan por ese nombre

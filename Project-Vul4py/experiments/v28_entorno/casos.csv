@@ -1,0 +1,13 @@
+vuln_id,repo_url,fix_commit
+CVE-2026-111063,https://github.com/aio-libs/aiohttp,999c356d61e966faffa97b06ab0d0455226d36c5
+CVE-2026-141547,https://github.com/pdm-project/pdm,8cfea30571b0694dacbc7c5e4459527f83a4c4cc
+CVE-2026-69138,https://github.com/django-cms/djangocms-versioning,d8c570daa5f7805e8be51f15545fe77b24c44daf
+CVE-2026-69148,https://github.com/mlflow/mlflow,4bb7474771c3be808cd9e129defef9305f2869be
+CVE-2026-142652,https://github.com/Agenta-AI/agenta,345d6d3e22bc0ece92ebefdf11d8e453c658e51c
+CVE-2026-68520,https://github.com/nicolargo/glances,8d0f8276c2abd2e9d400bd6c84bdfba0dfcab065
+CVE-2026-114140,https://github.com/jupyter/nbconvert,ce4bd99aec31d81d759fa8eeb8643179392ec66f
+CVE-2026-107377,https://github.com/datamodel-code-generator/datamodel-code-generator,5e94b8f4203198798ec66b8e48217f70af69a0dc
+GHSA-23mf-xhv8-69c2,https://github.com/gitpython-developers/GitPython,8da65080849a56a2fc9f3e7817bbf0524e8397d5
+CVE-2026-141557,https://github.com/davidjurgens/potato,4e6f4d8c4a2160cdea6cafe0c0ec58badc4ce18d
+CVE-2026-114603,https://github.com/open-telemetry/opentelemetry-python,d5224bf4ffdf2aee1b592ad238dcc32ca957f26b
+CVE-2026-114386,https://github.com/pydantic/pydantic-ai,eb27b2b89fe76ae23ee9b6fc9eb4b227a4967949

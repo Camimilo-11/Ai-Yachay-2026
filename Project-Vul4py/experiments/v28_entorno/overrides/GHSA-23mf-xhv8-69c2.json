@@ -1,0 +1,29 @@
+{
+  "_note": "[manual] Sus pruebas usan el propio repositorio: hacen falta la historia completa, los submódulos, el guion init-tests-after-clone.sh del proyecto y una identidad de git, que se pone solo para este entorno. Se apartan 8 que fallan también en la versión corregida.",
+  "set": {
+    "python_version": "3.11",
+    "install_cmds": [
+      "git submodule update --init --recursive",
+      "GITHUB_ACTIONS=1 ./init-tests-after-clone.sh",
+      "printf \"[user]\\n\\tname = Travis Runner\\n\\temail = travis@ci.com\\n[protocol \\\"file\\\"]\\n\\tallow = always\\n\" > \"$VIRTUAL_ENV/gitconfig\" && cat test/fixtures/.gitconfig >> \"$VIRTUAL_ENV/gitconfig\"",
+      "python - <<'P'\nimport os,sysconfig\nd=sysconfig.get_paths()[\"purelib\"]; open(os.path.join(d,\"entorno_git.pth\"),\"w\").write(\"import os; os.environ['GIT_CONFIG_GLOBAL']=%r\\n\"%os.path.join(os.environ[\"VIRTUAL_ENV\"],\"gitconfig\"))\nP",
+      "uv pip install --python \"$VIRTUAL_ENV/bin/python\" --exclude-newer 2026-12-27T00:00:00Z ./smmap ./gitdb -e '.[test]' 'pytest<9'"
+    ],
+    "functional_test_cmd_base": "python -m pytest -q --continue-on-collection-errors --deselect test/test_commit.py::TestCommit::test_create_from_tree_with_non_utf8_trailers --deselect test/test_commit.py::TestCommit::test_create_from_tree_with_trailers_dict --deselect test/test_commit.py::TestCommit::test_create_from_tree_with_trailers_list --deselect test/test_commit.py::TestCommit::test_index_commit_with_trailers --deselect test/test_commit.py::TestCommit::test_trailers_list_with_non_utf8_message_bytes --deselect test/test_repo.py::TestRepo::test_repo_discovery_preserves_object_directory --deselect 'test/test_util.py::TestRmtree::test_does_not_wrap_perm_error_unless_enabled[False]' --deselect 'test/test_util.py::TestRmtree::test_does_not_wrap_perm_error_unless_enabled[True]'",
+    "baseline_test_files": [
+      "test"
+    ]
+  },
+  "_apartadas": {
+    "fallan tambien en la version corregida": [
+      "test/test_commit.py::TestCommit::test_create_from_tree_with_non_utf8_trailers",
+      "test/test_commit.py::TestCommit::test_create_from_tree_with_trailers_dict",
+      "test/test_commit.py::TestCommit::test_create_from_tree_with_trailers_list",
+      "test/test_commit.py::TestCommit::test_index_commit_with_trailers",
+      "test/test_commit.py::TestCommit::test_trailers_list_with_non_utf8_message_bytes",
+      "test/test_repo.py::TestRepo::test_repo_discovery_preserves_object_directory",
+      "test/test_util.py::TestRmtree::test_does_not_wrap_perm_error_unless_enabled[False]",
+      "test/test_util.py::TestRmtree::test_does_not_wrap_perm_error_unless_enabled[True]"
+    ]
+  }
+}

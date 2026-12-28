@@ -1,5 +1,8 @@
 # Pipeline completo: diseño
 
+**No se corrió por separado.** El 27 de diciembre el autor decidió medirlo dentro de la [v28](../v28_entorno/), donde es el nivel 3. Allí el modelo no recibe una terminal: escribe
+una receta, un programa la ejecuta y le devuelve lo que pasó. Lo que sigue es el diseño original.
+
 Borrador del 2026-12-21. Prereg: `prereg/decisiones_pipeline_completo.txt` (borrador hasta el piloto).
 
 ## Idea

@@ -47,6 +47,7 @@ Many scripts are fixed by hash in the decisions files (`../prereg/`), so they ar
 | v24, patches applied only in part | `aplicar_entero.py` (checks that the whole patch went in), `run_medias.sh` |
 | v25, three more models on the new cases | `mas_modelos.py`, `run_mas_modelos.sh` |
 | v26, how strict the independent judge is | `juez_estricto.py`, `run_estricto.sh` |
+| v28, the same model with more and more environment | `run_entorno.sh` (both phases), `niveles.py` (the levels and the measure they share), `entorno_sistema.py` (the system sets up its own environment) |
 | Networks course | `net_timing.sh` |
 
-The analysis scripts of v10-v26 are in their version folders in `../experiments/`.
+The analysis scripts of v10-v28 are in their version folders in `../experiments/`.
