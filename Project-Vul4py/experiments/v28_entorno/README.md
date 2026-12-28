@@ -33,7 +33,8 @@ Salen del mismo sorteo de la v16. Son los que las reglas automáticas no pudiero
 | `resultados_entorno.md`, `resultados_entorno.csv` | lo que da el análisis |
 
 Los scripts están en `../../code/scripts/`: `run_entorno.sh` (las dos fases), `niveles.py` (los niveles y la vara común) y `entorno_sistema.py` (la etapa en que el
-sistema arma su entorno).
+sistema arma su entorno). `entorno_adenda1.sh` se corrió una vez en la PC, antes de llamar a ningún modelo: allí faltaban programas que usan
+algunas pruebas del proyecto, y esas se apartan (adenda 1 de las reglas).
 
 ## Cómo se corre
 
