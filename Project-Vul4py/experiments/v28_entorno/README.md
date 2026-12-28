@@ -31,6 +31,8 @@ Salen del mismo sorteo de la v16. Son los que las reglas automáticas no pudiero
 | `pruebas_juez/`, `pruebas_ataque/` | pruebas congeladas antes de pedir el primer parche |
 | `entorno.tgz`, `estricto_entorno.tgz` | registros de la fase `correr` |
 | `resultados_entorno.md`, `resultados_entorno.csv` | lo que da el análisis |
+| `complementos.py`, `resultados_memoria.md`, `resultados_estrictas.md` | dos cuentas descriptivas: si el primer parche repite nombres del arreglo oficial, y qué tan estrictas son las pruebas en estos 10 casos |
+| `analisis_adenda2.py`, `resultados_adenda2.md` | complemento: que los parches medidos son los congelados, y la cuenta sin los casos en que intervino otro modelo ([adenda 2](../../prereg/decisiones_entorno_adenda2.txt)) |
 
 Los scripts están en `../../code/scripts/`: `run_entorno.sh` (las dos fases), `niveles.py` (los niveles y la vara común) y `entorno_sistema.py` (la etapa en que el
 sistema arma su entorno). `entorno_adenda1.sh` se corrió una vez en la PC, antes de llamar a ningún modelo: allí faltaban programas que usan

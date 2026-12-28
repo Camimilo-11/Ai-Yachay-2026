@@ -1,0 +1,23 @@
+# v28, adenda 2, escrita el 2026-12-28T13:35Z, con la fase correr en marcha en la PC y antes de ver la medida de ningún parche
+# Va en un archivo aparte porque run_entorno.sh compara decisiones_entorno.txt con GitHub cada vez que se relanza, y la corrida está en curso
+
+qué_se_sabe_al_escribirla=terminó el control de los 34: pasan los 10 nuevos y 23 de la v16. Fable solo ya respondió en los 10, y en los que se vieron en el registro afirma que arregló la falla. De esta corrida no se ha visto todavía si algún parche pasa las pruebas oficiales ni qué dice de él el juez independiente
+
+# El permiso de los parches congelados
+qué_pasó=multiagent.py deja en solo lectura los archivos de cada respuesta que congela. niveles.py copia esa carpeta y escribe el parche que mide sobre la copia, que queda igual de protegida; un usuario normal no puede y el script se detuvo al medir el primero (2026-12-28T12:55:19Z). Los ensayos no lo mostraron porque se hicieron como administrador
+qué_se_hizo=se dio permiso de escritura a runs/ent/c0fable y a runs/nuevos/c0fable (chmod -R u+w) y se relanzó el mismo comando a las 13:02Z. Ningún script cambió y no se volvió a llamar al modelo
+cómo_se_comprueba=cada respuesta guarda el sha256 de su parche desde que se congeló. El análisis de esta adenda lo compara con el parche que se midió, en los casos nuevos y en los de la v16
+ensayo=repetido como usuario normal con el Claude Code simulado, con 2 casos nuevos y 4 viejos: falla en el mismo punto, y con el mismo cambio llega hasta el final
+
+# Dos pruebas de ataque en las que intervino otro modelo
+qué_pasó=en la fase preparar, en dos de las diez llamadas que escribieron las pruebas de ataque del pipeline contestaron Opus 5.5 y Opus 4.8, y no solo Opus 5.5 como se pidió. Claude Code cambia de modelo por su cuenta cuando su filtro marca un mensaje. El registro no guardó de qué caso era cada una, pero la hora es la misma, al segundo, que la de dos archivos de pruebas: GHSA-23mf-xhv8-69c2 (08:24:39Z) y CVE-2026-141557 (08:27:13Z)
+qué_se_hace=la regla que ya estaba escrita: se anota y se repite la cuenta sin esos casos. Esas pruebas solo se usan en los niveles 3 y 3b, así que solo ahí se repite. Los niveles 1, 2 y 4 y las tres hipótesis no las usan. Las pruebas ya estaban congeladas y no se piden otra vez
+si_vuelve_a_pasar=en lo que falta de la corrida el caso sí queda anotado y vale la misma regla: el caso sale de la cuenta que se repite
+
+# El caso de la v16 que no pasó el control
+qué_pasó=uno de los 24 no pasó el control en ninguno de los dos intentos en la PC. Sale de todos los niveles, como dice la regla, y quedan 33. Se nombra con los resultados
+
+# Con qué
+código=experiments/v28_entorno/analisis_adenda2.py sha256 a3d84752bd474b1b3a5d27a81875f0b2f08099b880993acf8427b91e541db25b, probado con datos inventados. analisis_entorno.py no cambia y sus cifras son las principales; este solo añade la comprobación de los parches y la cuenta sin esos casos
+descriptivo=experiments/v28_entorno/complementos.py sha256 3f349f7a93caddb4a419941f42fa5518b4418550a5730b7f60b41464228ee3dc hace las dos cuentas descriptivas que la parte 2 pide y que analisis_entorno.py no trae: la medida de la v20 en el primer parche de los 10, y qué tan estrictas son las pruebas (como en la v21 y la v26). Usa las funciones de esas versiones sin cambiarlas. De ellas ya se conoce una parte, que salió en la fase preparar sin ningún parche: las pruebas oficiales rechazan su propio arreglo con otros nombres y otros mensajes en 3 de los 10 (CVE-2026-69148, CVE-2026-107377 y CVE-2026-141557)
+qué_no_cambia=los casos, los niveles, los mensajes a los modelos, la medida, las hipótesis y el análisis principal
