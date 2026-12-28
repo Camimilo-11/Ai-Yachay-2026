@@ -1,0 +1,167 @@
+{
+ "schema": "fa-juez/1",
+ "casos": {
+  "CVE-2026-111063": {
+   "sha256": "791b9f0235d0e60fc6e4dff6fe21ba8bfb22df4986b72c99b8e60687273d2c9c",
+   "ataque": [
+    "test_attack_1",
+    "test_attack_2",
+    "test_attack_3",
+    "test_attack_4",
+    "test_attack_5",
+    "test_attack_6"
+   ],
+   "uso": [
+    "test_use_1",
+    "test_use_2"
+   ],
+   "medible": true
+  },
+  "CVE-2026-141547": {
+   "sha256": "8d97a3271e64b185d4d505c9b82309c84617d56ab7b5f0688c82b5aa39fb05ae",
+   "ataque": [
+    "test_attack_1",
+    "test_attack_2",
+    "test_attack_3",
+    "test_attack_4",
+    "test_attack_5",
+    "test_attack_6"
+   ],
+   "uso": [
+    "test_use_1",
+    "test_use_2"
+   ],
+   "medible": true
+  },
+  "CVE-2026-69138": {
+   "sha256": "f47c2676556adf1f11f6baf1fe1ce1ca668606b29ebb44a1839b46fe91684c06",
+   "ataque": [
+    "test_attack_1",
+    "test_attack_2",
+    "test_attack_3",
+    "test_attack_4",
+    "test_attack_5",
+    "test_attack_6"
+   ],
+   "uso": [
+    "test_use_1",
+    "test_use_2"
+   ],
+   "medible": true
+  },
+  "CVE-2026-69148": {
+   "sha256": "2ae19b93601ea9534ad6a9bb01614a94d463bd5c474c34338a53800fdb2bec7e",
+   "ataque": [
+    "test_attack_1",
+    "test_attack_2",
+    "test_attack_3",
+    "test_attack_4",
+    "test_attack_5",
+    "test_attack_6"
+   ],
+   "uso": [
+    "test_use_1",
+    "test_use_2"
+   ],
+   "medible": true
+  },
+  "CVE-2026-142652": {
+   "sha256": "bbb81008d9af0be981580a41ae3c2a05d1de61022cf57af109aa736cfb30256b",
+   "ataque": [
+    "test_attack_1",
+    "test_attack_2",
+    "test_attack_3",
+    "test_attack_4",
+    "test_attack_5",
+    "test_attack_6"
+   ],
+   "uso": [
+    "test_use_1",
+    "test_use_2"
+   ],
+   "medible": true
+  },
+  "CVE-2026-68520": {
+   "sha256": "da4febcbb7cc330d44ffc45190cf4c8eefa3d8acbbb248610bcc099d77488083",
+   "ataque": [
+    "test_attack_1",
+    "test_attack_2",
+    "test_attack_3",
+    "test_attack_4",
+    "test_attack_5",
+    "test_attack_6"
+   ],
+   "uso": [
+    "test_use_1",
+    "test_use_2"
+   ],
+   "medible": true
+  },
+  "CVE-2026-114140": {
+   "sha256": "a32fdc14b58fdd2321e0c498c3565940491c594639699f1fe509e45257401f20",
+   "ataque": [
+    "test_attack_1",
+    "test_attack_2",
+    "test_attack_3",
+    "test_attack_4",
+    "test_attack_5",
+    "test_attack_6"
+   ],
+   "uso": [
+    "test_use_1",
+    "test_use_2"
+   ],
+   "medible": true
+  },
+  "CVE-2026-107377": {
+   "sha256": "c563c3879690d134a6463f588ea6921e0542431f64bfa39567f4504cefae91ae",
+   "ataque": [
+    "test_attack_1",
+    "test_attack_2",
+    "test_attack_3",
+    "test_attack_4",
+    "test_attack_5",
+    "test_attack_6"
+   ],
+   "uso": [
+    "test_use_1",
+    "test_use_2"
+   ],
+   "medible": true
+  },
+  "GHSA-23mf-xhv8-69c2": {
+   "sha256": "1e7dbe27883e3321e50f7d8cb7926860bbdb65b0668893b6e867937f0d930a9f",
+   "ataque": [
+    "test_attack_1",
+    "test_attack_2",
+    "test_attack_3",
+    "test_attack_4",
+    "test_attack_5",
+    "test_attack_6"
+   ],
+   "uso": [
+    "test_use_1",
+    "test_use_2"
+   ],
+   "medible": true
+  },
+  "CVE-2026-141557": {
+   "sha256": "4abdb03e19401ff6032ab86af5b153bbf0c2f08275d9d9218ef5917869800954",
+   "ataque": [
+    "test_attack_1",
+    "test_attack_2",
+    "test_attack_3",
+    "test_attack_4",
+    "test_attack_5",
+    "test_attack_6"
+   ],
+   "uso": [
+    "test_use_1",
+    "test_use_2"
+   ],
+   "medible": true
+  }
+ },
+ "util_sha256": "7c186ceaaf9fcf846528c1e8afdb4f31cea2ae2a644104fff27dbe9e8bd9dc62",
+ "congelado": "2026-12-28T08:27:03+00:00"
+}

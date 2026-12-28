@@ -1,0 +1,13 @@
+caso	resultado
+CVE-2026-111063	reinstalado en 13 s
+CVE-2026-141547	limpio en el escaneo
+CVE-2026-69138	limpio en el escaneo
+CVE-2026-69148	reinstalado en 24 s
+CVE-2026-142652	reinstalado en 17 s
+CVE-2026-68520	reinstalado en 10 s
+CVE-2026-114140	limpio en el escaneo
+CVE-2026-107377	reinstalado en 18 s
+GHSA-23mf-xhv8-69c2	limpio en el escaneo
+CVE-2026-141557	reinstalado en 29 s
+CVE-2026-114603	limpio en el escaneo
+CVE-2026-114386	reinstalado en 7 s
