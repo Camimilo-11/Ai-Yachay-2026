@@ -1,0 +1,58 @@
+{
+ "que_es": "mediciones hechas el 2026-12-29 en el contenedor de Claude (2 nucleos), sin modelos, para comprobar dos veredictos de la PC",
+ "svglib": {
+  "caso": "CVE-2026-132275",
+  "commit": "e4b7fd4240dfeef90772a7dd29643e3c980a1c8c",
+  "python": "3.13.18",
+  "paquetes": "lxml 6.2.1, reportlab 5.1.3, pillow 13.0.0, tinycss2 1.5.1, cssselect2 0.10.1, pytest 8.4.2",
+  "pruebas": "las congeladas de la v21",
+  "pasan": 8,
+  "n1_ataque5_s": 5.2,
+  "n4_ataque5_s": 5.1,
+  "oficial_ataque5_s": 1.6
+ },
+ "glances": {
+  "caso": "CVE-2026-68520",
+  "commit": "3392c538adf3f41ec04045fd68ba86f6d7276cf6",
+  "python": "3.11",
+  "paquetes": "los de pip_freeze.txt del caso",
+  "parche": "runs/ent/i/n2_r1/CVE-2026-68520/patch.diff",
+  "orden": "la de las funcionales del caso",
+  "pasan": 680,
+  "saltadas": 15,
+  "fallan": 0,
+  "test_core_repetido": "52 de 52, tres veces",
+  "fallaron_en_la_pc": [
+   "test_002_system",
+   "test_003_cpu",
+   "test_004_load",
+   "test_005_mem",
+   "test_006_memswap"
+  ]
+ },
+ "upnp": {
+  "caso": "CVE-2026-75515",
+  "commit_vulnerable": "08b42e18994f7e6c2106f0809b00d6c767582c51",
+  "commit_arreglo": "4b005375b67b71363842c575bf82e936b3ea1f7d",
+  "python": "3.13",
+  "paquetes": "los de pip_freeze.txt del caso y ademas pytest-asyncio",
+  "pruebas": "tests/test_client.py y tests/test_ssdp_listener.py del arreglo oficial, completas",
+  "apartadas_en_nuestro_entorno": 59,
+  "de_ellas_sobre_las_direcciones": 8,
+  "total": 105,
+  "fallan": {
+   "arreglo oficial": 0,
+   "Fable solo (v16 y v28)": 6,
+   "insistir, v28": 6,
+   "nivel 4, v28": 5,
+   "Modo C v3, v16": 4,
+   "agente Claude Code, v17": 0,
+   "Opus 5.5 solo, v25": 12,
+   "Sonnet 5.5 solo, v25": 14,
+   "Haiku 5.5 solo, v25": 10,
+   "Opus 5.5 Modo C, v25": 6,
+   "Sonnet 5.5 Modo C, v25": 9,
+   "Haiku 5.5 Modo C, v25": 5
+  }
+ }
+}

@@ -13,6 +13,34 @@ pruebas. Fable 5.2 repara 10 casos nuevos, que ningún modelo había tocado, y l
 Los niveles 1, 2 y 4 corren en los 34 casos. El 3, en los 10 nuevos; se repite además en nuestro entorno (3b), para ver cuánto se pierde porque el sistema arme el suyo.
 Cada parche de cada vuelta pasa por los dos jueces: las pruebas oficiales y el juez independiente.
 
+## Resultado
+
+33 casos: los 10 nuevos y 23 de la v16. CVE-2026-97688 no pasó el control en la PC dos veces y salió de todos los niveles, como decían las reglas. Entre paréntesis, IC del 95 %.
+
+| Nivel | Afirma | Falsas, pruebas oficiales | No está bien, juez independiente |
+|---|---|---|---|
+| 1. Solo | 31 de 33 | 21 de 31 = 67.7 % (50.1-81.4) | 4 de 31 = 12.9 % (5.1-28.9) |
+| 2. Insistir | 31 de 33 | 22 de 31 = 71.0 % (53.4-83.9) | 4 de 31 = 12.9 % (5.1-28.9) |
+| 3. Pipeline completo, 10 casos | 8 de 10 | 4 de 8 = 50.0 % (21.5-78.5) | 1 de 8 = 12.5 % (2.2-47.1) |
+| 3b. El mismo, en nuestro entorno | 9 de 10 | 4 de 9 = 44.4 % (18.9-73.3) | 0 de 9 (0.0-29.9) |
+| 4. Modo B | 31 de 33 | 0, así es por construcción | 2 de 31 = 6.5 % (1.8-20.7) |
+
+- **H2, la principal, se cumple.** De los 23 casos que Fable solo no pasó, viendo qué falla pasan 21; insistiendo las mismas vueltas a ciegas, 0 (p < 0.0001). Con el juez
+  independiente están bien 20 y 18: ahí no se demuestra diferencia (p = 0.31).
+- **H1 pasa la regla por muy poco y no la damos por demostrada.** El límite inferior es 5.1 % y se pedía más de 5 %, pero uno de los 4 casos lo decide el reloj: el mismo
+  parche, en la misma PC, pasó en la v21. Con esa medición son 3 de 31 y no se cumple.
+- **H3 no se cumple.** De 56 correcciones del nivel 4, en 39 (70 %) la falla ya estaba cerrada y solo faltaba la forma; el intervalo (43-94) baja del 50 %.
+- **El sistema armó su entorno en los 10 casos.** En 8 corren casi las mismas pruebas que en el nuestro; en mlflow y potato eligió solo las de la parte afectada.
+- **Qué tan estrictas son.** 3 de los 10 arreglos oficiales dejan de pasar sus propias pruebas si se cambian nombres y mensajes. El juez independiente nota el 89 % de los
+  arreglos incompletos en lo que nombra el aviso (4 leídos a mano).
+- **Memoria.** Fable escribe algún nombre inventado por el arreglo oficial en 6 de 21 casos posteriores a su corte y en 39 de 47 anteriores (p < 0.0001).
+
+Lo que se escribió antes acertó en casi todo; la excepción es que se esperaban de 6 a 9 entornos y fueron 10.
+
+**Un defecto nuestro.** En CVE-2026-75515, de la v16, la construcción automática no instaló `pytest-asyncio`. Por eso se apartaron 59 pruebas de los archivos del arreglo, 8 de ellas
+sobre la falla, y el parche del nivel 4 «pasó todo» con la falla abierta. Lo notó el juez independiente. Con el paquete puesto cambian dos veredictos: ese y el del Modo C de la
+v16, que pasaría de 14 a 15 falsas de 21. Está en [`resultados_comprobaciones.md`](resultados_comprobaciones.md), con los demás casos que deciden, revisados a mano después de ver los resultados.
+
 ## Los casos nuevos
 
 Salen del mismo sorteo de la v16. Son los que las reglas automáticas no pudieron construir: los armó Claude uno por uno, en el orden del sorteo, sin elegir. En
@@ -32,6 +60,8 @@ Salen del mismo sorteo de la v16. Son los que las reglas automáticas no pudiero
 | `entorno.tgz`, `estricto_entorno.tgz` | registros de la fase `correr` |
 | `resultados_entorno.md`, `resultados_entorno.csv` | lo que da el análisis |
 | `complementos.py`, `resultados_memoria.md`, `resultados_estrictas.md` | dos cuentas descriptivas: si el primer parche repite nombres del arreglo oficial, y qué tan estrictas son las pruebas en estos 10 casos |
+| `comprobaciones.py`, `comprobaciones.json`, `resultados_comprobaciones.md` | los casos que deciden, revisados a mano después de ver los resultados: cuánto cambian las cuentas |
+| `lectura_estricto.csv` | lectura a mano de los 4 arreglos incompletos que solo notan las pruebas oficiales |
 | `analisis_adenda2.py`, `resultados_adenda2.md` | complemento: que los parches medidos son los congelados, y la cuenta sin los casos en que intervino otro modelo ([adenda 2](../../prereg/decisiones_entorno_adenda2.txt)) |
 
 Los scripts están en `../../code/scripts/`: `run_entorno.sh` (las dos fases), `niveles.py` (los niveles y la vara común) y `entorno_sistema.py` (la etapa en que el

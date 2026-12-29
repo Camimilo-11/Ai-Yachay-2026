@@ -4,9 +4,9 @@ When a large language model repairs a real Python vulnerability and claims that 
 claim false when executable tests check the patch, and which verification steps lower that false assurance without
 losing correct repairs?
 
-**Status (December 27, 2026).** The final paper, *A Claim Is Not Evidence: False Assurance in LLM-Based Vulnerability
+**Status (December 29, 2026).** The final paper, *A Claim Is Not Evidence: False Assurance in LLM-Based Vulnerability
 Repair*, covers v0-v7 and is under review. v8-v28 are the follow-up: newer models, vulnerabilities fixed after the
-models' training cutoff, and a check of the tests that judge the patches (v21-v24, v26). v28 is the last experiment planned; after it,
+models' training cutoff, and a check of the tests that judge the patches (v21-v24, v26). v28, the last experiment planned, is done; now
 everything is unified in one story. The corrected version of the paper, ready for when the reviews arrive, already includes what changes its conclusions.
 
 ## Start here
@@ -18,8 +18,7 @@ everything is unified in one story. The corrected version of the paper, ready fo
 | see the corrected version, not submitted yet | [`papers/final/revision/`](papers/final/revision/): the paper with every correction and the follow-up, the list of changes and a draft answer to the reviewers |
 | read the proposal and the five-case pilot (v0) | [`papers/v0_proposal/paper/main.pdf`](papers/v0_proposal/paper/main.pdf) |
 | see what each version ran and found | [Versions](#versions) below and [`experiments/`](experiments/), one folder per version |
-| see the latest results | [three more models on the new cases (v25)](experiments/v25_mas_modelos/), [what the independent judge misses (v26)](experiments/v26_juez_estricto/), [that judge on the paper's patches (v23)](experiments/v23_juez_viejos/) and [the new cases (v16)](experiments/v16_casos_nuevos/) |
-| see the run in preparation | [the same model with more and more environment (v28)](experiments/v28_entorno/) |
+| see the latest results | [the same model with more and more environment (v28)](experiments/v28_entorno/), [three more models on the new cases (v25)](experiments/v25_mas_modelos/), [what the independent judge misses (v26)](experiments/v26_juez_estricto/), [that judge on the paper's patches (v23)](experiments/v23_juez_viejos/) and [the new cases (v16)](experiments/v16_casos_nuevos/) |
 | check what was fixed before each run | [`prereg/`](prereg/) |
 | see the figures, the costs and the model calls | [`results/`](results/) |
 | run the code | [`code/`](code/) and its [pipeline README](code/docs/README_multiagent.md) |
@@ -105,12 +104,16 @@ points 6 to 9 below.
 11. **The independent judge notices nearly all of what the advisory names, and about two thirds of what the official fix closes.** Given official
    fixes with one piece removed, it finds an attack in 34 of the 75 that the official tests reject and in 15 of the 92 that they accept. After reading by hand,
    its estimated sensitivity is 96% (83-99) for what the advisory names and 66% (58-75) for everything the fix closes ([v26](experiments/v26_juez_estricto/)).
+12. **Seeing what fails gets a patch through the official tests; asking again does not. Most of that work only matches the form of the official fix.** Fable 5.2 alone
+   fails the official tests in 23 of 33 cases. Shown what fails, it passes them in 21; asked to revise as many times without results, in none (p < 0.0001). The
+   independent judge sees no clear difference between the two (20 and 18 patches are right, p = 0.31): in 39 of the 56 corrections the flaw was already closed. That a
+   single prompt is not enough is not settled by that judge: 4 of 31 claims are not right (5.1-28.9%), and a time limit decides one of the four ([v28](experiments/v28_entorno/)).
 
 **Next.** The author is going to read the 31 patches that Section 4.10 relies on, without seeing the first reading, with
 [rules written before](prereg/decisiones_segunda_lectura.txt) ([v27](experiments/v27_segunda_lectura/)). The [incomplete fixes](experiments/v26_juez_estricto/)
-and the [corrected patches](experiments/v25_mas_modelos/lectura_correcciones.md) also need a second reader. The last experiment, [v28](experiments/v28_entorno/),
-gives the same model more and more environment on ten unused cases and on the 24 of v16: alone, asked again without results, with a pipeline that
-sets up its own environment, and with the official tests as feedback until they pass.
+and the [corrected patches](experiments/v25_mas_modelos/lectura_correcciones.md) also need a second reader. One of the 24 new cases, CVE-2026-75515,
+was built without a test plugin, so eight official tests about its flaw never ran; one more claim of Mode C would be rejected with them, 15 of 21 instead of 14
+([checks of v28](experiments/v28_entorno/resultados_comprobaciones.md)). The corrected paper does not say it yet.
 
 ## Benchmark
 
@@ -188,7 +191,7 @@ and v27 repeats a reading by hand, also with rules written before. v28 has its h
 | [**v25**](experiments/v25_mas_modelos/) | Dec 27 | Opus 5.5, Sonnet 5.5 and Haiku 5.5 on the 24 new cases, alone and with Mode C | Both hypotheses hold. Flaw left: 42.9% of the claims on the model's word, 27.1% with the project's tests, 1.8% with Mode C |
 | [**v26**](experiments/v26_juez_estricto/) | Dec 27 | What the independent judge misses: official fixes with one piece removed (no model calls) | It notices 45.3% of those that the official tests reject, and an estimated 96% of what the advisory names |
 | [**v27**](experiments/v27_segunda_lectura/) | Dec 27 | Second reading, by the author, of the 31 patches that the paper reads by hand (no model calls) | Rules, page and analysis ready; the reading is pending |
-| [**v28**](experiments/v28_entorno/) | from Dec 27 | The same model, Fable 5.2, with more and more environment on 10 unused cases and the 24 of v16 | Cases built, rules and analysis written; not run yet |
+| [**v28**](experiments/v28_entorno/) | Dec 27-29 | The same model, Fable 5.2, with more and more environment on 10 unused cases and 23 of v16 | Of the 23 it fails alone, 21 pass seeing what fails and none by insisting. The flaw was already closed in 39 of 56 corrections. The system set up its own environment in 10 of 10 |
 
 ## Reproducing
 

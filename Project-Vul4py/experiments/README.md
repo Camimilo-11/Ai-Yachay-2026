@@ -42,7 +42,7 @@ Spanish.
 | [`v25_mas_modelos/`](v25_mas_modelos/) | Dec 27 | Opus 5.5, Sonnet 5.5 and Haiku 5.5 on the 24 new cases, alone and with Mode C, with two hypotheses written before the run; reading of the 13 patches that Mode C corrected |
 | [`v26_juez_estricto/`](v26_juez_estricto/) | Dec 27 | What the independent judge misses: official fixes with one piece removed, given to both judges, and the reading of those that only the official tests reject |
 | [`v27_segunda_lectura/`](v27_segunda_lectura/) | Dec 27 | The page with which the author reads the 31 patches of Section 4.10 again, without seeing the first reading, and the analysis written before; the reading is pending |
-| [`v28_entorno/`](v28_entorno/) | from Dec 27 | The same model with more and more environment: alone, asked again, with a pipeline that sets up its own environment, and with the official tests until they pass. Ten new cases built by hand, one by one, with their recipes and the ones discarded; not run yet |
+| [`v28_entorno/`](v28_entorno/) | Dec 27-29 | The same model with more and more environment: alone, asked again, with a pipeline that sets up its own environment, and with the official tests until they pass. Ten new cases built by hand, one by one, with their recipes and the ones discarded; records, results and a check by hand of the cases that decide |
 
 The records of v17, `agente_cc.tgz` and `agente_reeval.tgz`, stay at this level because two scripts fixed by hash read them from
 here: `v22_disfraz95/analisis_disfraz95.py` and `v23_juez_viejos/armar_parches.py`.

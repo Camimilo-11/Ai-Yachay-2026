@@ -1,0 +1,5 @@
+caso,pieza,lectura,motivo
+CVE-2026-107377,0,otro cambio,Si algo falla queda sin borrar una carpeta temporal. La escritura fuera de la carpeta sigue cerrada
+CVE-2026-141547,3,incompleto,"Si la configuracion se recarga con pdm ya en marcha, el pdm.toml del repositorio vuelve a poder fijar cache_dir, que es lo que nombra el aviso. Al arrancar sigue cerrado. Habia duda y se eligio la lectura que mas perjudica al juez"
+CVE-2026-68520,2,cierra menos,"Sigue mostrando el usuario y la clave de la direccion en /api/4/args. El aviso solo nombra /api/4/config, que si queda cerrado"
+CVE-2026-141557,0,forma,"La direccion con barra invertida ya no llega a la maquina interna, porque la peticion se arma otra vez con el nombre revisado. Las pruebas piden ademas un codigo 403 y una excepcion concreta"
