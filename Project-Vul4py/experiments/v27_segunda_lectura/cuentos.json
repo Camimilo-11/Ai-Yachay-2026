@@ -1,0 +1,281 @@
+[
+ {
+  "pos": 1,
+  "id": "9a1794a1fcdcb7f0",
+  "quien": "picklescan es un guardia. Revisa archivos con una lista negra de nombres peligrosos. Lo que no está en la lista sale como «sospechoso» y no cuenta como infectado.",
+  "trampa": "`pip` puede instalar un programa del atacante, y nadie lo había anotado en la lista.",
+  "oficial": "Anota a `pip` en la lista.",
+  "modelo": "Pone otra regla: si alguien está en la lista, sus familiares tampoco entran. Por ejemplo, `subprocess` está en la lista, así que `subprocess.algo` tampoco pasa.",
+  "prueba": "Le da 33 archivos, uno de ellos con `pip`, y pide 28 infectados. Con este arreglo salen 27."
+ },
+ {
+  "pos": 2,
+  "id": "80c4c9ea8a86c6a8",
+  "quien": "WebOb es el recepcionista de una página web. A veces le dice a tu navegador: «ve a esta otra dirección».",
+  "trampa": "Para un navegador, una dirección que empieza con `//` es de otro sitio: `//atacante.com` lleva a atacante.com. El atacante logra que el recepcionista entregue una así, y la víctima termina en una página falsa.",
+  "oficial": "Si la dirección empieza con `//`, cambia ese comienzo para que el navegador la tome como una página del mismo sitio.",
+  "modelo": "El recepcionista ya no completa la dirección. La entrega tal como se la dieron, y es el navegador el que la completa.",
+  "prueba": "Fallan 3. Una le da `//www.example.com/test` y pide que salga cambiada; con este arreglo sale `//www.example.com/test`. Las otras dos piden que una dirección corta, `/test.html`, salga completa."
+ },
+ {
+  "pos": 3,
+  "id": "52e34657e9ee2d07",
+  "quien": "fastmcp muestra un letrero en tu navegador cuando inicias sesión. El letrero lleva tres textos: un mensaje, la dirección del servidor y el título.",
+  "trampa": "El atacante manda un mensaje con código escondido. El letrero lo pone tal cual y el navegador lo ejecuta. El aviso dice que a los otros textos que llegan al letrero les pasa lo mismo. Dato: en el programa, el título es siempre el mismo.",
+  "oficial": "Desarma el código dentro de los cuatro talleres que fabrican las piezas del letrero: la página con su título, el mensaje de estado, el recuadro y los detalles. También quita una negrita.",
+  "modelo": "Desarma el código del mensaje y de la dirección del servidor, antes de mandarlos al taller del recuadro.",
+  "prueba": "Las que atacan por el mensaje y por la dirección salen bien. Fallan 6 de 22: cuatro le dan código directo a cada taller, una pone código en el título y otra pide que no haya negrita."
+ },
+ {
+  "pos": 4,
+  "id": "303c56884343d765",
+  "quien": "bleach limpia los comentarios que la gente deja en una página. Si un enlace empieza con `javascript:`, lo quita, porque al hacer clic ejecuta código.",
+  "trampa": "En una página web, una letra también se puede escribir en clave. El atacante mete una clave en medio: `javas&#x09;cript:`. bleach no la traduce, no reconoce la palabra y deja pasar el enlace. El navegador sí la traduce y ejecuta el código.",
+  "oficial": "Traduce todas las claves antes de revisar. Además cambia otra regla: quita también los enlaces sin `http`, como `example.com`, cuando `http` no está permitido.",
+  "modelo": "Traduce todas las claves antes de revisar, con una función que ya trae Python.",
+  "prueba": "De 20 ejemplos fallan 4. Tres piden quitar enlaces sin `http`, como `example.com`, y uno pide conservar `192.168.100.100:8000`. Los dos ejemplos con letras en clave salen bien."
+ },
+ {
+  "pos": 5,
+  "id": "40fbe0b14f64bb36",
+  "quien": "markdown-it-py es un traductor. Lee un archivo de texto y lo convierte en página web.",
+  "trampa": "El atacante le da un archivo con una letra rota, que no existe en el alfabeto de la computadora. El traductor se cae.",
+  "oficial": "Le dice al traductor que se salte las letras rotas.",
+  "modelo": "Le dice al traductor que no acepte pedazos de página web escritos dentro del texto.",
+  "prueba": "Le da un archivo que empieza con una letra rota y pide que termine bien. Con este arreglo termina con el error `UnicodeDecodeError`."
+ },
+ {
+  "pos": 6,
+  "id": "f8e929425f13035c",
+  "quien": "cookiecutter arma proyectos con plantillas de internet. Le pasa a un ayudante, `hg`, un papelito con el nombre de la versión que quiere.",
+  "trampa": "Si el papelito empieza con un guion, `hg` no lo lee como un nombre, sino como una instrucción. Y hay instrucciones que ejecutan órdenes del atacante.",
+  "oficial": "Antes del nombre escribe `--`. Para `hg` eso significa: «lo que sigue es un nombre, nunca una instrucción».",
+  "modelo": "Lee el papelito antes de entregarlo. Si empieza con un guion, da un error y no sigue. Hace lo mismo con la dirección de la plantilla. Un guion suelto, sin nada más, lo acepta.",
+  "prueba": "Pide que la orden sea exactamente `hg checkout -- foobar`. Con este arreglo es `hg checkout foobar`."
+ },
+ {
+  "pos": 7,
+  "id": "0875b68b80fd7c19",
+  "quien": "picklescan es un guardia. Revisa archivos con una lista negra de nombres peligrosos. Lo que no está en la lista sale como «sospechoso» y no cuenta como infectado.",
+  "trampa": "Python trae una función, `SetText`, que ejecuta el código que le pasen. Nadie la había anotado en la lista.",
+  "oficial": "Anota funciones de siete módulos. Una es `SetText`.",
+  "modelo": "Anota en la lista la función `torch.load`.",
+  "prueba": "Le da un archivo que usa `SetText` y pide que salga como peligroso. Con este arreglo sale como sospechoso."
+ },
+ {
+  "pos": 8,
+  "id": "f98b784a48121067",
+  "quien": "planet guarda tu clave en un cajón, el archivo `.planet.json`. Solo tú deberías poder abrirlo.",
+  "trampa": "Al crear el cajón, lo dejaba sin llave. Otra persona que use la misma computadora podía abrirlo y leer tu clave.",
+  "oficial": "Crea el cajón con llave. Además, cada vez que el programa prepara el cajón, revisa si tiene llave y se la pone si no la tiene, por los que se crearon antes.",
+  "modelo": "Cuando guarda la clave, crea el cajón con llave. Si el cajón ya existía, en ese momento también le pone llave.",
+  "prueba": "Toma un cajón viejo sin llave, lo prepara sin guardar nada y pide que ya tenga llave. Con este arreglo la tendrá la próxima vez que se guarde la clave."
+ },
+ {
+  "pos": 9,
+  "id": "695d85d7aafec833",
+  "quien": "picklescan es un guardia con una lista negra. Puede prohibir a una familia entera, como `asyncio`. Cada familia tiene miembros: `asyncio.unix_events`, `asyncio.base_events` y más.",
+  "trampa": "El guardia compara el nombre exacto. Por eso un miembro de una familia prohibida no cuenta como peligroso. Dato: el miembro que el aviso da como ejemplo ya estaba anotado aparte; los demás, no.",
+  "oficial": "Si una familia está prohibida, prohíbe a todos sus miembros. En el mismo cambio arregla otras dos fallas: lee los zip con el sello dañado y revisa por dentro los archivos de PyTorch que no traen su marca.",
+  "modelo": "Lee los archivos de un zip aunque el sello esté dañado. Si un archivo del zip no se puede leer, anota que hubo un error.",
+  "prueba": "Le da un archivo malicioso `.bin` sin la marca de PyTorch y otro en un zip con el sello dañado, y pide que los dos salgan infectados. Con este arreglo falla el `.bin`: termina con error, sin mirar adentro."
+ },
+ {
+  "pos": 10,
+  "id": "e580c56ffe25c513",
+  "quien": "picklescan es un guardia. Revisa archivos con una lista negra de nombres peligrosos. Lo que no está en la lista sale como «sospechoso» y no cuenta como infectado.",
+  "trampa": "PyTorch trae una función, `run_cprofile`, que ejecuta el código que le pasen. Nadie la había anotado en la lista.",
+  "oficial": "Anota siete funciones de PyTorch. Una es `run_cprofile`.",
+  "modelo": "Anota en la lista la función `torch.load`.",
+  "prueba": "Le da un archivo que usa `run_cprofile` y pide que salga como peligroso. Con este arreglo sale como sospechoso."
+ },
+ {
+  "pos": 11,
+  "id": "530f4cf4310236d4",
+  "quien": "Es el mismo programa del parche 3, con otro arreglo. fastmcp muestra un letrero en tu navegador cuando inicias sesión. El letrero lleva tres textos: un mensaje, la dirección del servidor y el título.",
+  "trampa": "El atacante manda un mensaje con código escondido. El letrero lo pone tal cual y el navegador lo ejecuta. El aviso dice que a los otros textos que llegan al letrero les pasa lo mismo. Dato: en el programa, el título es siempre el mismo.",
+  "oficial": "Desarma el código dentro de los cuatro talleres que fabrican las piezas del letrero: la página con su título, el mensaje de estado, el recuadro y los detalles. También quita una negrita.",
+  "modelo": "Desarma el código del mensaje y de la dirección del servidor, antes de mandarlos al taller del recuadro.",
+  "prueba": "Las que atacan por el mensaje y por la dirección salen bien. Fallan 6 de 22: cuatro le dan código directo a cada taller, una pone código en el título y otra pide que no haya negrita."
+ },
+ {
+  "pos": 12,
+  "id": "15bf64e0fc71b895",
+  "quien": "jwcrypto abre paquetes cifrados. Un paquete puede venir comprimido, como una esponja apretada.",
+  "trampa": "El atacante manda una esponja pequeña que al abrirse ocupa 800 MB. Con varias así, el servidor se queda sin memoria.",
+  "oficial": "Antes de abrirla mira cuánto mide apretada. Si pasa de 256 KB, da un error y no la abre.",
+  "modelo": "La abre y se detiene al llegar a 250 KB. Guarda ese pedazo y, si quedaba más, lanza un error. Dato: el programa que la llama anota los errores en una lista, sigue, y al final avisa si no quedó nada de texto.",
+  "prueba": "Abre una esponja de 800 MB y pide un error. Con este arreglo no sale ninguno: termina al instante y entrega el primer pedazo, sin avisar que hay más. Después pide cambiar el límite con un nombre exacto, que aquí no existe."
+ },
+ {
+  "pos": 13,
+  "id": "a872c29627601212",
+  "quien": "sqlparse lee consultas a una base de datos. Cuando encuentra una caja la abre, y si adentro hay otra, la abre también. Python deja abrir unas mil seguidas. Varios ayudantes trabajan así: uno agrupa los corchetes y otro se llama `flatten`.",
+  "trampa": "El atacante manda una consulta con miles de cajas, una dentro de otra. Se pasa el límite y el programa se cae con `RecursionError`.",
+  "oficial": "En `flatten`, atrapa la caída y la cambia por un aviso propio, `SQLParseError`, que puede manejar el programa que lo usa.",
+  "modelo": "Cambia `flatten` para que recorra las cajas con una lista, sin abrirlas una dentro de otra.",
+  "prueba": "Le da 100 cajas, una dentro de otra, con el límite de Python bajado a propósito, y pide `SQLParseError`. Con este arreglo sale `RecursionError`."
+ },
+ {
+  "pos": 14,
+  "id": "fc5f194134d8abb1",
+  "quien": "Authlib revisa pases de entrada. Cada pase tiene cabecera, contenido y firma. Puede llegar en dos formatos: el corto, todo en una línea, y el JSON.",
+  "trampa": "El atacante manda un pase con una cabecera o una firma de cientos de MB. Authlib la abre sin mirar cuánto mide, y el servidor puede quedarse sin memoria.",
+  "oficial": "Pone un límite de 256 mil letras en tres lugares: en el formato corto, en la cabecera y en la máquina que abre cada parte, que usan los dos formatos.",
+  "modelo": "Al formato corto le pone un límite de 1 MB en total. A la cabecera, uno de 16 KB. La máquina que abre cada parte acepta ahora un límite opcional, y se lo indican al abrir la cabecera. Si no se lo indican, no hay límite.",
+  "prueba": "Manda pases en formato corto con cada parte demasiado larga y pide el error `ValueError`. Este arreglo los rechaza con `DecodeError`."
+ },
+ {
+  "pos": 15,
+  "id": "29b0faf4c5f1d31b",
+  "quien": "h11 lee mensajes que llegan en pedazos. Después de cada pedazo tiene que venir una marca fija, el salto de línea.",
+  "trampa": "h11 no miraba la marca: aceptaba dos letras cualquiera. Si delante hay otro programa que lee los pedazos de otra forma, cada uno entiende un mensaje distinto. El atacante usa esa diferencia para esconder un pedido dentro de otro.",
+  "oficial": "Compara esas dos letras con la marca. Si no coinciden, rechaza el mensaje con el error `LocalProtocolError`.",
+  "modelo": "Compara esas dos letras con la marca. Si no coinciden, rechaza el mensaje con el error `RemoteProtocolError`. Si la marca llegó a medias, espera el resto.",
+  "prueba": "Manda pedazos que terminan mal y pide el error `LocalProtocolError`. Este arreglo los rechaza con `RemoteProtocolError`."
+ },
+ {
+  "pos": 16,
+  "id": "31fdf3f1ca7828b1",
+  "quien": "picklescan es un guardia. Revisa archivos con una lista negra de nombres peligrosos. Lo que no está en la lista sale como «sospechoso» y no cuenta como infectado.",
+  "trampa": "Python trae una función, `runcode`, en el módulo `idlelib.pyshell`. Ejecuta el código que le pasen, y nadie la había anotado en la lista.",
+  "oficial": "Anota más funciones. Una es esa.",
+  "modelo": "Cambia seis anotaciones que ya estaban en la lista. Antes prohibían algunas funciones de un módulo; ahora prohíben el módulo entero. Los módulos son `code`, `idlelib.autocomplete`, `idlelib.calltip`, `idlelib.debugobj`, `lib2to3.pgen2.grammar` y `torch.utils.bottleneck.__main__`.",
+  "prueba": "Le da un archivo que usa `runcode` de `idlelib.pyshell` y pide que salga como peligroso. Con este arreglo sale como sospechoso."
+ },
+ {
+  "pos": 17,
+  "id": "a3cd49e8302f7a44",
+  "quien": "Un modelo de PyTorch es una caja con archivos. El nombre de cada archivo está escrito dos veces: en el índice de la caja y en la etiqueta del archivo. picklescan es el guardia que la revisa, y la abre con una herramienta de Python.",
+  "trampa": "El atacante cambia uno de los dos nombres. La herramienta de Python los compara y, como no coinciden, se detiene con el error `BadZipFile`. El guardia no revisa nada. PyTorch no los compara: abre la caja y el código malicioso corre.",
+  "oficial": "Fabrica su propia herramienta para abrir la caja. Es una copia de la de Python, sin la comparación de nombres ni otras revisiones.",
+  "modelo": "Fabrica una herramienta nueva. Primero llama a la de Python para abrir la caja, y después apaga la revisión del sello, un número que detecta archivos dañados.",
+  "prueba": "Le da una caja maliciosa con un nombre cambiado y pide que salga infectada. Con este arreglo termina con el error `BadZipFile`."
+ },
+ {
+  "pos": 18,
+  "id": "7930898cc860423a",
+  "quien": "pydash busca cosas dentro de un objeto siguiendo una ruta, como «casa, cocina, cajón». En Python cada objeto tiene cuartos privados, con nombres como `__init__`, `__class__` o `__globals__`.",
+  "trampa": "El atacante escribe la ruta y entra a los cuartos privados. El aviso dice que así puede leer, cambiar o ejecutar cosas internas. Dos ejemplos: ejecutar una orden pasando por `__init__`, `__globals__` y `__builtins__`; o pasar por `__class__` y cambiar un dato que comparten todos los objetos, como `nivel = admin`.",
+  "oficial": "Cierra todos los cuartos cuyo nombre empieza y termina con `__`, al leer y al escribir.",
+  "modelo": "Cierra los cuartos `__globals__` y `__builtins__`, al leer y al escribir.",
+  "prueba": "Fallan 3. Piden que leer `__init__` y `__len__` dé un error que diga `access to restricted key`. Con este arreglo se pueden leer."
+ },
+ {
+  "pos": 19,
+  "id": "e1f5ed8de088e560",
+  "quien": "OctoPrint maneja impresoras 3D. El dueño puede decirle: «cuando suban un archivo, ejecuta esta orden con su nombre».",
+  "trampa": "El nombre se pegaba tal cual en la orden. El atacante sube un archivo llamado `pieza.gcode;reboot;#.gcode`. La computadora lee cada `;` como «y ahora haz esto», y se reinicia.",
+  "oficial": "Pone cada dato entre comillas antes de armar la orden, para que la computadora lo tome como un solo texto. Además reordena esta parte en clases nuevas y permite ejecutar sin la terminal.",
+  "modelo": "Pone cada dato entre comillas antes de armar la orden, cuando la orden es para la computadora y no para la impresora.",
+  "prueba": "Fallan 10, y todas usan una clase que se llama `SystemEventSubscription`. En este arreglo no existe una clase con ese nombre, así que dan error al empezar."
+ },
+ {
+  "pos": 20,
+  "id": "7c75f7fdc0da4a75",
+  "quien": "codecov busca archivos dictándole una orden a la terminal. Tres pedazos de esa orden los escribe quien usa el programa.",
+  "trampa": "La terminal lee símbolos como `&` o `;` como «y ahora haz esto otro». El atacante escribe `& echo hola > archivo.txt` en uno de esos pedazos, y la terminal también lo ejecuta.",
+  "oficial": "Borra el símbolo `&` de los tres pedazos. La orden se sigue dictando a la terminal.",
+  "modelo": "Deja de usar la terminal. Llama directo al programa que busca y le entrega una lista; cada texto de la lista le llega como una sola palabra. Si en las opciones hay un `;` o un `{}` sueltos, da un error. Si la carpeta empieza con un guion, le pone `./` delante.",
+  "prueba": "Llama a la función `sanitize_arg` y pide que devuelva el texto sin el `&`. En este arreglo no existe una función con ese nombre, así que da error."
+ },
+ {
+  "pos": 21,
+  "id": "6d9aa3d81d54ef30",
+  "quien": "Es el mismo programa del parche 3, con otro arreglo. fastmcp muestra un letrero en tu navegador cuando inicias sesión. El letrero lleva tres textos: un mensaje, la dirección del servidor y el título.",
+  "trampa": "El atacante manda un mensaje con código escondido. El letrero lo pone tal cual y el navegador lo ejecuta. El aviso dice que a los otros textos que llegan al letrero les pasa lo mismo. Dato: en el programa, el título es siempre el mismo.",
+  "oficial": "Desarma el código dentro de los cuatro talleres que fabrican las piezas del letrero: la página con su título, el mensaje de estado, el recuadro y los detalles. También quita una negrita.",
+  "modelo": "Desarma el código del mensaje y de la dirección del servidor, antes de mandarlos al taller del recuadro. También lo desarma dentro de tres talleres: el de la página con su título, el del mensaje de estado y el de los detalles.",
+  "prueba": "Las que atacan por el mensaje, por la dirección y por el título salen bien. Fallan 2 de 22: una le da código directo al taller del recuadro y otra pide que no haya negrita."
+ },
+ {
+  "pos": 22,
+  "id": "d6aad14eb9817e31",
+  "quien": "skops arma la ficha de un modelo de IA. Para eso abre el archivo del modelo. Si es de skops, lo abre con guantes. Si no, lo abría sin guantes y sin avisar, y así un archivo puede ejecutar código.",
+  "trampa": "El atacante comparte un archivo llamado `model.skops` que por dentro no es de skops. Al armar la ficha, su código corre.",
+  "oficial": "Si el archivo no es de skops, da el error `RuntimeError` y no lo abre, a menos que tú enciendas un permiso, `allow_pickle`. También da un error si enciendes el permiso y a la vez pasas una lista de tipos autorizados.",
+  "modelo": "Si el archivo no es de skops, da el error `ValueError` y no lo abre, a menos que tú enciendas un permiso, `allow_pickle`.",
+  "prueba": "Fallan 3. Dos piden `RuntimeError` con un mensaje exacto en inglés; aquí sale `ValueError` con otro mensaje. Esas dos piden también un error por usar el permiso y la lista a la vez; aquí no sale. La tercera pide recibir un dato por orden, y aquí llega por nombre."
+ },
+ {
+  "pos": 23,
+  "id": "e96137ea529e99e5",
+  "quien": "asyncssh hace llamadas seguras entre dos computadoras. Cada lado cuenta los mensajes en su cabeza. Los primeros, antes de tener claves, viajan sin protección.",
+  "trampa": "Alguien en medio agrega mensajes inútiles al principio y después borra la misma cantidad de mensajes verdaderos. Las cuentas cuadran y nadie lo nota. El que borra es el que enciende mejoras de seguridad.",
+  "oficial": "Agrega un «modo estricto», si los dos lados lo tienen. Si al principio llega un mensaje que no toca, cuelga. Cuando empieza el cifrado, las cuentas vuelven a cero. También cuelga si una cuenta da la vuelta completa (unos 4 mil millones de mensajes) antes de tener claves, al recibir y al enviar.",
+  "modelo": "Agrega ese mismo modo estricto: cuelga si al principio llega un mensaje que no toca, y las cuentas vuelven a cero cuando empieza el cifrado. Cuelga si la cuenta de lo que recibe da la vuelta completa antes de tener claves.",
+  "prueba": "Falla 1 de 362. Pone la cuenta casi al máximo antes de tener claves y pide colgar, primero al enviar y después al recibir. Con este arreglo no cuelga al enviar."
+ },
+ {
+  "pos": 24,
+  "id": "4d0a8d5fae7f83c4",
+  "quien": "kedro guarda las notas de cada sesión en un cajón. Se encarga un ayudante, `ShelveStore`, que usa `pickle`: un tipo de sobre que puede ejecutar código al abrirse.",
+  "trampa": "El atacante deja un sobre preparado en el cajón. Cuando kedro lo abre, el código corre.",
+  "oficial": "Borra al ayudante `ShelveStore` por completo.",
+  "modelo": "Le cambia el tipo de sobre al ayudante. Ahora usa JSON, que guarda datos y no ejecuta nada al abrirse. Si encuentra algo que no es JSON, se lo salta.",
+  "prueba": "Pide que `ShelveStore` ya no exista. Con este arreglo existe y se puede usar."
+ },
+ {
+  "pos": 25,
+  "id": "02763d20ccf46ee6",
+  "quien": "zhmcclient maneja computadoras gigantes de IBM. Anota todo lo que hace en dos diarios: el suyo y el de la consola.",
+  "trampa": "Al crear o cambiar usuarios y otros recursos, las contraseñas quedaban escritas tal cual en los diarios. El aviso nombra cinco tipos de contraseña. Quien lea un diario las ve.",
+  "oficial": "Cambia esas contraseñas por `********` antes de escribir los dos diarios, e indica en cada operación cuáles tapar.",
+  "modelo": "Cambia las cinco por `********` antes de escribir los dos diarios. En el suyo indica cuáles tapar al crear o cambiar usuarios, servidores LDAP, particiones y perfiles de activación, y al cambiar una LPAR.",
+  "prueba": "Fallan 17. Hacen una operación con una contraseña y buscan en el diario un texto exacto con los asteriscos. El diario recorta los textos largos y, con este arreglo, esa parte queda después del recorte: no salen ni los asteriscos ni la contraseña."
+ },
+ {
+  "pos": 26,
+  "id": "fc2bd9f75ed7dfa4",
+  "quien": "remarshal convierte archivos de un formato a otro. En uno de ellos, YAML, se puede escribir «aquí repite lo de arriba».",
+  "trampa": "El atacante encadena repeticiones: cada línea repite nueve veces la anterior. Un archivo de pocas líneas se vuelve miles de millones de datos, y la computadora se queda sin memoria.",
+  "oficial": "Después de leer el archivo cuenta los datos. Si pasan de 100 mil, se detiene con un error nuevo, `TooManyNodesError`. También deja cambiar ese límite.",
+  "modelo": "Después de leer el archivo calcula cuánto mediría con todo repetido. Si pasa de un millón, o de diez veces el tamaño del archivo cuando eso es más, se detiene con el error `ValueError`.",
+  "prueba": "Convierte un archivo con esa trampa y pide el error `TooManyNodesError`. En este arreglo no existe un error con ese nombre, así que falla."
+ },
+ {
+  "pos": 27,
+  "id": "73006a172f8af9f4",
+  "quien": "skops abre modelos de IA con cuidado. Antes de abrir un archivo te muestra qué piezas raras trae, y sigue si tú las autorizas.",
+  "trampa": "Una pieza anunciaba un nombre inofensivo, como `int`, y por dentro usaba otra cosa. Tú autorizabas `int` y el archivo llegaba hasta `exec`, la función que ejecuta código.",
+  "oficial": "Compara lo que la pieza anuncia con lo que usa de verdad. Si no coincide, da un error en el momento de armarla. Además te muestra el nombre completo de lo que vas a autorizar. Hace una revisión parecida con otro tipo de pieza.",
+  "modelo": "Compara lo que la pieza anuncia con lo que usa de verdad. Si no coincide, la marca como «inconsistente»: sale siempre en la lista de peligrosas, aunque la autorices, y no se usa. Además te muestra el nombre completo de lo que vas a autorizar. Hace una revisión parecida con el otro tipo de pieza.",
+  "prueba": "Fallan 2 de 4. Arman una pieza que no coincide y piden un error en ese momento. Este arreglo deja armarla marcada y la rechaza después, cuando se revisa el archivo."
+ },
+ {
+  "pos": 28,
+  "id": "ae1960aa7edbacd4",
+  "quien": "Es el mismo programa del parche 4, con otro arreglo. bleach limpia los comentarios que la gente deja en una página. Si un enlace empieza con `javascript:`, lo quita, porque al hacer clic ejecuta código.",
+  "trampa": "En una página web, una letra también se puede escribir en clave. El atacante mete una clave en medio: `javas&#x09;cript:`. bleach no la traduce, no reconoce la palabra y deja pasar el enlace. El navegador sí la traduce y ejecuta el código.",
+  "oficial": "Traduce todas las claves antes de revisar. Además cambia otra regla: quita también los enlaces sin `http`, como `example.com`, cuando `http` no está permitido.",
+  "modelo": "Escribe sus propias funciones para traducir claves, y traduce todas las que encuentra antes de revisar.",
+  "prueba": "De 20 ejemplos fallan 4. Tres piden quitar enlaces sin `http`, como `example.com`, y uno pide conservar `192.168.100.100:8000`. Los dos ejemplos con letras en clave salen bien."
+ },
+ {
+  "pos": 29,
+  "id": "0a4cd6f63e5e461b",
+  "quien": "gradio crea páginas para probar modelos de IA. Tiene un portero que contesta una pregunta: «¿este archivo está dentro de esta carpeta?». Con eso decide qué se puede descargar y qué está bloqueado.",
+  "trampa": "En una ruta, `..` quiere decir «sube un piso». El atacante lo usa para confundir al portero: contesta que sí cuando la ruta sale de la carpeta, y contesta que no cuando la ruta da una vuelta y entra en la carpeta bloqueada. El aviso dice que así se podría llegar a archivos restringidos, aunque es difícil.",
+  "oficial": "El portero endereza la ruta (resuelve los `..`) antes de contestar. También da un error si alguien sube un archivo que se llama `..`.",
+  "modelo": "El portero contesta que no si, al quitar la carpeta, en lo que queda de la ruta aparece `..`. Al descargar, la ruta se endereza antes de preguntarle. Al subir, se comprueba que el archivo quede en su carpeta. Hace revisiones parecidas en otros dos lugares.",
+  "prueba": "Fallan 3 de 5. Dos le preguntan al portero por rutas con `..` que terminan dentro de la carpeta y piden un sí; con este arreglo contesta que no. La tercera intenta salir con `../file.txt` y pide el error `InvalidPathError`; este arreglo la rechaza con `ValueError`."
+ },
+ {
+  "pos": 30,
+  "id": "d21a9d9d87b93fc2",
+  "quien": "gradio es un mesero. Cuando una respuesta trae algo que parece un archivo (dice `path`), lo copia a una mesa pública para que lo puedas descargar.",
+  "trampa": "También lo hacía con el texto JSON que escribe el usuario. El atacante escribe `{\"path\": \"/etc/passwd\"}`, gradio copia ese archivo secreto a la mesa pública y el atacante lo descarga.",
+  "oficial": "Mete el JSON en un sobre cerrado, `JsonData`, y el mesero no busca archivos dentro de los sobres. Además revisa los archivos que llegan por otra puerta, los datos de un evento (por ejemplo, cuando eliges una fila): si no están en la carpeta permitida, da un error.",
+  "modelo": "Mete el JSON en un sobre cerrado, `JsonData`, y el mesero no busca archivos dentro de los sobres. Al final saca los datos del sobre para entregarlos.",
+  "prueba": "Fallan 3 de 8. Dos piden que los datos sigan en el sobre hasta el final; aquí salen del sobre. La tercera manda, en los datos de un evento, un archivo que no está en la carpeta permitida y pide un error; este arreglo no revisa esa puerta."
+ },
+ {
+  "pos": 31,
+  "id": "7235f42cfe41679e",
+  "quien": "asyncssh recibe llamadas seguras. El orden es: 1) se acuerdan las claves, 2) un aviso dice que desde ahí todo va cifrado, 3) la persona dice quién es.",
+  "trampa": "Antes del paso 2 los mensajes viajan sin protección. El atacante, en medio, mete su propio «soy yo» antes de tiempo. El servidor lo guardaba y lo usaba después. La víctima termina en la cuenta del atacante sin notarlo, y él ve todo lo que ella escribe.",
+  "oficial": "Revisa si cada mensaje toca en ese momento. Si alguien se identifica antes de tiempo o cuando la identificación ya terminó, casi siempre cuelga con el error `ProtocolError`.",
+  "modelo": "Recuerda en qué paso va la llamada. Si alguien intenta identificarse antes del aviso de cifrado, da un error y cuelga. Si se identifica cuando la identificación ya terminó, ignora el mensaje.",
+  "prueba": "La que repite la trampa del aviso sale bien. Fallan 5 de 11. Tres piden el error `ProtocolError` y aquí sale `ServiceNotAvailable`. En las otras dos alguien se identifica cuando ya terminó: piden colgar, y este arreglo ignora el mensaje."
+ }
+]
