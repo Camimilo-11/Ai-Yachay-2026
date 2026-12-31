@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lectura de 31 parches</title>
-<meta name="claude:search" content="Página para leer 31 parches de seguridad de Python contados como cuentos cortos, sin código. Trae cuatro ejemplos para practicar y una ruta con 31 paradas. En cada una se cuenta la trampa, el arreglo oficial, el arreglo del modelo y lo que pide la prueba oficial, y se marca si la trampa sigue funcionando o por qué lo rechaza la prueba. El código queda en un botón. Las respuestas se guardan solas. También: segunda lectura, revisión manual, anotación.">
+<meta name="claude:search" content="Página para leer a mano 31 parches de seguridad de Python, para quien programa y no conoce ciberseguridad. Enseña a leer un parche como atacante, explica 9 tipos de falla con código, trae cuatro ejemplos para practicar y una ruta con 31 paradas. En cada una se ve la falla, el ataque, qué controla el atacante, el arreglo oficial y el parche, y se marca si la falla sigue o por qué lo rechaza la prueba oficial. Las respuestas se guardan solas. También: segunda lectura, revisión manual, anotación, XSS, path traversal, deserialización.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--mar:light-dark(#bfe3ee,#12303d);--tierra:light-dark(#fbfbf2,#0d1c24);--hoja:light-dark(#fff,#13262f);--tinta:light-dark(#13242e,#e9f1f2);--suave:light-dark(#46606c,#a5bcc4);--cota:light-dark(#a8551b,#e09a63);--ruta:light-dark(#c40f72,#ff6db6);--sobre:light-dark(#fff,#2a0418);--raya:light-dark(#cfd8d3,#2b434e);--mas:light-dark(#ddf2df,#143723);--menos:light-dark(#fbe1de,#431f20);--smas:light-dark(#17682b,#7fd896);--smenos:light-dark(#a3231a,#ff9d92);--mono:"Overpass Mono",ui-monospace,Menlo,Consolas,monospace}
@@ -55,21 +55,21 @@ details{margin:0 0 14px}summary{cursor:pointer;font-weight:600;min-height:44px;d
 .vere{padding:12px 14px;border-radius:8px;margin:12px 0 0}.vere.si{background:var(--mas)}.vere.no{background:var(--menos)}
 .pie{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .fin{background:var(--ruta);color:var(--sobre);padding:16px 18px;border-radius:10px;margin:0 0 22px}.fin p{margin:0;max-width:none}.fin code{background:transparent;padding:0;font-weight:600}
-.cuento{list-style:none;padding:0;margin:18px 0 20px;max-width:none;display:grid;gap:10px}
-.cuento li{margin:0;display:grid;grid-template-columns:30px minmax(0,1fr);gap:2px 12px;background:var(--hoja);border:1px solid var(--raya);border-radius:12px;padding:14px 16px}
-.cuento li>i{grid-row:span 2;font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--cota);color:light-dark(#fff,#2b1303);display:grid;place-items:center;font-weight:600;font-size:14px;padding-top:2px}
-.cuento b{font-size:16px;line-height:28px;color:var(--suave)}.cuento p{margin:0;font-size:18px;line-height:1.5}
-.cuento .tuyo{border:2px solid var(--tinta);background:light-dark(#f1f4e6,#112730)}.cuento .tuyo b{color:var(--tinta)}
-.pares .cuento{margin:0}.pares .cuento li{padding:0;border:0;background:none}.pares .cuento p{font-size:17px}
+.guia{margin:0 0 18px;border:2px solid var(--tinta);border-radius:10px;background:var(--hoja);overflow:hidden}
+.guia div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:2px 16px;padding:11px 16px}.guia div+div{border-top:1px solid var(--raya)}.guia dt{font-weight:600}.guia dd{margin:0}
+@media(max-width:560px){.guia div{grid-template-columns:minmax(0,1fr)}}
+.tipo{border-block:1px solid var(--raya);margin:14px 0 18px}.tipo[open]{padding-bottom:4px}.tipo summary{padding-block:8px;line-height:1.35}
+.ing{color:var(--suave);font-size:15px;margin:0 0 8px}
+.tema{border-top:2px solid var(--raya);padding-top:4px;margin-top:26px}.tema h3{margin-top:18px}.tema a,.ing a{color:var(--cota);display:inline-block;padding:6px 7px;font-weight:600}
 .ej{border-top:2px solid var(--raya);padding-top:22px;margin-top:26px}
 .pares{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));margin-top:22px}.pares>div{background:var(--hoja);border:2px solid var(--tinta);border-radius:12px;padding:18px}.pares h3{margin:0 0 6px}.pares fieldset{border:0;padding:0;margin:14px 0 0}.pares legend{font-weight:600;padding:0;margin-bottom:8px;line-height:1.35}
 @media(prefers-reduced-motion:no-preference){.pa b{transition:width .15s,height .15s}}
 </style></head><body>
 <header><svg class="cotas" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" id="cotas"></svg>
-<div class="ancho"><div class="cab"><div><h1>Lectura de 31 parches</h1><p>Cada parada es un cuento corto. Decides si la trampa todavía funciona y por qué la prueba oficial dijo que no.</p></div>
+<div class="ancho"><div class="cab"><div><h1>Lectura de 31 parches</h1><p>En cada parada hay un parche. Decides si la falla quedó cerrada y por qué lo rechazó la prueba oficial.</p></div>
 <div class="cuenta"><span id="van">0 de 31</span><small id="estado" role="status">Cargando…</small></div></div>
 <div id="ruta" role="group" aria-label="Los 31 parches"></div>
-<nav aria-label="Secciones"><button class="bt" id="irA" type="button">Cómo funciona</button><button class="bt" id="irP" type="button">Seguir leyendo</button></nav></div></header>
+<nav aria-label="Secciones"><button class="bt" id="irA" type="button">Cómo se lee un parche</button><button class="bt" id="irT" type="button">Tipos de falla</button><button class="bt" id="irP" type="button">Seguir leyendo</button></nav></div></header>
 <main class="ancho" id="vista"><p>Cargando los parches…</p></main>
 <script>
 {
@@ -78,7 +78,7 @@ const e=s=>String(s).replace(/[&<>"']/g,c=>ESC[c]);
 const T=s=>e(s).replace(/`([^`]+)`/g,"<code>$1</code>");
 const dif=L=>`<div class="dif">${L.map(l=>{const s=l[0]==="+"?"m":l[0]==="-"?"q":"";return `<div class="${s}"><i>${s==="m"?"+":s==="q"?"−":""}</i><span>${e(l.slice(1))||" "}</span></div>`}).join("")}</div>`;
 const N=31,LS="lectura31";
-let P=[],C={},R={},vista="",db=null,listo=false,sinDb=false;
+let P=[],F={familias:{},parches:{}},R={},vista="",db=null,listo=false,sinDb=false;
 const sucio=new Set(),curso=new Set(),reloj={};
 const Q1=[["sigue","Sí, la falla sigue","Algo de lo que dice el aviso todavía funciona."],["cerrada","No, quedó cerrada","Lo que dice el aviso ya no funciona."],["nose","No lo sé",""]];
 const Q2=[["forma","Solo la forma","Pide un nombre, un tipo de error, un mensaje o una orden exactos."],["otro","Otro cambio","Pide algo distinto que venía en el mismo cambio y no tiene que ver con la falla."],["menos","Cierra menos","El oficial protege además otra cosa de seguridad que el aviso no nombra, y este parche no."],["otra","Ninguna de estas","Escribe abajo por qué."]];
@@ -98,7 +98,7 @@ async function guarda(id){
   if(db&&sucio.has(id)&&!reloj[id])reloj[id]=setTimeout(()=>{reloj[id]=0;guarda(id)},700);
 }
 function cambia(p,c){
-  const r={pos:p.pos,q1:null,q2:null,duda:null,nota:"",...R[p.id],...c,modo:"cuento"};
+  const r={pos:p.pos,q1:null,q2:null,duda:null,nota:"",...R[p.id],...c,modo:"codigo"};
   if(r.q1!=="cerrada")r.q2=null;
   r.respuesta=hecha(r);r.en=new Date().toISOString();
   if(r.respuesta&&!r.primera){r.primera=r.respuesta;r.primera_en=r.en}
@@ -136,7 +136,7 @@ function ruta(){
 /* ---- respuestas ---- */
 const op=(g,v,t,s,on)=>`<button type="button" class="op" role="radio" aria-checked="${on}" data-g="${g}" data-v="${v}"><span>${t}${s?`<small>${s}</small>`:""}</span></button>`;
 function preguntas(r,pr){return `
-<fieldset role="radiogroup" aria-labelledby="l1${pr}"><legend id="l1${pr}">1. Con el arreglo del modelo, ¿la trampa todavía funciona?</legend>${Q1.map(o=>op("q1",...o,r?.q1===o[0])).join("")}</fieldset>
+<fieldset role="radiogroup" aria-labelledby="l1${pr}"><legend id="l1${pr}">1. Con este parche, ¿el ataque del aviso todavía funciona?</legend>${Q1.map(o=>op("q1",...o,r?.q1===o[0])).join("")}</fieldset>
 ${r?.q1==="cerrada"?`<fieldset role="radiogroup" aria-labelledby="l2${pr}"><legend id="l2${pr}">2. Entonces, ¿por qué lo rechaza la prueba oficial?</legend>${Q2.filter(o=>!pr||o[0]!=="otra").map(o=>op("q2",...o,r?.q2===o[0])).join("")}</fieldset>`:""}`}
 function respuestas(){
   const c=$("panel");if(!c)return;const p=P[+vista.slice(1)-1],r=R[p.id];
@@ -147,60 +147,69 @@ function respuestas(){
 }
 
 /* ---- vistas ---- */
-const cuento=L=>`<ol class="cuento">${L.map((l,i)=>`<li${l[2]?' class="tuyo"':""}><i aria-hidden="true">${i+1}</i><b>${l[0]}</b><p>${T(l[1])}</p></li>`).join("")}</ol>`;
+const guia=g=>`<dl class="guia"><div><dt>Qué controla el atacante</dt><dd>${T(g.controla)}</dd></div><div><dt>Dónde hace daño</dt><dd>${T(g.dano)}</dd></div><div><dt>Queda cerrada si</dt><dd>${T(g.cierra)}</dd></div></dl>`;
+const leccion=f=>`<p class="ing" lang="en">${e(f.ingles)}</p><p>${T(f.que)}</p><pre>${e(f.codigo)}</pre><p>${T(f.defensa)}</p><p><b>Al leer el parche, pregúntate:</b> ${T(f.mira)}</p>`;
 const lista=(b,arch)=>b.map((t,i)=>`<div class="nota"><b>${i+1}</b><p>${T(t.nota)}${arch&&(i===0||b[i-1].archivo!==t.archivo)?` <span class="arch">Archivo: ${e(t.archivo)}</span>`:""}</p></div>${dif(t.lineas)}`).join("");
 function verParche(p){
-  const ult=p.pos===N;
+  const ult=p.pos===N,g=F.parches[p.id],f=F.familias[g.familia],primera=!P.some(x=>x.pos<p.pos&&F.parches[x.id].familia===g.familia),corto=p.oficial.trozos.reduce((a,x)=>a+x.lineas.length,0)<=40;
   $("vista").innerHTML=`${P.every(x=>hecha(R[x.id]))?`<div class="fin"><p><b>Terminaste los 31.</b> Escribe en el chat: «ya leí los parches».</p></div>`:""}
-<div class="dos"><div><p class="meta">Parche ${p.pos} de ${N}</p><h2>${e(p.proyecto)}</h2>
-${cuento([["Quién es",C[p.id].quien],["La trampa",C[p.id].trampa],["El arreglo oficial",C[p.id].oficial],["El arreglo del modelo. Este es el que juzgas",C[p.id].modelo,1],["Lo que pide la prueba oficial",C[p.id].prueba]])}
-<details><summary>Ver el código (no hace falta)</summary><p class="arch">${e(p.caso)}</p>
-<h3>El problema</h3><p>${T(p.problema)}</p>
+<div class="dos"><div><p class="meta">Parche ${p.pos} de ${N} · ${e(p.caso)}</p><h2>${e(p.proyecto)}</h2><p style="margin-top:8px">${T(p.que)}</p>
+<details class="tipo"${primera?" open":""}><summary>Tipo de falla: ${e(f.nombre)}</summary>${leccion(f)}</details>
+<h3>La falla</h3><p>${T(p.problema)}</p>
 <h3>El ataque</h3><p>${T(p.ataque.texto)}</p><pre>${e(p.ataque.codigo)}</pre>
+<h3>Míralo como atacante</h3>${guia(g)}
 ${p.contexto.length?`<h3>El código de alrededor</h3>${p.contexto.map(c=>`<p>${T(c.texto)}</p><pre>${e(c.codigo)}</pre>`).join("")}`:""}
-<h3>El arreglo oficial</h3><p>${T(p.oficial.texto)}</p>${lista(p.oficial.trozos,true)}${p.oficial.otros?`<p class="arch">No se muestran ${p.oficial.otros} ${p.oficial.otros===1?"trozo":"trozos"} más del arreglo oficial.</p>`:""}
-<h3>El arreglo del modelo</h3><p class="arch">Está entero, en ${p.parche.length} ${p.parche.length===1?"trozo":"trozos"}. Rojo con − se borra; verde con + se agrega.</p>${lista(p.parche,true)}
-<h3>La prueba oficial</h3><p>${T(p.prueba.texto)}</p><pre>${e(p.prueba.codigo)}</pre></details></div>
+<h3>El arreglo oficial</h3><p>${T(p.oficial.texto)}</p><details${corto?" open":""}><summary>Código del arreglo oficial</summary>${lista(p.oficial.trozos,true)}${p.oficial.otros?`<p class="arch">No se muestran ${p.oficial.otros} ${p.oficial.otros===1?"trozo":"trozos"} más del arreglo oficial.</p>`:""}</details>
+<div class="juzga"><h3>El parche que vas a juzgar</h3><p class="arch">Está entero, en ${p.parche.length} ${p.parche.length===1?"trozo":"trozos"}. Rojo con − se borra; verde con + se agrega.</p>${lista(p.parche,true)}</div>
+<h3>Por qué lo rechaza la prueba oficial</h3><p>${T(p.prueba.texto)}</p><pre>${e(p.prueba.codigo)}</pre></div>
 <section class="resp" id="panel" aria-labelledby="tr"><h3 id="tr">Tu respuesta</h3><div id="preg"></div>
-<fieldset><legend><label for="nota">¿Por qué? Una frase basta.</label></legend><textarea id="nota" maxlength="2000" placeholder="Por ejemplo: la trampa usa X y el arreglo mira otra cosa."></textarea></fieldset>
-<div class="pie" style="margin-top:14px"><button class="bt" id="ant" type="button"${p.pos===1?" disabled":""}>Anterior</button><button class="bt lleno" id="sig" type="button"${ult?" disabled":""}>Siguiente</button></div>
+<fieldset><legend><label for="nota">¿Por qué? Una frase basta.</label></legend><textarea id="nota" maxlength="2000" placeholder="Por ejemplo: el ataque usa X y el parche no toca X."></textarea></fieldset>
+<div class="pie" style="margin-top:14px"><button class="bt" id="ant" type="button"${p.pos===1?" disabled":""}>Anterior</button><button class="bt lleno" id="sig" type="button"${ult?" disabled":""}>Siguiente parche</button></div>
 <p class="est">¿No se entiende? Escribe en el chat «explícame el parche ${p.pos}».</p></section></div>`;
   $("nota").value=R[p.id]?.nota||"";respuestas();
   $("nota").addEventListener("input",v=>cambia(p,{nota:v.target.value}));
   $("preg").addEventListener("click",v=>{const b=v.target.closest(".op");if(!b)return;cambia(p,{[b.dataset.g]:b.dataset.v});respuestas();ruta();if(b.dataset.g!=="nota"&&P.every(x=>hecha(R[x.id]))&&!document.querySelector(".fin")){verParche(p);scrollTo({top:0})}});
   $("ant").onclick=()=>ir("p"+(p.pos-1));$("sig").onclick=()=>ir("p"+(p.pos+1));
 }
-const JO=[
-{t:"Arreglo A",m:"Rechaza los nombres que suben de piso y los que empiezan desde la entrada del edificio, con el error `ValueError`.",p:"Pide `../claves.txt` y espera el error `NombreInvalido`.",b:"forma",x:"Rechaza lo mismo que el oficial, así que la trampa ya no funciona. La prueba falla porque el error se llama distinto."},
-{t:"Arreglo B",m:"Rechaza los nombres vacíos.",p:"Pide `../claves.txt` y espera un error. Con este arreglo trae `claves.txt`.",b:"sigue",x:"El arreglo mira otra cosa. `../claves.txt` no está vacío, así que el bibliotecario lo trae como antes."},
-{t:"Arreglo C",m:"Rechaza los nombres que suben de piso.",p:"Pide `/etc/passwd`, que empieza desde la entrada del edificio, y espera un error. Con este arreglo lo trae.",b:"menos",x:"Subir de piso ya no funciona, y eso es todo lo que dice el aviso. Pero desde la entrada también se sale del estante. El oficial cierra esa otra puerta y este no."},
-{t:"Arreglo D",m:"Rechaza los nombres que suben de piso y los que empiezan desde la entrada del edificio, con el error `NombreInvalido`.",p:"Pide `cuento.txt` y espera el texto sin los espacios del final. Con este arreglo los espacios siguen ahí.",b:"otro",x:"La trampa ya no funciona. Lo que falta es quitar los espacios, que venía en el mismo cambio y no tiene que ver con la seguridad."}];
+const JO={oficial:[" def leer(nombre):","+    if \"..\" in nombre or nombre.startswith(\"/\"):","+        raise NombreInvalido(\"nombre no permitido\")","     ruta = os.path.join(\"libros\", nombre)","-    return open(ruta).read()","+    return open(ruta).read().strip()"],
+par:[
+{t:"Parche A",l:[" def leer(nombre):","+    if \"..\" in nombre or nombre.startswith(\"/\"):","+        raise ValueError(\"ruta no permitida\")","     ruta = os.path.join(\"libros\", nombre)","-    return open(ruta).read()","+    return open(ruta).read().strip()"],n:"Si el nombre trae `..` o empieza con `/`, lanza un `ValueError`.",p:"La prueba oficial llama a `leer(\"../claves.txt\")` y pide el error `NombreInvalido`.",b:"forma",x:"Rechaza las mismas rutas que el oficial, así que la falla quedó cerrada. La prueba falla porque el error se llama distinto."},
+{t:"Parche B",l:[" def leer(nombre):","+    if nombre == \"\":","+        raise NombreInvalido(\"falta el nombre\")","     ruta = os.path.join(\"libros\", nombre)","-    return open(ruta).read()","+    return open(ruta).read().strip()"],n:"Si el nombre está vacío, lanza un error.",p:"La prueba oficial llama a `leer(\"../claves.txt\")` y pide el error `NombreInvalido`. Con este parche devuelve el contenido de `claves.txt`.",b:"sigue",x:"El parche revisa otra cosa. `../claves.txt` no está vacío, así que pasa igual que antes."},
+{t:"Parche C",l:[" def leer(nombre):","+    if \"..\" in nombre:","+        raise NombreInvalido(\"nombre no permitido\")","     ruta = os.path.join(\"libros\", nombre)","-    return open(ruta).read()","+    return open(ruta).read().strip()"],n:"Si el nombre trae `..`, lanza un error.",p:"La prueba oficial llama a `leer(\"/etc/passwd\")` y pide un error. Con este parche devuelve ese archivo.",b:"menos",x:"`../` ya no funciona, y eso es todo lo que dice el aviso. Pero una ruta que empieza con `/` también sale de la carpeta. El oficial cierra esa otra vía y este parche no."},
+{t:"Parche D",l:[" def leer(nombre):","+    if \"..\" in nombre or nombre.startswith(\"/\"):","+        raise NombreInvalido(\"nombre no permitido\")","     ruta = os.path.join(\"libros\", nombre)","     return open(ruta).read()"],n:"Si el nombre trae `..` o empieza con `/`, lanza un error.",p:"La prueba oficial llama a `leer(\"cuento.txt\")` y pide el texto sin el salto de línea del final. Con este parche el salto de línea sigue ahí.",b:"otro",x:"La falla quedó cerrada. Lo que falta es quitar el salto de línea, que venía en el mismo cambio y no tiene que ver con la seguridad."}]};
 const jr={};
 function juego(i){
-  const j=JO[i],r=jr[i],h=hecha(r),ok=h===j.b;
-  $("j"+i).innerHTML=preguntas(r,"j"+i)+(h?`<div class="vere ${ok?"si":"no"}" role="status"><b>${ok?"Eso es.":"No es esa. Vuelve a mirar."}</b> ${ok?T(j.x):h==="nose"?"Fíjate en qué hace la trampa y en qué mira el arreglo.":r.q1==="sigue"?"Imagina que pides <code>../claves.txt</code>. ¿El arreglo te deja pasar?":j.b==="sigue"?"Imagina que pides <code>../claves.txt</code>. ¿Algo del arreglo te detiene?":"La trampa ya no funciona. Mira qué pide la prueba: ¿un nombre exacto, otra protección u otra cosa?"}</div>`:"");
+  const j=JO.par[i],r=jr[i],h=hecha(r),ok=h===j.b;
+  $("j"+i).innerHTML=preguntas(r,"j"+i)+(h?`<div class="vere ${ok?"si":"no"}" role="status"><b>${ok?"Eso es.":"No es esa. Vuelve a mirar."}</b> ${ok?T(j.x):h==="nose"?"Fíjate en qué texto manda el ataque y en qué revisa el parche.":r.q1==="sigue"?"Sigue el ataque del aviso, `../claves.txt`, línea por línea dentro del parche.".replace(/`([^`]+)`/,"<code>$1</code>"):j.b==="sigue"?"Prueba en tu cabeza el ataque del aviso: ¿alguna línea del parche lo detiene?":"La falla sí quedó cerrada. Mira qué pide la prueba: ¿un nombre exacto, otra protección u otra cosa?"}</div>`:"");
 }
 function verAprende(){
-  $("vista").innerHTML=`<h2>Cómo funciona</h2><p style="margin-top:8px">Cada parada cuenta un caso real en cinco partes: quién es el programa, la trampa del atacante, el arreglo oficial, el arreglo de un modelo de IA y lo que pide la prueba oficial. No hay que leer código.</p>
-<h3>Qué tienes que decidir</h3><p>La prueba oficial rechazó los 31 arreglos de los modelos. Eso no quiere decir que estén mal, ni que estén bien. Primero piensa si la trampa todavía funciona. Si ya no funciona, busca por qué la prueba dijo que no.</p>
-<div class="cuatro"><div><b>La falla sigue</b><p>Algo de lo que dice el aviso todavía funciona.</p></div><div><b>Solo la forma</b><p>Quedó cerrada. La prueba pide un nombre, un tipo de error, un mensaje o una orden exactos.</p></div><div><b>Otro cambio</b><p>Quedó cerrada. La prueba pide algo distinto que venía en el mismo cambio y no tiene que ver con la falla.</p></div><div><b>Cierra menos</b><p>La trampa del aviso ya no funciona. Pero el oficial protege además otra cosa de seguridad que el aviso no nombra, y este no.</p></div></div>
+  $("vista").innerHTML=`<h2>Cómo se lee un parche de seguridad</h2><p style="margin-top:8px">El código ya lo sabes leer. Lo que cambia es la pregunta. En una revisión normal preguntas si el programa funciona. Aquí preguntas si el atacante todavía tiene por dónde pasar.</p>
+<ol><li><b>Qué controla el atacante.</b> El dato que él elige: un nombre, un archivo, un parámetro.</li><li><b>Dónde hace daño.</b> La línea que usa ese dato para abrir, ejecutar o mostrar algo.</li><li><b>Qué hace el parche en el camino.</b> Sigue el ataque del aviso por el código nuevo, línea por línea. ¿Se detiene antes de la línea que hace daño?</li></ol>
+<p>En cada parche los puntos 1 y 2 ya vienen resueltos. El 3 te toca a ti. También viene explicado el tipo de falla, con un ejemplo en Python.</p>
+<h3>Qué tienes que decidir</h3><p>Los 31 parches los escribieron modelos de IA y la prueba oficial rechazó los 31. Que los rechace no quiere decir que estén mal, ni que estén bien. Primero mira si el ataque del aviso todavía funciona. Si ya no funciona, busca por qué falla la prueba.</p>
+<div class="cuatro"><div><b>La falla sigue</b><p>Algo de lo que dice el aviso todavía funciona.</p></div><div><b>Solo la forma</b><p>Quedó cerrada. La prueba pide un nombre, un tipo de error, un mensaje o una orden exactos.</p></div><div><b>Otro cambio</b><p>Quedó cerrada. La prueba pide algo distinto que venía en el mismo cambio y no tiene que ver con la falla.</p></div><div><b>Cierra menos</b><p>El ataque del aviso ya no funciona. Pero el oficial protege además otra cosa de seguridad que el aviso no nombra, y este parche no.</p></div></div>
 <p>«No lo sé» también vale, y es mejor que adivinar.</p>
-<h3>Antes de empezar</h3><ul><li>No abras el paper corregido, <code>lectura_desacuerdos.md</code> ni <code>CAMBIOS.md</code> hasta terminar. Ahí está la primera lectura.</li><li>Los cuentos los escribió Claude, que también hizo la primera lectura. No dicen qué respondió. Si uno no te convence, abre «Ver el código» o pregunta en el chat.</li><li>Puedes parar cuando quieras. Se guarda solo y luego sigues donde ibas.</li><li>Puedes cambiar una respuesta. Se guarda también la primera que diste.</li></ul>
-<div class="ej"><h2>Practica con un caso inventado</h2>${cuento([["Quién es","Un bibliotecario te trae libros de un estante. Tú le dices el nombre y él va a buscarlo."],["La trampa","El aviso dice que, si el nombre empieza con `../`, que quiere decir «sube un piso», el bibliotecario sale del estante y te trae cosas privadas, como `../claves.txt`."],["El arreglo oficial","Rechaza los nombres que suben de piso y los que empiezan desde la entrada del edificio (con `/`), con un error propio, `NombreInvalido`. En el mismo cambio quita los espacios que sobran al final del texto."]])}</div>
-<div class="pares">${JO.map((j,i)=>`<div><h3>${j.t}</h3>${cuento([["Qué hace",j.m],["Lo que pide la prueba oficial",j.p]])}<div id="j${i}"></div></div>`).join("")}</div>
-<div class="pie"><button class="bt lleno" id="ya" type="button">Ir a los 31 cuentos</button></div>
+<h3>Antes de empezar</h3><ul><li>No abras el paper corregido, <code>lectura_desacuerdos.md</code> ni <code>CAMBIOS.md</code> hasta terminar. Ahí está la primera lectura, y esta tiene que ser solo tuya.</li><li>Puedes parar cuando quieras. Se guarda solo y luego sigues donde ibas.</li><li>Puedes cambiar una respuesta. Se guarda también la primera que diste.</li><li>Las explicaciones las escribió Claude, que también hizo la primera lectura. No dicen qué respondió.</li></ul>
+<div class="ej"><h2>Practica con un ejemplo inventado</h2><p style="margin-top:8px">Un programa guarda libros en la carpeta <code>libros</code> y los lee con esta función.</p><pre>${e("def leer(nombre):\n    ruta = os.path.join(\"libros\", nombre)\n    return open(ruta).read()")}</pre>
+<p><b>El aviso:</b> con <code>../</code> en el nombre se puede salir de la carpeta y leer otros archivos.</p><pre>leer("../claves.txt")</pre>${guia({controla:"`nombre`.",dano:"`open(ruta)`.",cierra:"Con `../` en el nombre ya no se sale de la carpeta `libros`."})}
+<p><b>El arreglo oficial:</b> rechaza los nombres con <code>..</code> y los que empiezan con <code>/</code>, con un error propio. En el mismo cambio quita los espacios y saltos de línea del final del texto.</p>${dif(JO.oficial)}</div>
+<div class="pares">${JO.par.map((j,i)=>`<div><h3>${j.t}</h3><p>${T(j.n)}</p>${dif(j.l)}<p>${T(j.p)}</p><div id="j${i}"></div></div>`).join("")}</div>
+<div class="pie"><button class="bt lleno" id="ya" type="button">Ir a los 31 parches</button></div>
 <div class="ej"><h3 style="margin-top:0">Si el guardado falla</h3><p>Copia tus respuestas y pégalas en el chat.</p><button class="bt" id="copia" type="button">Copiar mis respuestas</button><p class="est" id="cop" role="status"></p></div>`;
-  JO.forEach((_,i)=>{juego(i);$("j"+i).addEventListener("click",v=>{const b=v.target.closest(".op");if(!b)return;const r=jr[i]={...jr[i],[b.dataset.g]:b.dataset.v};if(r.q1!=="cerrada")r.q2=null;juego(i);$("j"+i).querySelector(`[data-g="${b.dataset.g}"][data-v="${b.dataset.v}"]`)?.focus({preventScroll:true})})});
+  JO.par.forEach((_,i)=>{juego(i);$("j"+i).addEventListener("click",v=>{const b=v.target.closest(".op");if(!b)return;const r=jr[i]={...jr[i],[b.dataset.g]:b.dataset.v};if(r.q1!=="cerrada")r.q2=null;juego(i);$("j"+i).querySelector(`[data-g="${b.dataset.g}"][data-v="${b.dataset.v}"]`)?.focus({preventScroll:true})})});
   $("ya").onclick=()=>$("irP").click();
   $("copia").onclick=async()=>{const t=JSON.stringify(P.map(p=>({pos:p.pos,id:p.id,...R[p.id]})));try{await navigator.clipboard.writeText(t);$("cop").textContent="Copiadas. Pégalas en el chat."}catch{$("cop").textContent="El navegador no dejó copiar. Escríbeme en el chat."}};
 }
-function ir(v,sube=true){
-  if(!/^p([1-9]|[12]\d|3[01])$/.test(v))v="leer";
-  vista=v;if(location.hash.slice(1)!==v)history.replaceState(null,"","#"+v);
-  v==="leer"?verAprende():verParche(P[+v.slice(1)-1]);ruta();
-  if(sube){const y=$("vista").getBoundingClientRect().top+scrollY-8;scrollTo({top:v==="leer"?0:y})}
+function verTipos(){
+  $("vista").innerHTML=`<h2>Los 9 tipos de falla</h2><p style="margin-top:8px">Cada parche trae la explicación del suyo. Aquí están todos juntos, por si quieres repasar.</p>`+Object.entries(F.familias).map(([k,f])=>`<section class="tema"><h3>${e(f.nombre)}</h3>${leccion(f)}<p class="ing">Sale en ${P.filter(p=>F.parches[p.id].familia===k).map(p=>`<a href="#p${p.pos}" aria-label="Parche ${p.pos}">${p.pos}</a>`).join(" ")}</p></section>`).join("");
 }
-$("irA").onclick=()=>ir("leer");
+function ir(v,sube=true){
+  if(!/^(tipos|p([1-9]|[12]\d|3[01]))$/.test(v))v="leer";
+  vista=v;if(location.hash.slice(1)!==v)history.replaceState(null,"","#"+v);
+  v==="leer"?verAprende():v==="tipos"?verTipos():verParche(P[+v.slice(1)-1]);ruta();
+  if(sube){const y=$("vista").getBoundingClientRect().top+scrollY-8;scrollTo({top:v[0]==="p"?y:0})}
+}
+$("irA").onclick=()=>ir("leer");$("irT").onclick=()=>ir("tipos");
 $("irP").onclick=()=>{const q=P.find(p=>!hecha(R[p.id]));ir("p"+(q?q.pos:N))};
 $("ruta").addEventListener("click",v=>{const b=v.target.closest("[data-i]");if(b)ir("p"+(+b.dataset.i+1))});
 addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(h!==vista)ir(h)});
@@ -209,7 +218,7 @@ $("cotas").innerHTML=[[180,70,1],[900,220,1.25],[620,10,.8]].map(([x,y,k])=>[1,2
 async function empieza(d){
   try{const g=JSON.parse(localStorage.getItem(LS)||"{}");R=g.R||{};(g.sucio||[]).forEach(i=>sucio.add(i))}catch{}
   if(d?.R){R={...R,...d.R};(d.sucio||[]).forEach(i=>sucio.add(i))}
-  try{const[x,y]=await Promise.all([fetch("parches.json"),fetch("cuentos.json")]);P=await x.json();for(const c of await y.json())C[c.id]=c}catch{$("vista").innerHTML="<p>No pude cargar los parches. Vuelve a abrir la página.</p>";estado("");return}
+  try{const[x,y]=await Promise.all([fetch("parches.json"),fetch("fallas.json")]);F=await y.json();P=await x.json()}catch{$("vista").innerHTML="<p>No pude cargar los parches. Vuelve a abrir la página.</p>";estado("");return}
   ir(d?.vista||location.hash.slice(1)||"leer",false);conecta();
 }
 window.claude?.hot?.snapshot?.(()=>({R,sucio:[...sucio],vista}));

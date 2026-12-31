@@ -52,3 +52,14 @@ practica=los 4 ejemplos inventados también se cuentan como cuentos
 registro=cada respuesta dada con esta página guarda modo=cuento
 expectativa=con los cuentos se espera un acuerdo igual o mayor que el escrito antes, y por eso vale menos como prueba
 material=index.html sha256 2d6d9815a1cb2530a5d2c05313728d779ec548974e9e59198a1fcd4fb73fa4bd; cuentos.json ebc7ccc4b12f231ebf553a32beeb1bf47b3655c2948b6282c37c83cadd7dd6fe; parches.json sin cambios (148c2a75...)
+
+# Adenda 2, escrita el 2026-12-31T23:00Z, antes de que lea ningún otro parche. El autor hace commit y push antes de seguir leyendo
+correccion=la adenda 1 dice que el autor «no programa y no quiere aprender a hacerlo». Es falso y lo escribió Claude sin preguntarle. El autor estudia Computación y lee código. Lo que le falta es otra cosa: «lo que no sé es leer parches porque nunca he visto ciberseguridad» (2026-12-31)
+modo_cuento=no se usó. Al escribir esto la única respuesta guardada es la del parche 1, dada el 2026-12-30 con la página original
+que_cambia=vuelve la página original, con el código entero a la vista, y se agrega lo que faltaba: (a) cómo se lee un parche de seguridad, en tres pasos; (b) 9 lecciones cortas, una por tipo de falla, con un ejemplo en Python; (c) en cada parche, qué controla el atacante, dónde hace daño y cuándo queda cerrada la falla. No cambian los 31 parches, el orden, las dos preguntas, las categorías con sus definiciones ni el análisis
+quien_escribe=Claude, que hizo la primera lectura y conoce los 31 parches. La guía de cada parche sale del aviso, del código vulnerable y del arreglo oficial. No describe el parche del modelo ni dice si alcanza. «Queda cerrada si» repite lo que dice el aviso, que es lo que ya preguntaba la pregunta 1
+comprobado=los ejemplos de las 9 lecciones se ejecutaron y hacen lo que dicen
+que_vale_ahora=el lector vuelve a juzgar el código y no un relato. Siguen los límites escritos al comienzo: es el autor, no es especialista en seguridad y decide con explicaciones de quien hizo la primera lectura. Reemplaza a que_vale_ahora, regla y expectativa de la adenda 1: vuelven a valer la regla del 80 % y la expectativa del comienzo
+parche_1=lo respondió con la página original. Si cambia su respuesta cuenta la última, y la primera que dio queda guardada
+registro=cada respuesta dada con esta página guarda modo=codigo
+material=index.html sha256 4d4fac9931be3d30101b773c19e9b9fbb06658adb2b39bf1649169efa3054bcc; fallas.json a8326bd05e38c6fec2ed46fb50a999384b70c9fcaf4d4117e9a542d7038cb74f; parches.json sin cambios (148c2a75...). cuentos.json queda en la carpeta como registro y la página ya no lo usa

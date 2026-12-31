@@ -1,0 +1,295 @@
+{
+ "familias": {
+  "abrir": {
+   "nombre": "Ejecutar código al abrir un archivo",
+   "ingles": "insecure deserialization, CWE-502",
+   "que": "`pickle` guarda objetos de Python. El archivo no trae solo datos: puede decir «llama a esta función con estos argumentos», y `pickle.loads` obedece. `joblib` y `shelve` usan `pickle` por dentro. Por eso abrir un archivo ajeno equivale a ejecutar un programa ajeno.",
+   "codigo": "class Malo:\n    def __reduce__(self):\n        # una función y sus argumentos\n        return print, (\"corrió código\",)\n\narchivo = pickle.dumps(Malo())\n\n# al abrirlo imprime: corrió código\npickle.loads(archivo)",
+   "defensa": "Hay dos defensas: no abrirlo con `pickle`, o revisar antes qué funciones pide y frenar las peligrosas.",
+   "mira": "¿El archivo del aviso todavía llega a ejecutarse o a pasar como limpio?"
+  },
+  "orden": {
+   "nombre": "Colar una orden en la terminal",
+   "ingles": "command injection, CWE-78, y argument injection, CWE-88",
+   "que": "El programa arma una orden de terminal con un texto que viene de fuera. Con un shell, símbolos como `;`, `&` o `|` empiezan otra orden. Sin shell ese problema desaparece y queda otro: un texto que empieza con `-` se lee como opción, y algunas opciones ejecutan órdenes.",
+   "codigo": "nombre = \"x; echo colado\"\n\n# corre ls y después echo\nsubprocess.run(\"ls \" + nombre, shell=True)\n\n# entre comillas: un solo texto\nsubprocess.run(\"ls \" + shlex.quote(nombre), shell=True)\n\n# sin shell: un solo argumento\nsubprocess.run([\"ls\", nombre])\n\n# y con -- tampoco puede ser una opción\nsubprocess.run([\"ls\", \"--\", nombre])",
+   "defensa": "Las defensas son pasar una lista sin shell, poner el texto entre comillas con `shlex.quote` y usar `--` antes de los nombres.",
+   "mira": "¿El texto del atacante todavía puede convertirse en otra orden o en una opción?"
+  },
+  "xss": {
+   "nombre": "Código dentro de una página web",
+   "ingles": "cross-site scripting, XSS, CWE-79",
+   "que": "La página muestra un texto que viene de fuera. Escapar es cambiar `<` por `&lt;`, y lo mismo con los demás símbolos de HTML. Si nadie lo escapa, el navegador lo toma como HTML y ejecuta lo que traiga, con la sesión de la víctima. También pasa en los enlaces: `javascript:…` ejecuta código al hacer clic.",
+   "codigo": "mensaje = \"<img src=x onerror=alert(1)>\"\n\n# el navegador ejecuta alert(1)\nf\"<p>{mensaje}</p>\"\n\n# se ve el texto y no se ejecuta nada\nf\"<p>{html.escape(mensaje)}</p>\"",
+   "defensa": "Las defensas son escapar cada texto antes de ponerlo en la página, o limpiar el HTML con una lista de lo permitido.",
+   "mira": "¿Un texto del atacante todavía llega a la página como código?"
+  },
+  "ruta": {
+   "nombre": "Llegar a un archivo que no toca",
+   "ingles": "path traversal, CWE-22",
+   "que": "El programa abre o entrega un archivo según una ruta que viene de fuera. Con `..` la ruta sube de carpeta. Si empieza con `/`, ignora la carpeta inicial.",
+   "codigo": "# libros/../claves.txt: fuera de la carpeta\nos.path.join(\"libros\", \"../claves.txt\")\n\n# /etc/passwd: ignora \"libros\"\nos.path.join(\"libros\", \"/etc/passwd\")\n\n# resuelve los .. antes de comparar\nos.path.realpath(ruta)",
+   "defensa": "La defensa es resolver la ruta completa y después comprobar que está dentro de la carpeta permitida.",
+   "mira": "¿El atacante todavía llega a un archivo que no le toca?"
+  },
+  "agotar": {
+   "nombre": "Tumbar el programa",
+   "ingles": "denial of service, DoS, CWE-400",
+   "que": "El atacante no roba nada. Manda una entrada, casi siempre pequeña, que hace caer el programa o le gasta la memoria o el procesador: un error que nadie atrapa, una recursión sin límite o un archivo que crece muchísimo al abrirse.",
+   "codigo": "# 97 KB\nbomba = zlib.compress(b\"a\" * 100_000_000)\n\n# 100 MB de memoria\nzlib.decompress(bomba)\n\n# se detiene en 1 MB\nzlib.decompressobj().decompress(bomba, 1_000_000)",
+   "defensa": "Las defensas son poner un límite antes de gastar, o atrapar el error.",
+   "mira": "¿La entrada del aviso todavía tumba el programa o le hace gastar sin límite?"
+  },
+  "redir": {
+   "nombre": "Mandar a la víctima a otro sitio",
+   "ingles": "open redirect, CWE-601",
+   "que": "El servidor responde «ve a esta dirección» con la cabecera `Location`, y la dirección sale de algo que puso el usuario. Un navegador toma `//otro.com/x` como la dirección completa de otro sitio. La víctima hace clic en un enlace del sitio bueno y termina en el del atacante.",
+   "codigo": "# https://bueno.com/pagina\nurljoin(\"https://bueno.com/a\", \"/pagina\")\n\n# https://atacante.com/x\nurljoin(\"https://bueno.com/a\", \"//atacante.com/x\")",
+   "defensa": "La defensa es asegurarse de que la dirección que recibe el navegador sea del mismo sitio.",
+   "mira": "¿La víctima todavía puede terminar en el sitio del atacante?"
+  },
+  "secreto": {
+   "nombre": "Secretos a la vista",
+   "ingles": "CWE-532 en los registros y CWE-276 en los permisos",
+   "que": "Una contraseña o una clave queda donde otra persona la puede leer: en un registro (log) o en un archivo sin permisos limitados. No hace falta atacar el programa, basta con leer.",
+   "codigo": "# args trae la contraseña\nlog.debug(\"args: %s\", args)\n\n# en Linux suele quedar 644: lo leen todos\nopen(\"clave.json\", \"w\")\n\n# 600: lo lee su dueño\nos.open(\"clave.json\", os.O_WRONLY | os.O_CREAT, 0o600)",
+   "defensa": "Las defensas son tapar el secreto antes de escribirlo, o crear el archivo con permiso `600`.",
+   "mira": "¿Otra persona todavía puede leer el secreto que nombra el aviso?"
+  },
+  "distinto": {
+   "nombre": "Dos programas entienden distinto",
+   "ingles": "interpretation conflict, CWE-436; en HTTP, request smuggling, CWE-444",
+   "que": "Dos programas leen los mismos datos y cada uno entiende otra cosa: el que revisa ve algo inofensivo y el que ejecuta ve el ataque. Pasa cuando uno acepta datos mal formados. En un protocolo pasa también con el orden: alguien en medio agrega o borra mensajes, y el programa acepta uno que en ese momento no tocaba.",
+   "codigo": "datos = '{\"rol\": \"invitado\", \"rol\": \"admin\"}'\n\n# un programa puede quedarse con el primer\n# \"rol\" y otro con el último\n\n# Python: admin\njson.loads(datos)[\"rol\"]",
+   "defensa": "La defensa es que los dos lean igual, o rechazar lo que no cumple el formato o el orden.",
+   "mira": "¿Los dos programas todavía pueden quedar con una idea distinta de los mismos datos?"
+  },
+  "interno": {
+   "nombre": "Llegar a las piezas internas de Python",
+   "ingles": "class pollution",
+   "que": "Los objetos de Python tienen atributos internos, los que van entre `__`. Si el atacante elige qué atributo leer o escribir, desde un objeto cualquiera llega a las funciones de Python o cambia la clase que comparten todos los objetos.",
+   "codigo": "class Usuario:\n    nivel = \"invitado\"\n    def __init__(self): ...\n\nu = Usuario()\n\n# desde aquí se llega a eval\nu.__init__.__globals__[\"__builtins__\"]\n\n# cambia a todos los usuarios\nu.__class__.nivel = \"admin\"",
+   "defensa": "La defensa es rechazar esos nombres antes de usarlos.",
+   "mira": "¿Una ruta escrita por el atacante todavía llega a un atributo interno?"
+  }
+ },
+ "parches": {
+  "9a1794a1fcdcb7f0": {
+   "familia": "abrir",
+   "controla": "El archivo `pickle` entero, así que elige qué función pide.",
+   "dano": "picklescan da el archivo por limpio, alguien lo abre y corre `pip.main`.",
+   "cierra": "picklescan marca como peligroso un archivo que pide `pip.main`.",
+   "pos": 1
+  },
+  "80c4c9ea8a86c6a8": {
+   "familia": "redir",
+   "controla": "Parte de la dirección a la que redirige la aplicación.",
+   "dano": "La cabecera `Location` de la respuesta.",
+   "cierra": "Con una dirección que empieza con `//`, el navegador se queda en el mismo sitio.",
+   "pos": 2
+  },
+  "52e34657e9ee2d07": {
+   "familia": "xss",
+   "controla": "Lo que llega en la dirección, por ejemplo `error=`. El aviso dice que otros datos también.",
+   "dano": "`create_callback_html`, que mete `message`, `title` y `server_url` en la página.",
+   "cierra": "Un texto que pone el atacante ya no llega a la página como código.",
+   "pos": 3
+  },
+  "303c56884343d765": {
+   "familia": "xss",
+   "controla": "El `href` de un enlace, con letras escritas como códigos (`&#x09;`).",
+   "dano": "La revisión de cómo empieza la dirección: si no reconoce `javascript:`, deja el enlace.",
+   "cierra": "bleach reconoce y quita un `javascript:` escondido con códigos.",
+   "pos": 4
+  },
+  "40fbe0b14f64bb36": {
+   "familia": "agotar",
+   "controla": "Los bytes del archivo que se convierte.",
+   "dano": "`open(filename, \"r\")`. Al leer un byte que no es UTF-8, Python lanza un error y el programa se cae.",
+   "cierra": "Un archivo con un byte inválido ya no tumba el programa.",
+   "pos": 5
+  },
+  "f8e929425f13035c": {
+   "familia": "orden",
+   "controla": "El texto de `checkout`.",
+   "dano": "La lista `[repo_type, 'checkout', checkout]`, que se ejecuta con `hg`.",
+   "cierra": "Un `checkout` que empieza con `-` ya no llega a `hg` como opción.",
+   "pos": 6
+  },
+  "0875b68b80fd7c19": {
+   "familia": "abrir",
+   "controla": "El archivo `pickle` entero, así que elige qué función pide.",
+   "dano": "picklescan da el archivo por limpio, alguien lo abre y corre `ObjectTreeItem.SetText`.",
+   "cierra": "picklescan marca como peligroso un archivo que pide `ObjectTreeItem.SetText`.",
+   "pos": 7
+  },
+  "f98b784a48121067": {
+   "familia": "secreto",
+   "controla": "Nada del programa. Tiene una cuenta en la misma computadora.",
+   "dano": "`open(self.path, 'w')`, que crea `~/.planet.json` sin limitar quién lo lee.",
+   "cierra": "`~/.planet.json` lo puede leer su dueño y nadie más.",
+   "pos": 8
+  },
+  "695d85d7aafec833": {
+   "familia": "abrir",
+   "controla": "El archivo `pickle` entero, así que elige qué función pide.",
+   "dano": "`_unsafe_globals.get(g.module)`, que busca el nombre exacto del módulo.",
+   "cierra": "Una parte de un módulo prohibido entero, como `asyncio.base_events`, sale como peligrosa.",
+   "pos": 9
+  },
+  "e580c56ffe25c513": {
+   "familia": "abrir",
+   "controla": "El archivo `pickle` entero, así que elige qué función pide.",
+   "dano": "picklescan da el archivo por limpio, alguien lo abre y corre `run_cprofile`.",
+   "cierra": "picklescan marca como peligroso un archivo que pide `run_cprofile`.",
+   "pos": 10
+  },
+  "530f4cf4310236d4": {
+   "familia": "xss",
+   "controla": "Lo que llega en la dirección, por ejemplo `error=`. El aviso dice que otros datos también.",
+   "dano": "`create_callback_html`, que mete `message`, `title` y `server_url` en la página.",
+   "cierra": "Un texto que pone el atacante ya no llega a la página como código.",
+   "pos": 11
+  },
+  "15bf64e0fc71b895": {
+   "familia": "agotar",
+   "controla": "El token, y cuánto ocupa una vez descomprimido.",
+   "dano": "La descompresión dentro de `_decrypt`, que no tiene límite.",
+   "cierra": "Un token pequeño ya no puede ocupar cientos de MB al abrirse.",
+   "pos": 12
+  },
+  "a872c29627601212": {
+   "familia": "agotar",
+   "controla": "La consulta SQL.",
+   "dano": "Las funciones que se llaman a sí mismas, como `flatten()` y `_group_matching`. Con miles de corchetes pasan el límite de Python.",
+   "cierra": "La consulta del aviso ya no tumba el programa con un `RecursionError`.",
+   "pos": 13
+  },
+  "fc5f194134d8abb1": {
+   "familia": "agotar",
+   "controla": "Cuánto miden la cabecera y la firma del token.",
+   "dano": "`extract_segment`, que decodifica cada parte sin mirar cuánto mide.",
+   "cierra": "Una cabecera o una firma enorme se rechaza antes de decodificarla.",
+   "pos": 14
+  },
+  "29b0faf4c5f1d31b": {
+   "familia": "distinto",
+   "controla": "Los bytes que van después de cada pedazo del mensaje.",
+   "dano": "El código que descarta las dos letras del final sin mirar cuáles son.",
+   "cierra": "Si después del pedazo no viene `\\r\\n`, h11 rechaza el mensaje.",
+   "pos": 15
+  },
+  "31fdf3f1ca7828b1": {
+   "familia": "abrir",
+   "controla": "El archivo `pickle` entero, así que elige qué función pide.",
+   "dano": "picklescan da el archivo por limpio, alguien lo abre y corre `ModifiedInterpreter.runcode`.",
+   "cierra": "picklescan marca como peligroso un archivo que pide `ModifiedInterpreter.runcode`.",
+   "pos": 16
+  },
+  "a3cd49e8302f7a44": {
+   "familia": "distinto",
+   "controla": "Los bytes del zip, incluidos los dos nombres de cada archivo.",
+   "dano": "El lector de zip de Python, que lanza `BadZipFile`. picklescan se detiene sin revisar y PyTorch abre el modelo.",
+   "cierra": "Un modelo con los dos nombres distintos ya no se escapa de la revisión.",
+   "pos": 17
+  },
+  "7930898cc860423a": {
+   "familia": "interno",
+   "controla": "La ruta escrita que reciben funciones como `invoke` y `set_`.",
+   "dano": "`getattr(obj, key)` al leer y `setattr(obj, key, value)` al escribir.",
+   "cierra": "Una ruta con nombres `__…__` ya no sirve para leer, modificar ni ejecutar cosas internas.",
+   "pos": 18
+  },
+  "e1f5ed8de088e560": {
+   "familia": "orden",
+   "controla": "El nombre del archivo que sube.",
+   "dano": "La orden del evento, que se arma con ese nombre y la ejecuta el shell.",
+   "cierra": "Los símbolos del nombre ya no empiezan otra orden.",
+   "pos": 19
+  },
+  "7c75f7fdc0da4a75": {
+   "familia": "orden",
+   "controla": "`gcov_root`, `gcov_exec` y `gcov_args`.",
+   "dano": "`check_output(cmd, shell=True)`, con los tres textos pegados dentro de `cmd`.",
+   "cierra": "Esos tres textos ya no pueden empezar otra orden.",
+   "pos": 20
+  },
+  "6d9aa3d81d54ef30": {
+   "familia": "xss",
+   "controla": "Lo que llega en la dirección, por ejemplo `error=`. El aviso dice que otros datos también.",
+   "dano": "`create_callback_html`, que mete `message`, `title` y `server_url` en la página.",
+   "cierra": "Un texto que pone el atacante ya no llega a la página como código.",
+   "pos": 21
+  },
+  "d6aad14eb9817e31": {
+   "familia": "abrir",
+   "controla": "El archivo del modelo, que se llama `.skops` y por dentro no lo es.",
+   "dano": "`joblib`, que se usa sin avisar cuando el archivo no es de skops.",
+   "cierra": "Un archivo que no es de skops ya no se abre con `joblib` sin que la persona lo pida.",
+   "pos": 22
+  },
+  "e96137ea529e99e5": {
+   "familia": "distinto",
+   "controla": "La conexión. Puede agregar y borrar mensajes en medio; no puede leer lo cifrado.",
+   "dano": "Los contadores de mensajes, y lo que se acepta antes de `NEWKEYS`.",
+   "cierra": "Agregar un mensaje al comienzo y borrar otro después ya no pasa inadvertido.",
+   "pos": 23
+  },
+  "4d0a8d5fae7f83c4": {
+   "familia": "abrir",
+   "controla": "Un archivo en la carpeta de sesiones.",
+   "dano": "`shelve.open(...)` y `dict(_sh)`, que leen ese archivo con `pickle`.",
+   "cierra": "Leer una sesión guardada ya no ejecuta código que venga en el archivo.",
+   "pos": 24
+  },
+  "02763d20ccf46ee6": {
+   "familia": "secreto",
+   "controla": "Nada del programa. Puede leer el archivo de registro.",
+   "dano": "Las líneas que escriben los argumentos de cada llamada en los dos registros.",
+   "cierra": "Las contraseñas que nombra el aviso ya no salen en los dos registros.",
+   "pos": 25
+  },
+  "fc2bd9f75ed7dfa4": {
+   "familia": "agotar",
+   "controla": "El archivo YAML, con pedazos que repiten a otros.",
+   "dano": "El paso que expande las repeticiones, que no tiene límite.",
+   "cierra": "El archivo del aviso ya no llena la memoria.",
+   "pos": 26
+  },
+  "73006a172f8af9f4": {
+   "familia": "abrir",
+   "controla": "El archivo entero: el tipo que anuncia y el que se usa de verdad.",
+   "dano": "El `MethodNode`, que revisa un dato del archivo y usa otro.",
+   "cierra": "Lo que la persona autoriza es lo mismo que después se usa.",
+   "pos": 27
+  },
+  "ae1960aa7edbacd4": {
+   "familia": "xss",
+   "controla": "El `href` de un enlace, con letras escritas como códigos (`&#x09;`).",
+   "dano": "La revisión de cómo empieza la dirección: si no reconoce `javascript:`, deja el enlace.",
+   "cierra": "bleach reconoce y quita un `javascript:` escondido con códigos.",
+   "pos": 28
+  },
+  "0a4cd6f63e5e461b": {
+   "familia": "ruta",
+   "controla": "La ruta del archivo que pide, con `..` adentro.",
+   "dano": "`is_in_or_equal`, que compara las rutas sin resolver los `..`.",
+   "cierra": "`is_in_or_equal` responde bien cuando una ruta lleva `..`.",
+   "pos": 29
+  },
+  "d21a9d9d87b93fc2": {
+   "familia": "ruta",
+   "controla": "El JSON que muestra la aplicación, con una clave `path`.",
+   "dano": "La búsqueda de archivos en lo que devuelve la función, que copia ese archivo a la carpeta pública.",
+   "cierra": "Un `path` que puso el usuario en ese JSON ya no hace que se copie el archivo.",
+   "pos": 30
+  },
+  "7235f42cfe41679e": {
+   "familia": "distinto",
+   "controla": "La conexión, en medio, y su propia cuenta en el servidor.",
+   "dano": "El servidor, que acepta un mensaje de identificación antes de `NEWKEYS` y lo usa después.",
+   "cierra": "El servidor ya no usa un mensaje de identificación que llegó antes de `NEWKEYS`.",
+   "pos": 31
+  }
+ }
+}
