@@ -1,18 +1,18 @@
 {
  "paper": {
   "archivo": "papers/final/revision/paper/main.tex",
-  "sha256": "2c05f75ec2dc4c3b482536ac7aeab972171c6b64181d9654f79a399e060c23e4"
+  "sha256": "64499e1086c94ded696c095250427cfee1f44496323e62caa51eef1da1db2abd"
  },
  "cifras": {
-  "coincide": 1639,
+  "coincide": 1643,
   "no es un resultado": 216,
   "coincide con la fuente": 129,
   "no se pudo comprobar hoy": 4,
-  "total": 1988
+  "total": 1992
  },
  "frases": {
-  "cierta": 203,
-  "total": 203
+  "cierta": 205,
+  "total": 205
  },
  "figuras": {
   "figura 1": "156 de 156 valores coinciden",
@@ -475,7 +475,7 @@
  },
  "fallos": [],
  "autoprueba": {
-  "cambios": 3486,
+  "cambios": 3494,
   "no_detectados": 0
  }
 }

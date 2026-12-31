@@ -8,6 +8,7 @@ El enviado y su PDF no se tocaron.
 - Los códigos H01 a H24 son los de `../auditoria/INFORME.md` (H23 y H24 aparecieron después, su sección 9). Los códigos X1 a X12 son cosas que
   aparecieron al preparar la revisión; X12 es el juez independiente. X13 a X16 son lo que se agregó el 27 de diciembre: los casos nuevos, los modelos más
   nuevos y dos corridas planeadas. La versión sin X13 a X16 está en el commit c3801c5.
+  X17 es un defecto nuestro que apareció el 29 de diciembre.
 - De dónde sale cada cifra: `auditoria/paper_marcado.txt` (la cuenta) y `auditoria/comprobaciones.csv` (impreso, recalculado y registro).
   Cada frase comprobada, con su línea y el hallazgo que corrige: `auditoria/afirmaciones.csv`.
 
@@ -218,6 +219,14 @@ lo hacía. El INFORME no los vio.
   oficial. Son los mismos 24 casos de Fable.
 - **Qué frase salió del resumen:** "Most of this needs no generated test". Sigue siendo cierta en los casos viejos, y 4.8 y 6 la explican, pero en los nuevos no lo es.
 - **Evidencia:** `v25_mas_modelos` (`mas_modelos.tgz`, `lectura_correcciones.md`).
+
+### X17. A un caso nuevo le faltaba un complemento de pruebas
+
+- **Dónde:** 4.11, el párrafo de la hipótesis rechazada (dos frases).
+- **Qué pasó:** en CVE-2026-75515 la construcción automática no instaló `pytest-asyncio`. Las pruebas asíncronas fallaban también con el arreglo oficial y se apartaron; 8 de ellas miran la falla.
+- **Qué cambia:** con el complemento, el parche del Modo C no pasa esas pruebas. Serían 15 afirmaciones falsas de 21 y no 14. El juez independiente no cambia: ningún ataque funciona contra ese parche.
+- **Por qué no se cambió la tabla:** la cuenta principal sigue siendo la que se fijó antes de correr. El defecto se vio después de conocer los resultados, así que se dice al lado.
+- **Evidencia:** `v28_entorno` (`comprobaciones.json`, `resultados_comprobaciones.md`).
 
 Otras precisiones de texto, también comprobadas:
 

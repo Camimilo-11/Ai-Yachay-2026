@@ -135,6 +135,8 @@ linea,seccion,frase,estado,corrige,detalle,evidencia
 615,4.10,were written by models of the same company,cierta,X12,Opus 5.5 y Opus 5.6 (en 11 casos Opus 4.8),"prereg/decisiones_modo_c.txt, v23"
 647,4.11,The planned hypothesis was rejected,cierta,X13,el limite inferior de la FAR es 45.4 %,v16 nuevos.tgz
 647,4.11,"and also below our own forecast, a FAR of 12--28%",cierta,X13,la expectativa escrita en el plan,prereg/decisiones_casos_nuevos.txt
+647,4.11,in CVE-2026-75515 the automated build lacked a test plugin,cierta,X17,sin pytest-asyncio se apartaron 8 pruebas de TestServiceUrlSsrf; el Modo C contaba como verificado,v16 nuevos.tgz
+647,4.11,"With them the patch of Mode C fails, although no independent attack works against it",cierta,X17,falla 4 pruebas y el arreglo oficial 0; el juez independiente no encuentra ataque,"v21, v28 comprobaciones.json"
 647,4.11,"Alone and as an agent, the model gets worse in the same way",cierta,X13,solo 27.7 y 72.7 %; agente 32.3 y 50.0 %,"v13, v16, v17"
 649,4.11,"a patch that does not apply and two incomplete repairs, which Mode C corrected with its own tests",cierta,X13,CVE-2026-102995 no aplica; CVE-2026-75515 y CVE-2026-123369 los corrigio el Modo C en una ronda,"v16, v21"
 649,4.11,that still works in CVE-2026-76825 against the patch that Mode C and the model alone share,cierta,X13,el Modo C entrego el parche inicial; el ataque esta en comprobacion_76825.py,"v16, v21"

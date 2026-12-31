@@ -256,6 +256,15 @@ def otras(N):
     return R
 
 
+def un_paquete():
+    """CVE-2026-75515: la construccion no instalo pytest-asyncio y se apartaron pruebas sobre la falla. Medido otra vez con el paquete (v28)."""
+    X = todo_tgz(V16 / "nuevos.tgz", r"^runs/nuevos/_baseline/CVE-2026-75515/(meta\.json|pip_freeze\.txt)$")
+    f = lambda x: X[f"runs/nuevos/_baseline/CVE-2026-75515/{x}"].decode("utf-8")
+    fuera = re.findall(r"--deselect (\S+)", json.loads(f("meta.json"))["exploit_test_cmd_base"])
+    u = json.loads((E / "v28_entorno/comprobaciones.json").read_text(encoding="utf-8"))["upnp"]
+    return NS(falta="pytest-asyncio" not in f("pip_freeze.txt").lower().replace("_", "-"), sobre=sum("::TestServiceUrlSsrf::" in x for x in fuera), C=u["fallan"]["Modo C v3, v16"], oficial=u["fallan"]["arreglo oficial"])
+
+
 def nuevos(N):
     R = NS(fab=fable_viejos(N), nue=casos_nuevos(N), otras=otras(N))
     R.memoria, R.gasto = memoria(N, R), gasto(N, R)
@@ -271,7 +280,7 @@ def nuevos(N):
     R.una_de = (f.solo.juez.n + n.solo.juez.n) / (f.solo.juez.activa + n.solo.juez.activa)
     fuera = [v for v in N.C65.filas if v not in R.otras.diez]
     R.tres, R.viejas, R.nuevas = tres_modelos(N), estricto(N), estricto(N, True)
-    R.e9 = etapa9(N, R)
+    R.e9, R.upnp = etapa9(N, R), un_paquete()
     R.fuera_de_diez = (sum(N.C65.filas[v]["V"] for v in fuera), sum(R.otras.C3.filas[v]["V"] for v in fuera))
     return R
 

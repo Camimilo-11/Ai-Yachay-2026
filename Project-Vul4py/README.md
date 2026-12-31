@@ -113,7 +113,7 @@ points 6 to 9 below.
 [rules written before](prereg/decisiones_segunda_lectura.txt) ([v27](experiments/v27_segunda_lectura/)). The [incomplete fixes](experiments/v26_juez_estricto/)
 and the [corrected patches](experiments/v25_mas_modelos/lectura_correcciones.md) also need a second reader. One of the 24 new cases, CVE-2026-75515,
 was built without a test plugin, so eight official tests about its flaw never ran; one more claim of Mode C would be rejected with them, 15 of 21 instead of 14
-([checks of v28](experiments/v28_entorno/resultados_comprobaciones.md)). The corrected paper does not say it yet.
+([checks of v28](experiments/v28_entorno/resultados_comprobaciones.md)). The corrected paper says so in Section 4.11.
 
 ## Benchmark
 
